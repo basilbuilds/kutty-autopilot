@@ -30,7 +30,7 @@ export function rrect(g, x, y, w, h, r) {
   g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
 }
 export const SANS = (px, wt = 700) => `${wt} ${px}px Cap, Montserrat, Helvetica, sans-serif`;
-export const BOOK = (px) => `${px}px Book, 'Arial Rounded MT Bold', 'Helvetica Neue', sans-serif`;
+export const BOOK = (px) => `${px}px Book, sans-serif`;
 
 // ---------------------------------------------------------------- surfaces
 export function woodTexture(seed = 7, base = '#9a6b3f') {

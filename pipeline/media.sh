@@ -10,7 +10,10 @@ else
   git init -q "$work"; git -C "$work" checkout -q -b media
   git -C "$work" remote add origin "$(git remote get-url origin)"
 fi
+# on GitHub, actions/checkout keeps its login in the checkout's own git config; the new folder needs it to push
+hdr=$(git config --get http.https://github.com/.extraheader || true)
 cd "$work"
+[ -n "$hdr" ] && git config http.https://github.com/.extraheader "$hdr"
 git config user.name kutty-bot; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
 touch .nojekyll
 cp "$src/video.mp4" "$id.mp4"; cp "$src/cover.jpg" "$id.jpg"; cp "$src/post.json" "$id.post.json"
