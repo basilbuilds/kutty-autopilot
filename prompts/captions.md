@@ -22,5 +22,7 @@ How each text works:
   exactly these two lines:
   App Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8
   Google Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics
+- A game is a quiz: never give away its answers in any text (name the sound and the choices, ask which one, and let
+  the parent play it with the child; "the answer is in the video" is fine).
 - If you name a teacher, name both (Naina Teacher in Malayalam, Arun Sir in English). No em dashes. No "best", no
   promises, no numbers of users. Emoji: at most one.
