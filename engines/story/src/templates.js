@@ -206,7 +206,9 @@ function poseTogether(R, t, Tg, { mode = 'down', sit = 1, point = 0, ammuSmile =
   const tip = tab.localToWorld(V(0.02, 0.02, 0.03));
   const rest = R.ammu.root.localToWorld(V(-0.08, 0.26, 0.16));
   reach(R.ammu, 'r', rest.clone().lerp(tip, 0.92 * pk), R.ammu.root.localToWorld(V(-0.4, 0.2, -0.1)), V(0, 1, 0));
-  reach(R.ammu, 'l', R.ammu.root.localToWorld(V(0.07, 0.25, 0.17)), R.ammu.root.localToWorld(V(0.4, 0.1, -0.1)), V(0, 1, 0));
+  // her left hand (Amma's side) rests nearer her middle: at x 0.07 it lay behind Amma's arm, only its fingers showing
+  // past the sleeve, as if they grew out of it
+  reach(R.ammu, 'l', R.ammu.root.localToWorld(V(-0.01, 0.25, 0.16)), R.ammu.root.localToWorld(V(0.4, 0.1, -0.1)), V(0, 1, 0));
   R.ammu.setHands(0.45, 0.3 + 0.4 * pk); R.ammu.hangHair();
   tab.drawUI((g, W, H) => (draw ? draw(g, W, H) : worldsMapUI(g, W, H, { t: Tg, scroll: 0, cur: 0, time: '7:20' }))); tab.setVideo(null); tab.setGlitch({ bright: SCREEN_BRIGHT });
   R.phoneGlow.position.copy(tab.localToWorld(V(0, 0.0, 0.18))); R.phoneGlow.intensity = show ? 0.0 : 0.06; R.phoneGlow.color.set(0xfff2d8);
@@ -219,11 +221,13 @@ function poseTogether(R, t, Tg, { mode = 'down', sit = 1, point = 0, ammuSmile =
 }
 // the tablet held up to us ('show'): in front of Amma's chest, under her face and beside Ammu's, clear of the captions
 const SHOW_TAB = { tabUp: 0.26, tabFwd: 0.04, tabSide: 0.1 };
-function frameTwo(c, fa, fb, { dist = 1.2, yTop = 0.3, up = 0.06, dx = 0 } = {}) {
+// sx: the camera and its target move sideways (m), so the pair sits in the middle of the safe area (x 60 to 918 of
+// 1080: left of the frame's middle), not under the app's buttons on the right
+function frameTwo(c, fa, fb, { dist = 1.2, yTop = 0.3, up = 0.06, dx = 0, sx = 0 } = {}) {
   const top = fa.y > fb.y ? fa : fb, mid = fa.clone().lerp(fb, 0.5);
   const half = dist * Math.tan(THREE.MathUtils.degToRad(c.fov / 2));
   const cy = top.y - (0.5 - yTop) * 2 * half;
-  place(c, [mid.x + dx, cy + up, mid.z + dist], [mid.x, cy, mid.z]);
+  place(c, [mid.x + dx + sx, cy + up, mid.z + dist], [mid.x + sx, cy, mid.z]);
   return mid;
 }
 
@@ -266,7 +270,7 @@ export const TEMPLATES = {
   // a prop in a set, bobbing on the sea in a swim ring or standing on the ground; blinks, looks, can wave
   prop_in_world({ makeStage, p, X }) {
     const O = outdoor(makeStage, p.set || 'sea');
-    const P = makeProp(p.prop || 'sheep'); O.scene.add(P.root);
+    const P = makeProp(p.prop || 'sheep'); O.scene.add(P.root); P.root.userData.subject = p.prop || 'sheep';
     const rip = O.sea ? ripples() : null; if (rip) O.scene.add(rip);
     const c = cam(30);
     // a swim ring may run a little past the frame's sides in hero and close shots (as the sheep-sea hook does)
@@ -278,7 +282,7 @@ export const TEMPLATES = {
     const off = W2 ? (p.with.offset || [0.42 * sideK, P.h * 0.3, -0.25]) : null;
     let str = null;
     if (W2) {
-      O.scene.add(W2.root); W2.root.scale.setScalar(p.with.scale ?? 1);
+      O.scene.add(W2.root); W2.root.scale.setScalar(p.with.scale ?? 1); W2.root.userData.subject = p.with.prop;
       if (p.with.string !== false) { str = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(0, 0, 0), V(0, 1, 0)]), new THREE.LineBasicMaterial({ color: 0xf5f0e6 })); O.scene.add(str); }
     }
     return {
@@ -305,9 +309,17 @@ export const TEMPLATES = {
           extraH = Math.max(0, off[1] + W2.h * (p.with.scale ?? 1) - P.h);
         }
         const k = easeInOut(range(t, 0, 3.2));
+        // under the hook headline (the first shot), the prop stands below its last row and above the caption: in the
+        // hero framing its top was at y 280 of 1280, behind the hook's gold row (a long hook covered the cat's eyes)
+        let v = view;
+        const hb = X.hookBottom ? X.hookBottom() : 0;
+        if (hb) {
+          const top = (hb + 30) / 1280, bot = 790 / 1280;
+          if (v.yFrac - v.fill / 2 < top) { const fill = Math.min(v.fill, bot - top); v = { ...v, fill, yFrac: top + fill / 2 }; }
+        }
         const center = V(W2 ? off[0] * 0.4 : 0, visMid(P, O, ring) + extraH * 0.5, 0);
         const wv = ring ? Math.max(P.ringW || 0, P.w) : P.w * Math.max(0.35, Math.abs(Math.cos(P.root.rotation.y))) + (P.d || P.w * 0.4) * Math.abs(Math.sin(P.root.rotation.y));
-        frameObj(c, center, (visH(P, O, ring) + extraH) * lerp(1, 0.94, k), { ...view, side: view.side * sideK, fov: 30, w: (wv + (W2 ? Math.abs(off[0]) : 0)) * lerp(1, 0.94, k) });
+        frameObj(c, center, (visH(P, O, ring) + extraH) * lerp(1, 0.94, k), { ...v, side: v.side * sideK, fov: 30, w: (wv + (W2 ? Math.abs(off[0]) : 0)) * lerp(1, 0.94, k) });
         return lite(X, { dof: { focus: c.position.distanceTo(center), aperture: 0.0012, maxblur: 0.006 }, bloom: 0.2, bloomThreshold: 0.92, ...O.look });
       },
     };
@@ -342,7 +354,8 @@ export const TEMPLATES = {
             const face = R.ammu.headPoint([0, 0.1, 0.06]);
             R.kick.position.copy(face).add(V(0.35, 0.1, 0.5)); R.kick.intensity = 0.17;
             const k = easeInOut(range(t, 0, 2.8));
-            frameFace(c, face, phoneOn ? [lerp(-0.32, -0.24, k), 0.06, 1] : [lerp(0.4, 0.34, k), 0.03, 1], lerp(1.05, 0.95, k), { yFrac: 0.42 });
+            // her head (with the plaits and the turn toward the door) sits in the middle of the safe area
+            frameFace(c, face, phoneOn ? [lerp(-0.32, -0.24, k), 0.06, 1] : [lerp(0.4, 0.34, k), 0.03, 1], lerp(1.05, 0.95, k), { yFrac: 0.42, xOff: phoneOn ? 0 : -0.14 });
             return lite(X, { dof: { focus: focusOn(c, face), aperture: 0.006, maxblur: 0.014 }, bloom: 0.6, bloomThreshold: 0.7, exposure: 1.33, grade: GRADE.kerala });
           }
           // Amma or Papa in the doorway, Ammu on the cot looking at them
@@ -353,7 +366,8 @@ export const TEMPLATES = {
           const face = R.amma.headPoint([0, 0.1, 0.06]);
           R.kick.position.copy(face).add(V(-0.6, 0.15, -0.25)); R.kick.intensity = 0.45;
           const k = easeInOut(range(t, 0, 1.6));
-          frameFace(c, face, [-1, 0.04, -0.28], lerp(1.4, 1.3, k), { yFrac: 0.42, xOff: -0.22 });
+          // her whole head in the middle of the safe area (xOff -0.22 put it at the frame's left edge: review 2026-11-27)
+          frameFace(c, face, [-1, 0.04, -0.28], lerp(1.45, 1.36, k), { yFrac: 0.42, xOff: -0.02 });
           return lite(X, { dof: { focus: focusOn(c, face), aperture: 0.006, maxblur: 0.014 }, bloom: 0.6, bloomThreshold: 0.7, exposure: 1.3, grade: GRADE.kerala });
         },
       };
@@ -377,7 +391,7 @@ export const TEMPLATES = {
         const face = person.headPoint([0, 0.1, 0.06]);
         key.position.copy(face).add(V(0.5, 0.3, 0.9));
         const k = easeInOut(range(t, 0, 2.4));
-        frameFace(c, face, [0.35, 0.05, 1], lerp(1.15, 1.02, k), { yFrac: 0.4 });
+        frameFace(c, face, [0.35, 0.05, 1], lerp(1.15, 1.02, k), { yFrac: 0.4, xOff: -0.14 });   // in the middle of the safe area
         return lite(X, { dof: { focus: focusOn(c, face), aperture: 0.005, maxblur: 0.012 }, bloom: 0.3, bloomThreshold: 0.85, ...O.look });
       },
     };
@@ -397,7 +411,9 @@ export const TEMPLATES = {
         R.tab.setGlitch({ bright: 0.82 });
         const k = easeInOut(range(t, 0, 2.6));
         c.fov = 32;
-        const mid = frameTwo(c, fa, fb, { dist: lerp(1.75, 1.66, k), yTop: 0.26, up: 0.1, dx: 0.05 });
+        // both heads inside the safe area: a little wider than before and moved left (Amma's head ran past x 918 and
+        // above y 290, under the app's buttons and the hook)
+        const mid = frameTwo(c, fa, fb, { dist: lerp(1.96, 1.86, k), yTop: 0.3, up: 0.1, dx: 0.05, sx: 0.05 });
         return lite(X, { dof: { focus: focusOn(c, R.tab.getWorldPosition(V(0, 0, 0)).lerp(mid, 0.3)), aperture: 0.0012, maxblur: 0.005 }, bloom: 0, exposure: 1.35, grade: WARM });   // the card sharp, no glow
       },
     };
@@ -468,8 +484,12 @@ export const TEMPLATES = {
     };
   },
 
-  // the Kutty Phonics lesson for a sound on Ammu's phone, the teacher speaking (a close insert on the screen)
+  // the Kutty Phonics lesson for a sound on Ammu's phone, the teacher speaking (a close insert on the screen).
+  // view 'close' (the default): the letter card, the "In Malayalam" sound bridge and the keyword card fill the frame,
+  // big enough to read on a phone; 'phone': the whole phone, as in the kit (its lesson text was too small to read, and
+  // the hands holding it showed at the sides as loose blobs: review of 2026-11-27)
   app_lesson({ makeStage, p, X }) {
+    const close = (p.view || 'close') === 'close';
     const R = home(makeStage, { amma: false });
     const finger = pointingHand(R.ammu.mats.skin, { child: true }); R.scene.add(finger); finger.visible = false;
     const snd = X.sound(p.sound || 's');
@@ -485,10 +505,13 @@ export const TEMPLATES = {
         R.phone.drawUI((g, W, H) => lessonUI(g, W, H, { step: 'intro', lt: t + 0.9, t: Tg, talk: t > 0.6, time: '7:11', sound: snd }));
         R.phone.setVideo(null); R.phone.setGlitch({ bright: SCREEN_BRIGHT });
         hideTorso(R.ammu); R.ammu.hangHair(); R.glow(0.05);
-        // the whole phone, big, above y 1000 (its centre about 40% down): on app shots the caption moves down under
-        // the phone (CAP_LOW) and never covers the app's cards; no bloom or depth of field on the screen (a haze)
+        // close: the screen from its letter card (40% down) to its keyword card (69% down) fills the frame's middle:
+        // the keyword card ends above the caption (y 840 of 1280) and the teacher's bubble starts under a two-row
+        // caption (y 960); the hands stay outside the frame's sides. phone: the whole phone, big, above y 1000 (its
+        // centre about 40% down), the caption under it (CAP_LOW). No bloom or depth of field on the screen (a haze).
         const k = easeInOut(range(t, 0.2, 3.0));
-        const tgt = screenCam(c, R.phone, { dist: lerp(0.246, 0.234, k), dy: -0.021, ay: -0.021, fov: 50 });
+        const tgt = close ? screenCam(c, R.phone, { dist: lerp(0.137, 0.133, k), dy: -0.011, ay: -0.011, fov: 50 })
+          : screenCam(c, R.phone, { dist: lerp(0.246, 0.234, k), dy: -0.021, ay: -0.021, fov: 50 });
         return lite(X, { dof: { focus: focusOn(c, tgt), aperture: 0, maxblur: 0 }, bloom: 0, bloomThreshold: 1, exposure: INSERT.exposure, grade: { ...INSERT.grade, vig: 0.2 } });
       },
     };
@@ -512,12 +535,13 @@ export const TEMPLATES = {
         c.fov = 32;
         if (mode === 'show') {   // the screen faces us: dimmer, and a softer bloom, so the card does not glow white
           R.tab.setGlitch({ bright: 0.82 });
-          const mid = frameTwo(c, fa, fb, { dist: lerp(1.72, 1.66, k), yTop: 0.26, up: 0.1, dx: 0.05 });
+          const mid = frameTwo(c, fa, fb, { dist: lerp(1.93, 1.86, k), yTop: 0.3, up: 0.1, dx: 0.05, sx: 0.05 });
           return lite(X, { dof: { focus: focusOn(c, R.tab.getWorldPosition(V(0, 0, 0)).lerp(mid, 0.3)), aperture: 0.0012, maxblur: 0.005 }, bloom: 0, exposure: 1.35, grade: WARM });   // the card sharp, no glow
         }
         // the end: both whole faces centred above the end card (it covers y 760 to 960 of 1280)
-        const mid = mode === 'end' ? frameTwo(c, fa, fb, { dist: lerp(2.2, 2.12, k), yTop: 0.25, up: 0.08, dx: 0.06 })
-          : frameTwo(c, fa, fb, { dist: lerp(1.56, 1.5, k), yTop: 0.265, up: 0.08, dx: -0.03 });
+        // both heads inside the safe area (x 60 to 918, y 290 to 1600): wider than the kit's framing and moved left
+        const mid = mode === 'end' ? frameTwo(c, fa, fb, { dist: lerp(2.2, 2.12, k), yTop: 0.295, up: 0.08, dx: 0.06, sx: 0.05 })
+          : frameTwo(c, fa, fb, { dist: lerp(1.84, 1.77, k), yTop: 0.325, up: 0.08, dx: -0.03, sx: 0.047 });
         return lite(X, { dof: { focus: focusOn(c, mid), aperture: 0.003, maxblur: 0.01 }, bloom: 0.55, bloomThreshold: 0.75, exposure: 1.4, grade: WARM });
       },
     };
@@ -563,8 +587,8 @@ export const TEMPLATES = {
 };
 export const TEMPLATE_IDS = Object.keys(TEMPLATES);
 // which shots put the caption low (y 1000 of 1280, 1500 of 1920) instead of y 840, so it never covers the screen or the
-// card the shot is about: the app shots (under the phone) and the card held up to us (under the card)
-export const CAP_LOW = { app_lesson: () => true, show_card: () => true, two_shot: (p) => p.mode === 'show' && !p.end };
+// card the shot is about: the whole-phone app shot (under the phone) and the card held up to us (under the card)
+export const CAP_LOW = { app_lesson: (p) => p.view === 'phone', show_card: () => true, two_shot: (p) => p.mode === 'show' && !p.end };
 // which templates give the captions the soft dark pill: all of them, so the caption looks the same in every shot and
 // reads on any background (a shot can still turn it off with "back": false)
 export const BRIGHT = { prop_in_world: true, show_card: true, compare_props: true, app_lesson: true, payoff: true, end_card: true, face_react: true, two_shot: true };

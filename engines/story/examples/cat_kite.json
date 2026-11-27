@@ -2,26 +2,152 @@
  "kind": "story",
  "id": "cat-kite",
  "lang": "ml",
- "note": "A template-only example (2026-11-27): no story-specific code. The fact is the app's own note on c (data/sounds.json): c and k usually make the same sound, as in cat, cow, coconut and kite. Rendered with --silent for layout checks; a real run voices it through pipeline/voice.py.",
- "hook": {"lines": ["പൂച്ച"], "gold": "പട്ടം പറത്തുന്നോ?!"},
+ "note": "A template-only example (2026-11-27, rules of 2026-11-28): no story-specific code. One sound, ക് (c and k): the app's own lesson for k says it makes the same sound as c (data/sounds.json intro), and cat and kite are app words. The sound is said on its own in line 1, every word is on screen while it is said, the app shot's line points at the sound, and the last shot brings back the hook's picture. Rendered with --silent for layout checks; a real run voices it through pipeline/voice.py.",
+ "hook": {
+  "lines": [
+   "പൂച്ച"
+  ],
+  "gold": "പട്ടം പറത്തുന്നോ?!"
+ },
  "lines": [
-  {"who": "ammu", "say": "[excited] അമ്മേ! പൂച്ച പട്ടം പറത്തുന്നു!", "show": "അമ്മേ! പൂച്ച പട്ടം പറത്തുന്നു!"},
-  {"who": "narr", "say": "[curious] ക്യാറ്റും കൈറ്റും, രണ്ടും തുടങ്ങുന്നത് ഒരേ ശബ്ദത്തിൽ: ക്!", "show": "cat-ഉം kite-ഉം, രണ്ടും തുടങ്ങുന്നത് ഒരേ ശബ്ദത്തിൽ: ക്!", "cards": ["cat-ഉം kite-ഉം,", "രണ്ടും തുടങ്ങുന്നത്", "ഒരേ ശബ്ദത്തിൽ: ക്!"]},
-  {"who": "narr", "say": "പക്ഷേ എഴുതുമ്പോൾ, ക്യാറ്റിൽ സി, കൈറ്റിൽ കെ.", "show": "പക്ഷേ എഴുതുമ്പോൾ, cat-ൽ c, kite-ൽ k.", "cards": ["പക്ഷേ എഴുതുമ്പോൾ,", "cat-ൽ c,", "kite-ൽ k."]},
-  {"who": "narr", "say": "[amazed] സി-യും കെ-യും മിക്കപ്പോഴും ഒരേ ശബ്ദമാണ്.", "show": "c-യും k-യും മിക്കപ്പോഴും ഒരേ ശബ്ദമാണ്.", "cards": ["c-യും k-യും", "മിക്കപ്പോഴും", "ഒരേ ശബ്ദമാണ്."]},
-  {"who": "narr", "say": "[warmly] കുട്ടി ഫോണിക്സിൽ നൈന ടീച്ചർ മലയാളത്തിലും അരുൺ സാർ ഇംഗ്ലീഷിലും ഇത് പറഞ്ഞുതരും.", "show": "Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഇത് പറഞ്ഞുതരും.", "cards": ["Kutty Phonics-ൽ", "Naina Teacher മലയാളത്തിലും", "Arun Sir ഇംഗ്ലീഷിലും", "ഇത് പറഞ്ഞുതരും."]},
-  {"who": "ammu", "say": "[proudly] ക്... ക്യാറ്റ്! ക്... കൈറ്റ്!", "show": "ക്... cat! ക്... kite!", "cards": ["ക്... cat!", "ക്... kite!"]},
-  {"who": "narr", "say": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, ആപ്പ് എന്ന് കമന്റ് ചെയ്യൂ.", "show": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.", "cards": ["ആപ്പിന്റെ ലിങ്ക്", "വേണമെങ്കിൽ,", "APP എന്ന്", "കമന്റ് ചെയ്യൂ."]}
+  {
+   "who": "ammu",
+   "say": "[excited] അമ്മേ! പൂച്ച പട്ടം പറത്തുന്നു!",
+   "show": "അമ്മേ! പൂച്ച പട്ടം പറത്തുന്നു!"
+  },
+  {
+   "who": "narr",
+   "say": "[curious] ക്യാറ്റും കൈറ്റും, രണ്ടും തുടങ്ങുന്നത് ഒരേ ശബ്ദത്തിൽ: ക്!",
+   "show": "cat-ഉം kite-ഉം, രണ്ടും തുടങ്ങുന്നത് ഒരേ ശബ്ദത്തിൽ: ക്!",
+   "cards": [
+    "cat-ഉം kite-ഉം,",
+    "രണ്ടും തുടങ്ങുന്നത്",
+    "ഒരേ ശബ്ദത്തിൽ: ക്!"
+   ]
+  },
+  {
+   "who": "narr",
+   "say": "പക്ഷേ എഴുതുമ്പോൾ, ക്യാറ്റിൽ സി, കൈറ്റിൽ കെ.",
+   "show": "പക്ഷേ എഴുതുമ്പോൾ, cat-ൽ c, kite-ൽ k.",
+   "cards": [
+    "പക്ഷേ എഴുതുമ്പോൾ,",
+    "cat-ൽ c,",
+    "kite-ൽ k."
+   ]
+  },
+  {
+   "who": "narr",
+   "say": "[amazed] സി-യും കെ-യും മിക്കപ്പോഴും ഒരേ ശബ്ദമാണ്.",
+   "show": "c-യും k-യും മിക്കപ്പോഴും ഒരേ ശബ്ദമാണ്.",
+   "cards": [
+    "c-യും k-യും",
+    "മിക്കപ്പോഴും",
+    "ഒരേ ശബ്ദമാണ്."
+   ]
+  },
+  {
+   "who": "narr",
+   "say": "[warmly] കുട്ടി ഫോണിക്സിൽ നൈന ടീച്ചർ മലയാളത്തിലും അരുൺ സാർ ഇംഗ്ലീഷിലും ഈ ക് പറഞ്ഞുതരും.",
+   "show": "Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ ക് പറഞ്ഞുതരും.",
+   "cards": [
+    "Kutty Phonics-ൽ",
+    "Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും",
+    "ഈ ക് പറഞ്ഞുതരും."
+   ]
+  },
+  {
+   "who": "ammu",
+   "say": "[proudly] ക്... ക്യാറ്റ്! ക്... കൈറ്റ്!",
+   "show": "ക്... cat! ക്... kite!",
+   "cards": [
+    "ക്... cat!",
+    "ക്... kite!"
+   ]
+  },
+  {
+   "who": "narr",
+   "say": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, ആപ്പ് എന്ന് കമന്റ് ചെയ്യൂ.",
+   "show": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+   "cards": [
+    "ആപ്പിന്റെ ലിങ്ക്",
+    "വേണമെങ്കിൽ,",
+    "APP എന്ന്",
+    "കമന്റ് ചെയ്യൂ."
+   ]
+  }
  ],
  "shots": [
-  {"at": "L0", "template": "prop_in_world", "params": {"set": "garden", "prop": "cat", "camera": "hero", "with": {"prop": "kite", "scale": 1.0}}},
-  {"at": "L1", "template": "compare_props", "params": {"set": "garden", "left": {"prop": "cat", "word": "cat", "mark": "c"}, "right": {"prop": "kite", "word": "kite", "mark": "k"},
-    "left_card_at": "L1@cat-ഉം", "right_card_at": "L1@kite-ഉം,", "pulse_at": "L2@c,"}},
-  {"at": "L3", "template": "face_react", "params": {"who": "amma", "mood": "surprised"}},
-  {"at": "L4", "template": "app_lesson", "params": {"sound": "c"}},
-  {"at": "L4@ഇത്", "template": "face_react", "params": {"who": "ammu", "mood": "listening", "phone": "up", "sound": "c"}},
-  {"at": "L5", "template": "face_react", "params": {"who": "ammu", "mood": "proud", "set": "garden"}},
-  {"at": "L5@kite!", "lead": 0.05, "template": "payoff", "params": {"set": "garden", "vehicle": "bus", "rider": "cat"}}
+  {
+   "at": "L0",
+   "template": "prop_in_world",
+   "params": {
+    "set": "garden",
+    "prop": "cat",
+    "camera": "hero",
+    "with": {
+     "prop": "kite",
+     "scale": 1.0
+    }
+   }
+  },
+  {
+   "at": "L1",
+   "template": "compare_props",
+   "params": {
+    "set": "garden",
+    "left": {
+     "prop": "cat",
+     "word": "cat",
+     "mark": "c"
+    },
+    "right": {
+     "prop": "kite",
+     "word": "kite",
+     "mark": "k"
+    },
+    "left_card_at": "L1@cat-ഉം",
+    "right_card_at": "L1@kite-ഉം,",
+    "pulse_at": "L2@c,"
+   }
+  },
+  {
+   "at": "L3",
+   "template": "face_react",
+   "params": {
+    "who": "amma",
+    "mood": "surprised"
+   }
+  },
+  {
+   "at": "L4",
+   "template": "app_lesson",
+   "params": {
+    "sound": "c"
+   }
+  },
+  {
+   "at": "L5",
+   "template": "face_react",
+   "params": {
+    "who": "ammu",
+    "mood": "proud",
+    "set": "garden"
+   }
+  },
+  {
+   "at": "L5@kite!",
+   "lead": 0.05,
+   "template": "prop_in_world",
+   "params": {
+    "set": "garden",
+    "prop": "cat",
+    "camera": "wide",
+    "with": {
+     "prop": "kite",
+     "scale": 1.0
+    }
+   }
+  }
  ],
  "end_at": "L6"
 }

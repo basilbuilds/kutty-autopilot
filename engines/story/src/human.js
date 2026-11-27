@@ -151,6 +151,27 @@ function makeHand(skin, side) {
   return g;
 }
 
+// ---------------------------------------------------------------- the mouth's inside
+// One ellipsoid for the open mouth, painted in its own object space (y = 1 is the top edge of the opening): dark, the
+// upper teeth as a band along the top, the tongue as a bump from the bottom. teeth and tongue (0..1) grow with the jaw.
+const MOUTH_R = 0.019;
+const smoothK = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
+function mouthInside(teethColor, tongueColor) {
+  const teeth = { value: 0 }, tongue = { value: 0 };
+  const mat = new THREE.MeshStandardMaterial({ color: 0x2a0d0b, roughness: 0.8 });
+  mat.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, { uTeeth: teeth, uTongue: tongue, cTeeth: { value: new THREE.Color(teethColor) }, cTongue: { value: new THREE.Color(tongueColor) } });
+    sh.vertexShader = 'varying vec3 vMouth;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n  vMouth = position / ${MOUTH_R.toFixed(4)};`);
+    sh.fragmentShader = 'varying vec3 vMouth;\nuniform float uTeeth, uTongue;\nuniform vec3 cTeeth, cTongue;\n' + sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );', `vec4 diffuseColor = vec4( diffuse, opacity );
+      float aa = max(fwidth(vMouth.y) * 1.2, 0.02);
+      float edge = 1.0 - 0.42 * uTeeth;
+      float tb = uTeeth * smoothstep(edge - aa, edge + aa, vMouth.y);
+      float tg = uTongue * (1.0 - smoothstep(1.0 - aa * 2.0, 1.0 + aa * 2.0, length(vec2(vMouth.x / 0.62, (vMouth.y + 1.05) / 0.62))));
+      diffuseColor.rgb = mix(mix(diffuseColor.rgb, cTongue, tg), cTeeth, tb);`);
+  };
+  return { mat, teeth, tongue };
+}
+
 // ---------------------------------------------------------------- the face
 // The head is a few overlapping ellipsoids (cranium, lower face, chin, jaw). Each has its own normals, so where they
 // meet the shading jumps: a hard line across the cheeks in a strong sun. smoothShell gives every vertex the normal of
@@ -207,7 +228,7 @@ function buildFace(P, skin) {
   nose.add(sph(0.0165, face, [0, -0.008, 0.009], [1.2, 0.92, 1.05]));
   for (const s of [-1, 1]) nose.add(sph(0.0085, face, [s * 0.011, -0.009, -0.001], [1, 0.8, 1]));
   // ears
-  for (const s of [-1, 1]) head.add(sph(0.024, face, [s * 0.087, 0.098, -0.005], [0.38, 1, 0.7]));
+  const ears = [-1, 1].map(s => sph(0.024, face, [s * 0.087, 0.098, -0.005], [0.38, 1, 0.7])); head.add(...ears);
   if (P.earrings) {
     const gold = new THREE.MeshStandardMaterial({ color: 0xd9b45a, metalness: 0.85, roughness: 0.28 });
     for (const s of [-1, 1]) {
@@ -270,7 +291,11 @@ function buildFace(P, skin) {
   });
   // bindi
   if (P.bindi) { const b = sph(0.0055, new THREE.MeshStandardMaterial({ color: P.bindi, roughness: 0.4 }), [0, 0.139, 0.094], [1, 1, 0.35]); head.add(b); }
-  // mouth
+  // mouth: the upper lip line (a smile arc), ONE dark opening, and the lower lip along its bottom edge. The teeth and the tongue
+  // are painted inside the opening (mouthInside), so they can never show outside the lips: as separate ellipsoids in
+  // front of the face, an open mouth seen from a low camera read as a stack of loose pieces (white teeth above the
+  // lip, then the dark, the tongue and the lip; review of 2026-11-27, on the GPU and on SwiftShader alike). The opening
+  // sits deeper too (its front 5.5 mm above the skin instead of 8.5), so from the side it is less of a disc on the face.
   const ms = P.mouthScale || 1;
   const mouthG = new THREE.Group(); mouthG.position.set(0, 0.034, 0.1); mouthG.scale.setScalar(ms); head.add(mouthG);
   const ARC = Math.PI * 0.62, R = 0.024;
@@ -281,21 +306,22 @@ function buildFace(P, skin) {
   const lipM = new THREE.MeshStandardMaterial({ color: new THREE.Color(P.lip).multiplyScalar(0.6), roughness: 0.5, side: THREE.DoubleSide });
   const arcPivot = new THREE.Group(); mouthG.add(arcPivot);
   arcPivot.add(new THREE.Mesh(arcG, lipM));
-  const open = sph(0.019, dark, [0, -0.006, -0.004], [1.15, 1, 0.45]); mouthG.add(open);
-  const teeth = sph(0.0155, teethM, [0, 0.003, 0.0], [1.15, 0.28, 0.42]); mouthG.add(teeth);
-  const tongue = sph(0.012, new THREE.MeshStandardMaterial({ color: 0xc8535a, roughness: 0.6 }), [0, -0.014, 0.0], [1.2, 0.45, 0.4]); mouthG.add(tongue);
+  const inside = mouthInside(teethM.color, 0xc8535a);
+  const open = sph(MOUTH_R, inside.mat, [0, -0.006, -0.006], [1.15, 1, 0.4]); open.castShadow = false; mouthG.add(open);
   const lipL = sph(0.016, new THREE.MeshStandardMaterial({ color: P.lip, roughness: 0.45 }), [0, -0.012, -0.002], [1.05, 0.22, 0.4]);
-  const lipLG = new THREE.Group(); lipLG.position.set(0, 0.034 - 0.06, 0.1); lipLG.scale.setScalar(ms); jaw.add(lipLG); lipLG.add(lipL);
+  // the lower lip follows the opening's bottom edge (on the jaw it parted from the opening, a strip of skin between)
+  const lipLG = new THREE.Group(); mouthG.add(lipLG); lipLG.add(lipL);
   // ---------- hair ----------
   const HM = new THREE.MeshStandardMaterial({ color: P.hair, roughness: 0.62, bumpMap: fabricBump(), bumpScale: 2.2 });
   HM.sheen = 0.6;
   const style = P.hairStyle;
+  let hairCap = null;
   if (style !== 'bald') {
     const capM = new THREE.Mesh(new THREE.SphereGeometry(0.107, 48, 24, 0, Math.PI * 2, 0, style === 'short' ? 1.42 : 1.55), HM);
-    capM.scale.set(0.95, 1.08, 1.05); capM.position.set(0, 0.106, -0.01); capM.rotation.x = -0.45; head.add(capM);
+    capM.scale.set(0.95, 1.08, 1.05); capM.position.set(0, 0.106, -0.01); capM.rotation.x = -0.45; head.add(capM); hairCap = capM;
   } else {
     const fringe = new THREE.Mesh(new THREE.SphereGeometry(0.104, 40, 12, 0, Math.PI * 2, 1.55, 0.6), HM);
-    fringe.scale.set(0.93, 1.08, 1.04); fringe.position.set(0, 0.104, -0.012); fringe.rotation.x = -0.45; head.add(fringe);
+    fringe.scale.set(0.93, 1.08, 1.04); fringe.position.set(0, 0.104, -0.012); fringe.rotation.x = -0.45; head.add(fringe); hairCap = fringe;
   }
   const partLine = (z0 = 0.06) => { const pl = new THREE.Mesh(new THREE.CapsuleGeometry(0.0022, 0.07, 3, 6), skin); pl.rotation.x = Math.PI / 2 + 0.55; pl.position.set(0, 0.207, z0 - 0.04); head.add(pl); };
   if (style === 'plaits' || style === 'braid') {
@@ -364,11 +390,11 @@ function buildFace(P, skin) {
     arcPivot.scale.x = 1 + Math.max(0, sm) * 0.12 + op * 0.15 - pout * 0.18;
     arcPivot.position.y = -op * 0.004;
     open.visible = op > 0.03;
-    open.scale.set(1.0 + op * 0.25 + Math.max(0, sm) * 0.2 - pout * 0.2, 0.05 + op * 0.95, 0.45);
+    open.scale.set(1.0 + op * 0.25 + Math.max(0, sm) * 0.2 - pout * 0.2, 0.05 + op * 0.95, 0.4);
     open.position.y = -0.006 - op * 0.006;
-    teeth.visible = op > 0.12; teeth.position.y = 0.003 - op * 0.0015; teeth.scale.x = 1.0 + Math.max(0, sm) * 0.15;
-    tongue.visible = op > 0.3; tongue.position.y = -0.012 - op * 0.006;
+    inside.teeth.value = smoothK((op - 0.1) / 0.2); inside.tongue.value = smoothK((op - 0.28) / 0.3);
     lipL.scale.set(1.05 - pout * 0.1, 0.22 + pout * 0.18, 0.4 + pout * 0.35); lipL.position.z = -0.002 + pout * 0.004;
+    lipL.position.y = Math.min(-0.012, open.position.y - MOUTH_R * open.scale.y - 0.0018);
     const sq = Math.max(squint, Math.max(0, smile) * 0.45);
     const shut = blink > 0.62;
     for (const e of parts.eyes) e.visible = !shut;
@@ -400,6 +426,8 @@ function buildFace(P, skin) {
     }
   }
   setFace({});
+  // the head as it shows on screen: the face, the ears and the hair cap (main.js measures faces on screen with it)
+  parts.headBox = [cranium, lowerFace, chin, jawBall, ...ears, hairCap].filter(Boolean);
   return { head, jaw, setFace, parts };
 }
 
@@ -519,6 +547,7 @@ export function makePerson(kind = 'ammu', over = {}) {
   const neckM = new THREE.Mesh(new THREE.CylinderGeometry(child ? 0.04 : 0.045, child ? 0.046 : 0.052, child ? 0.07 : 0.1, 24), skin); neckM.position.y = child ? 0.02 : 0.03; neck.add(neckM);
   const F = buildFace(P, skin);
   F.head.position.y = child ? 0.03 : 0.062; F.head.scale.setScalar(P.headScale || 1.16); neck.add(F.head);
+  F.head.userData.face = { who: kind, meshes: F.parts.headBox };
   j.neck = neck; j.head = F.head;
 
   // ----- arms and legs -----
@@ -544,7 +573,12 @@ export function makePerson(kind = 'ammu', over = {}) {
     if (sleeveLen === 'rolled') { const roll = new THREE.Mesh(new THREE.TorusGeometry(0.047, 0.014, 8, 20), sleeveM); roll.rotation.x = Math.PI / 2; roll.position.y = -0.06; elS.add(roll); const sl = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.048, 0.06, 20), sleeveM); sl.position.y = -0.02; elS.add(sl); }
     if (sleeveLen === 'long') { const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.047, 0.045, 0.05, 20), sleeveM); cuff.position.y = -0.24; elS.add(cuff); }
     const wr = new THREE.Group(); wr.position.y = -0.27 * A; el.add(wr);
-    { const wc = new THREE.Mesh(new THREE.CylinderGeometry(0.034 * limbR, 0.041 * limbR, 0.07, 16), skin); wc.position.y = 0.015; wr.add(wc); }
+    // the wrist: the forearm tapers into a ball the hand turns on, both flattened like the palm. (The kit's flared
+    // cylinder ended in a wide flat cap beside the thin palm: on a hand in a lap or at the tablet it read as a gap, the
+    // hand floating off the arm; review of 2026-11-27, on the GPU and on SwiftShader alike.)
+    { const r0 = 0.042 * limbR, r1 = 0.031 * limbR;
+      const taper = new THREE.Mesh(new THREE.CylinderGeometry(r0 * 0.97, r1, 0.075, 20, 1, true), skin); taper.position.y = -0.2325; taper.scale.z = 0.8; elS.add(taper);
+      wr.add(sph(r1, skin, [0, 0, 0], [1, 1, 0.8], 20)); }
     const hand = makeHand(skin, s); if (child) hand.scale.setScalar(0.92); wr.add(hand); hands[k] = hand;
     if (P.watch && s > 0) { const wt = new THREE.Mesh(new THREE.TorusGeometry(0.044, 0.008, 8, 24), std(0x2a2a2a, 0.4)); wt.rotation.x = Math.PI / 2; wt.position.y = 0.012; wr.add(wt); const face = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.008, 20), std(0xd8d4c8, 0.2, { metalness: 0.6 })); face.rotation.z = Math.PI / 2; face.position.set(s * 0.045, 0.012, 0); wr.add(face); }
     if (P.bangles && s < 0) for (let b = 0; b < 2; b++) { const bg = new THREE.Mesh(new THREE.TorusGeometry(0.043, 0.004, 6, 24), std(0xd9b45a, 0.3, { metalness: 0.8 })); bg.rotation.x = Math.PI / 2 + 0.1; bg.position.y = 0.01 + b * 0.012; wr.add(bg); }

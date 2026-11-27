@@ -1,7 +1,7 @@
 // Renderer, lights, post (depth of field, bloom, grade), overlays and window.renderAt(t).
 // The 3D kit from claude-animation-skills (MIT, Artem Novitckii; LICENSE-kit.md); the edit comes from story.js.
 // ?lite=1 (render.mjs sets it under SwiftShader, GitHub's GPU-less runners): no depth of field or bloom, smaller
-// shadow maps, 2x instead of 4x multisampling.
+// shadow maps, 2x instead of 4x multisampling, no shadows from point and spot lights (getShot).
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -13,7 +13,7 @@ import { setRenderer } from './rtt.js';
 import { SCREEN_TONE } from './props.js';
 
 const qs = new URLSearchParams(location.search);
-const FORCE_HOOK = qs.has('hook'); // cover stills: the hook headline on any frame, no end card
+let FORCE_HOOK = qs.has('hook'); // cover stills: the hook headline on any frame, no end card
 const DBGCAM = qs.get('dbgcam') ? qs.get('dbgcam').split(',').map(Number) : null;
 const LITE = qs.has('lite');
 const EDIT = await import('./story.js');
@@ -158,13 +158,73 @@ function setCaption(text) {
 
 const built = new Map();
 function getShot(i) {
-  if (!built.has(i)) built.set(i, SHOTS[i].build({ makeStage, W, H, renderer }));
+  if (!built.has(i)) {
+    const shot = SHOTS[i].build({ makeStage, W, H, renderer });
+    // lite: no shadows from point or spot lights. The nilavilakku's flame light cast one: a cube map, six more scene
+    // passes a frame and six-sided lookups in every lit pixel, 15% of a home frame on SwiftShader, for a soft shadow
+    // in the corner of the room (the key light's shadow stays)
+    if (LITE) shot.scene.traverse(o => { if ((o.isPointLight || o.isSpotLight) && o.castShadow) o.castShadow = false; });
+    built.set(i, shot);
+  }
   return built.get(i);
 }
 const opacityIn = (t, [a, b], fi = 0, fo = 0.3) => t < a || t >= b ? 0 : Math.min(1, fi ? (t - a) / fi : 1, fo ? (b - t) / fo : 1);
 
 window.DURATION = DURATION;
-window.renderAt = (t) => {
+
+// every person's face on screen: its box in 1080x1920 px, from the head as it shows (the face, the ears, the hair cap),
+// so make.py can check that faces are whole in the frame and inside the safe area. Measured in the 3D scene, it is the
+// same on a GPU and on SwiftShader. behind: some of the face is behind the camera.
+const _v = new THREE.Vector3(), _c = new THREE.Vector3();
+function faceBoxes(scene, cam) {
+  scene.updateMatrixWorld(true); cam.updateMatrixWorld(true);
+  const out = [];
+  scene.traverse(o => {
+    const F = o.userData.face;
+    if (!F) return;
+    let vis = o.visible; o.traverseAncestors(a => { vis = vis && a.visible; });
+    if (!vis) return;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, behind = 0, n = 0;
+    for (const m of F.meshes) {
+      const pos = m.geometry.attributes.position;
+      for (let i = 0; i < pos.count; i += 2) {
+        _v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
+        if (_c.copy(_v).applyMatrix4(cam.matrixWorldInverse).z > -cam.near) { behind++; continue; }
+        _v.project(cam);
+        const x = (_v.x + 1) / 2 * 1080, y = (1 - _v.y) / 2 * 1920;
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); n++;
+      }
+    }
+    if (n) out.push({ who: F.who, box: [x0, y0, x1, y1].map(Math.round), behind });
+  });
+  return out;
+}
+// the props a shot is about (templates tag their roots userData.subject): their boxes in 1080x1920 px, for the check
+// that the hook headline does not cover them
+function subjectBoxes(scene, cam) {
+  const out = [];
+  scene.traverse(o => {
+    if (!o.userData.subject) return;
+    let vis = o.visible; o.traverseAncestors(a => { vis = vis && a.visible; });
+    if (!vis) return;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, n = 0;
+    o.traverse(m => {
+      if (!m.isMesh || !m.visible || !m.geometry.attributes.position) return;
+      const pos = m.geometry.attributes.position, step = Math.max(1, Math.floor(pos.count / 200));
+      for (let i = 0; i < pos.count; i += step) {
+        _v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
+        if (_c.copy(_v).applyMatrix4(cam.matrixWorldInverse).z > -cam.near) continue;
+        _v.project(cam);
+        const x = (_v.x + 1) / 2 * 1080, y = (1 - _v.y) / 2 * 1920;
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); n++;
+      }
+    });
+    if (n) out.push({ what: o.userData.subject, box: [x0, y0, x1, y1].map(Math.round) });
+  });
+  return out;
+}
+// pose the shot at time t and set its camera (no drawing)
+function poseAt(t) {
   let idx = SHOTS.findIndex(s => t >= s.start && t < s.end);
   if (idx < 0) idx = SHOTS.length - 1;
   const def = SHOTS[idx];
@@ -174,6 +234,11 @@ window.renderAt = (t) => {
   const cam = shot.camera;
   if (DBGCAM) { cam.fov = DBGCAM[6] || 40; cam.position.set(DBGCAM[0], DBGCAM[1], DBGCAM[2]); cam.up.set(0, 1, 0); cam.lookAt(DBGCAM[3], DBGCAM[4], DBGCAM[5]); }   // ?dbgcam=x,y,z,tx,ty,tz,fov (layout checks only)
   cam.aspect = W / H; cam.updateProjectionMatrix();
+  return { idx, shot, cam, r };
+}
+window.probe = (t) => { const { idx, shot, cam } = poseAt(t); return { shot: idx, faces: faceBoxes(shot.scene, cam), subjects: subjectBoxes(shot.scene, cam) }; };
+window.renderAt = (t) => {
+  const { idx, shot, cam, r } = poseAt(t);
   shot.scene.userData.sky.position.copy(cam.position);
   renderPass.scene = bokeh.scene = shot.scene;
   renderPass.camera = bokeh.camera = cam;
@@ -215,12 +280,23 @@ window.renderAt = (t) => {
 
 // interactive preview: ?t=12.3 for a still, otherwise realtime playback
 if (qs.has('nocap')) capEl.style.display = 'none'; // cover stills
+// the cover from the video's own page (render.mjs video): the hook on, no caption, no end card, then back
+window.coverMode = (on) => { FORCE_HOOK = on; capEl.style.display = on ? 'none' : ''; capText = null; };
 if (qs.has('nohook')) { hookEl.style.display = 'none'; endEl.style.display = 'none'; }
 window.ready = Promise.all([document.fonts.ready, document.fonts.load('700 40px Cap'), document.fonts.load('italic 700 40px Cap'), document.fonts.load('800 40px Cap'), document.fonts.load('40px Book'),
   document.fonts.load('800 40px Baloo', 'അ'),
-  ...[...document.querySelectorAll('#stage img')].map(im => im.decode().catch(() => null))]).then(() => { fitHook(); return true; });   // the end card's app icon
+  ...[...document.querySelectorAll('#stage img')].map(im => im.decode().catch(() => null))]).then(() => { fitHook(); measureHook(); return true; });   // the end card's app icon
 // the gold hook row stays one row inside the hook's width: a long row would wrap (pushing the hook down over the
 // picture) or, as one long word, run past the safe area, so it shrinks until it fits
+// the hook's rows as they stand (after fitHook): HOOK_BOTTOM (px of 1280) for the shots under it, and the box in 1080x1920
+// px with the hook's time for make.py's hook_clear check (edit.json)
+function measureHook() {
+  const h = hookEl.querySelector('.head');
+  if (!HOOK || !h) return;
+  const r = h.getBoundingClientRect(), k = 1080 / W;
+  window.HOOK_BOTTOM = r.bottom;
+  Object.assign(window.STORY, { HOOK_BOX: [r.left, r.top, r.right, r.bottom].map(v => Math.round(v * k)), HOOK_T: OVERLAYS.hook });
+}
 function fitHook() {
   const b = hookEl.querySelector('b'), maxW = hookEl.clientWidth - 8;
   const over = () => b.getClientRects().length > 1 || b.getBoundingClientRect().width > maxW;

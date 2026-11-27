@@ -78,7 +78,8 @@
       "set": {"$ref": "#/$defs/outdoor"}, "left": {"$ref": "#/$defs/card"}, "right": {"$ref": "#/$defs/card"},
       "left_card_at": {"$ref": "#/$defs/cue"}, "right_card_at": {"$ref": "#/$defs/cue"}, "pulse_at": {"$ref": "#/$defs/cue"},
       "stretch_from": {"$ref": "#/$defs/cue"}, "stretch_to": {"$ref": "#/$defs/cue"}, "morph_at": {"$ref": "#/$defs/cue"}, "morph_back": {"$ref": "#/$defs/cue"}}},
-    "app_lesson": {"type": "object", "required": ["sound"], "properties": {"sound": {"type": "string", "description": "an id in data/sounds.json"}}},
+    "app_lesson": {"type": "object", "required": ["sound"], "properties": {"sound": {"type": "string", "description": "an id in data/sounds.json"},
+      "view": {"enum": ["close", "phone"], "description": "close (default): the letter, the Malayalam sound bridge and the keyword fill the frame, readable on a phone; phone: the whole phone, small text"}}},
     "two_shot": {"type": "object", "properties": {
       "mode": {"enum": ["down", "show", "each"]}, "screen": {"enum": ["map", "lesson", "card"]}, "sound": {"type": "string"},
       "word": {"type": "string"}, "mark": {"type": "string"}, "sit_in": {"type": "boolean"}, "end": {"type": "boolean"}}},

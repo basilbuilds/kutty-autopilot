@@ -5,7 +5,7 @@ game   planned in code from the app's own data: a rotation of sounds (the held s
 song   Claude writes it from a gag example of the day's sound (prompts/write_song.md)
 story  Claude writes it from the engine's shot templates and props (prompts/write_story.md)
 """
-import glob, hashlib, importlib.util, json, os, random
+import glob, hashlib, importlib.util, json, os, random, re
 
 import claude
 
@@ -132,29 +132,258 @@ def plan_song(sid, hist, feedback=None):
     return spec, f"Sound song for {sound} (gag {spec.get('gag')}): two letters sing their sound, then {words}.", {'sound': sound, 'gag': spec.get('gag')}
 
 
-def _story_topics():
-    return [f"{s['id']} ({s['g']}): {s['note_en']} Keywords: {', '.join(s['kw'])}. Malayalam note: {s['note_ml']}"
-            for s in SOUNDS.values() if s.get('note_en')]
+# ---------------------------------------------------------------- the story
+# A story is about ONE sound, and the only phonics it may claim is what the app's lesson for that sound says (the intro
+# and tip lines in data/sounds.json, the Malayalam sound bridge on the lesson screen) plus brand/facts.md. The sounds'
+# teacher notes (note_en, note_ml) are background only: the reviewer holds a video that says "Malayalam has no such
+# sound" or "classrooms say it like ആ", because brand/facts.md does not say it (review of test-20261127-1727).
+STORY_WORDS = {w['w']: w for w in WORDS if w.get('emoji')}
+# claims a story may not make (they are not in brand/facts.md): (pattern on the show and say text, why)
+STORY_CLAIMS = [
+    (r'മലയാളത്തിൽ[^.!?]*(ഇല്ല|കൃത്യമ)', 'says Malayalam lacks a sound (a language claim not in brand/facts.md)'),
+    (r'(?i)\b(not|no)\b[^.!?]*\bin malayalam\b|\bmalayalam (has|does) no', 'says Malayalam lacks a sound (a language claim not in brand/facts.md)'),
+    (r'(?i)ക്ലാസ്|സ്കൂൾ|വിദ്യാലയ|അധ്യാപകർ|ടീച്ചർമാർ|\bclass(room)?s?\b|\bschools?\b', 'talks about classrooms, schools or teachers in general (not in brand/facts.md)'),
+    (r'(?i)മലയാളികൾ|\bmalayalis?\b|പലരും|മിക്കവരും|കേരള ഇംഗ്ലീഷ്|\bkerala english\b|പതിവ്', 'says how Malayalis or Kerala usually speak (not in brand/facts.md)'),
+    (r'(?i)(?<!kutty )\bphonics\b|(?<!കുട്ടി )ഫോണിക്സ', 'a general claim about phonics (only "Kutty Phonics" may be named)'),
+    (r'(?i)\bbest\b|ഏറ്റവും മികച്ച|ദിവസം കൊണ്ട്|ഉറപ്പായും|ഗ്യാരണ്ടി', 'a promise or "best" (brand/rules.md)'),
+]
+_VIRAMA, _CHILLU = '്', {'ൺ': 'ണ', 'ൻ': 'ന', 'ർ': 'ര', 'ൽ': 'ല', 'ൾ': 'ള', 'ൿ': 'ക'}
+_PUNCT = '.,!?…:;"“”\'’()-'
+
+
+def _has_sound(w, snd):
+    """the app's own breakdown first (parts, first sound), then the letters. Sounds with the same Malayalam bridge are
+    one sound here (c, k and ck are all ക്: a story that c and k sound the same is one idea)"""
+    same = {i for i, s in SOUNDS.items() if s['ml'] == SOUNDS[snd]['ml']}
+    if w.get('parts'):
+        return bool(same & {p.split('=')[0] for p in w['parts'].split()})
+    if w.get('sound'):
+        return w['sound'] in same
+    return any(SOUNDS[i]['g'].replace('_', '') in w['w'] for i in same)
+
+
+_SIGN = lambda ch: '\u0d3e' <= ch <= '\u0d4c' or ch in ('\u0d57', _VIRAMA)   # a vowel sign or the virama: inside a syllable
+
+
+def _ml_named(text, ml):
+    """is the Malayalam name in the text, with its case endings (ആന -> ആനയ്ക്ക്, ഉറുമ്പ് -> ഉറുമ്പിന്, ആപ്പിൾ -> ആപ്പിളിൽ),
+    and not just the start of another word (ഇല, a leaf, is not in ഇല്ല)?"""
+    if not ml or len(ml) < 2:
+        return False
+    # (stem, what may follow it: the end of the word, then a new syllable, a vowel sign, or anything)
+    forms = [(ml, 'new')]
+    if ml[-1] == _VIRAMA:
+        forms.append((ml[:-1], 'sign'))
+    elif ml[-1] in _CHILLU:
+        forms.append((ml[:-1] + _CHILLU[ml[-1]], 'sign'))
+    elif ml[-1] == '\u0d02':   # anusvara: മരം -> മരത്തിൽ
+        forms.append((ml[:-1] + '\u0d24\u0d4d\u0d24', 'any'))
+    for tok in text.split():
+        tok = tok.strip(_PUNCT)
+        for stem, nxt in forms:
+            if not tok.startswith(stem):
+                continue
+            rest = tok[len(stem):]
+            if not rest or nxt == 'any' or (nxt == 'sign') == _SIGN(rest[0]):
+                return True
+    return False
+
+
+def _named(text, sound, cands):
+    """app words with pictures named in a caption: English words (apple, apple-ലെ) and the Malayalam names of cands"""
+    snd = SOUNDS[sound]
+    found = {t.lower() for t in re.findall(r'[A-Za-z]+', text)} & set(STORY_WORDS)
+    found -= {snd['g'].replace('_', '')}
+    return found | {w for w in cands if _ml_named(text, STORY_WORDS[w].get('ml'))}
+
+
+def _cue_line(c):
+    """(line, mid) for a cue: the line it is on and whether it falls inside that line (a word, an end, an offset)"""
+    if isinstance(c, dict) and 'line' in c:
+        return int(c['line']), bool(c.get('word') or c.get('edge') == 'end' or c.get('offset'))
+    m = re.match(r'^L(\d+)(@.+?)?(#\d+)?(!end)?(~[+-]?\d*\.?\d+)?$', c) if isinstance(c, str) else None
+    return (int(m[1]), bool(m[2] or m[4] or m[5])) if m else (None, False)
+
+
+def _shown(shot, sound, prop_word):
+    """the app words a shot shows (props and their words, cards, the keyword on the app screen)"""
+    t, p = shot.get('template'), shot.get('params') or {}
+    out = set()
+    for k in ('prop', 'rider', 'vehicle'):
+        if p.get(k) in prop_word:
+            out.add(prop_word[p[k]])
+    if isinstance(p.get('with'), dict) and p['with'].get('prop') in prop_word:
+        out.add(prop_word[p['with']['prop']])
+    for side in ('left', 'right'):
+        if isinstance(p.get(side), dict):
+            out |= {prop_word.get(p[side].get('prop')), p[side].get('word')}
+    if t == 'show_card' or (t == 'two_shot' and p.get('screen') == 'card' and p.get('mode') == 'show'):
+        out.add(p.get('word'))
+    lesson = t == 'app_lesson' or (t == 'two_shot' and p.get('screen') == 'lesson' and p.get('mode') == 'show')
+    if lesson:
+        kw = [k for k in SOUNDS.get(p.get('sound') or sound, SOUNDS[sound])['kw'] if k in STORY_WORDS]
+        out |= set(kw[:1])
+    if t == 'end_card' and p.get('set') not in (None, 'home'):
+        out.add(prop_word.get(p.get('prop', 'sheep')))
+    return {w for w in out if w}
+
+
+def _says_sound(say, sound):
+    """the sound said on its own: the lesson's Malayalam sound bridge as a word of its own, once or repeated (ആ..., സ്സ്സ്)"""
+    ml = SOUNDS[sound]['ml']
+    for tok in say.split():
+        tok = tok.strip(_PUNCT)
+        if tok and len(tok) % len(ml) == 0 and tok == ml * (len(tok) // len(ml)):
+            return True
+    return False
+
+
+def fix_story(spec):
+    """what code can fix by itself: em dashes; both teachers on one caption card (split, a still shows one alone)"""
+    for l in spec.get('lines', []):
+        for k in ('say', 'show'):
+            if isinstance(l.get(k), str):
+                l[k] = re.sub(r'\s*\u2014\s*', ', ', l[k])
+        cards = l.get('cards')
+        if cards:
+            hit = [i for i, c in enumerate(cards) if re.search(r'Naina|Arun|നൈന|അരുൺ', c)]
+            if len(hit) >= 2 and hit[-1] > hit[0]:
+                l['cards'] = cards[:hit[0]] + [' '.join(cards[hit[0]:hit[-1] + 1])] + cards[hit[-1] + 1:]
+    if isinstance(spec.get('hook'), dict):
+        h = spec['hook']
+        h['lines'] = [re.sub(r'\s*\u2014\s*', ', ', x) for x in h.get('lines', [])]
+        if isinstance(h.get('gold'), str):
+            h['gold'] = re.sub(r'\s*\u2014\s*', ', ', h['gold'])
+    return spec
+
+
+def check_story(spec, sound):
+    """the story rules code can check (prompts/write_story.md says why): a list of problems, empty when fine"""
+    prop_word = _engine('story').PROP_WORD
+    lines, shots = spec.get('lines') or [], spec.get('shots') or []
+    hook = spec.get('hook') or {}
+    hook_text = ' '.join((hook.get('lines') or []) + [hook.get('gold') or ''])
+    err = []
+    # claims and teachers
+    for i, l in enumerate(lines):
+        text = f"{l.get('show', '')} {l.get('say', '')}"
+        for pat, why in STORY_CLAIMS:
+            if re.search(pat, text):
+                err.append(f'line {i} ("{l.get("show", "")}") {why}: say only what the lesson lines and brand/facts.md say')
+        if bool(re.search(r'Naina|നൈന', text)) != bool(re.search(r'Arun|അരുൺ', text)):
+            err.append(f'line {i} names one teacher alone: name Naina Teacher and Arun Sir together, or say "the teacher"')
+    for pat, why in STORY_CLAIMS:
+        if re.search(pat, hook_text):
+            err.append(f'the hook {why}')
+    # which lines each shot plays over (a shot that starts inside a line shares that line with the shot before)
+    starts = [(0, False)] + [_cue_line(s.get('at')) for s in shots[1:]]
+    cover = []
+    for j, (a, _) in enumerate(starts):
+        if a is None:
+            cover.append(None); continue
+        nxt = next(((b, mid) for b, mid in starts[j + 1:] if b is not None), None)
+        cover.append(range(a, (nxt[0] if nxt[1] else nxt[0] - 1) + 1) if nxt else range(a, len(lines)))
+    shown = [_shown(s, sound, prop_word) for s in shots]
+    cands = set(prop_word.values()) | set().union(*shown) | set(SOUNDS[sound]['kw'])
+    cands &= set(STORY_WORDS)
+    named = [_named(l.get('show', ''), sound, cands) for l in lines]
+    hook_named = _named(hook_text, sound, cands)
+    # the first shot: a prop in a set (the hook headline covers the top third of the frame: the faces in the home shots
+    # and the word cards of compare_props sit there; prop_in_world stands its prop below the hook), showing the hook's subject
+    if shots and shots[0].get('template') != 'prop_in_world':
+        err.append(f'the first shot is {shots[0].get("template")}: make it prop_in_world (the hook headline covers the top of the frame, where the faces of the home shots and the cards of compare_props are)')
+    if shots:
+        miss = hook_named - shown[0]
+        if miss:
+            err.append(f'the hook names {", ".join(sorted(miss))} but the first shot does not show it: the first shot must show what the hook is about (shot 0 shows {", ".join(sorted(shown[0])) or "no prop or card"})')
+        elif not (hook_named | (named[0] if named else set())) & shown[0] and shown[0]:
+            err.append(f'the first shot shows {", ".join(sorted(shown[0]))}, which neither the hook nor line 0 names: the hook and the first picture must be about the same thing')
+    # the sound said on its own early, so a child hears it before the words
+    snd = SOUNDS[sound]
+    if not any(_says_sound(l.get('say', ''), sound) for l in lines[:2]):
+        err.append(f'line 0 or line 1 must say the sound itself on its own, as the app teaches it: "{snd["ml"]}... {snd["ml"]}..." in say (and "{snd["g"]}... {snd["g"]}..." in show)')
+    # one idea: the words in the story have the sound (one mix-up or contrast word may be another)
+    used = (set().union(*named, hook_named, *shown) if lines else set()) & set(STORY_WORDS)
+    other = sorted(w for w in used if not _has_sound(STORY_WORDS[w], sound))
+    if len(other) > 1:
+        err.append(f'one idea per story: every word shown or named should have the sound {snd["g"]} (one mix-up word may not); these do not: {", ".join(other)}')
+    # every word named in a line is on screen while it is said (not the ask at the end); hook words were shown already
+    for i, l in enumerate(lines[:-1]):
+        js = [j for j, c in enumerate(cover) if c is not None and i in c]
+        if not js:
+            continue
+        seen = set().union(*(shown[j] for j in js))
+        miss = named[i] - seen - hook_named
+        if miss:
+            err.append(f'line {i} ("{l.get("show", "")}") names {", ".join(sorted(miss))} but no shot during it shows it: cue a show_card or a prop on that word, or do not name it')
+    # every prop or card on screen belongs to the lines it plays over (or is the hook's subject)
+    for j, s in enumerate(shots):
+        if cover[j] is None:
+            continue
+        said = set().union(*(named[i] for i in cover[j] if i < len(lines))) | hook_named
+        if cover[j] and min(cover[j]) >= len(lines) - 1:   # under the ask at the end: anything the story is about
+            said |= set().union(*named)
+        t, p = s.get('template'), s.get('params') or {}
+        if t == 'app_lesson':
+            # the app screen: the line over it points at what is big on it (the sound, its Malayalam bridge, the keyword)
+            kw = set(_shown(s, sound, prop_word))
+            pts = any(_says_sound(lines[i].get('say', ''), p.get('sound') or sound) or (named[i] & kw)
+                      or re.search(rf'(?<![A-Za-z]){re.escape(SOUNDS.get(p.get("sound"), snd)["g"])}(?![A-Za-z])', lines[i].get('show', ''))
+                      for i in cover[j] if i < len(lines))
+            if not pts:
+                err.append(f'shot {j} (app_lesson): the line over it must point at what the screen shows big: the sound ({snd["ml"]}), the letter {snd["g"]} or the word {", ".join(sorted(kw))}')
+            continue
+        extra = shown[j] - said
+        if extra and t != 'end_card':
+            err.append(f'shot {j} ({t}) shows {", ".join(sorted(extra))}, which the lines over it do not name: every prop and card must belong to its line')
+    return err
+
+
+def _story_topic(snd):
+    s = SOUNDS[snd]
+    words = [w for w in STORY_WORDS.values() if _has_sound(w, snd)]
+    props = sorted({w for w in _engine('story').PROP_WORD.values()} & {w['w'] for w in words})
+    return '\n'.join([
+        f"The sound: {s['g']} ({'a vowel' if s['vowel'] else 'a consonant'}). Its Malayalam sound bridge (on the lesson screen as \"In Malayalam {s['ml']}\"): {s['ml']}.",
+        f"The app's lesson says (Naina Teacher, Malayalam): {s['intro_ml']} (English: {s['intro_en']})",
+        f"The lesson's mouth tip: {s['tip_ml']} (English: {s['tip_en']})",
+        f"The lesson's keywords: {', '.join(s['kw'])}.",
+        f"App words with pictures that have this sound: {', '.join(w['w'] for w in words[:40])}.",
+        f"Props with this sound: {', '.join(props) or 'none (use cards: show_card, compare_props words)'}.",
+        f"Background only, from the app's teacher notes (NEVER say or caption this; it is not in brand/facts.md): {s.get('note_en', '')}",
+    ])
 
 
 def plan_story(sid, hist, feedback=None):
-    topics = _story_topics()
+    sounds = [s['id'] for s in SOUNDS.values() if s.get('note_en')]   # the same rotation as before
     k = len(_past(hist, 'story', 1000))
-    topic = topics[k % len(topics)]
+    sound = sounds[k % len(sounds)]
+    topic = _story_topic(sound)
     exs = sorted(glob.glob(os.path.join(ROOT, 'engines', 'story', 'examples', '*.json')))
     ex = json.load(open(exs[0])) if exs else {}
     schema = open(os.path.join(ROOT, 'engines', 'story', 'spec.schema.json')).read()
+    readme = claude.read('engines/story/README.md')
+    readme = readme[:readme.find('## Framing')] if '## Framing' in readme else readme[:16000]   # templates, props and sets
     prompt = _fill(claude.read('prompts/write_story.md'), {
-        'topic': topic, 'engine': claude.read('engines/story/README.md')[:14000], 'schema': schema[:10000],
+        'topic': topic, 'engine': readme, 'schema': schema[:12000],
         'example': json.dumps(ex, ensure_ascii=False)[:10000],
         'words': json.dumps([{'w': w['w'], 'emoji': w['emoji'], 'ml': w['ml']} for w in WORDS if w.get('emoji')], ensure_ascii=False),
         'facts': claude.read('brand/facts.md'), 'rules': claude.read('brand/rules.md'), 'recent': _recent(hist, 'story'),
         'feedback': feedback or ''})
-    spec = claude.ask_json(prompt)
+    spec = fix_story(claude.ask_json(prompt))
+    # the rules code can check: two chances to fix them, then the slot fails here instead of after an hour of rendering
+    for attempt in range(3):
+        errs = check_story(spec, sound)
+        if not errs:
+            break
+        if attempt == 2:
+            raise RuntimeError('the story spec broke the story rules three times: ' + '; '.join(errs))
+        print('story spec problems:', *errs, sep='\n  ')
+        spec = fix_story(claude.ask_json(prompt + '\n\nYour spec broke these story rules. Fix every one and return the whole spec again:\n- ' + '\n- '.join(errs)))
     _validate('story', spec)
     hook = spec.get('hook') or spec.get('hook_headline') or ''
     lines = ' / '.join(l.get('show', '') for l in spec.get('lines', []))
-    return spec, f"3D story for parents. Hook: {hook}. Lines: {lines}", {'fact': topic.split(' ')[0]}
+    return spec, f"3D story for parents about the sound {SOUNDS[sound]['g']}. Hook: {hook}. Lines: {lines}", {'fact': sound}
 
 
 def plan(kind, sid, hist, feedback=None):

@@ -67,7 +67,9 @@ export const SHOTS = defs.map((d, i) => {
   const p = resolve(d.params || {});
   const tpl = TEMPLATES[d.template];
   if (!tpl) throw new Error(`no template "${d.template}"`);
-  const X = { start, end, lite: LITE, lip: lipOf, word: (w) => wordIndex[w], sound: soundOf };
+  // hookBottom(): where the hook headline's last row ends (px of 1280, main.js measures it once the fonts are in), for
+  // the shots under it; 0 when there is no hook
+  const X = { start, end, lite: LITE, lip: lipOf, word: (w) => wordIndex[w], sound: soundOf, hookBottom: () => (HOOK && start < hookEnd ? window.HOOK_BOTTOM || 0 : 0) };
   return { start, end, template: d.template, back: d.back ?? BRIGHT[d.template], low: !!(CAP_LOW[d.template] && CAP_LOW[d.template](p)), build: ({ makeStage }) => tpl({ makeStage, p, X }) };
 });
 export const CAP_BACK = SHOTS.filter(s => s.back).map(s => [s.start, s.end]);

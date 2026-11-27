@@ -13,7 +13,9 @@ python3 engines/story/make.py --join DIR                             joins DIR/p
 ```
 
 Options: `--fps 30` (default), `--draft` (15 fps, lite rendering), `--silent` (no voice calls: word times guessed from
-the text, no speech; for layout checks at 0 credits), `--stills-only` (stills and cover, no video).
+the text, no speech; for layout checks at 0 credits), `--stills-only` (stills and cover, no video), `--keep-timeline`
+(re-render DIR from its own timeline.json, e.g. a GitHub run's out dir after an engine change: the takes' timing is
+kept, no voice calls, a silent sound track when DIR has no vo.wav; the spec must have the same lines).
 
 Exit codes (engines/README.md): 0 ok, 2 bad spec or a cue that does not land on a spoken word, 3 no voice (out of
 credits on both ElevenLabs and Gemini), 4 render or check failed.
@@ -44,8 +46,9 @@ python3 engines/story/make.py --spec engines/story/examples/cat_kite.json --out 
    sound is mixed: the voice, an optional music bed, the app's tap and drop sounds on the card cues, then loudness
    normalised to -14 LUFS.
 6. Frames (720x1280) are piped to ffmpeg; the join scales them to 1080x1920 and adds the sound.
-7. The stills: the `stills/` folder is emptied, one still per shot is rendered at its middle (snapped to a video frame)
-   and named after its shot. Two checks guard them, because the reviewer judges the video by its stills:
+7. The stills: the `stills/` folder is emptied, one still per shot at its middle (snapped to a video frame), named after
+   its shot. The video render saves those frames and the cover as it goes (video-stills/), so no second page builds
+   every shot again; `--stills-only` renders them on a page of their own. Two checks guard them, because the reviewer judges the video by its stills:
    `stills_shots_ok` (the page drew the shot it was asked for) and `stills_match_video` (each still is the frame the
    video shows at that time: a mean grey difference under 14 at 72x128; the same frame scores about 0 to 2, another
    shot 40 or more). Either one false holds the video.
@@ -110,7 +113,8 @@ white tiled-roof house, coconut palms, a hibiscus bush), `porch` (the Kerala por
 ### prop_in_world
 
 A prop in a set: bobbing on the sea in a pink swim ring (things that float sit on the water by themselves) or standing
-on the ground. It blinks, looks around, and can wave and tilt its head. The hook shot of most stories.
+on the ground. It blinks, looks around, and can wave and tilt its head. The hook shot of every story: as the first shot
+it stands its prop below the hook headline's last row (measured once the fonts are in) and above the caption.
 
 | param | values | default |
 |---|---|---|
@@ -167,14 +171,18 @@ marked letters pulse, the right card's stretch (a long sound), and the left prop
 
 ### app_lesson
 
-Ammu's phone, whole and big in the upper part of the frame (the caption goes under it), its screen in the app's own
-colours (the screens undo the frame's tone mapping): the Kutty Phonics lesson for any sound in data/sounds.json (48 sounds, from `s` to
-`u_e`): the letter card in the vowel or consonant colour, "In Malayalam" with the sound in Malayalam, the keyword's
-picture and word with the sound's letters coloured, the teacher's intro bubble (`intro_ml`) and the teacher talking.
+Ammu's phone, its screen in the app's own colours (the screens undo the frame's tone mapping): the Kutty Phonics lesson
+for any sound in data/sounds.json (48 sounds, from `s` to `u_e`): the letter card in the vowel or consonant colour, "In
+Malayalam" with the sound in Malayalam (the sound bridge), the keyword's picture and word with the sound's letters
+coloured, the teacher's intro bubble (`intro_ml`) and the teacher talking. By default the camera is close: the letter
+card, the sound bridge and the keyword card fill the frame, big enough to read on a phone (the whole phone made them
+small and showed the hands at its sides), and the caption sits at y 1260 between the keyword card and the bubble. The
+line over this shot should point at one of those three ("ഈ ആ", the letter, the keyword).
 
 | param | values | default |
 |---|---|---|
 | `sound` | an id in data/sounds.json (required), e.g. `ee`, `sh`, `c`, `a_e` | |
+| `view` | `close` (the letter, the bridge and the keyword, big) or `phone` (the whole phone; the caption goes under it) | `close` |
 
 ### two_shot
 
@@ -251,38 +259,61 @@ the same shape for the templates: `{ id, root, h, w, d, turn, kind, floats, ring
 Everything the video is about stays inside the safe area in brand/brand.json (y 290 to 1600, x 60 to 918 of 1080x1920):
 the hook starts at y 290, the captions sit at y 1260, the end card at y 1140 to 1440. The templates frame faces and
 props in the middle band above the captions (faces at about 42% from the top) and size the camera by the prop's height
-and width, so long things (the boat, the bus, the fish) fit across. Check the stills after any template change.
+and width, so long things (the boat, the bus, the fish) fit across. The safe area's middle is left of the frame's
+middle (x 489 of 1080), so the two-person shots and the close faces sit a little left. Check the stills after any
+template change.
+
+Faces are measured, not just looked at: `render.mjs dump` poses every shot at 15%, 50% and 85% of its length and
+projects each person's head (the face, the ears and the hair cap) through the shot's camera (edit.json `PROBES`, boxes in
+1080x1920 px; the 3D scene, so the same on a GPU and on SwiftShader). Two checks in report.json hold the video:
+`faces_in_frame` (no face on screen is cut by the frame's edge) and `faces_in_safe_area` (every face is inside the safe
+area, give or take 24 px for a tilt or a nod). Heads under 110 px tall (far in the background) are not judged. `make.py` prints the failures right after the
+prepare step, before the long render.
 
 ## Speed on GitHub (no GPU)
 
 On Linux, `render.mjs` runs WebGL on SwiftShader (the CPU: `--use-angle=swiftshader --enable-unsafe-swiftshader`) and
 the page goes lite: no depth of field or bloom, PCF shadows with a 768 map instead of soft ones, 2x instead of 4x
-multisampling, no lamp shadow. `GL=gpu` or `GL=swiftshader` overrides the choice; `LITE=1` forces lite on a GPU.
-`render.mjs` prints ms per frame and the fps.
+multisampling, no shadows from point or spot lights (the lamp, the nilavilakku's flame). `GL=gpu` or
+`GL=swiftshader` overrides the choice; `LITE=1` forces lite on a GPU. `render.mjs` prints ms per frame and the fps.
+SwiftShader spreads one frame over every core it gets (4 to 7 cores busy on a 10-core Mac), so two renders on one
+4-core runner do not finish sooner than one; separate runners do.
 
-Measured on an M2 Pro Mac (10 cores, busy with other work) under SwiftShader at 720x1280, lite:
+Where a home frame's time goes (SwiftShader, show_card, CPU time per frame on an M2 Pro): 5.7 s in all; the lighting
+of every pixel (ten lights, the environment map, PCF shadows) is most of it (2.0 s with unlit materials); the
+nilavilakku's cube-map shadow 0.9 s (now off in lite); the PNG capture 0.19 s wall (now 0.065 s with Chrome's fast
+encoder). Tried and kept out (no gain or a visible change): no multisampling, front-to-back sorting, shadow maps every
+third frame, anisotropy 1, standard instead of physical skin, no environment map (20% faster, but the faces lose their
+soft fill).
 
-| test | result |
-|---|---|
-| one process, sea shots | 1.0 to 1.3 fps |
-| one process, home shots with people | about 0.5 fps |
-| sheep_sea (32.9 s, 986 frames), 6 parts at once on the one Mac | 13.6 min for all parts (0.20 to 0.40 fps each while sharing the CPU), then 40 s to join |
+Steady ms per frame under SwiftShader at 720x1280, lite, the GitHub story's own frames (M2 Pro, busy with other work):
 
-On GitHub each part gets its own runner (4 CPUs), so a part does not share its CPU with five others; at a third of
-this Mac's single-process speed a 165-frame part of only home shots takes about 16 minutes, inside the 25-minute
-budget (sea shots about half that).
-Keep stories near 30 s and split them into 6 parts:
+| shot | before (2026-11-27) | after |
+|---|---|---|
+| show_card (0.5 to 2.5 s) | 1113 | 877 |
+| face_react, Amma at the door (3 to 5 s) | 769 | 565 |
+| app_lesson (12 to 14 s) | 614 | 523 |
+| two_shot (17 to 19 s) | 1111 | 907 |
+| the whole GitHub story, 979 frames | 1015 (994 s), then 102 s for the stills and cover pages: 18.3 min in all | 811 (794 s), the stills and cover on the way: 13.9 min in all |
+
+GitHub's 4-core runner was 3.5 to 4 times slower than this Mac on the same story (3.4 to 4 s a frame, 60 to 70
+minutes), so about 45 to 50 minutes is to be expected there now. The render also no longer opens two more pages for the
+stills and the cover: the video page saves them as it goes (every shot built and its shaders compiled again).
+
+Splitting into parts on separate runners is the big win: `make.py --out DIR --parts 6` prints six ranges cut at shot
+starts (each part builds and compiles only its own shots):
 
 ```
-make.py --spec s.json --out DIR --prepare           # once: voices (cached), timeline, mix
-make.py --spec s.json --out DIR --from 0 --to 5.5 --part 1     # 6 jobs in parallel, each with DIR from the prepare job
-...
-make.py --spec s.json --out DIR --from 27.5 --to 99 --part 6
-make.py --join DIR                                  # collect DIR/part_*.mp4 first
+make.py --spec s.json --out DIR --prepare           # once: voices (cached), timeline, mix, edit.json with the face probes
+make.py --out DIR --parts 6                         # [[0, 6.4], [6.4, 10.93], ...]: the matrix
+make.py --spec s.json --out DIR --from 0 --to 6.4 --part 1     # one job per range, each with DIR from the prepare job;
+...                                                            # it writes DIR/part_1.mp4 and DIR/video-stills/
+make.py --join DIR                                  # collect DIR/part_*.mp4 and DIR/video-stills/ first
 ```
 
 A part job needs the prepared DIR (timeline.json, edit.json, mix.wav, meta.json); without it, it would prepare again
-and call the voices again.
+and call the voices again. The join needs every part's `video-stills/` (the stills and the cover the parts saved);
+without them it renders the stills on a page of its own.
 
 ## Sound
 
@@ -294,10 +325,24 @@ and call the voices again.
 
 ## Writing a good story spec
 
-- One true fact from the app's own notes (data/sounds.json `notes`), one curious picture for the hook ("a sheep at
-  sea?!", "a cat flying a kite?!"), the twist ("but..."), the two words side by side, the app lesson, Ammu getting it
-  right, the payoff, the ask.
-- The narration names both teachers together: "Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും".
+prompts/write_story.md has the rules, and pipeline/kinds.py `check_story` checks them in code before anything is
+rendered (a broken spec goes back to Claude twice, then the slot fails):
+
+- One sound, one idea: every word shown or named has the sound (the app's breakdown; c, k and ck count as one sound,
+  they share the bridge ക്), one mix-up word at most. Only claims from the lesson lines (data/sounds.json intro, tip,
+  the Malayalam sound bridge) and brand/facts.md: nothing about Malayalam lacking a sound, classrooms, how Malayalis
+  speak, or phonics in general. The sounds' teacher notes are background for the writer, never said.
+- The first shot is prop_in_world (the hook headline covers the top third, where the home shots have faces and
+  compare_props has its cards; under the hook prop_in_world stands its prop below the headline's last row), and it
+  shows what the hook headline names. `hook_clear` in report.json holds a video whose hook covers a face or more than
+  12% of a prop the shot is about (measured on the probes during the hook and on the cover frame).
+- The sound itself, on its own, in line 0 or 1 (the bridge in `say`, "ആ... ആ...", the English letters in `show`).
+- Every app word a line names is on screen while it is said; every prop and card on screen belongs to its line (or is
+  the hook's subject); the app_lesson line points at the sound, the letter or the keyword.
+- A curious picture for the hook ("a sheep at sea?!", "a cat flying a kite?!"), the words side by side, the app lesson,
+  Ammu getting it right, the hook's picture back for the payoff, the ask.
+- The narration names both teachers together: "Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും", on one caption
+  card (kinds.py merges the cards when a writer splits them).
 - Latin words are written in `say` as they are said in Malayalam (ഷിപ്പ്) and in `show` in English (ship), so the
   caption cards and cues can use the English word.
 - Cue on words that are in the line; `make.py` stops with the line's words if one is missing.
@@ -308,9 +353,9 @@ and call the voices again.
 | file | what |
 |---|---|
 | make.py | the engine: spec check, voices, timeline, mix, render calls, join, report |
-| render.mjs | Playwright renderer: `dump`, `stills`, `video` (frames to ffmpeg) |
+| render.mjs | Playwright renderer: `dump` (the edit and the face probes), `stills`, `video` (frames to ffmpeg, the stills and the cover on the way) |
 | index.html | the page every story renders on: fonts, hook, captions, end card |
-| src/main.js | renderer, lights, post effects (lite mode), overlays, `renderAt(t)` |
+| src/main.js | renderer, lights, post effects (lite mode), overlays, `renderAt(t)`, `probe(t)` (faces on screen) |
 | src/story.js | the director: cues, shots, caption cards, hook, end card, sound cues |
 | src/templates.js | the eight shot templates |
 | src/library.js | the props |
@@ -319,6 +364,6 @@ and call the voices again.
 | src/kutty.js | the Kutty Phonics app screens (lesson, worlds map) drawn on the phone and tablet |
 | src/human.js, anim.js, props*.js, sets.js, textures.js, rtt.js | the 3D kit (LICENSE-kit.md): people, poses, props, the home and porch |
 | spec.schema.json | the spec's JSON Schema, per template |
-| examples/ | sheep_sea.json (the sample, with its own takes), cat_kite.json, dog_boat.json |
+| examples/ | cat_kite.json (the writer's example: it keeps every story rule in pipeline/kinds.py), sheep_sea.json (the sample, with its own takes), dog_boat.json |
 
 The 3D kit is MIT (Artem Novitckii, claude-animation-skills); see LICENSE-kit.md.
