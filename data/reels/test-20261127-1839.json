@@ -1,0 +1,114 @@
+{
+ "id": "test-20261127-1839",
+ "kind": "song",
+ "started": "2026-11-27T18:39:48Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "ee",
+    "gag": "bee"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 7
+    },
+    "pass": true,
+    "problems": [
+     "The engine's dead-gap check failed: nothing is sung or heard for the first 3 s (0.0 to 3.0, and the first line only starts at 2.3). The hook is only a quiet still of the e + e = ee card, with the bee in the tree, and no sound.",
+     "The first sung line spends 10 s on 'E and E, what do they say? E. A bee goes buzz round the big green tree. Big smile, long and happy E...'. That is long and loose before the first word pair, so the song drifts.",
+     "The 'bzz bzz' gag text overlaps itself in the intro still (two copies stacked), which looks like a glitch.",
+     "In the merge still the 'ee!' burst covers the bee, which is the thing the gag is about. In the sheep still the burst sits on the bush. Both are small clutter.",
+     "The final word-card still shows bee, tree, sheep and cheese, but only bee and sheep have pictures in the walk. The lyric 'E, cheese' drops the second 'E', so the pattern breaks.",
+     "The Google Play and App Store badges are real brand marks. They are allowed because the facts name both stores, but they should be the official badges and nothing else.",
+     "engine checks failed: cues_placed, max_dead_gap_s"
+    ],
+    "fixes": [
+     "Start the sound at 0.0 to 0.3 s: open with a sung 'Ee!' or the bee's 'bzz' and the line 'E and E, what do they say?' by 1 s, so there is no silent 3 s gap.",
+     "Shorten the opening verse. Cut 'Big smile, long and happy E' or move it after the words, so the first word 'bee' is heard by about 6 s.",
+     "Draw the 'bzz' text once, or fade the first copy out before the second appears.",
+     "Move the 'ee!' burst up or to the side so it does not cover the bee or the bush.",
+     "Sing 'E, E, cheese' to match the other lines and add the cheese and tree pictures in the final recap card."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "ee",
+    "gag": "bee"
+   },
+   "review": {
+    "scores": {
+     "hook": 5,
+     "clarity": 6,
+     "phonics": 8,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 7
+    },
+    "pass": false,
+    "problems": [
+     "Hook: the first 2.9 s is silent (the engine's max_dead_gap check failed). The first still is a plain equation card with no question or surprise, so nothing makes a child or parent need the next second.",
+     "The words 'Big smiley.' (6.12 to 9.16 s) look like a stage direction that leaked into the lyric. It is sung or spoken aloud, which breaks the sound song and confuses the sound-on version. The engine also reports that the gag cue '<S>' was not heard and was placed by guesswork.",
+     "The line 'E a bee, E in a tree' is ungrammatical and unclear. A child can't tell whether the sound is 'ee' or the letter name 'E'. For this digraph the two happen to match, but the lyric never says 'ee' as a sound.",
+     "Only 1 of 13 cues was placed (cues_placed: 1 against cues_heard: 13), so the visuals may not line up with the sung words. The bee card runs 13.3 to 13.6 s while the lyric is still on 'E, E'.",
+     "Visuals: in the hook still, sparkles sit on top of the 'e' and 'ee' letters in the formula card and hide part of the text. The 'bzz' label in the intro still is doubled and ghosted. In the sheep still, a stray bush overlaps the 'ee!' burst and looks odd.",
+     "The sound-off version has no title or question in the first frames. It is only the 'e + e = ee' card and two smiling letters.",
+     "engine checks failed: max_dead_gap_s"
+    ],
+    "fixes": [
+     "Remove 'Big smiley.' from the lyric and keep it as a visual-only direction. Re-render so the '<S>' cue is not needed, or have it sung as a short 'eeee' sound.",
+     "Start vocals at 0.0 to 0.3 s with a hook line such as 'What do two E's say? EEE!' and show the 'ee' burst in the first second, so there is no 2.9 s silence.",
+     "Rewrite the opening lyric to: 'E and E together say eee! Eee like bee, eee like tree.' Sing 'eee' as a held sound, not as the letter name.",
+     "Place all cues, with bee, tree, sheep and cheese each on its sung word. Add a tree card, which the stills don't show, between bee and sheep.",
+     "Turn off the sparkles or move them away from the formula card in the hook frame. Clean up the doubled 'bzz' text. Move the stray bush away from the 'ee!' burst."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "sound": "ee",
+  "gag": "bee"
+ },
+ "summary": "Sound song for ee (gag bee): two letters sing their sound, then bee, tree, sheep, cheese.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1524,
+   "cost_equiv_usd": 0.0528454,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34229,
+   "out": 2137,
+   "cost_equiv_usd": 0.14244089999999998,
+   "turns": 9
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1659,
+   "cost_equiv_usd": 0.0567514,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34362,
+   "out": 2282,
+   "cost_equiv_usd": 0.14443620000000001,
+   "turns": 9
+  }
+ ],
+ "finished": "2026-11-27T18:45:50Z"
+}
