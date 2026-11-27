@@ -1,0 +1,95 @@
+{
+ "id": "test-20261127-1724",
+ "kind": "game",
+ "started": "2026-11-27T17:25:08Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "sounds": [
+     "s",
+     "m"
+    ],
+    "words": [
+     "snake",
+     "flag",
+     "feather",
+     "bird",
+     "shell",
+     "moon"
+    ],
+    "lang": "en"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "Hook is plain: it opens on a bare 'sss' with a static question card, and nothing promises fun or a challenge in the first two seconds.",
+     "The caption 'Which picture starts with this sound?' highlights the word 'with', which is a meaningless karaoke emphasis. The word 'sound' would be the useful one.",
+     "The first-round stills use the title 'Which one starts with sss?', but the spoken line says 'Which picture starts with this sound?'. The two differ slightly, though they are consistent in meaning.",
+     "The title text and a cloud overlap slightly behind 'sss?' and 'mmm?'. It stays readable, but it is a little busy.",
+     "About 3 seconds of silent countdown sit between the question and the answer, which can feel slow for very young viewers on a short-form feed.",
+     "The end card shows the real Apple and Google store badges. This is allowed by the rules (both stores, with a trademark note), but it is the only brand imagery in the video."
+    ],
+    "fixes": [
+     "Open with a spoken challenge before the sound, for example 'Can you guess? Listen... sss!', and show the three pictures from the first frame with a pulse or bounce on the card row.",
+     "Highlight the words 'this sound' in the caption karaoke, not 'with'.",
+     "Make the title and the spoken line match, for example both 'Which picture starts with this sound?', or put the written sound 'sss' beside the speaker.",
+     "Move the clouds away from the title text, or lower their opacity behind it.",
+     "Shorten the countdown to 2 seconds, or add a small 'Think...' cue so it feels like a game moment.",
+     "Keep the trademark line on the end card as it is."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഇന്നത്തെ sound game: \"sss\" കേട്ടിട്ട് snake, flag, feather ഇവയിൽ ഏതാണ് ആ sound-ൽ തുടങ്ങുന്നത്?\nപിന്നെ \"mmm\" കേട്ട് bird, shell, moon ഇവയിൽ നിന്ന് moon കണ്ടുപിടിക്കാം.\nകുട്ടിയോടൊപ്പം ഇരുന്ന് ഉത്തരം പറഞ്ഞു കളിച്ചുനോക്കൂ.\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഇന്നത്തെ sound game: \"sss\" കേട്ടിട്ട് snake, flag, feather ഇവയിൽ ഏതാണ് ആ sound-ൽ തുടങ്ങുന്നത്?\nപിന്നെ \"mmm\" കേട്ട് bird, shell, moon ഇവയിൽ നിന്ന് moon കണ്ടുപിടിക്കാം.\nകുട്ടിയോടൊപ്പം ഇരുന്ന് ഉത്തരം പറഞ്ഞു കളിച്ചുനോക്കൂ.\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nഇന്നത്തെ sound game: \"sss\" കേട്ടിട്ട് snake, flag, feather ഇവയിൽ ഏതാണ് ആ sound-ൽ തുടങ്ങുന്നത്?\nപിന്നെ \"mmm\" കേട്ട് moon കണ്ടുപിടിക്കാം. കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Which Picture Starts with sss or mmm? Phonics Sound Game | Kutty Phonics",
+  "youtube_description": "Listen to the sound, then pick the picture that starts with it: snake for sss and moon for mmm.\nPlay along: say the sound with the video and shout the answer before it appears.\nകുട്ടിയോടൊപ്പം ഇരുന്ന് sound കേട്ട് ഉത്തരം പറഞ്ഞു കളിച്ചുനോക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "sounds": [
+   "s",
+   "m"
+  ],
+  "words": [
+   "snake",
+   "flag",
+   "feather",
+   "bird",
+   "shell",
+   "moon"
+  ],
+  "lang": "en"
+ },
+ "summary": "Sound game (Arun Sir's English voice): which one starts with s? snake, flag, feather: the answer is snake; which one starts with m? bird, shell, moon: the answer is moon",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 32389,
+   "out": 1791,
+   "cost_equiv_usd": 0.1344369,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1633,
+   "cost_equiv_usd": 0.04736649999999999,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-11-27T17:26:59Z"
+}
