@@ -94,14 +94,14 @@ export const PEOPLE = {
   ammu: {
     skin: 0xc08860, hair: 0x15100d, iris: 0x2e1c12, lip: 0xb0605a, blush: 0.34,
     child: true, scale: 0.6, headScale: 1.6, legLen: 0.82, armLen: 0.9, eyeScale: 1.2, noseScale: 0.6, mouthScale: 0.9,
-    hairStyle: 'plaits', ribbon: 0xd8344a, earrings: 'stud', anklets: true, browThin: true,
+    hairStyle: 'plaits', ribbon: 0xd8344a, earrings: 'stud', anklets: true, browThin: true, lid: -0.6,
     outfit: 'nightFrock',
   },
   amma: {
     skin: 0xb27650, hair: 0x15100d, iris: 0x2b1a10, lip: 0x9a4e48, blush: 0.12,
     // not tired (the kit's phone-problem Amma had dark under-eye shadows that read as a blob on the cheek) and with
     // more open lids, so she looks warm, not bored or sly
-    scale: 0.96, hairStyle: 'braid', bindi: 0x8e1b2a, earrings: 'drop', tired: 0, lid: -0.32, browThin: true, noseScale: 0.8, bangles: true,
+    scale: 0.96, hairStyle: 'braid', bindi: 0x8e1b2a, earrings: 'drop', tired: 0, lid: -0.55, browThin: true, noseScale: 0.8, bangles: true,
     outfit: 'churidar', kurta: 0x2f7f78, legs: 0xeee2cc, dupatta: 0xe0a83c,
   },
   papa: {
@@ -399,7 +399,9 @@ function buildFace(P, skin) {
     const shut = blink > 0.62;
     for (const e of parts.eyes) e.visible = !shut;
     for (const sh of parts.shut) { sh.visible = shut; sh.scale.y = (smile > 0.25 ? 1 : -0.6) * (P.eyeScale || 1); }
-    for (const l of parts.lids) l.rotation.x = LID + Math.max(blink, sq * 0.35, sad * 0.32, worry * 0.12) * (1.45 - LID);
+    // a smile lifts the lower lids (cheeks) and barely moves the upper ones: upper lids lowered while smiling read as
+    // sly or sleepy (review 2026-11-28); only a real squint, sadness or a blink lowers them
+    for (const l of parts.lids) l.rotation.x = LID + Math.max(blink, squint * 0.35, Math.max(0, smile) * 0.04, sad * 0.32, worry * 0.12) * (1.45 - LID);
     for (const l of parts.lower) l.rotation.x = LOW - sq * 0.3 - tears * 0.06;
     for (const b of parts.brows) {
       const s = b.userData.s;

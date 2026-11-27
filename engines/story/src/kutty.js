@@ -185,7 +185,7 @@ export const INTRO_ML = 'ഇതാ നമ്മുടെ പുതിയ കൂ�
 //   intro:  { talk } Naina speaking (rings + bubble)
 //   repeat: { turn: 0..1 "Your turn!" lit, level: -60..-20 dBFS voice, clap: 0..1 time since the clap (0 none) }
 //   trace:  { k: 0..1 ink along the s, finger: [x, y] canvas point or null, done: bool }
-export function lessonUI(g, W, H, { step = 'intro', lt = 0, t = 0, talk = false, turn = 0, level = -60, clap = 0, k = 0, finger = null, next = false, time = '5:40', sound = null } = {}) {
+export function lessonUI(g, W, H, { step = 'intro', lt = 0, t = 0, talk = false, turn = 0, level = -60, clap = 0, k = 0, finger = null, next = false, time = '5:40', sound = null, bubble: showBubble = true } = {}) {
   const SG = sound ? sound.g.replace('_', '\u2009_\u2009') : 's', SC = sound ? (sound.vowel ? K.vowel : K.consonant) : K.consonant;
   const SML = sound ? sound.ml : 'സ്', SINTRO = sound ? sound.intro_ml : INTRO_ML;
   scenery(g, W, H, t);
@@ -219,7 +219,7 @@ export function lessonUI(g, W, H, { step = 'intro', lt = 0, t = 0, talk = false,
         g.textBaseline = 'alphabetic'; g.restore();
       }
     }
-    if (talk || lt > 0.3) bubble(g, 108 * u, H - 92 * u, SINTRO, { maxW: 292 * u, size: 18 * u, alpha: clamp((lt - 0.3) / 0.3) });
+    if (showBubble && (talk || lt > 0.3)) bubble(g, 108 * u, H - 92 * u, SINTRO, { maxW: 292 * u, size: 18 * u, alpha: clamp((lt - 0.3) / 0.3) });
   } else if (step === 'repeat') {
     const cy = H * 0.43;
     heroCard(g, W / 2 - 100 * u, cy, 150 * u * 0.8, { text: SG, color: SC });

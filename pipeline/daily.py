@@ -45,6 +45,9 @@ def review(kind, summary, odir):
     stills = sorted(os.path.join(odir, 'stills', f) for f in os.listdir(os.path.join(odir, 'stills')) if f.endswith('.png'))
     if len(stills) > 8:   # the reviewer reads at most 8, spread over the video
         stills = [stills[round(i * (len(stills) - 1) / 7)] for i in range(8)]
+    cover = os.path.join(odir, 'cover.jpg')
+    if kind == 'story' and os.path.exists(cover):   # the hook frame: the shot stills are taken after the headline is gone
+        stills = [cover] + stills
     prompt = claude.read('prompts/critic.md')
     for k, v in {'kind': kind, 'summary': summary, 'transcript': json.dumps(rep.get('transcript', []), ensure_ascii=False),
                  'report': json.dumps({k: rep.get(k) for k in ('duration', 'voices', 'checks', 'warnings')}, ensure_ascii=False),

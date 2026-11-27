@@ -197,7 +197,8 @@ function poseTogether(R, t, Tg, { mode = 'down', sit = 1, point = 0, ammuSmile =
   const ah = facing ? [0.02, -0.2, -0.04] : each ? [-0.12, 0.18, -0.12] : [0.06, 0.08, -0.08];
   R.ammu.setPose(withPose(KNEEL, { drop: KNEEL.drop + 0.06, spine: [facing ? 0.1 : 0.22, 0, -0.08], chest: [0.08 + breathe(t), 0.04, -0.04], neck: an, head: ah }));
   R.ammu.setSkirt(1);
-  R.ammu.setFace({ smile: ammuSmile, open: ammuOpen, look: facing ? [0.0, 0.05] : each ? [0.5, 0.3] : [0.25, -0.9], brow: 0.5, blink: blinkAt(t % 3.3, [0.8, 2.6]) });
+  // in 'show' Ammu looks at the card in Amma's hands (looking past the camera from a turned head read as a side-eye)
+  R.ammu.setFace({ smile: ammuSmile, open: ammuOpen, look: show ? [0.4, 0.1] : facing ? [0.0, 0.05] : each ? [0.5, 0.3] : [0.25, -0.9], brow: 0.5, blink: blinkAt(t % 3.3, [0.8, 2.6]) });
   R.lap.visible = false;
   R.scene.updateMatrixWorld(true);
   // only Amma touches the tablet: Ammu's hands stay in her own lap (reaching for the card or Amma's arm put her arm
@@ -502,7 +503,9 @@ export const TEMPLATES = {
         R.hold('up', { dy: -0.03, dz: 0.02 });
         // the lesson runs 0.9 s ahead, so the letter, the Malayalam pill and the keyword card are all up by the middle
         // of even a 2 s shot (the still is taken there)
-        R.phone.drawUI((g, W, H) => lessonUI(g, W, H, { step: 'intro', lt: t + 0.9, t: Tg, talk: t > 0.6, time: '7:11', sound: snd }));
+        // close: no teacher's bubble (a three-row caption, the line naming both teachers, ran over it, and its text
+        // competed with the caption); the letter, the Malayalam pill and the keyword card carry the shot
+        R.phone.drawUI((g, W, H) => lessonUI(g, W, H, { step: 'intro', lt: t + 0.9, t: Tg, talk: t > 0.6, time: '7:11', sound: snd, bubble: !close }));
         R.phone.setVideo(null); R.phone.setGlitch({ bright: SCREEN_BRIGHT });
         hideTorso(R.ammu); R.ammu.hangHair(); R.glow(0.05);
         // close: the screen from its letter card (40% down) to its keyword card (69% down) fills the frame's middle:

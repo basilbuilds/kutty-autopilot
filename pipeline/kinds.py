@@ -137,7 +137,10 @@ def plan_song(sid, hist, feedback=None):
 # and tip lines in data/sounds.json, the Malayalam sound bridge on the lesson screen) plus brand/facts.md. The sounds'
 # teacher notes (note_en, note_ml) are background only: the reviewer holds a video that says "Malayalam has no such
 # sound" or "classrooms say it like ആ", because brand/facts.md does not say it (review of test-20261127-1727).
-STORY_WORDS = {w['w']: w for w in WORDS if w.get('emoji')}
+# words the app teaches but a marketing story never shows: sharp, medical, scary or creepy pictures (an axe card held
+# the story test-20261127-2129 at kid_safe 8). The quiz has its own allow list (QUIZ_OK).
+STORY_UNSAFE = set('axe injection syringe pill fire clown bone cockroach shark knife scissors needle gun sword skull ghost'.split())
+STORY_WORDS = {w['w']: w for w in WORDS if w.get('emoji') and w['w'] not in STORY_UNSAFE}
 # claims a story may not make (they are not in brand/facts.md): (pattern on the show and say text, why)
 STORY_CLAIMS = [
     (r'മലയാളത്തിൽ[^.!?]*(ഇല്ല|കൃത്യമ)', 'says Malayalam lacks a sound (a language claim not in brand/facts.md)'),
@@ -160,6 +163,31 @@ def _has_sound(w, snd):
     if w.get('sound'):
         return w['sound'] in same
     return any(SOUNDS[i]['g'].replace('_', '') in w['w'] for i in same)
+
+
+def _starts(w, snd):
+    """does the word start with the sound (the app's breakdown first, then the letters; same-bridge sounds are one)?"""
+    same = {i for i, s in SOUNDS.items() if s['ml'] == SOUNDS[snd]['ml']}
+    f = _first(w)
+    if f:
+        return f in same
+    return any(w['w'].startswith(SOUNDS[i]['g'].replace('_', '')) for i in same)
+
+
+def _start_words(snd):
+    return [w['w'] for w in STORY_WORDS.values() if _starts(w, snd)]
+
+
+def _fits(w, snd):
+    """the story's words: they START with the sound when at least two safe app words do (a, p, c...; "cat" has a but
+    starts with k, and the review fails "a... cat!"); otherwise (ng, ai, ee, i, u...) they have it somewhere"""
+    return _starts(w, snd) if len(_start_words(snd)) >= 2 else _has_sound(w, snd)
+
+
+# a prop or animal said to talk, sing or open its mouth: the engine's props are still pictures (the cat that "said
+# something" with its mouth shut held test-20261127-2129 on the hook)
+PROP_ACTS = r'(?i)പറയുന്ന|പറഞ്ഞു(?!ത)|പറഞ്ഞത്|വായ തുറ|പാടുന്ന|പാടി|ചോദിക്കുന്ന|ചോദിച്ചു|വിളിക്കുന്ന|\b(says|said|sings|sang|talks|speaks|asks)\b'
+FIRST_CLAIM = r'(?i)ആദ്യ\s*ശബ്ദ|ആദ്യത്തെ\s*ശബ്ദ|തുടങ്ങുന്ന|first sound|starts? with'
 
 
 _SIGN = lambda ch: '\u0d3e' <= ch <= '\u0d4c' or ch in ('\u0d57', _VIRAMA)   # a vowel sign or the virama: inside a syllable
@@ -304,9 +332,39 @@ def check_story(spec, sound):
         err.append(f'line 0 or line 1 must say the sound itself on its own, as the app teaches it: "{snd["ml"]}... {snd["ml"]}..." in say (and "{snd["g"]}... {snd["g"]}..." in show)')
     # one idea: the words in the story have the sound (one mix-up or contrast word may be another)
     used = (set().union(*named, hook_named, *shown) if lines else set()) & set(STORY_WORDS)
-    other = sorted(w for w in used if not _has_sound(STORY_WORDS[w], sound))
+    by_start = len(_start_words(sound)) >= 2
+    first_words = ', '.join(_start_words(sound))
+    how = 'start with' if by_start else 'have'
+    other = sorted(w for w in used if not _fits(STORY_WORDS[w], sound))
     if len(other) > 1:
-        err.append(f'one idea per story: every word shown or named should have the sound {snd["g"]} (one mix-up word may not); these do not: {", ".join(other)}')
+        err.append(f'one idea per story: every word shown or named should {how} the sound {snd["g"]} (one mix-up word may not); these do not: {", ".join(other)}')
+    # "a... cat!" and "the first sound of all these is a" hold only for words that start with the sound
+    g = re.escape(snd['g'].replace('_', ''))
+    for i, l in enumerate(lines):
+        show = l.get('show', '')
+        for wd in re.findall(rf'(?<![A-Za-z]){g}\s*(?:\.{{2,}}|…)\s*([A-Za-z]+)', show):
+            wd = wd.lower()
+            if wd in STORY_WORDS and not _fits(STORY_WORDS[wd], sound):
+                use = first_words if by_start else 'a word that has it'
+                err.append(f'line {i} ("{show}") says "{snd["g"]}... {wd}", but {wd} does not {how} the sound {snd["g"]}: use {use}')
+        if re.search(FIRST_CLAIM, f"{show} {l.get('say', '')}"):
+            if not by_start:
+                err.append(f'line {i} ("{show}") says the words start with {snd["g"]}, but no app words start with it: say they have the sound (in ring, king...), never "first sound"')
+            else:
+                bad = sorted(w for w in (named[i] | (named[i - 1] if i else set())) if not _starts(STORY_WORDS[w], sound))
+                if bad:
+                    err.append(f'line {i} ("{show}") says these words start with {snd["g"]}, but {", ".join(bad)} do not: name only {first_words}')
+    # words the app has but a story never shows (an axe card failed kid_safe)
+    risky = (set().union(*shown) if shown else set()) | {t.lower() for l in lines for t in re.findall(r'[A-Za-z]+', l.get('show', ''))}
+    risky &= STORY_UNSAFE
+    if risky:
+        err.append(f'the story shows or names {", ".join(sorted(risky))}: not for a children\'s video (sharp, medical or scary); use {first_words or "another app word"}')
+    # props are still pictures: they never talk, sing or open their mouths
+    if re.search(PROP_ACTS, hook_text):
+        err.append('the hook says a prop or animal talks or does something, but props are still pictures (no mouth moves): make the hook a surprising picture (a prop where it should not be, a giant one, the wrong card)')
+    for i, l in enumerate(lines[:3]):
+        if hook_named and (named[i] & hook_named) and re.search(PROP_ACTS, f"{l.get('show', '')} {l.get('say', '')}"):
+            err.append(f'line {i} ("{l.get("show", "")}") says the {", ".join(sorted(named[i] & hook_named))} talks or does something, but props are still pictures: only Ammu, Amma and the narrator speak')
     # every word named in a line is on screen while it is said (not the ask at the end); hook words were shown already
     for i, l in enumerate(lines[:-1]):
         js = [j for j, c in enumerate(cover) if c is not None and i in c]
@@ -342,14 +400,20 @@ def check_story(spec, sound):
 def _story_topic(snd):
     s = SOUNDS[snd]
     words = [w for w in STORY_WORDS.values() if _has_sound(w, snd)]
+    first = _start_words(snd)
     props = sorted({w for w in _engine('story').PROP_WORD.values()} & {w['w'] for w in words})
+    lead = [w for w in props if w in first] if len(first) >= 2 else props
     return '\n'.join([
         f"The sound: {s['g']} ({'a vowel' if s['vowel'] else 'a consonant'}). Its Malayalam sound bridge (on the lesson screen as \"In Malayalam {s['ml']}\"): {s['ml']}.",
         f"The app's lesson says (Naina Teacher, Malayalam): {s['intro_ml']} (English: {s['intro_en']})",
         f"The lesson's mouth tip: {s['tip_ml']} (English: {s['tip_en']})",
-        f"The lesson's keywords: {', '.join(s['kw'])}.",
-        f"App words with pictures that have this sound: {', '.join(w['w'] for w in words[:40])}.",
-        f"Props with this sound: {', '.join(props) or 'none (use cards: show_card, compare_props words)'}.",
+        f"The lesson's keywords: {', '.join(k for k in s['kw'] if k in STORY_WORDS)}.",
+        (f"App words that START with this sound (the story's words, and the only ones for \"{s['g']}... word!\" and \"first sound\" lines): {', '.join(first)}."
+         if len(first) >= 2 else
+         f"No app words start with this sound: the story's words HAVE it ({', '.join(w['w'] for w in words[:40])}); never say \"first sound\" or \"starts with\"."),
+        f"Other app words with pictures that have this sound somewhere (not for first-sound lines): {', '.join([w['w'] for w in words if w['w'] not in first][:40])}.",
+        f"Props for this sound's words: {', '.join(lead) or 'none (show the words on cards: show_card, compare_props)'}."
+        + (f" (Props with the sound only inside, never as a \"{s['g']}... word!\": {', '.join(w for w in props if w not in lead)}.)" if len(lead) < len(props) else ''),
         f"Background only, from the app's teacher notes (NEVER say or caption this; it is not in brand/facts.md): {s.get('note_en', '')}",
     ])
 
@@ -367,7 +431,7 @@ def plan_story(sid, hist, feedback=None):
     prompt = _fill(claude.read('prompts/write_story.md'), {
         'topic': topic, 'engine': readme, 'schema': schema[:12000],
         'example': json.dumps(ex, ensure_ascii=False)[:10000],
-        'words': json.dumps([{'w': w['w'], 'emoji': w['emoji'], 'ml': w['ml']} for w in WORDS if w.get('emoji')], ensure_ascii=False),
+        'words': json.dumps([{'w': w['w'], 'emoji': w['emoji'], 'ml': w['ml']} for w in STORY_WORDS.values()], ensure_ascii=False),
         'facts': claude.read('brand/facts.md'), 'rules': claude.read('brand/rules.md'), 'recent': _recent(hist, 'story'),
         'feedback': feedback or ''})
     spec = fix_story(claude.ask_json(prompt))

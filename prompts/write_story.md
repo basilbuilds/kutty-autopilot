@@ -17,8 +17,10 @@ Only what the lesson lines above say (the sound, its Malayalam sound bridge, the
 brand/facts.md says. Never claim anything about Malayalam (that it lacks a sound, how it says a sound), about how
 Malayalis, Kerala, classrooms, schools or teachers usually say things, about phonics in general ("hearing the sound is
 the start of phonics"), or about what children find hard. The background note above is for you only: never say it and
-never caption it. When a line explains, it explains with the app's own words, for example show "apple, ant, axe:
-മൂന്നിന്റെയും ആദ്യ ശബ്ദം ഒന്ന്: a!" (say "...: ആ!"). The sound is the English sound: in show write a vowel in English
+never caption it. When a line explains, it explains with the app's own words, for example show "ant, apple:
+രണ്ടിന്റെയും ആദ്യ ശബ്ദം ഒന്ന്: a!" (say "...: ആ!"). A "first sound" line and an "a... word!" line name ONLY words that
+start with the sound (the topic lists them): cat has a in it, but its first sound is k, and "a... cat!" fails the
+review as wrong phonics. The sound is the English sound: in show write a vowel in English
 letters (a... a...; a consonant may show its bridge, ക്... cat!); in say write the lesson's Malayalam sound bridge
 (ആ... ആ...), which is how the voice says it.
 Never call the sound by its Malayalam letter ("the sound is ആ"): the bridge only helps to hear it.
@@ -29,7 +31,9 @@ Never call the sound by its Malayalam letter ("the sound is ആ"): the bridge on
    (the hook headline covers the top third of the frame, where the faces of the home shots and the cards of
    compare_props are; prop_in_world stands its prop below it). The headline (2 to 4 short Malayalam words) names ONLY
    things that shot shows: if it says ആന (elephant), the first shot is the elephant prop. A hook that names something
-   not on screen fails the review.
+   not on screen fails the review. Props and animals are still pictures: they never talk, sing, open their mouths or
+   move on their own, and no hook or line says they do (a cat that "said something" with its mouth shut failed the
+   review). The surprise is in the picture: a prop where it should not be, a giant one, the wrong word card.
 2. The sound itself, said on its own and cleanly, by line 1 at the latest: Ammu or the narrator says the lesson's
    Malayalam sound bridge alone ("ആ... ആ..." in say, "a... a..." in show), before the words, so a child hears the
    sound. Say it again later with the words ("ആ... ant! ആ... apple!").
@@ -37,7 +41,8 @@ Never call the sound by its Malayalam letter ("the sound is ആ"): the bridge on
 4. The app: app_lesson for this sound. The line over it points at what the screen shows big (the sound, the letter or
    the keyword), for example show "Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ a പറഞ്ഞുതരും."
    Name BOTH teachers in that one line and keep it on one caption card, or name neither.
-5. The payoff: Ammu gets it right, and the picture from the hook comes back happily.
+5. The payoff: Ammu gets it right, and the picture from the hook comes back happily. Show each word card once: a
+   second round of the same cards reads as repetition.
 6. The end line: "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
 
 ## Pictures match the words
