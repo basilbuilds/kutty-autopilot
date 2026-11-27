@@ -8,7 +8,7 @@ import { K, clamp, lerp, range, easeOut, easeInOut, pop, drawImg, loadImage, pro
 import { paintWorld, paintDecor, W, H, FEET, WATER_BOTTOM, WORLDS } from './scene.js';
 import { Letter } from './actor.js';
 import { card, burst, wordParts, badge, storeBadges, sparkles } from './props.js';
-import { GAGS, GAG_WORLD, cueSound } from './gags.js';
+import { GAGS, GAG_WORLD, cueSound, burstSpot } from './gags.js';
 
 const q = new URLSearchParams(location.search);
 const P = q.get('p') || '/p/';
@@ -77,6 +77,7 @@ const soundParts = (text) => wordParts(text, GRAPH, SOUND_COLOR);
 const ANSWER = clamp(C.answer ?? cueSound(C) ?? 3, 0.9, 3.0);
 const ECHOES = tl.echoes || [];
 const G = {
+  echoes: ECHOES,
   A, B, C, img, spec, sing, amp, pair, apart, CX, K, F, soundParts, answerAt: ANSWER,
   handMeet: (who) => {   // the meeting point of their inner hands, in each body's own space
     const mid = (pair.ax + pair.bx) / 2;
@@ -176,10 +177,15 @@ function cards(t) {
   const titleOut = range(t, C.walk + 0.8, C.walk + 1.1);
   if (t < C.walk + 1.1) {
     const answered = t >= ANSWER;
-    const parts = [lA, plus, lB, eq, answered ? { text: GRAPH, color: SOUND_COLOR, mark: true } : { text: '?', color: K.hibiscus }];
+    // until the answer the "?" bounces every 0.7 s: a question a muted viewer sees in the first second
+    const qb = t < 0.45 ? 0 : Math.max(0, Math.sin(((t - 0.45) % 0.7) / 0.7 * Math.PI));
+    if (!answered && qb > 0.6) probeMark('fx:question ' + Math.floor((t - 0.45) / 0.7), 1);
+    const q = { text: '?', color: K.hibiscus, scale: 1 + 0.38 * qb, rot: 0.25 * qb * (Math.floor((t - 0.45) / 0.7) % 2 ? 1 : -1) };
+    const parts = [lA, plus, lB, eq, answered ? { text: GRAPH, color: SOUND_COLOR, mark: true } : q];
     const s = pop(t, -0.25, 0.35) * (1 + 0.12 * bump(t, ANSWER) + 0.1 * bump(t, cueSound(C))) * (1 - titleOut);
+    // sparkles behind the card: they burst out around it and never cover its letters
+    sparkles(ctx, CX, CARD_Y, t, ANSWER, SOUND_COLOR);
     card(ctx, CX, CARD_Y, s, [{ parts, font, lh: 160 }], lip(worlds.intro));
-    sparkles(ctx, CX + 180, CARD_Y, t, ANSWER, SOUND_COLOR);
   }
   // the sound alone while they walk to the first word
   const firstWord = C['word:' + spec.words[0].w];
@@ -213,7 +219,7 @@ function cards(t) {
     const n = spec.words.length, rows = Math.ceil(n / 2);
     spec.words.forEach((w, i) => {
       const col = i < rows ? 0 : 1, row = i < rows ? i : i - rows;
-      const s = pop(t, C.recap + i * 0.1, 0.3) * (1 - out);
+      const s = pop(t, C.recap + i * (tl.recapStep ?? 0.1), 0.3) * (1 - out);   // one after another
       ctx.font = '700 112px Andika'; const tw = ctx.measureText(w.w).width; const fs = Math.min(112, Math.floor(112 * 290 / Math.max(290, tw)));
       card(ctx, CX + (col ? 190 : -190), 392 + row * 152, s, [{ parts: wordParts(w.w, GRAPH, SOUND_COLOR), font: `700 ${fs}px Andika`, lh: 120 }], L, { minW: 350, padY: 12, padX: 26, r: 30, lipH: 10 });
     });
@@ -272,15 +278,11 @@ function renderAt(t) {
 
   // effects over the letters
   if (t < C.walk + 0.5) gag.fx(ctx, t, G);
-  spec.words.forEach((w, i) => {
-    const tw = C['word:' + w.w]; if (t < tw || t > tw + 0.6) return;
-    const s = pop(t, tw, 0.25) * (1 - range(t, tw + 0.4, tw + 0.6));
-    // over the left letter: the word's picture is on the right
-    burst(ctx, CX - 175 + (i % 2 ? 40 : 0), Math.min(A.last.top, B.last.top) - 60 - (i % 2 ? 30 : 0), s * 0.7, soundParts(GRAPH + '!'), { rot: i % 2 ? 0.12 : -0.12 });
-  });
   for (const e of ECHOES) if (t >= e && t < e + 0.9) {
+    // in the gag's world at the gag's free spot; on the walk over the left letter (the word pictures are on the right)
     const s = pop(t, e, 0.3) * (1 - range(t, e + 0.6, e + 0.9));
-    burst(ctx, CX - 175, Math.min(A.last.top, B.last.top) - 90, s * 0.85, soundParts(GRAPH + '!'), { rot: -0.1 });
+    const at = t < C.walk + 0.5 || (C.outroScene != null && t >= C.outroScene) ? burstSpot(G) : { x: CX - 175, y: Math.min(A.last.top, B.last.top) - 90, s: 0.85 };
+    burst(ctx, at.x, at.y, s * (at.s ?? 0.85), soundParts(GRAPH + '!'), { rot: -0.1 });
   }
   cards(t);
 }

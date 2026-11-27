@@ -11,7 +11,12 @@ export function drawParts(ctx, parts, x, y, font) {
   let cx = x - w / 2;
   ctx.textBaseline = 'alphabetic';
   for (const p of parts) {
-    ctx.fillStyle = p.color; ctx.fillText(p.text, cx, y);
+    ctx.fillStyle = p.color;
+    if (p.scale && p.scale !== 1) {   // a part that bounces on its own (the "?" of the question)
+      const pw = ctx.measureText(p.text).width, fs = parseFloat(ctx.font.match(/(\d+)px/)[1]);
+      ctx.save(); ctx.translate(cx + pw / 2, y - fs * 0.35); ctx.rotate(p.rot || 0); ctx.scale(p.scale, p.scale);
+      ctx.fillText(p.text, -pw / 2, fs * 0.35); ctx.restore();
+    } else ctx.fillText(p.text, cx, y);
     if (p.mark) {   // a soft bar under the letters of the sound
       const mw = ctx.measureText(p.text).width;
       ctx.fillStyle = rgba(p.color, 0.22); rrect(ctx, cx - 4, y + 14, mw + 8, 16, 8); ctx.fill();
@@ -73,7 +78,7 @@ export function card(ctx, x, y, scale, lines, lip, opts = {}) {
 export function burst(ctx, x, y, s, parts, opts = {}) {
   if (s <= 0.01) return;
   const R = 120, spikes = 12;
-  const hw = R * 1.25 * Math.max(s, 1) + 6, hh = R * Math.max(s, 1) + 6;
+  const hw = (R * 1.25 + 8) * s, hh = (R + 8) * s;
   x = clamp(x, SAFE.x0 + hw, SAFE.x1 - hw); y = clamp(y, SAFE.y0 + hh, SAFE.y1 - hh);
   probeMark('burst:' + parts.map(p => p.text).join(''), Math.min(1, s * 2 - 0.6), { box: [x - hw, y - hh, x + hw, y + hh].map(Math.round) });
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(opts.rot ?? -0.12);
@@ -142,7 +147,7 @@ export function zzz(ctx, t, x, y, img, a = 1) {
 }
 
 // Little four-point stars bursting out of (x, y) from t0 (the answer appears)
-export function sparkles(ctx, x, y, t, t0, color = '#FFC23C', n = 9, R = 330) {
+export function sparkles(ctx, x, y, t, t0, color = "#FFC23C", n = 9, R = 300) {
   const u = range(t, t0, t0 + 0.7);
   if (u <= 0 || u >= 1) return;
   probeMark('fx:sparkles', 1 - u);

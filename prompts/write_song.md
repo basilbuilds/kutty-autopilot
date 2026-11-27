@@ -15,12 +15,22 @@ Change:
   durations, the sound sung before each word ("sh, sh, ship"), the cue phrases in "cues" updated so every phrase is
   sung exactly in the lyrics, in order.
 
+How to write the lyrics (the music model sings every word you write, exactly):
+- Every sung line is a short, natural sentence a child can sing along to, 5 to 10 words, and grammatical. Never a
+  stage direction or a description of the gag ("Big smile, eee!", "long and happy", "the bee flies round"): the
+  engine animates the gag (the letters grin, the bee loops round the tree); the lyrics only sing.
+- Sing every word the same way, the sound twice and then the word: "Ee, ee, bee! Ee, ee, tree! Ee, ee, sheep!
+  Ee, ee, cheese!" Never shorten one ("Ee, cheese") or change the pattern.
+- Write the sound as the example spells it ("ee", "sh", "ay"); never put the letter's name where a word belongs
+  ("E a bee" is wrong; "Ee! A bee in a tree" is right).
+
 The hook (the first 3 seconds decide whether anyone watches):
 - The first line is short and ends with the sound, like the example: "S and H, what do they say? Sh!" At most 9 words.
   Never a long first line or a line about something else first: the answer must be sung within 3 seconds.
 - The cue "answer" is that sound ("<S>"), right after the "title" cue.
-- Then the gag in two short lines (the first letter's line, then the second letter's line with the sound in it), then
-  "<L1> and <L2> together say <sound>!". Keep every line short: one line is about 2 to 3 seconds of singing.
+- Then the gag in two short sentences (the first letter's line, then the second letter's line with the sound in it),
+  then "<L1> and <L2> together say <sound>!". One line is about 2 to 3 seconds of singing.
+- Keep the example's music styles: the singer starts on the first beat, no long instrumental intro.
 
 Never put the sound directly before a word that could merge into a swear word when sung (a take of "end with sh too"
 was heard as one). Use only true phonics: the sound, not the letter name. Keep it kind and happy.

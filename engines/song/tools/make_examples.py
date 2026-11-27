@@ -2,8 +2,9 @@
 """Writes engines/song/examples/<gag>.json: one complete, valid spec per gag (the templates Claude copies daily).
 Words, pictures and Malayalam meanings come from data/words.json; every word must pass make.py's rules (its picture
 names it at a glance, data/picture_words.json, and the app's breakdown has the sound). A gag whose sound has fewer
-than 3 such words gets no example (qu: only squid), so the daily plan never picks it. Run again after changing a
-template below; it checks every example with make.py."""
+than 3 such words gets no example (qu: only squid), so the daily plan never picks it. Every lyric line is a sentence
+a child can sing (what the letters do is animated, never sung as a stage direction), and every word is sung the same
+way ("Ee, ee, bee!"). Run again after changing a template below; it checks every example with make.py."""
 import importlib.util, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 WORDS = {w['w']: w for w in json.load(open(os.path.join(ROOT, 'data', 'words.json')))['words'] if w['emoji']}
@@ -12,8 +13,8 @@ MAKE = importlib.util.module_from_spec(_s); _s.loader.exec_module(MAKE)
 BLUE, RED, MANGO, TEAL, ROYAL, HIB, LEAF = '#2F6BFF', '#FF3D5F', '#FFC23C', '#0FB5AE', '#7B4BFF', '#FF4F70', '#22B573'
 STYLE = ["cheerful children's nursery song", "Indian English female singer", "sweet clear vocal",
          "slow enough that every word is easy to hear", "ukulele", "glockenspiel", "soft handclaps", "simple catchy melody",
-         "108 bpm", "bright and playful", "great production quality"]
-NEG = ["rap", "heavy drums", "autotune", "distorted", "mumbled lyrics", "male vocal"]
+         "108 bpm", "bright and playful", "great production quality", "the singer starts on the first beat"]
+NEG = ["rap", "heavy drums", "autotune", "distorted", "mumbled lyrics", "male vocal", "long instrumental intro"]
 G = {
  'shush': dict(sound='sh', sing='sh', letters=[('s', BLUE), ('h', MANGO)], color=BLUE, worlds=('backwaters', 'kovalam'),
    a="S goes sss, sss, all the day!", b="Baby's sleeping... H says shhh!", ca="S goes", cb="H says", cbs="<S>", extra=[['baby', 'Baby']],
@@ -31,16 +32,16 @@ G = {
    a="Q looks around: where is U today?", b="Here comes U, and the duck says quack!", ca="Q looks", cb="Here comes", cbs="quack",
    words=[('queen', 'ground'), ('question', 'sky'), ('quiet', 'ground'), ('squid', 'sea')]),
  'hands': dict(sound='ck', sing='k', letters=[('c', ROYAL), ('k', LEAF)], color=BLUE, worlds=('munnar', 'kovalam'), gagWord='duck', gagEmoji='duck',
-   a="They hold hands at the end of the day.", b="Put them at the end: du, duck!", ca="They hold", cb="Put them", cbs="duck",
+   a="They hold hands at the end of the day.", b="Put them after du and it says duck!", ca="They hold", cb="Put them", cbs="duck",
    words=[('sock', 'sand'), ('clock', 'sky'), ('rock', 'sand'), ('lock', 'sand'), ('rocket', 'sky'), ('duck', 'sea')], end="Sock! Duck! Ck at the end!"),
  'bee': dict(sound='ee', sing='ee', letters=[('e', HIB), ('e', MANGO)], color=RED, worlds=('spice', 'munnar'),
-   a="A bee is buzzing in the tree all day.", b="Big smile, long and happy: eee!", ca="A bee", cb="Big smile", cbs="<S>",
+   a="A bee is buzzing in the tree all day.", b="We smile so big and sing a long eee!", ca="A bee", cb="We smile", cbs="<S>",
    words=[('bee', 'sky'), ('tree', 'ground'), ('sheep', 'ground'), ('cheese', 'ground')]),
  'boat': dict(sound='oa', sing='oh', letters=[('o', RED), ('a', MANGO)], color=RED, worlds=('backwaters', 'kovalam'),
    a="O hops in a boat and floats away.", b="Wobble, wobble, O says oh!", ca="O hops", cb="Wobble", cbs="says <S>",
    words=[('boat', 'sea'), ('goat', 'sand'), ('coat', 'sand'), ('soap', 'sand'), ('road', 'sand')]),
  'rain': dict(sound='ai', sing='ay', letters=[('a', RED), ('i', TEAL)], color=RED, worlds=('munnar', 'kovalam'),
-   a="Here comes the rain, a rainy day!", b="Drip, drop on the roof: ay, ay!", ca="Here comes", cb="Drip", cbs="<S>",
+   a="Here comes the rain, a rainy day!", b="Drip, drop, the rain on our roof says ay!", ca="Here comes", cb="Drip", cbs="<S>",
    words=[('rain', 'sky'), ('snail', 'sand'), ('train', 'sand'), ('chain', 'sand'), ('paintbrush', 'sand')]),
  'moon': dict(sound='oo', sing='oo', id='oo2', letters=[('o', RED), ('o', ROYAL)], color=RED, worlds=('night', 'night'),
    a="Look up high, the moon is on its way!", b="Round and bright, we say ooo!", ca="Look up", cb="Round", cbs="<S>",

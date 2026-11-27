@@ -13,8 +13,9 @@ first word was not heard is listed in the warnings with where it was placed.
 Speech-to-text hears sung letters and sounds loosely ("C" as "see", "ch" as "chuh"), so single letters match their
 names and the sound (written <S> in a phrase, or spelled as the spec's "sing") matches any way the sound is heard.
 
-The timeline also sets what the song does not: the walk starts in the middle of the music break between the sound said
-together and the first word, "echo" beats (a hop with the sound) fill any stretch of more than 2.4 s with nothing new,
+The song starts just before its first sung word: the music an ElevenLabs take opens with is cut (trim_lead), so the
+video's first second already has the singer. The timeline also sets what the song does not: the walk starts in the
+middle of the music break between the sound said together and the first word, "echo" beats (a hop with the sound) fill any stretch of more than 2.4 s with nothing new,
 and the video ends at most 2.6 s after the end card appears.
 """
 import array, json, math, os, re, statistics, subprocess, sys
@@ -79,12 +80,18 @@ def lyric_tokens(spec):
 
 
 def heard_tokens(stt):
-    """what speech-to-text heard, hyphenated words ("Sh-sh-ship") split into their parts over the word's time"""
+    """what speech-to-text heard: words only (no "[buzzing]", "(cheerful music)" or other tags), hyphenated words
+    ("Sh-sh-ship") split into their parts over the word's time"""
     out = []
     for w in stt['words']:
         if w.get('type', 'word') != 'word':
             continue
-        parts = [p for p in w['text'].split('-') if norm(p)] or [w['text']]
+        text = re.sub(r'\[[^\]]*\]|\([^)]*\)', ' ', w['text'])
+        if re.search(r'[\[\]()]', text):     # a piece of a tag split over two words ("[cheerful", "music]")
+            continue
+        parts = [p for p in re.split(r'[-\s]+', text) if norm(p)]
+        if not parts:
+            continue
         d = (w['end'] - w['start']) / len(parts)
         for k, p in enumerate(parts):
             out.append({'text': p, 'n': norm(p), 'start': w['start'] + k * d, 'end': w['start'] + (k + 1) * d})
@@ -95,47 +102,75 @@ def _same(a, b, spec):
     return tok_match(a, b, spec) or tok_match(b, a, spec)
 
 
+def _near(a, b):
+    """one letter added, dropped or changed in a word of 3 or more letters ("smiley" for "smile", "bzz" for "buzz")"""
+    if min(len(a), len(b)) < 3 or abs(len(a) - len(b)) > 1 or a == b:
+        return False
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) == 1
+    s, l = (a, b) if len(a) < len(b) else (b, a)
+    return any(l[:k] + l[k + 1:] == s for k in range(len(l)))
+
+
 def align(lyr, heard, spec):
-    """the best word-by-word match of the lyrics to the heard words, in order (missed and extra words allowed).
-    The same word counts more than a loose match (a letter's name, the sound heard as "chuh"), so the sung "E" of
-    "E and E together" is matched as itself and not as the "eee" before it; a word heard more than 2 s after the
-    word before it in the same line is not taken as that word."""
+    """the best word-by-word match of the lyrics to the heard words, in order. Returns {lyric index: (heard index,
+    part, parts)}: a heard word can stand for two lyric words sung together ("smiley" for "smile, eee", "Eee" for
+    "ee, ee"). Missed and extra words are allowed. The same word counts more than a loose match (a letter's name, the
+    sound heard as "chuh", one letter off), so the sung "E" of "E and E together" is matched as itself and not as the
+    "eee" before it; a word heard more than 2 s after the word before it in the same line is not taken as that word."""
     n, m = len(lyr), len(heard)
     def w(a, b):
         if a == b:
             return 3 if len(a) > 2 else 2
-        return 1.5 if _same(a, b, spec) else 0
+        return 1.5 if _same(a, b, spec) or _near(a, b) else 0
+    def merged(i, j):   # lyric i and i + 1 heard as the one word j
+        if i + 1 >= n or lyr[i]['line'] != lyr[i + 1]['line']:
+            return 0
+        a, b, h = lyr[i]['n'], lyr[i + 1]['n'], heard[j]['n']
+        if is_sound(a, spec) and is_sound(b, spec) and is_sound(h, spec):
+            return 2.5
+        if len(a) >= 3 and h.startswith(a) and len(h) > len(a) and (is_sound(b, spec) or b.startswith(h[len(a):])):
+            return 2.5
+        return 0
     base = [[w(lyr[i]['n'], heard[j]['n']) for j in range(m)] for i in range(n)]
-    gain = lambda i, j: base[i][j]
-    score = [[0.0] * (m + 1) for _ in range(n + 1)]
+    mrg = [[merged(i, j) for j in range(m)] for i in range(n)]
+    score = [[0.0] * (m + 1) for _ in range(n + 2)]
+    move = [[None] * (m + 1) for _ in range(n + 2)]
     for i in range(n - 1, -1, -1):
         for j in range(m - 1, -1, -1):
-            g = gain(i, j)
-            score[i][j] = max(score[i + 1][j], score[i][j + 1], score[i + 1][j + 1] + g if g else 0)
+            # on a tie: a match first (the earliest sung word takes the heard word), then skipping a lyric word
+            opts = [(score[i + 1][j + 1] + base[i][j], 'M') if base[i][j] else None,
+                    (score[i + 2][j + 1] + mrg[i][j], '2') if mrg[i][j] else None,
+                    (score[i + 1][j], 'L'), (score[i][j + 1], 'H')]
+            best, mv = max((o for o in opts if o), key=lambda o: o[0])
+            score[i][j], move[i][j] = best, mv
     pairs, i, j = {}, 0, 0
     while i < n and j < m:
-        g = gain(i, j)
-        if g and abs(score[i][j] - (score[i + 1][j + 1] + g)) < 1e-9:
-            pairs[i] = j; i += 1; j += 1
-        elif score[i + 1][j] >= score[i][j + 1]:
-            i += 1
-        else:
+        mv = move[i][j]
+        if mv == 'M':
+            pairs[i] = (j, 0, 1); i += 1; j += 1
+        elif mv == '2':
+            pairs[i] = (j, 0, 2); pairs[i + 1] = (j, 1, 2); i += 2; j += 1
+        elif mv == 'H':
             j += 1
+        else:
+            i += 1
     for i in sorted(pairs):
-        if i - 1 in pairs and lyr[i - 1]['line'] == lyr[i]['line'] and heard[pairs[i]]['start'] - heard[pairs[i - 1]]['end'] > 2.0:
+        if i - 1 in pairs and lyr[i - 1]['line'] == lyr[i]['line'] and heard[pairs[i][0]]['start'] - heard[pairs[i - 1][0]]['end'] > 2.0:
             del pairs[i]
     return pairs
 
 
 def time_lyrics(lyr, heard, pairs):
     """a start and end for every lyric word: heard, or worked out from its neighbours (see the module doc)"""
-    starts = sorted(heard[j]['start'] for j in pairs.values())
+    starts = sorted({heard[j]['start'] for j, _, _ in pairs.values()})
     steps = [b - a for a, b in zip(starts, starts[1:]) if 0.05 < b - a < 1.0]
     pace = min(0.6, max(0.2, statistics.median(steps))) if steps else 0.35
     for i, tok in enumerate(lyr):
         if i in pairs:
-            h = heard[pairs[i]]
-            tok.update(start=h['start'], end=h['end'], heard=True)
+            j, k, parts = pairs[i]
+            h = heard[j]; d = (h['end'] - h['start']) / parts
+            tok.update(start=h['start'] + k * d, end=h['start'] + (k + 1) * d, heard=True)
     for i, tok in enumerate(lyr):
         if tok.get('heard'):
             continue
@@ -212,8 +247,55 @@ def song_env(path, fps=30):
     return env, end, len(a) / 16000
 
 
+LEAD_KEEP = 0.35     # music kept before the first sung word
+LEAD_FADE = 0.15     # and faded in
+
+
+def trim_lead(work, spec):
+    """ElevenLabs takes start with music before the first sung word (0.6 to 3 s on 2026-11-27), which leaves the
+    video's first seconds silent. Start the song LEAD_KEEP s before the first sung word (faded in) and move every heard
+    word to match. Never cuts a heard word. The untouched take is kept as song.untrimmed.mp3 and
+    song.stt.untrimmed.json, so building again starts from it. Returns the seconds cut."""
+    mp3, sttp = os.path.join(work, 'song.mp3'), os.path.join(work, 'song.stt.json')
+    raw_mp3, raw_stt = os.path.join(work, 'song.untrimmed.mp3'), os.path.join(work, 'song.stt.untrimmed.json')
+    if not os.path.exists(raw_mp3):
+        os.replace(mp3, raw_mp3); os.replace(sttp, raw_stt)
+    stt = json.load(open(raw_stt))
+    heard, lyr = heard_tokens(stt), lyric_tokens(spec)
+    first = None
+    if lyr and heard:
+        time_lyrics(lyr, heard, align(lyr, heard, spec))
+        first = min(lyr[0]['start'], heard[0]['start'])
+    elif heard:
+        first = heard[0]['start']
+    cut = max(0.0, (first or 0) - LEAD_KEEP)
+    # and any silence the take opens with (the music itself starts late), never past the first word
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-t', '4', '-i', raw_mp3, '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], capture_output=True).stdout
+    a = array.array('h', raw)
+    loud = next((i / 8000 for i in range(0, len(a), 80) if max(abs(x) for x in a[i:i + 80]) > 330), 0.0)   # about -40 dB
+    if first is not None:
+        cut = max(cut, min(loud - 0.02, first - 0.1))
+    cut = round(max(0.0, cut), 2)
+    if cut < 0.2:
+        cut = 0.0
+        subprocess.run(['cp', raw_mp3, mp3], check=True)
+        json.dump(stt, open(sttp, 'w'))
+        return cut
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{cut:.3f}', '-i', raw_mp3, '-af', f'afade=t=in:st=0:d={LEAD_FADE}',
+                    '-c:a', 'libmp3lame', '-b:a', '192k', '-ar', '48000', mp3], check=True)
+    words = []
+    for w in stt.get('words', []):
+        if w.get('end', 0) - cut <= 0:
+            continue
+        w = dict(w); w['start'] = round(max(0.0, w['start'] - cut), 3); w['end'] = round(w['end'] - cut, 3)
+        words.append(w)
+    json.dump(dict(stt, words=words, lead_cut=cut), open(sttp, 'w'))
+    return cut
+
+
 def build(work):
     spec = json.load(open(os.path.join(work, 'spec.json')))
+    cut = trim_lead(work, spec)
     stt = json.load(open(os.path.join(work, 'song.stt.json')))
     heard = heard_tokens(stt)
     lyr, at, missing = locate(spec)
@@ -270,6 +352,10 @@ def build(work):
     beats = {0.0, cues['logo']} | {v for v in cues.values() if v <= cues['logo']}
     if cues['walk'] + 1.0 < first_word - 0.3:
         beats.add(cues['walk'] + 1.0)        # the sound card
+    # the recap cards pop one after another across the time until the gag's world comes back (main.js)
+    n = len(spec['words'])
+    recap_step = round(min(0.45, max(0.1, (cues.get('outroScene', cues['logo']) - cues['recap'] - 0.4) / max(1, n - 1))), 3)
+    beats |= {round(cues['recap'] + k * recap_step, 3) for k in range(n)}
     beats = sorted(beats)
     start = min(cues.get('answer', 3.0), 3.0)
     echoes = []
@@ -282,8 +368,8 @@ def build(work):
     seq = [cues[n] for n in order if n in cues]
     if any(b < a - 0.05 for a, b in zip(seq, seq[1:])):
         warnings.append('cues out of order: ' + ', '.join(f'{n}={cues[n]}' for n in order))
-    out = {'cues': cues, 'words': words, 'env': env, 'duration': duration, 'warnings': warnings, 'found': found,
-           'echoes': echoes, 'lyrics': [{k: t.get(k) for k in ('text', 'start', 'end', 'heard')} for t in lyr]}
+    out = {'cues': cues, 'words': words, 'env': env, 'duration': duration, 'warnings': warnings, 'found': found, 'lead_cut': cut,
+           'echoes': echoes, 'recapStep': recap_step, 'lyrics': [{k: t.get(k) for k in ('text', 'start', 'end', 'heard')} for t in lyr]}
     json.dump(out, open(os.path.join(work, 'timeline.json'), 'w'))
     return out
 
@@ -294,5 +380,5 @@ if __name__ == '__main__':
         print(f'{v:7.2f}  {k}')
     for w in tl['warnings']:
         print('warning:', w)
-    print('echoes', tl['echoes'])
+    print('echoes', tl['echoes'], 'lead cut', tl['lead_cut'])
     print('duration', tl['duration'])

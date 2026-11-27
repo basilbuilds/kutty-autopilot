@@ -27,8 +27,10 @@ cue phrases. `spec.schema.json` describes every field. Daily runs never write co
   (`data/words.json` parts), with the app's own picture. The daily plan offers exactly these.
 - **Cue phrases in the lyrics.** Every cue phrase is the first sung words of its moment, exactly as written in the
   lyrics, in song order.
-- Never the sound right before a word it can run into and be heard as something rude ("sh too" was heard as a swear
-  word); sing the sound before each word ("ch, ch, chair!").
+- **Lyrics a child can sing.** Every verse line is a natural sentence (5 or more words in the gag lines), never a stage
+  direction: the music model sings every word ("Big smile, eee!" came back as "Big smiley"); the gag is animated.
+  Every word is sung the same way, "Ee, ee, bee!". Never the sound right before a word it can run into and be heard as
+  something rude ("sh too" was heard as a swear word).
 
 ## The gags
 
@@ -39,7 +41,7 @@ cue phrases. `spec.schema.json` describes every field. Daily runs never write co
 | `shy` | th | "a tongue-out sound, don't be shy": T hides its eyes from the start, H sticks its tongue out, then both do | vallamkali | munnar |
 | `bell` | ng | "a ringing sound": a temple bell hangs over them, N pulls its rope, G hums "nnng" with the bell | pooram | onam |
 | `hands` | ck | "C and K are holding hands... at the end of a word": a sign over them reads "du_", they hold hands and jump, it reads "duck" | munnar | kovalam |
-| `bee` | ee | "a long, happy sound, like a bee in a tree": a bee loops round the big tree behind them ("bzz"), both grin "eee" | spice | munnar |
+| `bee` | ee | "a long, happy sound, like a bee in a tree": a bee pops in and loops round the big tree behind them ("bzz"), both grin "eee" | spice | munnar |
 | `boat` | oa | "like a boat on the water": O hops into a canoe, it wobbles, "oh!" | backwaters | kovalam |
 | `rain` | ai | "the rain on our roof": rain from two clouds, they look up, an umbrella opens over both, "drip drop!" | munnar | kovalam |
 | `moon` | oo (long) | "like the moon": at night the moon rises from behind the hills, both look up, "ooo" | night | night |
@@ -65,7 +67,8 @@ right of the pair in a white circle (sky, sand, ground), one per row at a time.
 `hook_by_3s` (the answer and the gag's things on screen by 3 s), `max_dead_gap_s` (nothing new on screen for at most
 2.6 s: a card, a picture, a burst, a puff, a pose), `no_upscaled_emoji`, `props_in_safe_area`, `props_no_overlap`,
 `cards_in_safe_area`, `letters_in_safe_area`, `letters_centred` (within 30 px whenever both stand on their spots),
-`word_pictures_big` (each word's picture at least 180 px), plus `loudness_ok`, `banned_words`, `cues_heard`.
+`word_pictures_big` (each word's picture at least 180 px), `bursts_clear` (no burst over a card or the gag's things),
+plus `loudness_ok`, `banned_words`, `cues_heard`, and `song_lead_cut_s` (the music cut before the first sung word).
 
 ## Testing without credits
 
@@ -74,13 +77,17 @@ right of the pair in a white circle (sky, sand, ground), one per row at a time.
 
 ## Timing and speed
 
+- An ElevenLabs take opens with 0.5 to 3 s of music before the first sung word: `cues.py` cuts it (0.35 s kept, faded
+  in), so the video starts with the singer. The untouched take stays in `work/song.untrimmed.mp3`.
 - `cues.py` lines up the lyrics with what speech-to-text heard, word by word, so every lyric word gets a time: heard,
   or placed from its heard neighbours in the same line (right after the word before it). Sung letters and sounds are
-  heard loosely, so single letters match their spoken names and `<S>` matches the ways the sound is heard ("chuh").
-  A cue that was not heard is placed that way and listed in `report.json` warnings.
-- The walk starts in the middle of the music break between the sound said together and the first word; an "echo"
-  (a hop and the sound in a burst) fills any stretch longer than 2.4 s; the gag's world comes back as the recap ends;
-  the end card stays at most 2.6 s.
+  heard loosely: single letters match their spoken names ("E" for "ee"), `<S>` matches the ways the sound is heard
+  ("chuh"), a word one letter off counts, two words heard as one ("smiley" for "smile, eee") count, and tags like
+  "[buzzing]" are ignored. A cue that was not heard is placed that way and listed in `report.json` warnings.
+- The first second moves: a hello hop, the "?" bouncing until the answer. The walk starts in the middle of the music
+  break between the sound said together and the first word; an "echo" (a hop and the sound in a burst) fills any
+  stretch longer than 2.4 s; the recap cards pop one by one until the gag's world comes back; the end card stays at
+  most 2.6 s. Bursts go where a gag's `spot` says, clear of the card and the gag's things (the bee waits on its tree).
 - Rendering is canvas 2D in headless Chromium: about 0.12 s a frame on a Mac, so about 2 minutes for a 24 s song.
   On a GitHub runner without a GPU expect two to three times that. `--draft` renders 10 frames a second for checks.
 - Parts for parallel runners: `--prepare` once (makes the song and the cues), then `--part n --from a --to b` per

@@ -62,7 +62,7 @@
   ],
   [
    "gagB",
-   "Big smile"
+   "We smile"
   ],
   [
    "gagBSound",
@@ -110,7 +110,7 @@
   "model_id": "music_v2_5",
   "chunks": [
    {
-    "text": "[Verse]\nE and E, what do they say? Ee!\nA bee is buzzing in the tree all day.\nBig smile, long and happy: eee!\nE and E together say ee!",
+    "text": "[Verse]\nE and E, what do they say? Ee!\nA bee is buzzing in the tree all day.\nWe smile so big and sing a long eee!\nE and E together say ee!",
     "duration_ms": 11000,
     "positive_styles": [
      "cheerful children's nursery song",
@@ -123,7 +123,8 @@
      "simple catchy melody",
      "108 bpm",
      "bright and playful",
-     "great production quality"
+     "great production quality",
+     "the singer starts on the first beat"
     ],
     "negative_styles": [
      "rap",
@@ -131,7 +132,8 @@
      "autotune",
      "distorted",
      "mumbled lyrics",
-     "male vocal"
+     "male vocal",
+     "long instrumental intro"
     ]
    },
    {

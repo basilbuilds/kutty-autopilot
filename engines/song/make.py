@@ -28,6 +28,7 @@ SAFE = (60, 290, 918, 1600)          # brand/brand.json safe_area: x0, y0, x1, y
 HOOK_BY = 3.05                       # the answer and the gag's things on screen by this time (s)
 DEAD_GAP = 2.6                       # the longest stretch allowed with nothing new on screen (s)
 FIRST_LINE_WORDS = 9                 # the first sung line, ending with the sound: sung in under 3 s
+SUBJECT_BOXES = {'cradle', 'sign', 'umbrella', 'rain-cloud'}   # drawn gag things a burst must not cover (and every gag picture)
 WORLDS = ['backwaters', 'munnar', 'kovalam', 'spice', 'pooram', 'vallamkali', 'onam', 'night']
 PLACES = ['sea', 'jump', 'sky', 'sand', 'ground']
 NEVER = {'shit', 'shits', 'shitty', 'fuck', 'fucking', 'bitch', 'ass', 'damn', 'sex', 'sexy', 'kill', 'dick', 'crap', 'hell', 'piss', 'slut', 'whore'}
@@ -112,6 +113,20 @@ def check_spec(spec):
             errs.append(f'the first line has {len(line0)} words; keep it to {FIRST_LINE_WORDS} or fewer, ending with the sound, so the answer is sung within 3 s')
         if 'answer' in at and lyr[at['answer'][0]]['line'] != lyr[0]['line']:
             errs.append('the "answer" cue must be the sound at the end of the first line')
+        # every word sung the same way: "<sound>, <sound>, word!"
+        snd = spec.get('sing', spec['sound'])
+        for x in spec['words']:
+            w = cuesmod.norm(x.get('w', ''))
+            if not any(t['n'] == w and k >= 2 and all(cuesmod.is_sound(lyr[k - d]['n'], spec) and lyr[k - d]['line'] == t['line'] for d in (1, 2))
+                       for k, t in enumerate(lyr)):
+                errs.append(f'sing every word the same way, "{snd.capitalize()}, {snd}, {w}!": "{w}" is not sung like that')
+        # the verse: whole sentences a child can sing, not stage directions ("Big smile, eee!" was sung as "Big smiley")
+        verse = [t for t in lyr if t['chunk'] == 0]
+        vlines = sorted({t['line'] for t in verse})
+        for ln in vlines[1:-1]:
+            ws = [t['text'] for t in verse if t['line'] == ln]
+            if len(ws) < 5:
+                errs.append(f'"{" ".join(ws)}" is not a sentence to sing; write each verse line as a short sentence of 5 or more words (what the letters do is animated, not sung)')
     lyrics = ' '.join(c['text'] for c in spec['song'].get('chunks', [])).lower()
     for bad in NEVER:
         if re.search(rf'\b{bad}\b', lyrics):
@@ -213,7 +228,7 @@ def probe_checks(work):
     T, frames = pr['times'], pr['frames']
     walk, logo = T['walk'], T['logo']
     back = T['outroScene'] + 0.5 if T.get('outroScene') is not None else 1e9
-    up, out_props, out_text, overlaps, out_letters = (0.0, ''), [], [], [], []
+    up, out_props, out_text, overlaps, out_letters, covered = (0.0, ''), [], [], [], [], []
     off_max, off_at, centred_frames = 0.0, '', 0
     seen, events, gag_at, word_px = {}, [0.0], None, {}
     for f in frames:
@@ -241,6 +256,17 @@ def probe_checks(work):
                 o = _overlap(x['box'], y['box'])
                 if o > 0.08:
                     overlaps.append(f"{x['name']} and {y['name']} at {t:.1f} s ({o:.0%})")
+        # bursts never cover a card or the gag's subject (its pictures, the cradle, the sign, the umbrella, the clouds)
+        subjects = [i for i in props if i.get('group') == 'gag' and (i.get('img') or i['name'] in SUBJECT_BOXES)]
+        for b in vis:
+            if b['role'] != 'mark' or not b['name'].startswith('burst:') or not b.get('box'):
+                continue
+            for o in [i for i in vis if i['role'] == 'cardbox'] + subjects:
+                ob = o['box']
+                w_, h_ = min(b['box'][2], ob[2]) - max(b['box'][0], ob[0]), min(b['box'][3], ob[3]) - max(b['box'][1], ob[1])
+                part = (w_ * h_) / max(1, (ob[2] - ob[0]) * (ob[3] - ob[1])) if w_ > 0 and h_ > 0 else 0
+                if part > (0.02 if o['role'] == 'cardbox' else 0.06):
+                    covered.append(f"{b['name']} over {o.get('text') or o['name']} at {t:.1f} s ({part:.0%})")
         letters = [i for i in vis if i['role'] == 'letter']
         for L in letters:
             if not L.get('entering') and not _inside(L['box']):
@@ -275,6 +301,7 @@ def probe_checks(work):
         'letters_in_safe_area': {'ok': not out_letters, 'outside': few(out_letters)},
         'letters_centred': {'ok': centred_frames > 0 and off_max <= 30, 'max_off_px': round(off_max), 'at': off_at, 'frames': centred_frames},
         'word_pictures_big': {'ok': bool(word_px) and not small, 'min_px': min(word_px.values()) if word_px else 0, 'small': small},
+        'bursts_clear': {'ok': not covered, 'covering': few(covered)},
     }
 
 
@@ -310,7 +337,8 @@ def finish(out, work, tl, spec, silent, t0):
     bad = sorted(heard & NEVER)
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video], capture_output=True, text=True).stdout.strip())
     checks = {'loudness_lufs': lufs, 'true_peak_db': peak, 'loudness_ok': lufs is not None and abs(lufs + 14) <= 1.5 and peak is not None and peak <= -0.5,
-              'banned_words': bad, 'cues_heard': len(tl.get('found', [])), 'cues_placed': len(tl.get('warnings', []))}
+              'banned_words': bad, 'cues_heard': len(tl.get('found', [])), 'cues_placed': len(tl.get('warnings', [])),
+              'song_lead_cut_s': tl.get('lead_cut', 0)}
     warnings = list(tl.get('warnings', []))
     if not checks['loudness_ok']:
         warnings.append(f'loudness {lufs} LUFS, peak {peak}')
