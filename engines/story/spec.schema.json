@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kutty Phonics 3D story spec",
+  "description": "One 25 to 35 s story for parents: lines (who says what), a hook headline, and shots built from templates. Times are cues on the spoken words: \"L3\" (line 3 starts), \"L3!end\", \"L3@word\" (that caption word starts), \"L3@word#2!end\", \"L3@word~0.2\" (0.2 s later), a number of seconds, or {\"line\": 3, \"word\": \"...\", \"n\": 0, \"edge\": \"end\", \"offset\": 0.2}. See engines/story/README.md.",
+  "type": "object",
+  "required": ["kind", "lines", "shots"],
+  "properties": {
+    "kind": {"const": "story"},
+    "id": {"type": "string"},
+    "lang": {"enum": ["ml"]},
+    "note": {"type": "string", "description": "where the fact comes from (the app's own note in data/sounds.json); not shown"},
+    "hook": {"type": "object", "required": ["gold"], "properties": {
+      "lines": {"type": "array", "items": {"type": "string"}, "maxItems": 2, "description": "white rows above the gold row"},
+      "gold": {"type": "string", "description": "the big gold row; it shrinks to fit one row, so keep it short (about 12 letters)"},
+      "until": {"$ref": "#/$defs/cue", "description": "when the hook goes (default: just before line 1)"}}},
+    "cover_at": {"$ref": "#/$defs/cue", "description": "the cover frame (the hook on top, no caption)"},
+    "end_at": {"$ref": "#/$defs/cue", "description": "when the end card comes in (default: the last line)"},
+    "tempo": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0.8, "maximum": 1.25}, "description": "speed per speaker, e.g. {\"narr\": 1.06} (the default)"},
+    "gap": {"type": "number", "minimum": 0, "maximum": 1, "description": "silence between lines (default 0.22 s)"},
+    "tail": {"type": "number", "minimum": 0.3, "maximum": 3, "description": "silence after the last line (default 1 s)"},
+    "bed": {"type": "string", "description": "a music bed mp3 (repository path); default engines/story/assets/bed.mp3 when present"},
+    "sfx": {"type": "array", "items": {"type": "array", "prefixItems": [{"$ref": "#/$defs/cue"}, {"enum": ["tap", "drop"]}, {"type": "number"}], "minItems": 2}},
+    "lines": {
+      "type": "array", "minItems": 3, "maxItems": 12,
+      "items": {
+        "type": "object", "required": ["who", "show"],
+        "properties": {
+          "who": {"enum": ["narr", "ammu", "amma", "papa"], "description": "narr: the storyteller (no face); ammu, amma, papa: their mouth moves in face_react, show_card and two_shot"},
+          "say": {"type": "string", "description": "what the voice says: Malayalam, Latin words written as said in Malayalam, optional [tag] like [excited]"},
+          "show": {"type": "string", "description": "the caption text, the same number of words as say (without tags)"},
+          "tag": {"type": "string"},
+          "gap": {"type": "number", "minimum": 0, "maximum": 1.2},
+          "cards": {"type": "array", "items": {"type": "string"}, "description": "how the caption is split into cards; together exactly the show words"},
+          "audio": {"type": "string", "description": "a ready take (mp3 with a .words.json beside it) instead of a voice call"}
+        }
+      }
+    },
+    "shots": {
+      "type": "array", "minItems": 3, "maxItems": 14,
+      "items": {
+        "type": "object", "required": ["template", "params"],
+        "properties": {
+          "at": {"$ref": "#/$defs/cue", "description": "when the shot starts (every shot but the first)"},
+          "lead": {"type": "number", "minimum": 0, "maximum": 0.5, "description": "start this much before the cue (default 0.1 s)"},
+          "back": {"type": "boolean", "description": "a soft dark backing behind the captions (default: on for bright templates)"},
+          "template": {"enum": ["prop_in_world", "face_react", "show_card", "compare_props", "app_lesson", "two_shot", "payoff", "end_card"]},
+          "params": {"type": "object"}
+        },
+        "allOf": [
+          {"if": {"properties": {"template": {"const": "prop_in_world"}}}, "then": {"properties": {"params": {"$ref": "#/$defs/prop_in_world"}}}},
+          {"if": {"properties": {"template": {"const": "face_react"}}}, "then": {"properties": {"params": {"$ref": "#/$defs/face_react"}}}},
+          {"if": {"properties": {"template": {"const": "show_card"}}}, "then": {"properties": {"params": {"$ref": "#/$defs/show_card"}}}},
+          {"if": {"properties": {"template": {"const": "compare_props"}}}, "then": {"properties": {"params": {"$ref": "#/$defs/compare_props"}}}},
+          {"if": {"properties": {"template": {"const": "app_lesson"}}}, "then": {"properties": {"params": {"$ref": "#/$defs/app_lesson"}}}},
+          {"if": {"properties": {"template": {"const": "two_shot"}}}, "then": {"properties": {"params": {"$ref": "#/$defs/two_shot"}}}},
+          {"if": {"properties": {"template": {"const": "payoff"}}}, "then": {"properties": {"params": {"$ref": "#/$defs/payoff"}}}},
+          {"if": {"properties": {"template": {"const": "end_card"}}}, "then": {"properties": {"params": {"$ref": "#/$defs/end_card"}}}}
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "cue": {"oneOf": [{"type": "number"}, {"type": "string", "pattern": "^L\\d+"}, {"type": "object", "required": ["line"]}]},
+    "prop": {"enum": ["sheep", "ship", "cat", "dog", "cow", "duck", "hen", "fish", "elephant", "ball", "kite", "mango", "coconut_tree", "umbrella", "boat", "bus"]},
+    "outdoor": {"enum": ["sea", "garden", "porch"]},
+    "mood": {"enum": ["puzzled", "surprised", "happy", "proud", "thinking", "listening", "worried"]},
+    "card": {"type": "object", "required": ["prop", "word"], "properties": {"prop": {"$ref": "#/$defs/prop"}, "word": {"type": "string"}, "mark": {"type": "string", "description": "the letters to colour, e.g. \"ee\" or \"a_e\""}}},
+    "prop_in_world": {"type": "object", "required": ["prop"], "properties": {
+      "set": {"$ref": "#/$defs/outdoor"}, "prop": {"$ref": "#/$defs/prop"}, "camera": {"enum": ["hero", "close", "wide"]},
+      "ring": {"type": "boolean"}, "side": {"enum": [1, -1]}, "turn": {"type": "number"}, "look": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+      "wave": {"$ref": "#/$defs/cue"}, "tilt": {"type": "boolean"},
+      "with": {"type": "object", "required": ["prop"], "properties": {"prop": {"$ref": "#/$defs/prop"}, "offset": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}, "scale": {"type": "number"}, "string": {"type": "boolean"}}}}},
+    "face_react": {"type": "object", "required": ["who"], "properties": {
+      "who": {"enum": ["amma", "papa", "ammu"]}, "mood": {"$ref": "#/$defs/mood"}, "set": {"enum": ["home", "garden", "porch"]},
+      "phone": {"enum": ["up", "chest", false]}, "sound": {"type": "string"}}},
+    "show_card": {"type": "object", "required": ["word"], "properties": {"word": {"type": "string"}, "mark": {"type": "string"}}},
+    "compare_props": {"type": "object", "required": ["left", "right"], "properties": {
+      "set": {"$ref": "#/$defs/outdoor"}, "left": {"$ref": "#/$defs/card"}, "right": {"$ref": "#/$defs/card"},
+      "left_card_at": {"$ref": "#/$defs/cue"}, "right_card_at": {"$ref": "#/$defs/cue"}, "pulse_at": {"$ref": "#/$defs/cue"},
+      "stretch_from": {"$ref": "#/$defs/cue"}, "stretch_to": {"$ref": "#/$defs/cue"}, "morph_at": {"$ref": "#/$defs/cue"}, "morph_back": {"$ref": "#/$defs/cue"}}},
+    "app_lesson": {"type": "object", "required": ["sound"], "properties": {"sound": {"type": "string", "description": "an id in data/sounds.json"}}},
+    "two_shot": {"type": "object", "properties": {
+      "mode": {"enum": ["down", "show", "each"]}, "screen": {"enum": ["map", "lesson", "card"]}, "sound": {"type": "string"},
+      "word": {"type": "string"}, "mark": {"type": "string"}, "sit_in": {"type": "boolean"}, "end": {"type": "boolean"}}},
+    "payoff": {"type": "object", "required": ["vehicle"], "properties": {
+      "set": {"$ref": "#/$defs/outdoor"}, "vehicle": {"enum": ["ship", "boat", "bus"]}, "rider": {"$ref": "#/$defs/prop"},
+      "wave": {"type": "boolean"}, "direction": {"enum": [1, -1]}}},
+    "end_card": {"type": "object", "properties": {"set": {"enum": ["home", "sea", "garden", "porch"]}, "prop": {"$ref": "#/$defs/prop"}, "ring": {"type": "boolean"}}}
+  }
+}

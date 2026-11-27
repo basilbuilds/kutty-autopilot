@@ -1,0 +1,35 @@
+{
+ "kind": "story",
+ "id": "sheep-sea",
+ "lang": "ml",
+ "note": "The sheep-sea sample (2026-11-27) rebuilt from templates. Its voice takes are in examples/assets/sheep_sea, so it renders without credits. The fact is the app's own note on ee: long ee (sheep) and short i (ship) mean different things; Malayali learners often stretch i into a long sound.",
+ "hook": {"lines": ["കടലിൽ"], "gold": "ആടോ?!"},
+ "cover_at": 1.6,
+ "tempo": {"narr": 1.06},
+ "tail": 1.0,
+ "lines": [
+  {"who": "ammu", "say": "[excited] അമ്മേ! കടലിൽ ഒരു വലിയ ഷീപ്പ്!", "show": "അമ്മേ! കടലിൽ ഒരു വലിയ sheep!", "gap": 0.2, "cards": ["അമ്മേ!", "കടലിൽ ഒരു", "വലിയ sheep!"], "audio": "engines/story/examples/assets/sheep_sea/L0.mp3"},
+  {"who": "narr", "say": "[surprised] കടലിൽ ആടോ?", "show": "കടലിൽ ആടോ?", "gap": 0.22, "audio": "engines/story/examples/assets/sheep_sea/L1.mp3"},
+  {"who": "narr", "say": "[curious] അമ്മു ഉദ്ദേശിച്ചത് ഷിപ്പ്, കപ്പൽ. പക്ഷേ പറഞ്ഞത് ഷീപ്പ്, ആട്!", "show": "അമ്മു ഉദ്ദേശിച്ചത് ship, കപ്പൽ. പക്ഷേ പറഞ്ഞത് sheep, ആട്!", "gap": 0.22, "cards": ["അമ്മു ഉദ്ദേശിച്ചത്", "ship, കപ്പൽ.", "പക്ഷേ പറഞ്ഞത്", "sheep, ആട്!"], "audio": "engines/story/examples/assets/sheep_sea/L2.mp3"},
+  {"who": "narr", "say": "ഷിപ്പിലെ ഇ ചെറുതാണ്. [slowly] ഷീ...പ്പിലെ ഈ... നീട്ടി പറയണം.", "show": "ship-ലെ i ചെറുതാണ്. sheep-ലെ ee നീട്ടി പറയണം.", "gap": 0.2, "cards": ["ship-ലെ i", "ചെറുതാണ്.", "sheep-ലെ ee", "നീട്ടി പറയണം."], "audio": "engines/story/examples/assets/sheep_sea/L3.mp3"},
+  {"who": "narr", "say": "[amazed] ഒരു ചെറിയ ശബ്ദം മാറിയാൽ, വാക്ക് തന്നെ മാറും!", "show": "ഒരു ചെറിയ ശബ്ദം മാറിയാൽ, വാക്ക് തന്നെ മാറും!", "gap": 0.35, "cards": ["ഒരു ചെറിയ ശബ്ദം", "മാറിയാൽ,", "വാക്ക് തന്നെ മാറും!"], "audio": "engines/story/examples/assets/sheep_sea/L4.mp3"},
+  {"who": "narr", "say": "[warmly] കുട്ടി ഫോണിക്സിൽ നൈന ടീച്ചർ മലയാളത്തിലും അരുൺ സാർ ഇംഗ്ലീഷിലും, ഇങ്ങനെ ഓരോ ശബ്ദവും പറഞ്ഞുതരും.", "show": "Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും, ഇങ്ങനെ ഓരോ ശബ്ദവും പറഞ്ഞുതരും.", "gap": 0.28, "cards": ["Kutty Phonics-ൽ", "Naina Teacher മലയാളത്തിലും", "Arun Sir ഇംഗ്ലീഷിലും,", "ഇങ്ങനെ ഓരോ ശബ്ദവും", "പറഞ്ഞുതരും."], "audio": "engines/story/examples/assets/sheep_sea/L5.mp3"},
+  {"who": "ammu", "say": "[proudly] ഷിപ്പ്! കപ്പൽ!", "show": "ship! കപ്പൽ!", "gap": 0.28, "cards": ["ship!", "കപ്പൽ!"], "audio": "engines/story/examples/assets/sheep_sea/L6.mp3"},
+  {"who": "narr", "say": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, ആപ്പ് എന്ന് കമന്റ് ചെയ്യൂ.", "show": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.", "cards": ["ആപ്പിന്റെ ലിങ്ക്", "വേണമെങ്കിൽ,", "APP എന്ന്", "കമന്റ് ചെയ്യൂ."], "audio": "engines/story/examples/assets/sheep_sea/L7.mp3"}
+ ],
+ "shots": [
+  {"at": "L0", "template": "prop_in_world", "params": {"set": "sea", "prop": "sheep", "ring": true, "camera": "hero"}},
+  {"at": "L1", "lead": 0.12, "template": "face_react", "params": {"who": "amma", "mood": "puzzled"}},
+  {"at": "L2", "template": "show_card", "params": {"word": "ship", "mark": "i"}},
+  {"at": "L2@പക്ഷേ", "template": "prop_in_world", "params": {"set": "sea", "prop": "sheep", "ring": true, "camera": "close", "tilt": true, "turn": -0.15, "look": [0.15, 0.1]}},
+  {"at": "L3", "lead": 0.12, "template": "compare_props", "params": {
+    "set": "sea", "left": {"prop": "ship", "word": "ship", "mark": "i"}, "right": {"prop": "sheep", "word": "sheep", "mark": "ee"},
+    "left_card_at": "L3@ship-ലെ", "pulse_at": "L3@i", "right_card_at": "L3@sheep-ലെ", "stretch_from": "L3@ee", "stretch_to": "L3@നീട്ടി!end",
+    "morph_at": "L4@മാറിയാൽ,", "morph_back": "L4@മാറും!"}},
+  {"at": "L5", "template": "app_lesson", "params": {"sound": "ee"}},
+  {"at": "L5@ഇങ്ങനെ", "template": "face_react", "params": {"who": "ammu", "mood": "listening", "phone": "up", "sound": "ee"}},
+  {"at": "L6", "lead": 0.12, "template": "face_react", "params": {"who": "ammu", "mood": "proud", "phone": "chest", "sound": "ee"}},
+  {"at": "L6@കപ്പൽ!", "lead": 0.05, "template": "payoff", "params": {"set": "sea", "vehicle": "ship", "rider": "sheep"}}
+ ],
+ "end_at": "L7"
+}

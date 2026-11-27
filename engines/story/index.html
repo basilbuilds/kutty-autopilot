@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>kutty story</title>
+<!-- kutty-autopilot story engine: the page every story renders on (render.mjs). The hook headline comes from the
+     spec (story.js), captions from the voice timeline, the end card is the same for every story. -->
+<style>
+  @font-face { font-family: 'Cap'; src: url('/assets/fonts/montserrat-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; }
+  @font-face { font-family: 'Cap'; src: url('/assets/fonts/montserrat-latin-700-italic.woff2') format('woff2'); font-weight: 700; font-style: italic; }
+  @font-face { font-family: 'Cap'; src: url('/assets/fonts/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-style: normal; }
+  /* the storybook's printed text: a rounded system font (macOS), drawn into the page textures */
+  @font-face { font-family: 'Book'; src: local('Arial Rounded MT Bold'), local('ArialRoundedMTBold'); }
+  /* Kutty Phonics' own fonts (copied from eng_fon/app/assets/fonts, SIL OFL) for the app screens on the phone */
+  @font-face { font-family: 'Baloo'; src: url('/assets/fonts/BalooChettan2-600.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Baloo'; src: url('/assets/fonts/BalooChettan2-700.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Baloo'; src: url('/assets/fonts/BalooChettan2-800.ttf'); font-weight: 800; }
+  @font-face { font-family: 'Baloo'; src: url('/assets/fonts/BalooChettan2-600.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Andika'; src: url('/assets/fonts/Andika-Bold.ttf'); font-weight: 700; }
+  /* Malayalam captions: Baloo Chettan 2 (700), scaled so its letters stand as tall as the English captions' lower case
+     (Montserrat 46 px x-height 25 px; Baloo's Malayalam body is 26.5 px at 46 px). Latin text in a caption (Ammu's
+     English "s... a... t... Sat!") still comes from Montserrat, exactly as in the English cut. */
+  @font-face { font-family: 'CapML'; src: url('/assets/fonts/BalooChettan2-700.ttf'); font-weight: 700; font-style: normal; size-adjust: 94%; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 720px; height: 1280px; overflow: hidden; }
+  canvas { display: block; }
+  .shadowtext {
+    color: #fff;
+    text-shadow: 0 0 2px rgba(0,0,0,.6), 0 3px 10px rgba(0,0,0,.6), 0 0 26px rgba(0,0,0,.35);
+    -webkit-text-stroke: 0.6px rgba(0,0,0,.25);
+  }
+  /* one-line captions, y about 867 (1300 on the 1080x1920 master), right edge <= 567 (850): the box runs from x 76 so
+     the long Malayalam words fit (centre x 321) */
+  #cap {
+    position: absolute; left: 76px; width: 491px; top: 840px; height: 56px; line-height: 56px;
+    text-align: center; white-space: nowrap; font: 700 46px 'Cap', sans-serif; letter-spacing: -0.3px;
+  }
+  #cap.quote { font-style: italic; color: #ffe6a6; }
+  #cap span { display: inline-block; padding: 0 20px; border-radius: 28px; line-height: 56px; }
+  /* Malayalam: Baloo for the Malayalam letters, no letter spacing (it would break the conjuncts), no fake italic */
+  #cap { font-family: 'Cap', 'CapML', sans-serif; letter-spacing: 0; font-synthesis: none; }
+  /* on light backgrounds (the book page, the wall, the bedsheet): a soft dark pill behind the words */
+  #cap.back span { background: rgba(14, 10, 8, 0.66); box-shadow: 0 0 20px 12px rgba(14, 10, 8, 0.6); }
+  /* headline from y 260 of 1920 (173 here), left of x 918 (612) */
+  #hook { position: absolute; left: 60px; width: 552px; top: 178px; text-align: center; }
+  /* the hook sits over the dim room and the phone light: a soft dark scrim behind it */
+  #hook { padding: 34px 0 40px; background: radial-gradient(ellipse 62% 60% at 50% 50%, rgba(8,6,5,0.62) 0%, rgba(8,6,5,0.45) 55%, rgba(8,6,5,0) 100%); top: 150px; }
+  #hook .kick { font: 700 30px/1 'Cap', sans-serif; letter-spacing: 1.5px; color: #ffd98a; text-transform: uppercase; margin-bottom: 14px; }
+  #hook .head { font: 800 46px/1.12 'Cap', sans-serif; letter-spacing: -0.6px; }
+  #hook .head b { color: #ffd166; font-weight: 800; }
+  /* Malayalam hook: Baloo Chettan 2, no upper case or letter spacing; three rows, the gold row last as in English */
+  #hook .head { font: 800 44px/1.22 'Baloo', sans-serif; letter-spacing: 0; }
+  #hook .head b { font-size: 92px; line-height: 1.1; }
+  #hook .head { font-size: 58px; }
+  #hook { top: 156px; padding: 34px 0 40px; }   /* the first row's letters start below y 194 here (290 of 1920, the
+                                                   safe area's top in brand.json), so the cover's 4:5 crop keeps them */
+  /* the end card: a compact card on a soft dim backing in the lower middle (x 110 to 550, y 760 to about 960 here =
+     y 1140 to 1440 of 1920), below the two faces; it carries the rest of line 14, so captions step aside while it shows */
+  #end { position: absolute; left: 110px; width: 440px; top: 760px; padding: 22px 0 24px; text-align: center; opacity: 0;
+    background: rgba(12, 9, 7, 0.6); border-radius: 34px; box-shadow: 0 0 36px 16px rgba(12, 9, 7, 0.32);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  #end .row { display: flex; align-items: center; justify-content: center; gap: 18px; }
+  #end .icon { width: 92px; height: 92px; border-radius: 21px; display: block; box-shadow: 0 6px 18px rgba(0,0,0,0.45), 0 0 0 3px rgba(255,255,255,0.9); }
+  #end .name { font: 800 40px/1.1 'Baloo', sans-serif; }
+  #end .ask { font: 800 34px/1.25 'Baloo', sans-serif; color: #ffd166; margin-top: 14px; }
+  #end .ask b { display: inline-block; font: 800 32px/1 'Cap', sans-serif; color: #0e1018; background: #ffd166; border-radius: 12px; padding: 7px 13px 5px; margin-right: 9px; text-shadow: none; -webkit-text-stroke: 0; }
+  #end .badges { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
+  #end .badges img { height: 46px; display: block; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
+  /* loads the caption face before the first frame (window.ready waits for document.fonts) */
+  #fontwarm { position: absolute; left: -2000px; top: 0; font: 700 46px 'CapML'; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+  #hud { position: fixed; left: 730px; top: 10px; color: #aaa; font: 13px monospace; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/node_modules/three/build/three.module.js",
+  "three/addons/": "/node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage">
+  <div id="fade"></div>
+  <div id="hook" class="shadowtext"></div>
+  <div id="end" class="shadowtext"><div class="row"><img class="icon" src="/assets/icon.png" alt=""><div class="name">Kutty Phonics</div></div><div class="ask"><b>APP</b>എന്ന് കമന്റ് ചെയ്യൂ</div><div class="badges"><img src="/assets/badges/google-play.png" alt=""><img src="/assets/badges/app-store.svg" alt=""></div></div>
+  <div id="cap" class="shadowtext"></div>
+</div>
+<div id="hud"></div>
+<div id="fontwarm">മലയാളം ക്ക ൻ ർ ൽ ൾ</div>
+<script>document.fonts.load("700 46px CapML", "മലയാളം"); document.fonts.load("800 44px Baloo", "മലയാളം"); document.fonts.load("800 40px Baloo", "മലയാളം"); document.fonts.load("800 34px Baloo", "മലയാളം"); document.fonts.load("800 44px Baloo", "Kutty");</script>
+<script type="module" src="/engines/story/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+ "kind": "story",
+ "id": "dog-boat",
+ "lang": "ml",
+ "note": "New example made only from templates and library props. The facts are the app's own notes: in dog keep o short and round, do not stretch it into a long sound (data/sounds.json, o); O and A together say oh, like a boat on the water (oa).",
+ "hook": {"lines": ["നായ"], "gold": "വള്ളത്തിലോ?!"},
+ "tempo": {"narr": 1.06},
+ "lines": [
+  {"who": "ammu", "say": "[excited] അമ്മേ, നോക്ക്! ഒരു ഡോഗ്, ബോട്ടിൽ!", "show": "അമ്മേ, നോക്ക്! ഒരു dog, boat-ൽ!"},
+  {"who": "amma", "say": "[thoughtful] രണ്ടിലും ഒ ഉണ്ടല്ലോ. പക്ഷേ ശബ്ദം ഒന്നല്ല.", "show": "രണ്ടിലും o ഉണ്ടല്ലോ. പക്ഷേ ശബ്ദം ഒന്നല്ല."},
+  {"who": "narr", "say": "ഡോഗിലെ ഒ ചെറുതാണ്, ഒ. ബോട്ടിലെ ഓ നീളമുണ്ട്, ഓ.", "show": "dog-ലെ o ചെറുതാണ്, o. boat-ലെ oa നീളമുണ്ട്, oh.", "cards": ["dog-ലെ o", "ചെറുതാണ്, o.", "boat-ലെ oa", "നീളമുണ്ട്, oh."]},
+  {"who": "narr", "say": "നമ്മൾ പലപ്പോഴും ഡോഗിനെ ഡോഓഗ് എന്ന് നീട്ടും. അങ്ങനെ നീട്ടണ്ട!", "show": "നമ്മൾ പലപ്പോഴും dog-നെ ഡോഓഗ് എന്ന് നീട്ടും. അങ്ങനെ നീട്ടണ്ട!"},
+  {"who": "narr", "say": "[warmly] കുട്ടി ഫോണിക്സിൽ നൈന ടീച്ചർ മലയാളത്തിലും അരുൺ സാർ ഇംഗ്ലീഷിലും, ഓരോ ശബ്ദവും ശരിയായി പറഞ്ഞുതരും.", "show": "Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും, ഓരോ ശബ്ദവും ശരിയായി പറഞ്ഞുതരും.", "cards": ["Kutty Phonics-ൽ", "Naina Teacher മലയാളത്തിലും", "Arun Sir ഇംഗ്ലീഷിലും,", "ഓരോ ശബ്ദവും", "ശരിയായി പറഞ്ഞുതരും."]},
+  {"who": "ammu", "say": "[proudly] ഡോഗ്! ബോട്ട്!", "show": "dog! boat!"},
+  {"who": "narr", "say": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, ആപ്പ് എന്ന് കമന്റ് ചെയ്യൂ.", "show": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.", "cards": ["ആപ്പിന്റെ ലിങ്ക്", "വേണമെങ്കിൽ,", "APP എന്ന്", "കമന്റ് ചെയ്യൂ."]}
+ ],
+ "shots": [
+  {"at": "L0", "template": "payoff", "params": {"set": "sea", "vehicle": "boat", "rider": "dog"}},
+  {"at": "L1", "template": "face_react", "params": {"who": "amma", "mood": "thinking"}},
+  {"at": "L2", "template": "compare_props", "params": {
+    "set": "sea", "left": {"prop": "dog", "word": "dog", "mark": "o"}, "right": {"prop": "boat", "word": "boat", "mark": "oa"},
+    "left_card_at": "L2@dog-ലെ", "pulse_at": "L2@o", "right_card_at": "L2@boat-ലെ", "stretch_from": "L2@oa", "stretch_to": "L2@oh.!end"}},
+  {"at": "L3", "template": "prop_in_world", "params": {"set": "garden", "prop": "dog", "camera": "close", "tilt": true}},
+  {"at": "L4", "template": "app_lesson", "params": {"sound": "o"}},
+  {"at": "L4@ഓരോ", "template": "face_react", "params": {"who": "ammu", "mood": "listening", "phone": "up", "sound": "o"}},
+  {"at": "L5", "lead": 0.12, "template": "face_react", "params": {"who": "ammu", "mood": "proud", "phone": "chest", "sound": "o"}},
+  {"at": "L5@boat!", "lead": 0.05, "template": "payoff", "params": {"set": "sea", "vehicle": "boat", "rider": "dog"}}
+ ],
+ "end_at": "L6"
+}

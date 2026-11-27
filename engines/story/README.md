@@ -1,0 +1,316 @@
+# engines/story: 3D stories for parents
+
+A 25 to 35 s, 9:16 story with a curious hook: Ammu, Amma and Papa in a Kerala home, toy-like props on the sea or in the
+garden, a "why does it sound like that?" fact from the app, the Kutty Phonics lesson on the phone, and the end card.
+The daily run writes only a spec (JSON): lines, a hook and a list of shots built from the templates below. No code per
+story.
+
+```
+python3 engines/story/make.py --spec spec.json --out DIR             everything: video.mp4, cover.jpg, report.json, stills/
+python3 engines/story/make.py --spec spec.json --out DIR --prepare   voices, timeline and sound only
+python3 engines/story/make.py --spec spec.json --out DIR --from 0 --to 6 --part 1    one part: DIR/part_1.mp4, no sound
+python3 engines/story/make.py --join DIR                             joins DIR/part_*.mp4, adds the sound, cover, stills, report
+```
+
+Options: `--fps 30` (default), `--draft` (15 fps, lite rendering), `--silent` (no voice calls: word times guessed from
+the text, no speech; for layout checks at 0 credits), `--stills-only` (stills and cover, no video).
+
+Exit codes (engines/README.md): 0 ok, 2 bad spec or a cue that does not land on a spoken word, 3 no voice (out of
+credits on both ElevenLabs and Gemini), 4 render or check failed.
+
+Outputs in DIR: `video.mp4` (1080x1920, 30 fps, H.264 High, 12 Mb/s, AAC 192k 48 kHz stereo, -14 LUFS within 1 dB,
+true peak under -1 dB), `cover.jpg` (the hook frame without a caption, 1080x1920), `stills/shot_NN_<template>.png` (the middle
+of every shot), `report.json` (duration, voices, checks, warnings, transcript, shots). Working files: `timeline.json`,
+`edit.json`, `vo.wav`, `mix.wav`, `meta.json`.
+
+Try it at 0 credits:
+
+```
+python3 engines/story/make.py --spec engines/story/examples/sheep_sea.json --out out/sheep    # its own takes
+python3 engines/story/make.py --spec engines/story/examples/cat_kite.json --out out/cat --stills-only --silent
+```
+
+## How a story is made
+
+1. `make.py` checks the spec (`spec.schema.json`, plus the props, sets, moods, sounds and words it names).
+2. Every line gets a take from `pipeline/voice.py` (ElevenLabs first, Gemini when ElevenLabs is out), cached in
+   `build/voice-cache/` by a hash of role, tag and text, so a story is never paid for twice. A line can bring its own
+   take instead (`"audio"`: an mp3 with a `.words.json` beside it, as in `examples/sheep_sea.json`).
+3. The takes are trimmed (silence under -48 dB, keeping 40 ms before and 90 ms after), the narrator is sped up 1.06x,
+   and they are laid end to end with a 0.22 s gap (per line `gap`, spec `gap`) and a 1 s tail. The word times from the
+   alignment give the caption cards and the cues; the loudness per 1/30 s per speaker moves the mouths (lip sync).
+4. Every cue is checked against the spoken words (exit 2 with the line's words if one misses).
+5. `render.mjs` opens `index.html` in headless Chromium (Playwright), builds the shots from the templates, and the
+   sound is mixed: the voice, an optional music bed, the app's tap and drop sounds on the card cues, then loudness
+   normalised to -14 LUFS.
+6. Frames (720x1280) are piped to ffmpeg; the join scales them to 1080x1920 and adds the sound.
+
+### Voices
+
+| `who` | voice role (pipeline/voice.py) | face |
+|---|---|---|
+| `narr` | `narr_ml` (ElevenLabs "Aadhira", Gemini "Kore") | none, the storyteller |
+| `ammu` | `ammu` (ElevenLabs, Gemini "Leda") | Ammu's mouth moves |
+| `amma` | `narr_ml` | Amma's mouth moves |
+| `papa` | `narr_ml` | Papa's mouth moves |
+
+Amma and Papa have no voices of their own yet: they speak with the narrator's voice, so a story reads best when Amma
+or Papa says one short line and the narrator carries the rest. There is no male Malayalam voice for Papa.
+
+### Captions
+
+Each line's caption is its `show` text, shown as short cards timed to the spoken words: by default about two words or
+20 letters a card, or exactly the split in `cards` (the cards together must be the `show` words). `show` should have the
+same number of words as `say` (without `[tags]`); when it does not, the words are spread by position and the report
+warns. Ammu's lines are in the quote style (italic, pale gold). Captions sit at y 1260 of 1920; on bright shots
+(prop_in_world, show_card, compare_props, app_lesson, payoff) they get a soft dark backing (`"back"` on a shot
+overrides it).
+
+### Hook, cover and end card
+
+- `hook`: up to two white rows (`lines`) and one big gold row (`gold`), on screen from the start until just before line
+  1 (or `hook.until`). The gold row shrinks to stay one row inside the safe area, but a short one (about 12 letters)
+  reads best: "ആടോ?!", "വള്ളത്തിലോ?!".
+- `cover_at`: the cover frame (default: a little before the hook goes). The cover is that frame with the hook and no
+  caption. The hook starts at y 290 of 1920, so the cover reads in the 4:5 crop of its middle.
+- `end_at`: when the end card comes in (default: the last line). It shows the app icon, "Kutty Phonics", the ask
+  "APP എന്ന് കമന്റ് ചെയ്യൂ" and the Google Play and App Store badges (assets/badges, never redrawn); captions step aside
+  while it shows, so the last line should be the ask itself.
+
+## Cues
+
+Every time in a spec is a cue on the spoken words, so nothing moves when a voice reads a little faster or slower:
+
+| cue | means |
+|---|---|
+| `"L3"` | line 3 starts (lines count from 0) |
+| `"L3!end"` | line 3 ends |
+| `"L3@ship-ലെ"` | that caption word in line 3 starts (the `show` word, or the spoken `say` word; punctuation is ignored) |
+| `"L3@i#2"` | the second "i" in line 3 |
+| `"L3@നീട്ടി!end"` | that word ends |
+| `"L3@ee~0.2"`, `"L3~-0.3"` | 0.2 s after, 0.3 s before |
+| `12.5` | seconds from the start (for tests; a daily spec should use words) |
+| `{"line": 3, "word": "ee", "n": 0, "edge": "end", "offset": 0.2}` | the long form |
+
+A shot starts at its `at` cue minus `lead` (default 0.1 s; the first shot starts at 0) and lasts until the next shot.
+Every parameter that is a cue (wave, left_card_at, morph_at...) is resolved the same way.
+
+## Templates
+
+`set` values: `home` (the Kerala home at dusk: the cot, the window, the door, the lamp), `sea` (the sunny sea with
+waves, a beach and palms), `garden` (a sunny Kerala courtyard: grass, a red-earth path, a laterite wall, the corner of a
+white tiled-roof house, coconut palms, a hibiscus bush), `porch` (the Kerala porch at night, the kit's set).
+
+### prop_in_world
+
+A prop in a set: bobbing on the sea in a pink swim ring (things that float sit on the water by themselves) or standing
+on the ground. It blinks, looks around, and can wave and tilt its head. The hook shot of most stories.
+
+| param | values | default |
+|---|---|---|
+| `prop` | any prop (required) | |
+| `set` | `sea`, `garden`, `porch` | `sea` |
+| `camera` | `hero` (the prop fills the middle), `close` (bigger, may run past the sides), `wide` (small, lots of set) | `hero` |
+| `ring` | true or false: the swim ring on the sea | on for props that do not float |
+| `side` | 1 or -1: which way it turns and which side the camera is on | 1 |
+| `turn` | its yaw toward the camera, radians | the prop's own (`turn`) or 0.28 |
+| `look` | [x, y], -1 to 1: where its eyes look | a little aside |
+| `wave` | cue: it raises a paw (or a wing) and waves | none (with `with`: the paw is up holding the string) |
+| `tilt` | true: the head tilts in the first second (a puzzled look) | false |
+| `with` | `{prop, offset: [x, y, z], scale, string}`: a second prop beside it, e.g. a kite on a string from the paw | none |
+
+### face_react
+
+A close face with a mood; the mouth moves when that person speaks. At home: Amma (or Papa) in the doorway with Ammu
+on the cot looking at them, or Ammu on the cot, optionally with the phone showing the lesson. In the garden or on the
+porch: the person stands facing us.
+
+| param | values | default |
+|---|---|---|
+| `who` | `amma`, `papa`, `ammu` (required) | |
+| `mood` | `puzzled`, `surprised`, `happy`, `proud`, `thinking`, `listening`, `worried` | `happy` |
+| `set` | `home`, `garden`, `porch` | `home` |
+| `phone` | Ammu at home only: `up` (looking at it, the screen toward us) or `chest` (lowered, smiling at us) | none |
+| `sound` | with `phone`: the lesson on the screen (an id in data/sounds.json) | the first sound |
+
+### show_card
+
+Amma holds the tablet up in front of her with a picture card (the app's picture, the word with letters coloured, the
+Malayalam meaning); Ammu points at it; both faces in the frame. Always at home.
+
+| param | values | default |
+|---|---|---|
+| `word` | an app word (data/words.json), required: its picture and meaning come from the app | |
+| `mark` | the letters to colour (red for vowels, blue for consonants), e.g. `"i"`, `"ee"`, `"a_e"` | none |
+
+### compare_props
+
+Two props side by side with a word card above each: the cards pop in on their cues (with a tap), the left card's
+marked letters pulse, the right card's stretch (a long sound), and the left prop can turn into the right one and back
+(with a poof and a drop sound). The heart of most stories: "ship" and "sheep", "cat" and "kite".
+
+| param | values | default |
+|---|---|---|
+| `left`, `right` | `{prop, word, mark}` (required): the prop, the card's word, the letters to colour | |
+| `set` | `sea`, `garden`, `porch` | `sea` |
+| `left_card_at`, `right_card_at` | cues: the cards pop in | 0.3 s and 1.2 s into the shot |
+| `pulse_at` | cue: the left marked letters pulse once (a short sound) | none |
+| `stretch_from`, `stretch_to` | cues: the right marked letters stretch (a long sound), then ease back | none |
+| `morph_at`, `morph_back` | cues: the left prop turns into the right one, and back | none |
+
+### app_lesson
+
+A close insert on Ammu's phone: the Kutty Phonics lesson for any sound in data/sounds.json (48 sounds, from `s` to
+`u_e`): the letter card in the vowel or consonant colour, "In Malayalam" with the sound in Malayalam, the keyword's
+picture and word with the sound's letters coloured, the teacher's intro bubble (`intro_ml`) and the teacher talking.
+
+| param | values | default |
+|---|---|---|
+| `sound` | an id in data/sounds.json (required), e.g. `ee`, `sh`, `c`, `a_e` | |
+
+### two_shot
+
+Amma and Ammu together on the cot with the tablet. At home.
+
+| param | values | default |
+|---|---|---|
+| `mode` | `down` (both look down at the tablet in Amma's lap), `show` (held up to us as in show_card, Ammu points), `each` (they look at each other) | `each` |
+| `screen` | `map` (the app's worlds map), `lesson` (the lesson for `sound`), `card` (the card for `word`, `mark`); seen in `show`, only its glow in the others | `map` |
+| `sound`, `word`, `mark` | as in app_lesson and show_card | |
+| `sit_in` | `down` mode: Amma sits down at the start | false |
+| `end` | a little wider (the end card's shot) | false |
+
+### payoff
+
+The payoff: a vehicle moving through a set with a prop riding on it, waving at us. The ship and the boat sail on the
+sea; the bus drives along the garden path. Often the last shot, under the end card.
+
+| param | values | default |
+|---|---|---|
+| `vehicle` | `ship`, `boat`, `bus` (required) | |
+| `set` | `sea`, `garden`, `porch` | `sea` (`garden` for the bus) |
+| `rider` | any prop | none |
+| `wave` | false: the rider does not wave | waves |
+| `direction` | 1 (left to right) or -1 | 1 |
+
+### end_card
+
+A calm shot under the end card: at home the two of them smiling at each other (two_shot `each`, a little wider), or a
+prop in a set seen wide. (Any template can sit under the end card: `end_at` decides when the card comes in.)
+
+| param | values | default |
+|---|---|---|
+| `set` | `home`, `sea`, `garden`, `porch` | `home` |
+| `prop` | outdoors: the prop | `sheep` |
+| `ring` | outdoors on the sea: the swim ring | as prop_in_world |
+
+## Props
+
+All procedural (no model files), toy-like, the same size scale, each with eyes that blink and look (the animals), and
+the same shape for the templates: `{ id, root, h, w, d, turn, kind, floats, ringY, ringMesh, ringW, seat, set() }`
+(src/library.js). Animals and things get a swim ring for the sea; vehicles carry a rider at their `seat`.
+
+| prop | app word | kind | on the sea | notes |
+|---|---|---|---|---|
+| `sheep` | sheep | animal | ring | from the sheep-sea sample: fluffy wool, waves a hoof |
+| `ship` | ship | vehicle | floats | from the sample: white ship, red hull, blue windows, a flag; a rider on deck |
+| `cat` | cat | animal | ring | orange with a white chest, whiskers, a curled tail |
+| `dog` | dog | animal | ring | brown, floppy ears, a wagging tail, a pink tongue |
+| `cow` | cow | animal | ring | white with black patches, horns, a red collar and a bell |
+| `duck` | duck | animal | floats | yellow, orange bill, flaps a wing |
+| `hen` | hen | animal | ring | white, red comb and wattle, brown tail feathers, flaps a wing |
+| `fish` | fish | animal | floats | orange with blue bands, side eyes, a swishing tail (shown side on) |
+| `elephant` | elephant | animal | ring | grey baby elephant like Unni, pink ears, a curled trunk, a gold forehead ornament |
+| `ball` | ball | thing | floats | striped beach ball that turns |
+| `kite` | kite | thing | ring | four-colour kite with a bow tail; flies on a string with `with` |
+| `mango` | mango | thing | floats | ripe red-orange mango with a leaf |
+| `coconut_tree` | coconut | tree | no ring | a tall palm with swaying fronds and coconuts (also in the garden set) |
+| `umbrella` | umbrella | thing | ring | an eight-colour umbrella that turns |
+| `boat` | boat | vehicle | floats | a Kerala vallam: long wooden canoe, raised ends, yellow rims, two planks |
+| `bus` | bus | vehicle | no | a toy bus (no brand): red and cream, windows, turning wheels; a rider on the roof |
+
+## Sets
+
+| set | light | used by | what is in it |
+|---|---|---|---|
+| `home` | dusk, warm lamp | face_react, show_card, app_lesson, two_shot, end_card | the kit's Kerala room: the cot with a blanket, the barred window with palms outside, the door with Amma or Papa, a lamp (two_shot, show_card) |
+| `sea` | sunny day | prop_in_world, compare_props, payoff, end_card | blue water with moving waves and ripples, a beach with palms on the horizon, soft clouds |
+| `garden` | late morning sun | prop_in_world, face_react, compare_props, payoff, end_card | grass, a red-earth path, a low laterite wall, a white house corner with a tiled roof, four coconut palms, a hibiscus bush |
+| `porch` | night, porch light | prop_in_world, face_react, compare_props, payoff, end_card | the kit's Kerala porch: the raised floor, the door, the porch light |
+
+## Framing and the safe area
+
+Everything the video is about stays inside the safe area in brand/brand.json (y 290 to 1600, x 60 to 918 of 1080x1920):
+the hook starts at y 290, the captions sit at y 1260, the end card at y 1140 to 1440. The templates frame faces and
+props in the middle band above the captions (faces at about 42% from the top) and size the camera by the prop's height
+and width, so long things (the boat, the bus, the fish) fit across. Check the stills after any template change.
+
+## Speed on GitHub (no GPU)
+
+On Linux, `render.mjs` runs WebGL on SwiftShader (the CPU: `--use-angle=swiftshader --enable-unsafe-swiftshader`) and
+the page goes lite: no depth of field or bloom, PCF shadows with a 768 map instead of soft ones, 2x instead of 4x
+multisampling, no lamp shadow. `GL=gpu` or `GL=swiftshader` overrides the choice; `LITE=1` forces lite on a GPU.
+`render.mjs` prints ms per frame and the fps.
+
+Measured on an M2 Pro Mac (10 cores, busy with other work) under SwiftShader at 720x1280, lite:
+
+| test | result |
+|---|---|
+| one process, sea shots | 1.0 to 1.3 fps |
+| one process, home shots with people | about 0.5 fps |
+| sheep_sea (32.9 s, 986 frames), 6 parts at once on the one Mac | 13.6 min for all parts (0.20 to 0.40 fps each while sharing the CPU), then 40 s to join |
+
+On GitHub each part gets its own runner (4 CPUs), so a part does not share its CPU with five others; at a third of
+this Mac's single-process speed a 165-frame part of only home shots takes about 16 minutes, inside the 25-minute
+budget (sea shots about half that).
+Keep stories near 30 s and split them into 6 parts:
+
+```
+make.py --spec s.json --out DIR --prepare           # once: voices (cached), timeline, mix
+make.py --spec s.json --out DIR --from 0 --to 5.5 --part 1     # 6 jobs in parallel, each with DIR from the prepare job
+...
+make.py --spec s.json --out DIR --from 27.5 --to 99 --part 6
+make.py --join DIR                                  # collect DIR/part_*.mp4 first
+```
+
+A part job needs the prepared DIR (timeline.json, edit.json, mix.wav, meta.json); without it, it would prepare again
+and call the voices again.
+
+## Sound
+
+- The voice, then optionally a music bed: `spec.bed` (a repository path) or `engines/story/assets/bed.mp3` when it is
+  there, looped at -19.6 dB with fades. No bed ships with the engine: the sample's piano bed was made on a paid
+  account and is not licensed for a public repository. Add one made with `pipeline/music.py` if wanted.
+- The app's `tap` (a card pops in) and `drop` (a morph) from assets/sfx, at the compare_props cues and at `spec.sfx`
+  (`[cue, "tap" | "drop", gain]`).
+
+## Writing a good story spec
+
+- One true fact from the app's own notes (data/sounds.json `notes`), one curious picture for the hook ("a sheep at
+  sea?!", "a cat flying a kite?!"), the twist ("but..."), the two words side by side, the app lesson, Ammu getting it
+  right, the payoff, the ask.
+- The narration names both teachers together: "Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും".
+- Latin words are written in `say` as they are said in Malayalam (ഷിപ്പ്) and in `show` in English (ship), so the
+  caption cards and cues can use the English word.
+- Cue on words that are in the line; `make.py` stops with the line's words if one is missing.
+- No em dashes anywhere (the check refuses them).
+
+## Files
+
+| file | what |
+|---|---|
+| make.py | the engine: spec check, voices, timeline, mix, render calls, join, report |
+| render.mjs | Playwright renderer: `dump`, `stills`, `video` (frames to ffmpeg) |
+| index.html | the page every story renders on: fonts, hook, captions, end card |
+| src/main.js | renderer, lights, post effects (lite mode), overlays, `renderAt(t)` |
+| src/story.js | the director: cues, shots, caption cards, hook, end card, sound cues |
+| src/templates.js | the eight shot templates |
+| src/library.js | the props |
+| src/world.js | the garden set |
+| src/sea.js | the sea set, the sheep and the ship, word cards, ripples, the poof |
+| src/kutty.js | the Kutty Phonics app screens (lesson, worlds map) drawn on the phone and tablet |
+| src/human.js, anim.js, props*.js, sets.js, textures.js, rtt.js | the 3D kit (LICENSE-kit.md): people, poses, props, the home and porch |
+| spec.schema.json | the spec's JSON Schema, per template |
+| examples/ | sheep_sea.json (the sample, with its own takes), cat_kite.json, dog_boat.json |
+
+The 3D kit is MIT (Artem Novitckii, claude-animation-skills); see LICENSE-kit.md.

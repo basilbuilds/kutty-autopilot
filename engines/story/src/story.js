@@ -1,0 +1,123 @@
+// The director: reads the story's timeline (made by make.py from the spec and its voices) and turns the spec's shot list
+// into SHOTS, CAPTIONS, OVERLAYS, FADES and SFX for main.js. Every time in a spec is a cue on the spoken words:
+//   "L3"             line 3 starts            "L3!end"          line 3 ends
+//   "L3@word"        that word starts         "L3@word#2!end"   the 2nd "word" in line 3 ends
+//   "L3@word~0.2"    0.2 s after it           a number          seconds from the start
+// (or the object form {"line": 3, "word": "...", "n": 0, "edge": "end", "offset": 0.2}).
+import { TEMPLATES, BRIGHT, PROP_WORD } from './templates.js';
+import { loadEmoji } from './kutty.js';
+
+const qs = new URLSearchParams(location.search);
+const O = qs.get('o') || '/o/';
+const TL = await (await fetch(O + 'timeline.json')).json();
+const WORDS = (await (await fetch('/data/words.json')).json()).words;
+const SOUNDS = (await (await fetch('/data/sounds.json')).json()).sounds;
+const spec = TL.spec;
+
+export const DURATION = TL.duration;
+const lines = TL.lines;           // [{i, who, show, start, end, words: [{w, s, e}]}]
+const bare = (s) => (s || '').toLowerCase().replace(/[.,!?…:;"“”'’()]/g, '');
+
+export function cue(c) {
+  if (c == null) return null;
+  if (typeof c === 'number') return c;
+  let o = c;
+  if (typeof c === 'string') {
+    const m = c.match(/^L(\d+)(?:@(.+?))?(?:#(\d+))?(!end)?(?:~([+-]?\d*\.?\d+))?$/);
+    if (!m) throw new Error(`bad cue "${c}"`);
+    o = { line: +m[1], word: m[2], n: m[3] ? +m[3] - 1 : 0, edge: m[4] ? 'end' : 'start', offset: m[5] ? +m[5] : 0 };
+  }
+  const L = lines[o.line];
+  if (!L) throw new Error(`cue: no line ${o.line}`);
+  let t;
+  if (o.word) {
+    const hits = L.words.filter(w => bare(w.w) === bare(o.word) || bare(w.say) === bare(o.word));
+    const w = hits[o.n || 0];
+    if (!w) throw new Error(`cue: no word "${o.word}" in line ${o.line} (${L.words.map(w => w.w).join(' ')})`);
+    t = o.edge === 'end' ? w.e : w.s;
+  } else t = o.edge === 'end' ? L.end : L.start;
+  return t + (o.offset || 0);
+}
+const isCue = (v) => (typeof v === 'string' && /^L\d+/.test(v)) || (v && typeof v === 'object' && !Array.isArray(v) && 'line' in v);
+function resolve(v) {
+  if (isCue(v)) return cue(v);
+  if (Array.isArray(v)) return v.map(resolve);
+  if (v && typeof v === 'object') { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = resolve(x); return o; }
+  return v;
+}
+
+// ---------------------------------------------------------------- the story context the templates get
+const wordIndex = Object.fromEntries(WORDS.map(w => [w.w, w]));
+const soundOf = (id) => {
+  const s = SOUNDS.find(x => x.id === id) || SOUNDS[0];
+  const kw = (s.kw || []).map(k => wordIndex[k]).find(w => w && w.emoji);
+  return { ...s, kwPic: kw ? kw.emoji : null, kwWord: kw ? kw.w : '' };
+};
+const lipOf = (who, t, k = 1) => {
+  const a = TL.lips[who]; if (!a) return 0;
+  const i = t * TL.lips_fps, i0 = Math.floor(i), f = i - i0;
+  return Math.min(1, Math.max(0, ((a[i0] || 0) * (1 - f) + (a[i0 + 1] || 0) * f) * k));
+};
+const LITE = qs.has('lite');
+
+// ---------------------------------------------------------------- shots
+const defs = spec.shots.map((s, i) => ({ ...s, idx: i, t: i === 0 ? 0 : Math.max(0, cue(s.at) - (s.lead ?? 0.1)) }));
+export const SHOTS = defs.map((d, i) => {
+  const start = d.t, end = i + 1 < defs.length ? defs[i + 1].t : DURATION + 1;
+  const p = resolve(d.params || {});
+  const tpl = TEMPLATES[d.template];
+  if (!tpl) throw new Error(`no template "${d.template}"`);
+  const X = { start, end, lite: LITE, lip: lipOf, word: (w) => wordIndex[w], sound: soundOf };
+  return { start, end, template: d.template, back: d.back ?? BRIGHT[d.template], build: ({ makeStage }) => tpl({ makeStage, p, X }) };
+});
+export const CAP_BACK = SHOTS.filter(s => s.back).map(s => [s.start, s.end]);
+
+// ---------------------------------------------------------------- captions: short cards, each on its first word
+export const CAPTIONS = [];
+for (const L of lines) {
+  const ws = L.words;
+  let cards = (spec.lines[L.i] || {}).cards;
+  if (!cards) {   // about two words or 20 letters a card
+    cards = []; let cur = [];
+    for (const w of ws) { const t = [...cur, w.w].join(' '); if (cur.length && (cur.length >= 2 || t.length > 20)) { cards.push(cur.join(' ')); cur = [w.w]; } else cur.push(w.w); }
+    if (cur.length) cards.push(cur.join(' '));
+  }
+  const counts = cards.map(c => c.split(' ').length);
+  if (counts.reduce((a, b) => a + b, 0) !== ws.length) throw new Error(`cards of line ${L.i} do not match its ${ws.length} words`);
+  const next = lines[L.i + 1];
+  let n = 0;
+  cards.forEach((c, j) => {
+    const first = ws[n]; n += counts[j];
+    const end = j === cards.length - 1 ? Math.min(next ? next.start - 0.05 : 99, L.end + 0.35) : null;
+    CAPTIONS.push([first.s, c, end, L.who === 'ammu' ? 'q' : undefined]);
+  });
+}
+CAPTIONS.sort((a, b) => a[0] - b[0]);
+
+// ---------------------------------------------------------------- hook, end card, fades, sound cues
+const hookEnd = spec.hook && spec.hook.until != null ? cue(spec.hook.until) : (lines[1] ? lines[1].start - 0.1 : 3);
+const endAt = spec.end_at != null ? cue(spec.end_at) - 0.05 : lines[lines.length - 1].start - 0.05;
+export const OVERLAYS = { hook: [0, hookEnd], end: [endAt, 99] };
+export const FADES = [[DURATION - 0.4, DURATION, 99, 100]];
+export const SFX = [];
+for (const d of defs) {
+  if (d.template !== 'compare_props') continue;
+  const p = resolve(d.params || {});
+  const i = SHOTS[d.idx];
+  SFX.push([p.left_card_at ?? i.start + 0.3, 'tap', 0.45], [p.right_card_at ?? i.start + 1.2, 'tap', 0.45]);
+  if (p.morph_at != null) SFX.push([p.morph_at, 'drop', 0.5]);
+  if (p.morph_back != null) SFX.push([p.morph_back, 'drop', 0.5]);
+}
+for (const [c, name, gain] of spec.sfx || []) SFX.push([cue(c), name, gain ?? 0.45]);
+export const HOOK = spec.hook || null;
+export const COVER_T = spec.cover_at != null ? cue(spec.cover_at) : Math.min(hookEnd - 0.4, Math.max(0.6, hookEnd * 0.55));
+
+// the app pictures this story draws (cards, lesson keyword pictures) are loaded before the first frame
+const pics = [];
+for (const d of defs) {
+  const p = d.params || {};
+  for (const w of [p.word, p.left && p.left.word, p.right && p.right.word]) if (w && wordIndex[w]) pics.push(wordIndex[w].emoji);
+  if (p.sound) { const s = soundOf(p.sound); if (s.kwPic) pics.push(s.kwPic); }
+}
+await loadEmoji(pics);
+export { PROP_WORD };
