@@ -1,0 +1,79 @@
+{
+ "id": "test-20261127-1714",
+ "kind": "song",
+ "started": "2026-11-27T17:14:50Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "ee",
+    "gag": "bee"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 7,
+     "phonics": 8,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 6
+    },
+    "pass": true,
+    "problems": [
+     "Hook: the first still is a quiet 'e + e = ?' card. The bee, which is the fun part of the first line, is tiny and sits on a tree. The first sung line is also long (6 seconds) before any word arrives.",
+     "Timing: the engine warning says the cue 'E and E together' was not heard and was placed between its neighbours. There is also a gap of about 4.7 seconds between 8.68 and 13.4 with no speech. The 'ee' card and the sung words could be out of step with the audio, which hurts sound-off clarity.",
+     "Visuals: the large tree in the intro and gag stills is a blurry, upscaled emoji. Its swirly green blob shape is odd, and the palm tree overlaps it so it looks like one strange object. The palm is cut off at the right edge in the intro and in the 'sweet' still. In the 'sweet' still the bee is cropped at the left edge.",
+     "Visuals: in the 'sweet' still the bottom props (tree, green ball, candy) are small and the green ball is unclear. A child may not read it as 'green'.",
+     "Phonics: the lyrics write the sound as the letter 'E', and the opening asks 'E and E, what do they say?'. For ee the sound and the letter name are the same, so this is correct. But the words tree, green, sweet, teeth and cheese are only checked by the words card. Confirm the sung 'teeth' and 'cheese' are clearly heard and not misheard.",
+     "Brand: the Google Play and App Store badges are real brand marks. This is expected, since the rules say to show both stores. No teacher is named, there are no promises, and the app is described only with true facts."
+    ],
+    "fixes": [
+     "Make the first still the bee and the two e characters. Show a big bee near the e's with the text 'e + e = ?', and cut the first sung line to 'E and E, what do they say? Ee!' so the answer arrives within about 3 seconds.",
+     "Re-time or re-sing the 'E and E together say' line so it is heard, or drop that cue. Fill the 8.7 to 13.4 second gap by moving the word cards up to start right after the 'ee' reveal.",
+     "Replace the blurry tree emoji with a sharp one, or remove it. Do not overlap the palm and the tree. Keep props fully inside x 60 to 918 so nothing is cropped at the edges, and keep the bee fully in frame on the 'sweet' card.",
+     "Enlarge the small bottom props, or drop the green ball and use a clear green picture for 'green'. Make each word's picture match the word shown.",
+     "Do a speech-to-text check on the sung words 'teeth', 'cheese' and 'sweet' to be sure none is misheard as another word."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഇന്ന് ee sound പാടി പഠിക്കാം! bee, tree, green, sweet, teeth, cheese എന്നീ words ഈ പാട്ടിലുണ്ട്.\nകുട്ടിയും കൂടെ പാടി ee എന്ന് പറയട്ടെ.\nKutty Phonics app ഫ്രീ ആയി ഡൗൺലോഡ് ചെയ്യാം, Android ലും iPhone ലും.\n\n#phonics #malayaliparents #kidssongs",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഇന്ന് ee sound പാടി പഠിക്കാം! bee, tree, green, sweet, teeth, cheese എന്നീ words ഈ പാട്ടിലുണ്ട്.\nകുട്ടിയും കൂടെ പാടി ee എന്ന് പറയട്ടെ.\nKutty Phonics app ഫ്രീ ആയി ഡൗൺലോഡ് ചെയ്യാം, Android ലും iPhone ലും.\n\n#phonics #malayaliparents #kidssongs",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nഇന്ന് ee sound പാടി പഠിക്കാം! bee, tree, green, sweet, teeth, cheese എന്നീ words ഈ പാട്ടിലുണ്ട്.\nകുട്ടിയും കൂടെ പാടി ee എന്ന് പറയട്ടെ.\n\n#phonics #malayaliparents #kidssongs",
+  "youtube_title": "Learn the ee Sound: bee, tree, green, sweet, teeth, cheese | Kutty Phonics",
+  "youtube_description": "A sing-along song for the ee sound, with the words bee, tree, green, sweet, teeth and cheese.\nSing along and say the ee sound with the two letters, then say each word after the song.\nകുട്ടികൾക്ക് ee sound പാടി പഠിക്കാൻ ഒരു എളുപ്പ പാട്ട്. കൂടെ പാടൂ!\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "sound": "ee",
+  "gag": "bee"
+ },
+ "summary": "Sound song for ee (gag bee): two letters sing their sound, then bee, tree, green, sweet, teeth, cheese.",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9642,
+   "out": 1755,
+   "cost_equiv_usd": 0.057946199999999996,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 33292,
+   "out": 2987,
+   "cost_equiv_usd": 0.14648719999999998,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 11291,
+   "out": 1478,
+   "cost_equiv_usd": 0.0401571,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-11-27T17:17:58Z"
+}
