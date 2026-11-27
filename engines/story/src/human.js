@@ -99,7 +99,9 @@ export const PEOPLE = {
   },
   amma: {
     skin: 0xb27650, hair: 0x15100d, iris: 0x2b1a10, lip: 0x9a4e48, blush: 0.12,
-    scale: 0.96, hairStyle: 'braid', bindi: 0x8e1b2a, earrings: 'drop', tired: 0.6, browThin: true, noseScale: 0.8, bangles: true,
+    // not tired (the kit's phone-problem Amma had dark under-eye shadows that read as a blob on the cheek) and with
+    // more open lids, so she looks warm, not bored or sly
+    scale: 0.96, hairStyle: 'braid', bindi: 0x8e1b2a, earrings: 'drop', tired: 0, lid: -0.32, browThin: true, noseScale: 0.8, bangles: true,
     outfit: 'churidar', kurta: 0x2f7f78, legs: 0xeee2cc, dupatta: 0xe0a83c,
   },
   papa: {
@@ -150,6 +152,38 @@ function makeHand(skin, side) {
 }
 
 // ---------------------------------------------------------------- the face
+// The head is a few overlapping ellipsoids (cranium, lower face, chin, jaw). Each has its own normals, so where they
+// meet the shading jumps: a hard line across the cheeks in a strong sun. smoothShell gives every vertex the normal of
+// the smooth union of all of them (a soft minimum of their distance fields, blended over about 1.5 cm), so the face
+// shades as one surface. The meshes are unrotated spheres with a position and a scale, directly in head or in a group
+// in head (the jaw), which is all this needs.
+function smoothShell(meshes, head, k = 0.015) {
+  const E = meshes.map(m => {
+    const off = m.parent && m.parent !== head ? m.parent.position : new THREE.Vector3();
+    const r = m.geometry.parameters.radius;
+    return { m, c: m.position.clone().add(off), R: new THREE.Vector3(r * m.scale.x, r * m.scale.y, r * m.scale.z), off };
+  });
+  const p = new THREE.Vector3(), q = new THREE.Vector3(), g = new THREE.Vector3(), n = new THREE.Vector3();
+  for (const e of E) {
+    const pos = e.m.geometry.attributes.position, nor = e.m.geometry.attributes.normal;
+    for (let i = 0; i < pos.count; i++) {
+      p.set(pos.getX(i), pos.getY(i), pos.getZ(i)).multiply(e.m.scale).add(e.c);   // head space
+      n.set(0, 0, 0);
+      const ds = E.map(f => { q.copy(p).sub(f.c).divide(f.R); return (q.length() - 1) * Math.min(f.R.x, f.R.y, f.R.z); });
+      const dmin = Math.min(...ds);
+      E.forEach((f, j) => {
+        const w = Math.exp(-(ds[j] - dmin) / k);
+        q.copy(p).sub(f.c); g.set(q.x / (f.R.x * f.R.x), q.y / (f.R.y * f.R.y), q.z / (f.R.z * f.R.z)).normalize();
+        n.addScaledVector(g, w);
+      });
+      n.normalize();
+      // a head-space normal n shows up after the mesh's scale S when the stored normal is S n (the normal matrix is S^-1)
+      n.multiply(e.m.scale).normalize();
+      nor.setXYZ(i, n.x, n.y, n.z);
+    }
+    nor.needsUpdate = true;
+  }
+}
 function buildFace(P, skin) {
   const head = new THREE.Group();
   const jaw = new THREE.Group(); jaw.position.set(0, 0.06, 0.0); head.add(jaw);
@@ -157,18 +191,23 @@ function buildFace(P, skin) {
   const dark = new THREE.MeshStandardMaterial({ color: 0x2a0d0b, roughness: 0.9 });
   const teethM = new THREE.MeshStandardMaterial({ color: 0xf0ece0, roughness: 0.4 });
   const eyeWhite = new THREE.MeshPhysicalMaterial({ color: 0xf2eee8, roughness: 0.12, clearcoat: 1 });
-  head.add(sph(0.1, skin, [0, 0.097, 0], child ? [0.92, 1.04, 1.0] : [0.88, 1.08, 1.0], 48));
-  head.add(sph(0.079, skin, [0, child ? 0.058 : 0.062, 0.024], child ? [1.12, 0.92, 1.0] : [1.04, 0.86, 1.0], 40));
-  jaw.add(sph(0.046, skin, [0, -0.04, 0.058], child ? [1.0, 0.8, 0.8] : [1.0, 0.88, 0.85], 32));
-  jaw.add(sph(0.068, skin, [0, -0.02, 0.02], child ? [1.1, 0.7, 1.0] : [1.04, 0.74, 1.0], 32));
+  // the face's skin: the body's skin without the pore bump (on the small jaw spheres it read as stubble) and with less
+  // sheen (it lit the seams between the spheres as bright rims in a strong sun)
+  const face = skin.clone(); face.bumpMap = null; face.sheen = 0.12; face.clearcoat = 0;
+  const cranium = sph(0.1, face, [0, 0.097, 0], child ? [0.92, 1.04, 1.0] : [0.88, 1.08, 1.0], 48);
+  const lowerFace = sph(0.079, face, [0, child ? 0.058 : 0.062, 0.024], child ? [1.12, 0.92, 1.0] : [1.04, 0.86, 1.0], 40);
+  const chin = sph(0.046, face, [0, -0.04, 0.058], child ? [1.0, 0.8, 0.8] : [1.0, 0.88, 0.85], 32);
+  const jawBall = sph(0.068, face, [0, -0.02, 0.02], child ? [1.1, 0.7, 1.0] : [1.04, 0.74, 1.0], 32);
+  head.add(cranium, lowerFace); jaw.add(chin, jawBall);
+  smoothShell([cranium, lowerFace, chin, jawBall], head);
   // nose
   const ns = P.noseScale || 1;
   const nose = new THREE.Group(); nose.position.set(0, 0.075, 0.1); nose.scale.setScalar(ns); head.add(nose);
-  nose.add(sph(0.015, skin, [0, 0.009, 0.003], [0.8, 1.8, 1.1]));
-  nose.add(sph(0.0165, skin, [0, -0.008, 0.009], [1.2, 0.92, 1.05]));
-  for (const s of [-1, 1]) nose.add(sph(0.0085, skin, [s * 0.011, -0.009, -0.001], [1, 0.8, 1]));
+  nose.add(sph(0.015, face, [0, 0.009, 0.003], [0.8, 1.8, 1.1]));
+  nose.add(sph(0.0165, face, [0, -0.008, 0.009], [1.2, 0.92, 1.05]));
+  for (const s of [-1, 1]) nose.add(sph(0.0085, face, [s * 0.011, -0.009, -0.001], [1, 0.8, 1]));
   // ears
-  for (const s of [-1, 1]) head.add(sph(0.024, skin, [s * 0.087, 0.098, -0.005], [0.38, 1, 0.7]));
+  for (const s of [-1, 1]) head.add(sph(0.024, face, [s * 0.087, 0.098, -0.005], [0.38, 1, 0.7]));
   if (P.earrings) {
     const gold = new THREE.MeshStandardMaterial({ color: 0xd9b45a, metalness: 0.85, roughness: 0.28 });
     for (const s of [-1, 1]) {
@@ -198,11 +237,11 @@ function buildFace(P, skin) {
     const h2 = sph(0.0034, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 }), [-0.004, -0.0035, 0.0197], [1.4, 1, 0.5]); h2.castShadow = false; ir.add(h2);
     parts.glints.push(h2);
     parts.irises.push(ir);
-    const lid = new THREE.Mesh(new THREE.SphereGeometry(0.0194, 28, 14, 0, Math.PI * 2, 0, 1.2), skin);
+    const lid = new THREE.Mesh(new THREE.SphereGeometry(0.0194, 28, 14, 0, Math.PI * 2, 0, 1.2), face);
     lid.rotation.x = 0.0; eye.add(lid); parts.lids.push(lid);
     const lash = new THREE.Mesh(new THREE.TorusGeometry(0.0183, P.moustache ? 0.0012 : 0.0018, 6, 20, Math.PI * 0.8), dark);
     lash.rotation.x = Math.PI / 2; lash.rotation.z = Math.PI * 0.1; lash.position.y = 0.0194 * Math.cos(1.2) - 0.0004; lid.add(lash);
-    const low = new THREE.Mesh(new THREE.SphereGeometry(0.0192, 28, 10, 0, Math.PI * 2, Math.PI - 0.95, 0.95), skin);
+    const low = new THREE.Mesh(new THREE.SphereGeometry(0.0192, 28, 10, 0, Math.PI * 2, Math.PI - 0.95, 0.95), face);
     low.rotation.x = -0.25; eye.add(low); parts.lower.push(low);
     // the wet line along the lower lid
     const wet = new THREE.Mesh(new THREE.TorusGeometry(0.0172, 0.0013, 6, 24, Math.PI * 0.8), wetM);
@@ -306,6 +345,10 @@ function buildFace(P, skin) {
   }
   shadowAll(head);
   for (const b of parts.blush) b.castShadow = false;
+  // the face is built from overlapping spheres (cranium, lower face, jaw, nose): in a strong sun (garden, sea) they
+  // shadowed each other and the lower face came out a darker "mask" under a hard line at the cheeks. The skin of the
+  // head takes no shadows (it still casts them on the body and the ground), so the face reads as one surface.
+  head.traverse(o => { if (o.isMesh && o.material === face) o.receiveShadow = false; });
 
   // tear path on the cheek (head space), from the lower lid to near the jaw line
   const tearAt = (s, k) => {
@@ -493,13 +536,15 @@ export function makePerson(kind = 'ammu', over = {}) {
     const el = new THREE.Group(); el.position.y = -0.3 * A; sh.add(el);
     const elS = new THREE.Group(); elS.scale.set(1, A, 1); el.add(elS);
     const foreM = (sleeveLen === 'long' || sleeveLen === 'threeq') ? sleeveM : skin;
-    elS.add(sph(0.045 * limbR, sleeveLen === 'rolled' || sleeveLen === 'long' || sleeveLen === 'threeq' ? sleeveM : skin));
+    // the elbow ball as wide as the upper arm, the wrist as wide as the forearm's end: smaller ones left a notch at a
+    // bent elbow and a step at the wrist, so the arms looked broken or the hands detached
+    elS.add(sph(0.05 * limbR, sleeveLen === 'rolled' || sleeveLen === 'long' || sleeveLen === 'threeq' ? sleeveM : skin));
     elS.add(cap(0.042 * limbR, 0.2, sleeveLen === 'threeq' ? skin : foreM));
     if (sleeveLen === 'threeq') { const c3 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.048, 0.1, 20), sleeveM); c3.position.y = -0.03; elS.add(c3); }
     if (sleeveLen === 'rolled') { const roll = new THREE.Mesh(new THREE.TorusGeometry(0.047, 0.014, 8, 20), sleeveM); roll.rotation.x = Math.PI / 2; roll.position.y = -0.06; elS.add(roll); const sl = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.048, 0.06, 20), sleeveM); sl.position.y = -0.02; elS.add(sl); }
     if (sleeveLen === 'long') { const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.047, 0.045, 0.05, 20), sleeveM); cuff.position.y = -0.24; elS.add(cuff); }
     const wr = new THREE.Group(); wr.position.y = -0.27 * A; el.add(wr);
-    { const wc = new THREE.Mesh(new THREE.CylinderGeometry(0.031 * limbR, 0.036 * limbR, 0.07, 16), skin); wc.position.y = 0.015; wr.add(wc); }
+    { const wc = new THREE.Mesh(new THREE.CylinderGeometry(0.034 * limbR, 0.041 * limbR, 0.07, 16), skin); wc.position.y = 0.015; wr.add(wc); }
     const hand = makeHand(skin, s); if (child) hand.scale.setScalar(0.92); wr.add(hand); hands[k] = hand;
     if (P.watch && s > 0) { const wt = new THREE.Mesh(new THREE.TorusGeometry(0.044, 0.008, 8, 24), std(0x2a2a2a, 0.4)); wt.rotation.x = Math.PI / 2; wt.position.y = 0.012; wr.add(wt); const face = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.008, 20), std(0xd8d4c8, 0.2, { metalness: 0.6 })); face.rotation.z = Math.PI / 2; face.position.set(s * 0.045, 0.012, 0); wr.add(face); }
     if (P.bangles && s < 0) for (let b = 0; b < 2; b++) { const bg = new THREE.Mesh(new THREE.TorusGeometry(0.043, 0.004, 6, 24), std(0xd9b45a, 0.3, { metalness: 0.8 })); bg.rotation.x = Math.PI / 2 + 0.1; bg.position.y = 0.01 + b * 0.012; wr.add(bg); }

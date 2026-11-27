@@ -10,7 +10,7 @@ const std = (color, rough = 0.8, extra = {}) => new THREE.MeshStandardMaterial({
 // a warm late morning: high sun from the left, a bright sky
 export const GARDEN_DAY = {
   shadowSize: 4, sunDir: [-4, 7, 4], sun: 2.4, sunColor: 0xfff0d8, hemi: [0xd6ecff, 0x6a8a4a, 0.85], rim: 0.8, rimColor: 0xffffff,
-  sky: [0x2f86dc, 0x6bb3f0, 0xd5ecff, 0x6a8a4a], env: 'studio', envIntensity: 0.9, ground: false,
+  sky: [0x2f86dc, 0x5ea8ec, 0xa8d2f4, 0x6a8a4a],   // a clear blue down to the horizon (a pale one read as flat grey) env: 'studio', envIntensity: 0.9, ground: false,
 };
 
 function grassTex() {
@@ -35,8 +35,19 @@ export function gardenSet() {
   const path = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 14), std(0xc77a52, 0.95)); path.rotation.x = -Math.PI / 2; path.position.set(0.9, 0.004, -2); path.receiveShadow = true; group.add(path);
   // a low laterite wall across the back
   const wall = rbox(22, 0.7, 0.35, new THREE.MeshStandardMaterial({ map: lateriteTex(), roughness: 0.9 }), 0.02, [0, 0.35, -6.5]); group.add(wall);
-  // the corner of a white house with a tiled roof, back left
-  const house = rbox(3.2, 2.4, 2.4, new THREE.MeshStandardMaterial({ map: limewash('#f1ece0', 7, { repeat: [2, 1.5] }), roughness: 0.9 }), 0.02, [-4.6, 1.2, -4.6]); group.add(house);
+  // the corner of a pale yellow house with a tiled roof, back left: a red-oxide plinth, green wooden windows with bars
+  // (a plain white wall filled the side of close shots and looked like a placeholder)
+  const house = rbox(3.2, 2.4, 2.4, new THREE.MeshStandardMaterial({ map: limewash('#f3dca0', 7, { repeat: [2, 1.5] }), roughness: 0.9 }), 0.02, [-4.6, 1.2, -4.6]); group.add(house);
+  group.add(rbox(3.26, 0.32, 2.46, std(0x9a3b2a, 0.7), 0.01, [-4.6, 0.16, -4.6]));
+  const winM = std(0x2f6b5a, 0.6), barM = std(0x1c1c1c, 0.4, { metalness: 0.5 }), darkM = std(0x1a1410, 0.9);
+  const windowAt = (x, z, ry) => {
+    const w = new THREE.Group(); w.position.set(x, 1.35, z); w.rotation.y = ry; group.add(w);
+    w.add(rbox(0.9, 0.95, 0.05, darkM, 0.01, [0, 0, 0]));
+    for (const s of [-1, 1]) w.add(rbox(0.42, 0.95, 0.04, winM, 0.01, [s * 0.66, 0, 0.03]));   // the shutters, open
+    w.add(rbox(1.0, 0.08, 0.08, winM, 0.01, [0, 0.5, 0.03])); w.add(rbox(1.0, 0.08, 0.1, winM, 0.01, [0, -0.5, 0.04]));
+    for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.92, 8), barM); b.position.set(-0.32 + i * 0.16, 0, 0.04); w.add(b); }
+  };
+  windowAt(-5.4, -3.37, 0); windowAt(-2.97, -4.4, Math.PI / 2);
   const roof = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 1.8), new THREE.MeshStandardMaterial({ map: roofTiles(5), roughness: 0.8, side: THREE.DoubleSide }));
   roof.position.set(-4.6, 2.75, -3.75); roof.rotation.x = -Math.PI / 2 + 0.55; group.add(roof);
   const door = rbox(0.8, 1.6, 0.06, std(0x5a3218, 0.6), 0.01, [-3.8, 0.8, -3.38]); group.add(door);
@@ -48,7 +59,7 @@ export function gardenSet() {
   for (let i = 0; i < 10; i++) { const f = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), std(0xe0283c, 0.5)); f.position.set((r() - 0.5) * 1.0, 0.4 + r() * 0.6, 0.15 + r() * 0.2); f.scale.set(1.3, 0.6, 1.3); bush.add(f); }
   // soft clouds and the sun
   const cloudM = std(0xffffff, 1.0, { emissive: 0xffffff, emissiveIntensity: 0.35 });
-  for (const [x, y, z, s] of [[-7, 7.5, -30, 1.6], [6, 9, -34, 2.0], [14, 6.5, -28, 1.3]]) {
+  for (const [x, y, z, s] of [[-7, 7.5, -30, 1.6], [6, 9, -34, 2.0], [14, 6.5, -28, 1.3], [-12, 4.2, -30, 1.4], [3, 4.8, -32, 1.2], [9, 3.9, -27, 1.0]]) {
     const c = new THREE.Group();
     for (let k = 0; k < 6; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(s * (0.55 + 0.25 * Math.sin(k * 2.3)), 18, 12), cloudM); m.position.set((k - 2.5) * s * 0.55, Math.sin(k * 1.7) * s * 0.18, 0); m.scale.y = 0.7; c.add(m); }
     c.position.set(x, y, z); group.add(c);

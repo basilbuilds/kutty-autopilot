@@ -64,17 +64,35 @@ const SCREEN_FRAG = `
     float l = dot(v, vec3(0.299, 0.587, 0.114));
     v = mix(v, vec3(l), uGray) * (1.0 - uDim);
     vec4 ui = texture2D(uUI, uv);
-    vec3 c = mix(v, ui.rgb * 1.25, ui.a);
-    gl_FragColor = vec4(c * uBright, 1.0);
+    vec3 c = mix(v, ui.rgb * 1.25, ui.a) * uBright;
+    // true screen colours: undo the frame's ACES tone mapping (it made the app's pastel screens hazy and washed out)
+    if (uExpo > 0.0) c = min(untone(mix(v, ui.rgb, ui.a) * min(uBright / 0.9, 1.0)), vec3(4.0));
+    gl_FragColor = vec4(c, 1.0);
   }`;
+// three's ACESFilmicToneMapping is out = OUT * fit(IN * x * exposure / 0.6) (the matrices given by columns in its GLSL);
+// a screen that shows its own colours needs x for a wanted out, so the shader gets both matrices inverted
+const ACES_IN = new THREE.Matrix3().set(0.59719, 0.35458, 0.04823, 0.07600, 0.90834, 0.01566, 0.02840, 0.13383, 0.83777);
+const ACES_OUT = new THREE.Matrix3().set(1.60475, -0.53108, -0.07367, -0.10208, 1.10813, -0.00605, -0.00327, -0.07276, 1.07602);
+const ACES_IN_INV = ACES_IN.clone().invert(), ACES_OUT_INV = ACES_OUT.clone().invert();
+const UNTONE = `
+  uniform float uExpo; uniform mat3 uInInv, uOutInv;
+  vec3 untone(vec3 lin) {
+    vec3 y = clamp(uOutInv * lin, 0.0, 0.97);
+    vec3 A = y * 0.983729 - 1.0, B = y * 0.4329510 - 0.0245786, C = y * 0.238081 + 0.000090537;
+    vec3 v = (-B - sqrt(max(B * B - 4.0 * A * C, 0.0))) / (2.0 * A);   // the fit's inverse (the positive root)
+    return max(uInInv * v, 0.0) * 0.6 / uExpo;
+  }`;
+// the frame's tone-mapping exposure, shared by every screen (main.js sets it each frame; 0 leaves screens as before)
+export const SCREEN_TONE = { value: 0 };
 export function callScreenMaterial(uiTex) {
   return new THREE.ShaderMaterial({
     uniforms: {
       uVideo: { value: null }, uUI: { value: uiTex }, uHasVideo: { value: 0 }, uPix: { value: 0 }, uGlitch: { value: 0 }, uTime: { value: 0 },
       uDim: { value: 0 }, uBright: { value: 1.15 }, uGray: { value: 0 }, uBg: { value: new THREE.Color(0x101418) },
+      uExpo: SCREEN_TONE, uInInv: { value: ACES_IN_INV }, uOutInv: { value: ACES_OUT_INV },
     },
     vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: SCREEN_FRAG,
+    fragmentShader: UNTONE + SCREEN_FRAG,
   });
 }
 export function phone({ caseColor = 0x3a6ea5 } = {}) {

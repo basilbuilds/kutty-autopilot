@@ -31,16 +31,23 @@
   }
   /* one-line captions, y about 867 (1300 on the 1080x1920 master), right edge <= 567 (850): the box runs from x 76 so
      the long Malayalam words fit (centre x 321) */
+  /* the pill (padding and all) always fits the box: main.js shrinks the words, then lets them wrap to two rows, so
+     nothing reaches past x 567 (850 of 1080, inside the safe area's 918) */
   #cap {
-    position: absolute; left: 76px; width: 491px; top: 840px; height: 56px; line-height: 56px;
+    position: absolute; left: 76px; width: 491px; top: 840px; min-height: 56px; line-height: 56px;
+    display: flex; justify-content: center; align-items: flex-start;
     text-align: center; white-space: nowrap; font: 700 46px 'Cap', sans-serif; letter-spacing: -0.3px;
   }
+  /* app shots: under the phone, y 1000 (1500 of 1920) */
+  #cap.low { top: 1000px; }
   #cap.quote { font-style: italic; color: #ffe6a6; }
-  #cap span { display: inline-block; padding: 0 20px; border-radius: 28px; line-height: 56px; }
+  #cap span { display: inline-block; padding: 0 20px; border-radius: 28px; line-height: 56px; max-width: 491px; box-sizing: border-box; }
+  #cap.wrap span { white-space: normal; line-height: 1.25; padding: 6px 20px; }
+  #cap.low.wrap { top: 960px; }   /* two rows stay above y 1067 (1600 of 1920) */
   /* Malayalam: Baloo for the Malayalam letters, no letter spacing (it would break the conjuncts), no fake italic */
   #cap { font-family: 'Cap', 'CapML', sans-serif; letter-spacing: 0; font-synthesis: none; }
-  /* on light backgrounds (the book page, the wall, the bedsheet): a soft dark pill behind the words */
-  #cap.back span { background: rgba(14, 10, 8, 0.66); box-shadow: 0 0 20px 12px rgba(14, 10, 8, 0.6); }
+  /* every shot (templates.js BRIGHT): a dark pill behind the words, so captions look the same and read anywhere */
+  #cap.back span { background: rgba(14, 10, 8, 0.78); box-shadow: 0 0 18px 10px rgba(14, 10, 8, 0.55); }   /* a clear chip on any background */
   /* headline from y 260 of 1920 (173 here), left of x 918 (612) */
   #hook { position: absolute; left: 60px; width: 552px; top: 178px; text-align: center; }
   /* the hook sits over the dim room and the phone light: a soft dark scrim behind it */

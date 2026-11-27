@@ -20,7 +20,7 @@ credits on both ElevenLabs and Gemini), 4 render or check failed.
 
 Outputs in DIR: `video.mp4` (1080x1920, 30 fps, H.264 High, 12 Mb/s, AAC 192k 48 kHz stereo, -14 LUFS within 1 dB,
 true peak under -1 dB), `cover.jpg` (the hook frame without a caption, 1080x1920), `stills/shot_NN_<template>.png` (the middle
-of every shot), `report.json` (duration, voices, checks, warnings, transcript, shots). Working files: `timeline.json`,
+of every shot, on a video frame), `report.json` (duration, voices, checks, warnings, transcript, shots, stills). Working files: `timeline.json`,
 `edit.json`, `vo.wav`, `mix.wav`, `meta.json`.
 
 Try it at 0 credits:
@@ -44,6 +44,11 @@ python3 engines/story/make.py --spec engines/story/examples/cat_kite.json --out 
    sound is mixed: the voice, an optional music bed, the app's tap and drop sounds on the card cues, then loudness
    normalised to -14 LUFS.
 6. Frames (720x1280) are piped to ffmpeg; the join scales them to 1080x1920 and adds the sound.
+7. The stills: the `stills/` folder is emptied, one still per shot is rendered at its middle (snapped to a video frame)
+   and named after its shot. Two checks guard them, because the reviewer judges the video by its stills:
+   `stills_shots_ok` (the page drew the shot it was asked for) and `stills_match_video` (each still is the frame the
+   video shows at that time: a mean grey difference under 14 at 72x128; the same frame scores about 0 to 2, another
+   shot 40 or more). Either one false holds the video.
 
 ### Voices
 
@@ -62,9 +67,10 @@ or Papa says one short line and the narrator carries the rest. There is no male 
 Each line's caption is its `show` text, shown as short cards timed to the spoken words: by default about two words or
 20 letters a card, or exactly the split in `cards` (the cards together must be the `show` words). `show` should have the
 same number of words as `say` (without `[tags]`); when it does not, the words are spread by position and the report
-warns. Ammu's lines are in the quote style (italic, pale gold). Captions sit at y 1260 of 1920; on bright shots
-(prop_in_world, show_card, compare_props, app_lesson, payoff) they get a soft dark backing (`"back"` on a shot
-overrides it).
+warns. Ammu's lines are in the quote style (italic, pale gold). Every caption sits on the same soft dark pill (`"back":
+false` on a shot removes it), at y 1260 of 1920, or at y 1500 under the phone or the card (app_lesson, show_card,
+two_shot `show`), so it never covers the thing the shot is about. The pill always fits x 114 to 850 of 1080: long cards get smaller words (46 down to 34 px),
+then two rows.
 
 ### Hook, cover and end card
 
@@ -136,7 +142,8 @@ porch: the person stands facing us.
 ### show_card
 
 Amma holds the tablet up in front of her with a picture card (the app's picture, the word with letters coloured, the
-Malayalam meaning); Ammu points at it; both faces in the frame. Always at home.
+Malayalam meaning), under her face and beside Ammu's; only Amma touches it (Ammu's hands stay in her lap, so no arms
+cross); both faces in the frame. Always at home.
 
 | param | values | default |
 |---|---|---|
@@ -160,7 +167,8 @@ marked letters pulse, the right card's stretch (a long sound), and the left prop
 
 ### app_lesson
 
-A close insert on Ammu's phone: the Kutty Phonics lesson for any sound in data/sounds.json (48 sounds, from `s` to
+Ammu's phone, whole and big in the upper part of the frame (the caption goes under it), its screen in the app's own
+colours (the screens undo the frame's tone mapping): the Kutty Phonics lesson for any sound in data/sounds.json (48 sounds, from `s` to
 `u_e`): the letter card in the vowel or consonant colour, "In Malayalam" with the sound in Malayalam, the keyword's
 picture and word with the sound's letters coloured, the teacher's intro bubble (`intro_ml`) and the teacher talking.
 
@@ -174,11 +182,11 @@ Amma and Ammu together on the cot with the tablet. At home.
 
 | param | values | default |
 |---|---|---|
-| `mode` | `down` (both look down at the tablet in Amma's lap), `show` (held up to us as in show_card, Ammu points), `each` (they look at each other) | `each` |
+| `mode` | `down` (both look down at the tablet in Amma's lap), `show` (held up to us as in show_card), `each` (they look at each other) | `each` |
 | `screen` | `map` (the app's worlds map), `lesson` (the lesson for `sound`), `card` (the card for `word`, `mark`); seen in `show`, only its glow in the others | `map` |
 | `sound`, `word`, `mark` | as in app_lesson and show_card | |
 | `sit_in` | `down` mode: Amma sits down at the start | false |
-| `end` | a little wider (the end card's shot) | false |
+| `end` | the end card's shot: both smile at us, heads up, both whole faces above the card | false |
 
 ### payoff
 
@@ -195,7 +203,7 @@ sea; the bus drives along the garden path. Often the last shot, under the end ca
 
 ### end_card
 
-A calm shot under the end card: at home the two of them smiling at each other (two_shot `each`, a little wider), or a
+A calm shot under the end card: at home the two of them on the cot smiling at us (two_shot `end`), or a
 prop in a set seen wide. (Any template can sit under the end card: `end_at` decides when the card comes in.)
 
 | param | values | default |

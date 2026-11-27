@@ -253,24 +253,47 @@ def loudness(mp4):
     return (float(i[-1]) if i else None), (float(p[-1]) if p else None)
 
 
+STILL_DIFF_MAX = 14   # mean grey-level difference (0-255) at 72x128 between a still and the video frame; other shots differ by far more
+
+
+def gray_small(src, t=None):
+    cmd = ['ffmpeg', '-v', 'error'] + (['-ss', f'{t:.4f}'] if t is not None else []) + ['-i', src, '-frames:v', '1', '-vf', 'scale=72:128:flags=area,format=gray', '-f', 'rawvideo', '-']
+    return subprocess.run(cmd, capture_output=True, check=True).stdout
+
+
+def frame_diff(png, mp4, t):
+    a, b = gray_small(png), gray_small(mp4, t)
+    if len(a) != len(b) or not a: return 255.0
+    return round(sum(abs(x - y) for x, y in zip(a, b)) / len(a), 1)
+
+
 def finish(out, fps, draft, stills_only=False):
     tl = json.load(open(os.path.join(out, 'timeline.json'))); spec = tl['spec']; edit = json.load(open(os.path.join(out, 'edit.json')))
     meta = json.load(open(os.path.join(out, 'meta.json'))) if os.path.exists(os.path.join(out, 'meta.json')) else {}
     dur = tl['duration']
-    # stills: one per shot at its middle, and the cover (the hook frame, no caption)
-    sd = os.path.join(out, 'stills'); os.makedirs(sd, exist_ok=True)
-    mids = [round((s['start'] + min(s['end'], dur)) / 2, 2) for s in edit['SHOTS']]
-    node(out, 'stills', ','.join(map(str, mids)), sd, lite=draft)
-    for n, m in enumerate(mids):
-        src = os.path.join(sd, f't_{m:.2f}.png')
-        if os.path.exists(src): os.replace(src, os.path.join(sd, f'shot_{n + 1:02d}_{edit["SHOTS"][n]["template"]}.png'))
+    # stills: one per shot at its middle (on a video frame), and the cover (the hook frame, no caption). The folder is
+    # emptied first: the pipeline's second attempt renders into the same folder, and the first attempt's stills (other
+    # shot names) were left beside the new ones, so the reviewer judged a mix of two different stories.
+    sd = os.path.join(out, 'stills')
+    shutil.rmtree(sd, ignore_errors=True); os.makedirs(sd)
+    # exactly frame n's time (n / fps, the same double the video renders), so a still is that very frame
+    mids = [round((s['start'] + min(s['end'], dur)) / 2 * fps) / fps for s in edit['SHOTS']]
+    node(out, 'stills', ','.join(map(repr, mids)), sd, lite=draft)
+    made = json.load(open(os.path.join(sd, 'stills.json'))); os.remove(os.path.join(sd, 'stills.json'))
+    if len(made) != len(mids): die(4, f'stills: asked for {len(mids)}, got {len(made)}')
+    stills, wrong = [], []
+    for n, (m, got) in enumerate(zip(mids, made)):
+        name = f'shot_{n + 1:02d}_{edit["SHOTS"][n]["template"]}.png'
+        os.replace(os.path.join(sd, got['file']), os.path.join(sd, name))
+        stills.append({'file': f'stills/{name}', 't': round(m, 3), 'frame': round(m * fps), 'shot': n + 1, 'template': edit['SHOTS'][n]['template']})
+        if got['shot'] != n: wrong.append(f'{name} drew shot {got["shot"] + 1} (a shot too short to hold a still?)')
     cd = os.path.join(out, 'cover-still')
     node(out, 'stills', f'{edit["COVER_T"]:.2f}', cd, 'nocap', 'hook', lite=draft)
     run(['ffmpeg', '-v', 'error', '-y', '-i', glob.glob(os.path.join(cd, '*.png'))[0], '-vf', 'scale=1080:1920:flags=lanczos', '-q:v', '2', os.path.join(out, 'cover.jpg')])
     shutil.rmtree(cd)
-    report = {'duration': dur, 'voices': meta.get('voices', []), 'checks': {}, 'warnings': meta.get('warnings', []),
+    report = {'duration': dur, 'voices': meta.get('voices', []), 'checks': {'stills_shots_ok': not wrong}, 'warnings': meta.get('warnings', []) + wrong,
               'transcript': [{'who': L['who'], 'text': L['show'], 'start': L['start'], 'end': L['end']} for L in tl['lines']],
-              'shots': edit['SHOTS']}
+              'shots': edit['SHOTS'], 'stills': stills}
     if not stills_only:
         parts = sorted(glob.glob(os.path.join(out, 'part_*.mp4')), key=lambda p: int(re.findall(r'part_(\d+)', p)[0]))
         if not parts: die(4, 'no parts to join')
@@ -285,10 +308,16 @@ def finish(out, fps, draft, stills_only=False):
         lufs, peak = loudness(os.path.join(out, 'video.mp4'))
         r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration:stream=width,height', '-of', 'json', os.path.join(out, 'video.mp4')], capture_output=True, text=True)
         pr = json.loads(r.stdout)
-        report['checks'] = {'loudness_lufs': lufs, 'true_peak_db': peak, 'loudness_ok': lufs is not None and abs(lufs + 14) <= 1.0 and (peak or 0) <= -1.0,
-                            'size': [pr['streams'][0]['width'], pr['streams'][0]['height']], 'video_seconds': round(float(pr['format']['duration']), 2),
-                            'safe_area': 'captions, hook and end card are fixed inside y 290-1600, x 60-918 (index.html); faces framed by the templates'}
+        report['checks'].update({'loudness_lufs': lufs, 'true_peak_db': peak, 'loudness_ok': lufs is not None and abs(lufs + 14) <= 1.0 and (peak or 0) <= -1.0,
+                                 'size': [pr['streams'][0]['width'], pr['streams'][0]['height']], 'video_seconds': round(float(pr['format']['duration']), 2),
+                                 'safe_area': 'captions, hook and end card are fixed inside y 290-1600, x 60-918 (index.html); faces framed by the templates'})
         if not report['checks']['loudness_ok']: report['warnings'].append(f'loudness {lufs} LUFS, peak {peak} dB')
+        # every still must be the frame the video shows at that time (the reviewer judges the video by them)
+        for s in stills:
+            s['video_diff'] = frame_diff(os.path.join(out, s['file']), os.path.join(out, 'video.mp4'), (s['frame'] + 0.25) / fps)
+        bad = [f'{s["file"]} differs from the video at {s["t"]} s (mean difference {s["video_diff"]})' for s in stills if s['video_diff'] > STILL_DIFF_MAX]
+        report['checks']['stills_match_video'] = not bad
+        report['warnings'] += bad
     json.dump(report, open(os.path.join(out, 'report.json'), 'w'), ensure_ascii=False, indent=1)
     print(f'done: {out}/video.mp4 ({dur:.1f} s)' if not stills_only else f'stills in {sd}')
 

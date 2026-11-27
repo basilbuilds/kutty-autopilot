@@ -164,15 +164,16 @@ function together(makeStage, lite = false) {
 }
 function poseTogether(R, t, Tg, { mode = 'down', sit = 1, point = 0, ammuSmile = 0.9, ammaSmile = 0.8, camYaw = 0, draw = null, tabUp = 0, tabFwd = 0, tabSide = 0, ammaOpen = 0, ammuOpen = 0 } = {}) {
   R.set.update(Tg); R.dusk();
-  const m = R.amma, show = mode === 'show', each = mode === 'each';
+  // 'end': both smile at us, heads up, the tablet in Amma's lap (the shot under the end card)
+  const m = R.amma, show = mode === 'show', each = mode === 'each', facing = show || mode === 'end';
   m.root.rotation.y = -0.15;
   m.root.position.set(AMMA_SEAT.x, lerp(0.0, AMMA_SEAT.y, sit), lerp(AMMA_SEAT.z + 0.2, AMMA_SEAT.z, sit));
-  const neck = show ? [0.1, 0.12, 0.06] : each ? [0.2, -0.36, 0.1] : [0.24, -0.12, 0.06];
-  const head = show ? [0.04, 0.1, 0.08] : each ? [0.1, -0.3, 0.12] : [0.1, -0.08, 0.06];
+  const neck = facing ? [0.1, 0.12, 0.06] : each ? [0.2, -0.36, 0.1] : [0.24, -0.12, 0.06];
+  const head = facing ? [0.04, 0.1, 0.08] : each ? [0.1, -0.3, 0.12] : [0.1, -0.08, 0.06];
   m.setPose(lerpPose(withPose(POSES.STAND, { spine: [0.3, 0, 0], neck: [0.25, 0, 0], lKn: [0.3, 0, 0], rKn: [0.3, 0, 0], lHip: [-0.3, 0, 0], rHip: [-0.3, 0, 0] }),
     withPose(PSIT, { spine: [0.08, 0, 0], chest: [0.04 + breathe(t), -0.04, 0], neck, head }), sit));
   m.setSkirt(sit);
-  m.setFace({ smile: ammaSmile, open: ammaOpen, look: show ? [0.05, 0.05] : each ? [-0.4, -0.25] : [-0.15, -0.9], brow: 0.3, squint: show ? 0.15 : 0, blink: blinkAt(t % 3.9, [1.3, 3.2]) });
+  m.setFace({ smile: ammaSmile, open: ammaOpen, look: facing ? [0.05, 0.05] : each ? [-0.4, -0.25] : [-0.15, -0.9], brow: facing ? 0.45 : 0.3, squint: 0, blink: blinkAt(t % 3.9, [1.3, 3.2]) });
   R.scene.updateMatrixWorld(true);
   const tab = R.tab;
   if (show) {
@@ -192,19 +193,21 @@ function poseTogether(R, t, Tg, { mode = 'down', sit = 1, point = 0, ammuSmile =
   }
   m.setHands(0.6, 0.6); m.hangHair();
   R.ammu.root.rotation.y = 0.2;
-  const an = show ? [0.06, -0.3, -0.04] : each ? [0.0, 0.22, -0.08] : [0.2, 0.1, -0.06];
-  const ah = show ? [0.02, -0.2, -0.04] : each ? [-0.12, 0.18, -0.12] : [0.06, 0.08, -0.08];
-  R.ammu.setPose(withPose(KNEEL, { drop: KNEEL.drop + 0.06, spine: [show ? 0.1 : 0.22, 0, -0.08], chest: [0.08 + breathe(t), 0.04, -0.04], neck: an, head: ah }));
+  const an = facing ? [0.06, -0.3, -0.04] : each ? [0.0, 0.22, -0.08] : [0.2, 0.1, -0.06];
+  const ah = facing ? [0.02, -0.2, -0.04] : each ? [-0.12, 0.18, -0.12] : [0.06, 0.08, -0.08];
+  R.ammu.setPose(withPose(KNEEL, { drop: KNEEL.drop + 0.06, spine: [facing ? 0.1 : 0.22, 0, -0.08], chest: [0.08 + breathe(t), 0.04, -0.04], neck: an, head: ah }));
   R.ammu.setSkirt(1);
-  R.ammu.setFace({ smile: ammuSmile, open: ammuOpen, look: show ? [0.0, 0.05] : each ? [0.5, 0.3] : [0.25, -0.9], brow: 0.5, blink: blinkAt(t % 3.3, [0.8, 2.6]) });
+  R.ammu.setFace({ smile: ammuSmile, open: ammuOpen, look: facing ? [0.0, 0.05] : each ? [0.5, 0.3] : [0.25, -0.9], brow: 0.5, blink: blinkAt(t % 3.3, [0.8, 2.6]) });
   R.lap.visible = false;
   R.scene.updateMatrixWorld(true);
-  const tip = tab.localToWorld(show ? V(-0.04, -0.03, 0.03) : V(0.02, 0.02, 0.03));
+  // only Amma touches the tablet: Ammu's hands stay in her own lap (reaching for the card or Amma's arm put her arm
+  // through Amma's bangle arm); she may point at the tablet only when it lies in Amma's lap ('down')
+  const pk = show ? 0 : point;
+  const tip = tab.localToWorld(V(0.02, 0.02, 0.03));
   const rest = R.ammu.root.localToWorld(V(-0.08, 0.26, 0.16));
-  reach(R.ammu, 'r', rest.clone().lerp(tip, 0.92 * point), R.ammu.root.localToWorld(V(-0.4, 0.2, -0.1)), V(0, 1, 0));
-  const arm = m.j.rSh.getWorldPosition(V(0, 0, 0)).lerp(m.j.rEl.getWorldPosition(V(0, 0, 0)), 0.65).add(V(-0.04, 0.0, 0.03));
-  reach(R.ammu, 'l', arm, R.ammu.root.localToWorld(V(0.4, 0.1, -0.1)), V(1, 0, 0));
-  R.ammu.setHands(0.45, 0.3 + 0.4 * point); R.ammu.hangHair();
+  reach(R.ammu, 'r', rest.clone().lerp(tip, 0.92 * pk), R.ammu.root.localToWorld(V(-0.4, 0.2, -0.1)), V(0, 1, 0));
+  reach(R.ammu, 'l', R.ammu.root.localToWorld(V(0.07, 0.25, 0.17)), R.ammu.root.localToWorld(V(0.4, 0.1, -0.1)), V(0, 1, 0));
+  R.ammu.setHands(0.45, 0.3 + 0.4 * pk); R.ammu.hangHair();
   tab.drawUI((g, W, H) => (draw ? draw(g, W, H) : worldsMapUI(g, W, H, { t: Tg, scroll: 0, cur: 0, time: '7:20' }))); tab.setVideo(null); tab.setGlitch({ bright: SCREEN_BRIGHT });
   R.phoneGlow.position.copy(tab.localToWorld(V(0, 0.0, 0.18))); R.phoneGlow.intensity = show ? 0.0 : 0.06; R.phoneGlow.color.set(0xfff2d8);
   R.scene.updateMatrixWorld(true);
@@ -395,7 +398,7 @@ export const TEMPLATES = {
         const k = easeInOut(range(t, 0, 2.6));
         c.fov = 32;
         const mid = frameTwo(c, fa, fb, { dist: lerp(1.75, 1.66, k), yTop: 0.26, up: 0.1, dx: 0.05 });
-        return lite(X, { dof: { focus: focusOn(c, mid), aperture: 0.0025, maxblur: 0.008 }, bloom: 0.35, bloomThreshold: 0.95, exposure: 1.35, grade: WARM });
+        return lite(X, { dof: { focus: focusOn(c, R.tab.getWorldPosition(V(0, 0, 0)).lerp(mid, 0.3)), aperture: 0.0012, maxblur: 0.005 }, bloom: 0, exposure: 1.35, grade: WARM });   // the card sharp, no glow
       },
     };
   },
@@ -477,12 +480,16 @@ export const TEMPLATES = {
         R.set.update(Tg); R.dusk();
         R.pose(t, { smile: 0.6, look: [0, -0.5], lean: 0.2 });
         R.hold('up', { dy: -0.03, dz: 0.02 });
-        R.phone.drawUI((g, W, H) => lessonUI(g, W, H, { step: 'intro', lt: t + 0.3, t: Tg, talk: t > 0.9, time: '7:11', sound: snd }));
+        // the lesson runs 0.9 s ahead, so the letter, the Malayalam pill and the keyword card are all up by the middle
+        // of even a 2 s shot (the still is taken there)
+        R.phone.drawUI((g, W, H) => lessonUI(g, W, H, { step: 'intro', lt: t + 0.9, t: Tg, talk: t > 0.6, time: '7:11', sound: snd }));
         R.phone.setVideo(null); R.phone.setGlitch({ bright: SCREEN_BRIGHT });
         hideTorso(R.ammu); R.ammu.hangHair(); R.glow(0.05);
+        // the whole phone, big, above y 1000 (its centre about 40% down): on app shots the caption moves down under
+        // the phone (CAP_LOW) and never covers the app's cards; no bloom or depth of field on the screen (a haze)
         const k = easeInOut(range(t, 0.2, 3.0));
-        const tgt = screenCam(c, R.phone, { dist: lerp(0.19, 0.155, k), dx: lerp(0.0, -0.006, k), dy: lerp(0.01, -0.03, k), ax: lerp(0, -0.006, k), ay: lerp(0.01, -0.036, k), fov: 50 });
-        return lite(X, { dof: { focus: focusOn(c, tgt), aperture: 0.002, maxblur: 0.008 }, bloom: 0.3, bloomThreshold: 0.9, exposure: INSERT.exposure, grade: INSERT.grade });
+        const tgt = screenCam(c, R.phone, { dist: lerp(0.246, 0.234, k), dy: -0.021, ay: -0.021, fov: 50 });
+        return lite(X, { dof: { focus: focusOn(c, tgt), aperture: 0, maxblur: 0 }, bloom: 0, bloomThreshold: 1, exposure: INSERT.exposure, grade: { ...INSERT.grade, vig: 0.2 } });
       },
     };
   },
@@ -492,7 +499,7 @@ export const TEMPLATES = {
   two_shot({ makeStage, p, X }) {
     const R = together(makeStage, X.lite);
     const c = cam(32);
-    const mode = p.mode || 'each';
+    const mode = p.end ? 'end' : (p.mode || 'each');   // end: both smile at us (under the end card)
     const snd = p.sound ? X.sound(p.sound) : null;
     const draw = p.screen === 'card' ? cardDraw(X, p.word, p.mark) : p.screen === 'lesson' ? (g, W, H, Tg) => lessonUI(g, W, H, { step: 'intro', lt: 4, t: Tg, talk: true, time: '7:20', sound: snd }) : null;
     return {
@@ -506,9 +513,11 @@ export const TEMPLATES = {
         if (mode === 'show') {   // the screen faces us: dimmer, and a softer bloom, so the card does not glow white
           R.tab.setGlitch({ bright: 0.82 });
           const mid = frameTwo(c, fa, fb, { dist: lerp(1.72, 1.66, k), yTop: 0.26, up: 0.1, dx: 0.05 });
-          return lite(X, { dof: { focus: focusOn(c, mid), aperture: 0.0025, maxblur: 0.008 }, bloom: 0.35, bloomThreshold: 0.95, exposure: 1.35, grade: WARM });
+          return lite(X, { dof: { focus: focusOn(c, R.tab.getWorldPosition(V(0, 0, 0)).lerp(mid, 0.3)), aperture: 0.0012, maxblur: 0.005 }, bloom: 0, exposure: 1.35, grade: WARM });   // the card sharp, no glow
         }
-        const mid = frameTwo(c, fa, fb, { dist: lerp(1.56, 1.5, k), yTop: p.end ? 0.2 : 0.265, up: 0.08, dx: -0.03 });
+        // the end: both whole faces centred above the end card (it covers y 760 to 960 of 1280)
+        const mid = mode === 'end' ? frameTwo(c, fa, fb, { dist: lerp(2.2, 2.12, k), yTop: 0.25, up: 0.08, dx: 0.06 })
+          : frameTwo(c, fa, fb, { dist: lerp(1.56, 1.5, k), yTop: 0.265, up: 0.08, dx: -0.03 });
         return lite(X, { dof: { focus: focusOn(c, mid), aperture: 0.003, maxblur: 0.01 }, bloom: 0.55, bloomThreshold: 0.75, exposure: 1.4, grade: WARM });
       },
     };
@@ -548,11 +557,15 @@ export const TEMPLATES = {
 
   // the shot under the end card: the two of them smiling at each other, a little wider (home), or a calm prop in a set
   end_card({ makeStage, p, X }) {
-    if (!p.set || p.set === 'home') return TEMPLATES.two_shot({ makeStage, p: { mode: 'each', end: true }, X });
+    if (!p.set || p.set === 'home') return TEMPLATES.two_shot({ makeStage, p: { end: true }, X });
     return TEMPLATES.prop_in_world({ makeStage, p: { set: p.set, prop: p.prop || 'sheep', camera: 'wide', ring: p.ring }, X });
   },
 };
 export const TEMPLATE_IDS = Object.keys(TEMPLATES);
-// which templates sit on bright pictures (captions get a soft dark backing there)
-export const BRIGHT = { prop_in_world: true, show_card: true, compare_props: true, app_lesson: true, payoff: true, end_card: false, face_react: false, two_shot: false };
+// which shots put the caption low (y 1000 of 1280, 1500 of 1920) instead of y 840, so it never covers the screen or the
+// card the shot is about: the app shots (under the phone) and the card held up to us (under the card)
+export const CAP_LOW = { app_lesson: () => true, show_card: () => true, two_shot: (p) => p.mode === 'show' && !p.end };
+// which templates give the captions the soft dark pill: all of them, so the caption looks the same in every shot and
+// reads on any background (a shot can still turn it off with "back": false)
+export const BRIGHT = { prop_in_world: true, show_card: true, compare_props: true, app_lesson: true, payoff: true, end_card: true, face_react: true, two_shot: true };
 export { PROP_WORD };

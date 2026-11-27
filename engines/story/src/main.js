@@ -10,6 +10,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { setRenderer } from './rtt.js';
+import { SCREEN_TONE } from './props.js';
 
 const qs = new URLSearchParams(location.search);
 const FORCE_HOOK = qs.has('hook'); // cover stills: the hook headline on any frame, no end card
@@ -18,6 +19,7 @@ const LITE = qs.has('lite');
 const EDIT = await import('./story.js');
 const { SHOTS, CAPTIONS, DURATION, FADES, OVERLAYS, SFX, HOOK, COVER_T } = EDIT;
 const CAP_BACK = EDIT.CAP_BACK || [];   // [start, end] ranges where captions get a soft dark backing
+const CAP_LOWS = EDIT.CAP_LOWS || [];   // ranges where captions sit low, under the phone (app shots)
 
 const W = 720, H = 1280;
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
@@ -136,18 +138,22 @@ const hud = document.getElementById('hud');
 if (HOOK) hookEl.innerHTML = `<div class="head">${(HOOK.lines || []).map(l => l.replace(/[<>&]/g, '')).join('<br>')}${HOOK.gold ? `<br><b>${HOOK.gold.replace(/[<>&]/g, '')}</b>` : ''}</div>`;
 else hookEl.style.display = 'none';
 window.STORY = { DURATION, SFX, COVER_T, SHOTS: SHOTS.map(s => ({ start: s.start, end: s.end, template: s.template })), CAPTIONS };
-const CAP_MAX_W = 491, CAP_FONT = 46, CAP_MIN = 37;   // phone-problem: a wider box (left 76 to 567) for the long Malayalam words
+const CAP_FONT = 46, CAP_MIN = 34;   // the box runs from x 76 to 567 (114 to 850 of 1080) for the long Malayalam words
 const QUOTE_SET = new Set(CAPTIONS.filter(c => c[3] === 'q').map(c => c[1]));
 let capText = null;
 function setCaption(text) {
   if (text === capText) return;
   capText = text;
   capEl.classList.toggle('quote', !!(text && QUOTE_SET.has(text)));
+  capEl.classList.remove('wrap');
   capEl.textContent = '';
-  if (text) { const s = document.createElement('span'); s.textContent = text; capEl.appendChild(s); }
+  const s = text ? capEl.appendChild(Object.assign(document.createElement('span'), { textContent: text })) : null;
+  // the pill (its padding too) must fit the box: smaller words first, then two rows
+  const over = () => s && s.scrollWidth > s.clientWidth + 1;
   let fs = CAP_FONT;
   capEl.style.fontSize = fs + 'px';
-  while (fs > CAP_MIN && capEl.scrollWidth > CAP_MAX_W) { fs -= 1; capEl.style.fontSize = fs + 'px'; }
+  while (fs > CAP_MIN && over()) { fs -= 1; capEl.style.fontSize = fs + 'px'; }
+  if (over()) capEl.classList.add('wrap');
 }
 
 const built = new Map();
@@ -180,6 +186,7 @@ window.renderAt = (t) => {
   bloom.strength = (r.bloom ?? 0.35) * 0.6;
   bloom.threshold = r.bloomThreshold ?? 0.4;
   renderer.toneMappingExposure = r.exposure ?? 1.0;
+  SCREEN_TONE.value = renderer.toneMappingExposure;   // phone and tablet screens show their own colours
   const g = r.grade || {};
   grade.uniforms.uVig.value = g.vig ?? 0.3;
   grade.uniforms.uTint.value.set(...(g.tint || [1, 1, 1]));
@@ -191,6 +198,7 @@ window.renderAt = (t) => {
   // captions + overlays + fades
   const c = CAPTIONS.filter(c => t >= c[0]).pop();
   capEl.classList.toggle('back', CAP_BACK.some(([a, b]) => t >= a && t < b));
+  capEl.classList.toggle('low', CAP_LOWS.some(([a, b]) => t >= a && t < b));
   const endOn = !FORCE_HOOK && t >= OVERLAYS.end[0];   // the end card carries the last words: captions step aside
   setCaption(c && (c[2] == null || t < c[2]) && !endOn ? c[1] : '');
   hookEl.style.opacity = FORCE_HOOK ? 1 : opacityIn(t, OVERLAYS.hook, 0, 0.35);

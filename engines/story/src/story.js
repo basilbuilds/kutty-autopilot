@@ -4,7 +4,7 @@
 //   "L3@word"        that word starts         "L3@word#2!end"   the 2nd "word" in line 3 ends
 //   "L3@word~0.2"    0.2 s after it           a number          seconds from the start
 // (or the object form {"line": 3, "word": "...", "n": 0, "edge": "end", "offset": 0.2}).
-import { TEMPLATES, BRIGHT, PROP_WORD } from './templates.js';
+import { TEMPLATES, BRIGHT, CAP_LOW, PROP_WORD } from './templates.js';
 import { loadEmoji } from './kutty.js';
 
 const qs = new URLSearchParams(location.search);
@@ -68,9 +68,10 @@ export const SHOTS = defs.map((d, i) => {
   const tpl = TEMPLATES[d.template];
   if (!tpl) throw new Error(`no template "${d.template}"`);
   const X = { start, end, lite: LITE, lip: lipOf, word: (w) => wordIndex[w], sound: soundOf };
-  return { start, end, template: d.template, back: d.back ?? BRIGHT[d.template], build: ({ makeStage }) => tpl({ makeStage, p, X }) };
+  return { start, end, template: d.template, back: d.back ?? BRIGHT[d.template], low: !!(CAP_LOW[d.template] && CAP_LOW[d.template](p)), build: ({ makeStage }) => tpl({ makeStage, p, X }) };
 });
 export const CAP_BACK = SHOTS.filter(s => s.back).map(s => [s.start, s.end]);
+export const CAP_LOWS = SHOTS.filter(s => s.low).map(s => [s.start, s.end]);   // captions under the phone or the card
 
 // ---------------------------------------------------------------- captions: short cards, each on its first word
 export const CAPTIONS = [];

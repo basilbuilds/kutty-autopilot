@@ -49,13 +49,23 @@ if (mode === 'dump') {
   fs.writeFileSync(path.join(OUT, 'edit.json'), JSON.stringify(story));
   console.log('edit.json:', story.SHOTS.length, 'shots,', story.SFX.length, 'sound cues');
 } else if (mode === 'stills') {
+  // each still: render the frame, let the page composite it (two animation frames), then capture; stills.json lists
+  // every still in order with the shot the page drew, so make.py can check it got the shot it asked for
   fs.mkdirSync(b, { recursive: true });
+  const list = [];
   for (const t of a.split(',').map(Number)) {
     const t0 = Date.now();
-    await page.evaluate(t => window.renderAt(t), t);
-    fs.writeFileSync(path.join(b, `t_${t.toFixed(2)}.png`), await shot());
-    console.log('still', t.toFixed(2), Date.now() - t0, 'ms', lite ? '(lite)' : '');
+    const shotIdx = await page.evaluate(async t => {
+      const i = window.renderAt(t);
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      return i;
+    }, t);
+    const file = `t_${t.toFixed(2)}.png`;
+    fs.writeFileSync(path.join(b, file), await shot());
+    list.push({ file, t, shot: shotIdx });
+    console.log('still', t.toFixed(2), 'shot', shotIdx + 1, Date.now() - t0, 'ms', lite ? '(lite)' : '');
   }
+  fs.writeFileSync(path.join(b, 'stills.json'), JSON.stringify(list));
 } else if (mode === 'video') {
   const fps = Number(b || 30), dur = await page.evaluate(() => window.DURATION);
   const from = Number(c || 0), to = Math.min(Number(d || dur), dur);
