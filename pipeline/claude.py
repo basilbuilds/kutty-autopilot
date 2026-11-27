@@ -14,7 +14,11 @@ def ask(prompt, *, read=False, model=None, timeout=900):
     cmd += ['--allowedTools', 'Read'] if read else ['--disallowedTools', 'Bash,Edit,Write,WebFetch,WebSearch,Read,Glob,Grep']
     if model:
         cmd += ['--model', model]
-    r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=ROOT, timeout=timeout)
+    # Claude sees only its own login: the voice keys and posting tokens are taken out of its environment
+    env = {k: v for k, v in os.environ.items() if not re.search(r'API_KEY|_TOKEN|SECRET|^IG_|^FB_|^YT_|^TH_', k)}
+    if os.environ.get('CLAUDE_CODE_OAUTH_TOKEN'):
+        env['CLAUDE_CODE_OAUTH_TOKEN'] = os.environ['CLAUDE_CODE_OAUTH_TOKEN']
+    r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=ROOT, timeout=timeout, env=env)
     if r.returncode != 0:
         raise RuntimeError(f'claude failed ({r.returncode}): {(r.stderr or r.stdout)[-500:]}')
     try:

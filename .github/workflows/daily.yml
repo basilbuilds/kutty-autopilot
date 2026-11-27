@@ -92,7 +92,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
-          npm install -g @anthropic-ai/claude-code
+          npm install -g @anthropic-ai/claude-code@2.1.322
           pip install -q jsonschema numpy
       - name: Write, voice, render, review
         id: daily
