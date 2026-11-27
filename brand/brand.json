@@ -1,0 +1,23 @@
+{
+  "name": "Kutty Phonics",
+  "name_ml": "കുട്ടി ഫോണിക്സ്",
+  "pitch": "English phonics for Kerala children aged 3 to 8, taught by two Malayali teachers: Naina Teacher in Malayalam and Arun Sir in English",
+  "audience": "Malayali parents (Kerala, the Gulf, UK, US) and their children aged 3 to 8",
+  "timezone": "Asia/Kolkata",
+  "slots": [
+    {"time": "08:00", "type": "game"},
+    {"time": "17:00", "type": "song"},
+    {"time": "20:00", "type": "story"}
+  ],
+  "links": {
+    "get": "https://kuttyphonics.com/get",
+    "app_store": "https://apps.apple.com/app/id6826593608",
+    "google_play": "https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+    "site": "https://kuttyphonics.com"
+  },
+  "platforms": ["instagram", "facebook", "youtube", "threads"],
+  "made_for_kids": {"game": true, "song": true, "story": false},
+  "ask": {"instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം."},
+  "colors": {"ink": "#2B2350", "inkSoft": "#5D5683", "vowel": "#FF3D5F", "consonant": "#2F6BFF", "hibiscus": "#FF4F70", "mango": "#FFC23C", "teal": "#0FB5AE", "leaf": "#22B573", "sky": "#48B6FF", "royal": "#7B4BFF", "cream": "#FFF7E8"},
+  "safe_area": {"top": 290, "bottom": 1600, "left": 60, "right": 918, "width": 1080, "height": 1920}
+}

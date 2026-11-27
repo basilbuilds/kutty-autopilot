@@ -1,0 +1,178 @@
+{
+ "kind": "song",
+ "name": "ai-song",
+ "sound": "ai",
+ "soundId": "ai",
+ "sing": "ay",
+ "soundColor": "#FF3D5F",
+ "letters": [
+  {
+   "g": "a",
+   "color": "#FF3D5F"
+  },
+  {
+   "g": "i",
+   "color": "#0FB5AE"
+  }
+ ],
+ "gag": "rain",
+ "worlds": {
+  "intro": "munnar",
+  "walk": "kovalam"
+ },
+ "returnToIntro": true,
+ "words": [
+  {
+   "w": "rain",
+   "ml": "മഴ",
+   "emoji": "cloud_with_rain",
+   "place": "sky"
+  },
+  {
+   "w": "snail",
+   "ml": "ഒച്ച്",
+   "emoji": "snail",
+   "place": "sand"
+  },
+  {
+   "w": "train",
+   "ml": "തീവണ്ടി",
+   "emoji": "locomotive",
+   "place": "sand"
+  },
+  {
+   "w": "paint",
+   "ml": "ചായം",
+   "emoji": "artist_palette",
+   "place": "sand"
+  },
+  {
+   "w": "sail",
+   "ml": "കപ്പൽപ്പായ്",
+   "emoji": "sailboat",
+   "place": "sea"
+  },
+  {
+   "w": "chain",
+   "ml": "ചങ്ങല",
+   "emoji": "chains",
+   "place": "sand"
+  }
+ ],
+ "cues": [
+  [
+   "title",
+   "A and I"
+  ],
+  [
+   "gagA",
+   "Here comes"
+  ],
+  [
+   "gagB",
+   "Drip"
+  ],
+  [
+   "gagBSound",
+   "<S>"
+  ],
+  [
+   "together",
+   "A and I together"
+  ],
+  [
+   "merge",
+   "say"
+  ],
+  [
+   "mergeSound",
+   "<S>"
+  ],
+  [
+   "word:rain",
+   "rain"
+  ],
+  [
+   "word:snail",
+   "snail"
+  ],
+  [
+   "word:train",
+   "train"
+  ],
+  [
+   "word:paint",
+   "paint"
+  ],
+  [
+   "word:sail",
+   "sail"
+  ],
+  [
+   "word:chain",
+   "chain"
+  ],
+  [
+   "recap",
+   "A and I say"
+  ],
+  [
+   "outro",
+   "<S>"
+  ]
+ ],
+ "cueOverrides": {},
+ "song": {
+  "model_id": "music_v2_5",
+  "chunks": [
+   {
+    "text": "[Verse]\nA and I, what do they say?\nHere comes the rain, a rainy day!\nDrip, drop on the roof: ay, ay!\nA and I together say ay!",
+    "duration_ms": 11000,
+    "positive_styles": [
+     "cheerful children's nursery song",
+     "Indian English female singer",
+     "sweet clear vocal",
+     "slow enough that every word is easy to hear",
+     "ukulele",
+     "glockenspiel",
+     "soft handclaps",
+     "simple catchy melody",
+     "108 bpm",
+     "bright and playful",
+     "great production quality"
+    ],
+    "negative_styles": [
+     "rap",
+     "heavy drums",
+     "autotune",
+     "distorted",
+     "mumbled lyrics",
+     "male vocal"
+    ]
+   },
+   {
+    "text": "[Chorus]\nAy, ay, rain! Ay, ay, snail!\nAy, ay, train! Ay, ay, paint!\nAy, ay, sail! Ay, ay, chain!",
+    "duration_ms": 9000,
+    "positive_styles": [
+     "same singer",
+     "bouncy chorus",
+     "handclaps on the beat",
+     "clear diction"
+    ],
+    "negative_styles": [
+     "rap",
+     "mumbled lyrics"
+    ]
+   },
+   {
+    "text": "[Outro]\nA and I say ay!",
+    "duration_ms": 5000,
+    "positive_styles": [
+     "soft ending",
+     "music fades gently"
+    ],
+    "negative_styles": []
+   }
+  ]
+ }
+}

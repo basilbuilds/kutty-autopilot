@@ -1,0 +1,172 @@
+{
+ "kind": "song",
+ "name": "ng-song",
+ "sound": "ng",
+ "soundId": "ng",
+ "sing": "ng",
+ "soundColor": "#2F6BFF",
+ "letters": [
+  {
+   "g": "n",
+   "color": "#FF4F70"
+  },
+  {
+   "g": "g",
+   "color": "#0FB5AE"
+  }
+ ],
+ "gag": "bell",
+ "worlds": {
+  "intro": "pooram",
+  "walk": "onam"
+ },
+ "returnToIntro": true,
+ "words": [
+  {
+   "w": "ring",
+   "ml": "മോതിരം",
+   "emoji": "ring",
+   "place": "ground"
+  },
+  {
+   "w": "king",
+   "ml": "രാജാവ്",
+   "emoji": "person_with_crown",
+   "place": "ground"
+  },
+  {
+   "w": "wing",
+   "ml": "ചിറക്",
+   "emoji": "wing",
+   "place": "sky"
+  },
+  {
+   "w": "sing",
+   "ml": "പാടുക",
+   "emoji": "singer",
+   "place": "ground"
+  },
+  {
+   "w": "flamingo",
+   "ml": "ഫ്ലമിംഗോ",
+   "emoji": "flamingo",
+   "place": "ground"
+  }
+ ],
+ "cues": [
+  [
+   "title",
+   "N and G"
+  ],
+  [
+   "gagA",
+   "N rings"
+  ],
+  [
+   "gagB",
+   "The bell"
+  ],
+  [
+   "gagBSound",
+   "<S>"
+  ],
+  [
+   "together",
+   "N and G together"
+  ],
+  [
+   "merge",
+   "say"
+  ],
+  [
+   "mergeSound",
+   "<S>"
+  ],
+  [
+   "word:ring",
+   "ring"
+  ],
+  [
+   "word:king",
+   "king"
+  ],
+  [
+   "word:wing",
+   "wing"
+  ],
+  [
+   "word:sing",
+   "sing"
+  ],
+  [
+   "word:flamingo",
+   "flamingo"
+  ],
+  [
+   "end",
+   "end"
+  ],
+  [
+   "recap",
+   "N and G say"
+  ],
+  [
+   "outro",
+   "<S>"
+  ]
+ ],
+ "cueOverrides": {},
+ "song": {
+  "model_id": "music_v2_5",
+  "chunks": [
+   {
+    "text": "[Verse]\nN and G, what do they say?\nN rings the temple bell today!\nThe bell goes ding, G hums ng, ng!\nN and G together say ng!",
+    "duration_ms": 11000,
+    "positive_styles": [
+     "cheerful children's nursery song",
+     "Indian English female singer",
+     "sweet clear vocal",
+     "slow enough that every word is easy to hear",
+     "ukulele",
+     "glockenspiel",
+     "soft handclaps",
+     "simple catchy melody",
+     "108 bpm",
+     "bright and playful",
+     "great production quality"
+    ],
+    "negative_styles": [
+     "rap",
+     "heavy drums",
+     "autotune",
+     "distorted",
+     "mumbled lyrics",
+     "male vocal"
+    ]
+   },
+   {
+    "text": "[Chorus]\nNg, ng, ring! Ng, ng, king!\nNg, ng, wing! Ng, ng, sing!\nNg, ng, flamingo!\nRing! King! Ng at the end!",
+    "duration_ms": 9000,
+    "positive_styles": [
+     "same singer",
+     "bouncy chorus",
+     "handclaps on the beat",
+     "clear diction"
+    ],
+    "negative_styles": [
+     "rap",
+     "mumbled lyrics"
+    ]
+   },
+   {
+    "text": "[Outro]\nN and G say ng!",
+    "duration_ms": 5000,
+    "positive_styles": [
+     "soft ending",
+     "music fades gently"
+    ],
+    "negative_styles": []
+   }
+  ]
+ }
+}

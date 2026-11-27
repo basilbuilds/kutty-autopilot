@@ -1,0 +1,178 @@
+{
+ "kind": "song",
+ "name": "ow-song",
+ "sound": "ow",
+ "soundId": "ow",
+ "sing": "ow",
+ "soundColor": "#FF3D5F",
+ "letters": [
+  {
+   "g": "o",
+   "color": "#FF3D5F"
+  },
+  {
+   "g": "w",
+   "color": "#0FB5AE"
+  }
+ ],
+ "gag": "coconut",
+ "worlds": {
+  "intro": "kovalam",
+  "walk": "onam"
+ },
+ "returnToIntro": true,
+ "words": [
+  {
+   "w": "cow",
+   "ml": "പശു",
+   "emoji": "cow_face",
+   "place": "ground"
+  },
+  {
+   "w": "owl",
+   "ml": "മൂങ്ങ",
+   "emoji": "owl",
+   "place": "sky"
+  },
+  {
+   "w": "crown",
+   "ml": "കിരീടം",
+   "emoji": "crown",
+   "place": "ground"
+  },
+  {
+   "w": "clown",
+   "ml": "കോമാളി",
+   "emoji": "clown_face",
+   "place": "ground"
+  },
+  {
+   "w": "down",
+   "ml": "താഴേക്ക്",
+   "emoji": "down_arrow",
+   "place": "ground"
+  },
+  {
+   "w": "flower",
+   "ml": "പൂവ്",
+   "emoji": "hibiscus",
+   "place": "ground"
+  }
+ ],
+ "cues": [
+  [
+   "title",
+   "O and W"
+  ],
+  [
+   "gagA",
+   "Under"
+  ],
+  [
+   "gagB",
+   "Bonk"
+  ],
+  [
+   "gagBSound",
+   "<S>"
+  ],
+  [
+   "together",
+   "O and W together"
+  ],
+  [
+   "merge",
+   "say"
+  ],
+  [
+   "mergeSound",
+   "<S>"
+  ],
+  [
+   "word:cow",
+   "cow"
+  ],
+  [
+   "word:owl",
+   "owl"
+  ],
+  [
+   "word:crown",
+   "crown"
+  ],
+  [
+   "word:clown",
+   "clown"
+  ],
+  [
+   "word:down",
+   "down"
+  ],
+  [
+   "word:flower",
+   "flower"
+  ],
+  [
+   "recap",
+   "O and W say"
+  ],
+  [
+   "outro",
+   "<S>"
+  ]
+ ],
+ "cueOverrides": {},
+ "song": {
+  "model_id": "music_v2_5",
+  "chunks": [
+   {
+    "text": "[Verse]\nO and W, what do they say?\nUnder the palm they like to play.\nBonk! A coconut! W says ow!\nO and W together say ow!",
+    "duration_ms": 11000,
+    "positive_styles": [
+     "cheerful children's nursery song",
+     "Indian English female singer",
+     "sweet clear vocal",
+     "slow enough that every word is easy to hear",
+     "ukulele",
+     "glockenspiel",
+     "soft handclaps",
+     "simple catchy melody",
+     "108 bpm",
+     "bright and playful",
+     "great production quality"
+    ],
+    "negative_styles": [
+     "rap",
+     "heavy drums",
+     "autotune",
+     "distorted",
+     "mumbled lyrics",
+     "male vocal"
+    ]
+   },
+   {
+    "text": "[Chorus]\nOw, ow, cow! Ow, ow, owl!\nOw, ow, crown! Ow, ow, clown!\nOw, ow, down! Ow, ow, flower!",
+    "duration_ms": 9000,
+    "positive_styles": [
+     "same singer",
+     "bouncy chorus",
+     "handclaps on the beat",
+     "clear diction"
+    ],
+    "negative_styles": [
+     "rap",
+     "mumbled lyrics"
+    ]
+   },
+   {
+    "text": "[Outro]\nO and W say ow!",
+    "duration_ms": 5000,
+    "positive_styles": [
+     "soft ending",
+     "music fades gently"
+    ],
+    "negative_styles": []
+   }
+  ]
+ }
+}

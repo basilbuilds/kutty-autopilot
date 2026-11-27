@@ -1,0 +1,178 @@
+{
+ "kind": "song",
+ "name": "ch-song",
+ "sound": "ch",
+ "soundId": "ch",
+ "sing": "ch",
+ "soundColor": "#2F6BFF",
+ "letters": [
+  {
+   "g": "c",
+   "color": "#7B4BFF"
+  },
+  {
+   "g": "h",
+   "color": "#FFC23C"
+  }
+ ],
+ "gag": "train",
+ "worlds": {
+  "intro": "munnar",
+  "walk": "onam"
+ },
+ "returnToIntro": true,
+ "words": [
+  {
+   "w": "chair",
+   "ml": "കസേര",
+   "emoji": "chair",
+   "place": "ground"
+  },
+  {
+   "w": "cheese",
+   "ml": "ചീസ്",
+   "emoji": "cheese_wedge",
+   "place": "ground"
+  },
+  {
+   "w": "cherry",
+   "ml": "ചെറി",
+   "emoji": "cherries",
+   "place": "sky"
+  },
+  {
+   "w": "chick",
+   "ml": "കോഴിക്കുഞ്ഞ്",
+   "emoji": "baby_chick",
+   "place": "ground"
+  },
+  {
+   "w": "chocolate",
+   "ml": "ചോക്ലേറ്റ്",
+   "emoji": "chocolate_bar",
+   "place": "ground"
+  },
+  {
+   "w": "lunch",
+   "ml": "ഉച്ചഭക്ഷണം",
+   "emoji": "bento_box",
+   "place": "ground"
+  }
+ ],
+ "cues": [
+  [
+   "title",
+   "C and H"
+  ],
+  [
+   "gagA",
+   "C sees"
+  ],
+  [
+   "gagB",
+   "H is"
+  ],
+  [
+   "gagBSound",
+   "<S>"
+  ],
+  [
+   "together",
+   "C and H together"
+  ],
+  [
+   "merge",
+   "say"
+  ],
+  [
+   "mergeSound",
+   "<S>"
+  ],
+  [
+   "word:chair",
+   "chair"
+  ],
+  [
+   "word:cheese",
+   "cheese"
+  ],
+  [
+   "word:cherry",
+   "cherry"
+  ],
+  [
+   "word:chick",
+   "chick"
+  ],
+  [
+   "word:chocolate",
+   "chocolate"
+  ],
+  [
+   "word:lunch",
+   "lunch"
+  ],
+  [
+   "recap",
+   "C and H say"
+  ],
+  [
+   "outro",
+   "<S>"
+  ]
+ ],
+ "cueOverrides": {},
+ "song": {
+  "model_id": "music_v2_5",
+  "chunks": [
+   {
+    "text": "[Verse]\nC and H, what do they say?\nC sees a train come down the way!\nH is the driver: ch, ch, ch!\nC and H together say ch!",
+    "duration_ms": 11000,
+    "positive_styles": [
+     "cheerful children's nursery song",
+     "Indian English female singer",
+     "sweet clear vocal",
+     "slow enough that every word is easy to hear",
+     "ukulele",
+     "glockenspiel",
+     "soft handclaps",
+     "simple catchy melody",
+     "108 bpm",
+     "bright and playful",
+     "great production quality"
+    ],
+    "negative_styles": [
+     "rap",
+     "heavy drums",
+     "autotune",
+     "distorted",
+     "mumbled lyrics",
+     "male vocal"
+    ]
+   },
+   {
+    "text": "[Chorus]\nCh, ch, chair! Ch, ch, cheese!\nCh, ch, cherry! Ch, ch, chick!\nCh, ch, chocolate! Ch, ch, lunch!",
+    "duration_ms": 9000,
+    "positive_styles": [
+     "same singer",
+     "bouncy chorus",
+     "handclaps on the beat",
+     "clear diction"
+    ],
+    "negative_styles": [
+     "rap",
+     "mumbled lyrics"
+    ]
+   },
+   {
+    "text": "[Outro]\nC and H say ch!",
+    "duration_ms": 5000,
+    "positive_styles": [
+     "soft ending",
+     "music fades gently"
+    ],
+    "negative_styles": []
+   }
+  ]
+ }
+}

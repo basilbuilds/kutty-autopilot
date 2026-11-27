@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Kutty Phonics sound song",
+  "description": "One spec per video. Start from engines/song/examples/<gag>.json for the sound you want and change only the words, the lyric lines and the cue phrases. LYRIC RULES: (1) never put the sound right before a word it can run into and be heard as something rude (\"sh too\" was heard as a swear word on 2026-11-27); make.py refuses the commonest ones and pipeline/music.py throws away any take that is heard as one. (2) Sing the sound before each word (\"sh, sh, ship!\"). (3) Keep the verse to four lines: \"<L1> and <L2>, what do they say?\", the gag line about the first letter, the gag line about the second letter, \"<L1> and <L2> together say <sound>!\". (4) Only the app's own words with pictures (data/words.json), 3 to 6 of them, each containing the sound.",
+  "type": "object",
+  "required": ["kind", "sound", "letters", "gag", "words", "cues", "song"],
+  "properties": {
+    "kind": {"const": "song"},
+    "name": {"type": "string", "description": "file-friendly name, e.g. ch-song"},
+    "sound": {"type": "string", "pattern": "^[a-z]{1,3}$", "description": "the grapheme shown and marked in every word (sh, ch, ee, oa...)"},
+    "soundId": {"type": "string", "description": "the sound's id in data/sounds.json when it differs from the grapheme (oo2 for the long oo)"},
+    "sing": {"type": "string", "description": "how the sound is written in the lyrics so the singer says it (oa is sung \"oh\", ai \"ay\", qu \"kw\", ck \"k\"); defaults to sound"},
+    "soundPattern": {"type": "string", "description": "optional regex for how speech-to-text spells the sung sound; engines/song/cues.py has one for every gag's sound"},
+    "soundColor": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "the app's colours: consonant sounds #2F6BFF, vowel sounds #FF3D5F"},
+    "letters": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "object", "required": ["g", "color"], "properties": {"g": {"type": "string", "pattern": "^[a-z]$"}, "color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}}}, "description": "the two letter characters, left first; give them different colours"},
+    "gag": {"enum": ["shush", "train", "shy", "bell", "friends", "hands", "bee", "boat", "rain", "moon", "coconut"], "description": "the little story (engines/song/README.md lists what each one shows)"},
+    "worlds": {"type": "object", "properties": {"intro": {"$ref": "#/definitions/world"}, "walk": {"$ref": "#/definitions/world"}}, "description": "the app's world for the gag and for the word walk; the gag's own world is the default intro"},
+    "returnToIntro": {"type": "boolean", "default": true, "description": "end back in the intro world with the gag's last pose"},
+    "words": {"type": "array", "minItems": 3, "maxItems": 6, "items": {"type": "object", "required": ["w", "ml", "emoji", "place"], "properties": {
+      "w": {"type": "string", "description": "the English word, from data/words.json"},
+      "ml": {"type": "string", "description": "its Malayalam meaning, from data/words.json"},
+      "emoji": {"type": "string", "description": "its picture: assets/emoji/<emoji>.webp, from data/words.json"},
+      "place": {"enum": ["sea", "jump", "sky", "sand", "ground"], "description": "where its picture pops up during the walk: sea and jump need a world with water (backwaters, kovalam, vallamkali, night)"}}}},
+    "cues": {"type": "array", "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}}, "description": "[name, the first sung words of that moment], in song order. Names: title, gagA, (baby for shush), gagB, gagBSound, together, merge, mergeSound, word:<w> for each word, optional end, recap, outro. Write <S> for the sound. Single letters match their spoken names."},
+    "cueOverrides": {"type": "object", "additionalProperties": {"type": "number"}, "description": "seconds for a cue speech-to-text misheard (normally empty; missing cues are placed between their neighbours)"},
+    "song": {"type": "object", "required": ["chunks"], "properties": {
+      "model_id": {"enum": ["music_v2_5", "music_v2", "music_v1"], "default": "music_v2_5"},
+      "chunks": {"type": "array", "minItems": 2, "maxItems": 4, "items": {"type": "object", "required": ["text", "duration_ms", "positive_styles"], "properties": {
+        "text": {"type": "string", "description": "[Section] then lyric lines; {direction} in braces is allowed"},
+        "duration_ms": {"type": "integer", "minimum": 3000, "maximum": 120000},
+        "positive_styles": {"type": "array", "items": {"type": "string"}},
+        "negative_styles": {"type": "array", "items": {"type": "string"}}}}}}, "description": "an ElevenLabs Music composition plan: verse about 11 s, chorus 8 to 9 s, outro about 5 s"},
+    "gagWord": {"type": "string", "description": "hands only: the word the sign completes (default duck)"},
+    "gagEmoji": {"type": "string", "description": "hands only: the picture shown when the sign is complete (default duck)"},
+    "coverAt": {"type": "number", "description": "the cover's time in seconds (default: just after the sound is said together)"},
+    "letterSize": {"type": "number", "default": 500},
+    "walkSpeed": {"type": "number", "default": 210},
+    "song_file": {"type": "string", "description": "tests only: use this mp3 instead of making a song"},
+    "stt_file": {"type": "string", "description": "tests only: its speech-to-text JSON (ElevenLabs scribe format)"},
+    "fake_song": {"type": "boolean", "description": "tests only: evenly timed words over a quiet hum, no credits"}
+  },
+  "definitions": {"world": {"enum": ["backwaters", "munnar", "kovalam", "spice", "pooram", "vallamkali", "onam", "night"]}}
+}

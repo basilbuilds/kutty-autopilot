@@ -1,0 +1,186 @@
+{
+ "kind": "song",
+ "name": "sh-song",
+ "sound": "sh",
+ "soundId": "sh",
+ "sing": "sh",
+ "soundColor": "#2F6BFF",
+ "letters": [
+  {
+   "g": "s",
+   "color": "#2F6BFF"
+  },
+  {
+   "g": "h",
+   "color": "#FFC23C"
+  }
+ ],
+ "gag": "shush",
+ "worlds": {
+  "intro": "backwaters",
+  "walk": "kovalam"
+ },
+ "returnToIntro": true,
+ "words": [
+  {
+   "w": "ship",
+   "ml": "കപ്പൽ",
+   "emoji": "ship",
+   "place": "sea"
+  },
+  {
+   "w": "shell",
+   "ml": "ശംഖ്",
+   "emoji": "spiral_shell",
+   "place": "sand"
+  },
+  {
+   "w": "shark",
+   "ml": "സ്രാവ്",
+   "emoji": "shark",
+   "place": "sea"
+  },
+  {
+   "w": "shoe",
+   "ml": "ഷൂ",
+   "emoji": "running_shoe",
+   "place": "sand"
+  },
+  {
+   "w": "fish",
+   "ml": "മീൻ",
+   "emoji": "tropical_fish",
+   "place": "jump"
+  },
+  {
+   "w": "brush",
+   "ml": "ബ്രഷ്",
+   "emoji": "toothbrush",
+   "place": "sand"
+  }
+ ],
+ "cues": [
+  [
+   "title",
+   "S and H"
+  ],
+  [
+   "gagA",
+   "S goes"
+  ],
+  [
+   "baby",
+   "Baby"
+  ],
+  [
+   "gagB",
+   "H says"
+  ],
+  [
+   "gagBSound",
+   "<S>"
+  ],
+  [
+   "together",
+   "S and H together"
+  ],
+  [
+   "merge",
+   "say"
+  ],
+  [
+   "mergeSound",
+   "<S>"
+  ],
+  [
+   "word:ship",
+   "ship"
+  ],
+  [
+   "word:shell",
+   "shell"
+  ],
+  [
+   "word:shark",
+   "shark"
+  ],
+  [
+   "word:shoe",
+   "shoe"
+  ],
+  [
+   "word:fish",
+   "fish"
+  ],
+  [
+   "word:brush",
+   "brush"
+  ],
+  [
+   "end",
+   "end"
+  ],
+  [
+   "recap",
+   "S and H say"
+  ],
+  [
+   "outro",
+   "<S>"
+  ]
+ ],
+ "cueOverrides": {},
+ "song": {
+  "model_id": "music_v2_5",
+  "chunks": [
+   {
+    "text": "[Verse]\nS and H, what do they say?\nS goes sss, sss, all the day!\nBaby's sleeping... H says shhh!\nS and H together say sh!",
+    "duration_ms": 11000,
+    "positive_styles": [
+     "cheerful children's nursery song",
+     "Indian English female singer",
+     "sweet clear vocal",
+     "slow enough that every word is easy to hear",
+     "ukulele",
+     "glockenspiel",
+     "soft handclaps",
+     "simple catchy melody",
+     "108 bpm",
+     "bright and playful",
+     "great production quality"
+    ],
+    "negative_styles": [
+     "rap",
+     "heavy drums",
+     "autotune",
+     "distorted",
+     "mumbled lyrics",
+     "male vocal"
+    ]
+   },
+   {
+    "text": "[Chorus]\nSh, sh, ship! Sh, sh, shell!\nSh, sh, shark! Sh, sh, shoe!\nSh, sh, fish! Sh, sh, brush!\nFish! Brush! Sh at the end!",
+    "duration_ms": 9000,
+    "positive_styles": [
+     "same singer",
+     "bouncy chorus",
+     "handclaps on the beat",
+     "clear diction"
+    ],
+    "negative_styles": [
+     "rap",
+     "mumbled lyrics"
+    ]
+   },
+   {
+    "text": "[Outro]\nS and H say sh!",
+    "duration_ms": 5000,
+    "positive_styles": [
+     "soft ending",
+     "music fades gently"
+    ],
+    "negative_styles": []
+   }
+  ]
+ }
+}

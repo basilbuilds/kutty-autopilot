@@ -1,0 +1,8 @@
+{
+  "kind": "game",
+  "lang": "ml",
+  "world": "kovalam",
+  "rounds": [
+    {"sound": "sh", "choices": ["fish", "ship", "sun"], "answer": 1}
+  ]
+}

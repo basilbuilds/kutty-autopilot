@@ -1,0 +1,210 @@
+name: Daily Kutty video
+
+# Three Kutty Phonics videos a day (brand/brand.json slots, India time): 08:00 a sound game, 17:00 a sound song,
+# 20:00 a 3D story. Each run makes the next slot that has no video yet: Claude writes it (except the game, which is
+# planned from the app's own data), the engine voices and renders it, Claude reviews the stills and the words, and
+# only a video that passes is posted at its slot time to Instagram, Facebook, YouTube and Threads. A video that fails
+# the review is held and an issue is opened instead.
+#
+# Switches (repository variables): DAILY=on makes videos on the schedule; POSTING=on posts them. Manual runs always
+# make (test=true never posts).
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      id:
+        description: Slot id (YYYY-MM-DD-HHMM, India time); empty = the next free slot
+        required: false
+      kind:
+        description: Force a kind (game, song, story); empty = the slot's own
+        required: false
+      test:
+        description: Test run (never posts, not counted as the slot)
+        type: boolean
+        default: true
+      post_now:
+        description: Post as soon as it is ready instead of at the slot time
+        type: boolean
+        default: false
+      render_only:
+        description: Render a game only (no Claude, never posts), to test the runner
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: daily-kutty
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      id: ${{ steps.pick.outputs.id }}
+      kind: ${{ steps.pick.outputs.kind }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            brand
+            data
+            pipeline
+      - id: pick
+        run: |
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            if [ -n "${{ inputs.id }}" ]; then line="${{ inputs.id }} ${{ inputs.kind || 'game' }}"; else line="$(python3 pipeline/slot.py --any)"; fi
+            if [ "${{ inputs.test }}" = true ]; then line="test-$(date -u +%Y%m%d-%H%M) $(echo $line | cut -d' ' -f2)"; fi
+          elif [ "${{ vars.DAILY }}" != on ]; then
+            echo "DAILY is off"; line=""
+          else
+            line="$(python3 pipeline/slot.py)"
+          fi
+          id=$(echo "$line" | cut -d' ' -f1); kind=$(echo "$line" | cut -d' ' -f2)
+          [ -n "${{ inputs.kind }}" ] && kind="${{ inputs.kind }}"
+          echo "slot: ${id:-nothing to make now} ${kind}"
+          echo "id=$id" >> "$GITHUB_OUTPUT"; echo "kind=$kind" >> "$GITHUB_OUTPUT"
+
+  make:
+    needs: guard
+    if: needs.guard.outputs.id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    outputs:
+      held: ${{ steps.daily.outputs.held }}
+      kind: ${{ steps.daily.outputs.kind }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          npm install -g @anthropic-ai/claude-code
+          pip install -q jsonschema numpy
+      - name: Write, voice, render, review
+        id: daily
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          KUTTY_HEADLESS_GL: swiftshader
+        run: python3 pipeline/daily.py --id "${{ needs.guard.outputs.id }}" --kind "${{ needs.guard.outputs.kind }}" ${{ inputs.render_only && '--render-only' || '' }}
+      - name: Keep the video as a run artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ needs.guard.outputs.id }}
+          path: |
+            out/${{ needs.guard.outputs.id }}/video.mp4
+            out/${{ needs.guard.outputs.id }}/cover.jpg
+            out/${{ needs.guard.outputs.id }}/stills/
+            out/${{ needs.guard.outputs.id }}/*.json
+          retention-days: 30
+      - name: Save the record and the history
+        if: always()
+        run: |
+          git config user.name kutty-bot
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add data/ || true
+          git commit -qm "video: ${{ needs.guard.outputs.id }} (${{ steps.daily.outputs.kind }})" || echo "nothing to commit"
+          git pull -q --rebase origin main && git push -q origin HEAD:main
+      - name: Add the video to the media branch
+        if: steps.daily.outputs.held == 'false'
+        run: bash pipeline/media.sh "${{ needs.guard.outputs.id }}"
+
+  publish:
+    needs: [guard, make]
+    if: needs.make.outputs.held == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: media
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Check the video is reachable
+        run: |
+          url="${{ steps.deploy.outputs.page_url }}${{ needs.guard.outputs.id }}.mp4"
+          for i in $(seq 1 20); do
+            read -r code type < <(curl -s -o /dev/null -w '%{http_code} %{content_type}\n' "$url")
+            echo "$code $type"; if [ "$code" = 200 ] && [[ "$type" == video/mp4* ]]; then exit 0; fi; sleep 15
+          done
+          echo "::error::$url is not serving video/mp4"; exit 1
+
+  post:
+    needs: [guard, make, publish]
+    if: needs.make.outputs.held == 'false' && vars.POSTING == 'on' && !startsWith(needs.guard.outputs.id, 'test-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: media
+          path: media
+      - name: Wait for the slot time
+        if: ${{ !inputs.post_now }}
+        run: python3 pipeline/wait.py "${{ needs.guard.outputs.id }}"
+      - name: Post to Instagram, Facebook, YouTube and Threads
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TH_USER_ID: ${{ secrets.TH_USER_ID }}
+          TH_TOKEN: ${{ secrets.TH_TOKEN }}
+        run: |
+          id="${{ needs.guard.outputs.id }}"; base="${{ needs.publish.outputs.page_url }}"
+          mkdir -p out/$id && cp media/$id.mp4 out/$id/video.mp4 && cp media/$id.post.json out/$id/post.json
+          python3 pipeline/post.py --dir out/$id --video-url "$base$id.mp4" --cover-url "$base$id.jpg"
+      - name: Record what was posted
+        if: always()
+        run: |
+          id="${{ needs.guard.outputs.id }}"
+          python3 pipeline/record.py "$id" out/$id/posted.json
+          git config user.name kutty-bot
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add data/ && git commit -qm "posted: $id" || echo "nothing to commit"
+          git pull -q --rebase origin main && git push -q origin HEAD:main
+
+  report-failure:
+    needs: [guard, make, publish, post]
+    if: failure() || (needs.make.outputs.held == 'true' && !inputs.render_only)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          what="failed"; [ "${{ needs.make.outputs.held }}" = true ] && what="held by the review (not posted)"
+          gh issue create --repo "${{ github.repository }}" \
+            --title "Kutty video ${{ needs.guard.outputs.id }} ${what}" \
+            --body "Kind: ${{ needs.guard.outputs.kind }}. Logs and the video: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} . The review and the record are in data/reels/${{ needs.guard.outputs.id }}.json."

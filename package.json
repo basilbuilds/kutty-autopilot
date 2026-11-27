@@ -1,0 +1,10 @@
+{
+  "name": "kutty-autopilot",
+  "private": true,
+  "description": "Three Kutty Phonics videos a day (a sound game, a sound song, a 3D story), written and checked by Claude, voiced, rendered and posted.",
+  "type": "module",
+  "dependencies": {
+    "playwright": "1.49.1",
+    "three": "0.169.0"
+  }
+}

@@ -1,0 +1,2993 @@
+{
+"words": [
+{
+"w": "sun",
+"emoji": "sun_with_face",
+"ml": "സൂര്യൻ",
+"parts": "s u n",
+"sound": null
+},
+{
+"w": "snake",
+"emoji": "snake",
+"ml": "പാമ്പ്",
+"parts": "s n a_e k",
+"sound": null
+},
+{
+"w": "sock",
+"emoji": "socks",
+"ml": "സോക്സ്",
+"parts": "s o ck",
+"sound": null
+},
+{
+"w": "ant",
+"emoji": "ant",
+"ml": "ഉറുമ്പ്",
+"parts": "a n t",
+"sound": null
+},
+{
+"w": "apple",
+"emoji": "red_apple",
+"ml": "ആപ്പിൾ",
+"parts": null,
+"sound": "a"
+},
+{
+"w": "axe",
+"emoji": "axe",
+"ml": "കോടാലി",
+"parts": null,
+"sound": "a"
+},
+{
+"w": "tiger",
+"emoji": "tiger_face",
+"ml": "കടുവ",
+"parts": null,
+"sound": "t"
+},
+{
+"w": "tent",
+"emoji": "tent",
+"ml": "കൂടാരം",
+"parts": "t e n t",
+"sound": null
+},
+{
+"w": "tomato",
+"emoji": "tomato",
+"ml": "തക്കാളി",
+"parts": null,
+"sound": "t"
+},
+{
+"w": "pig",
+"emoji": "pig_face",
+"ml": "പന്നി",
+"parts": "p i g",
+"sound": null
+},
+{
+"w": "panda",
+"emoji": "panda",
+"ml": "പാണ്ട",
+"parts": null,
+"sound": "p"
+},
+{
+"w": "parrot",
+"emoji": "parrot",
+"ml": "തത്ത",
+"parts": null,
+"sound": "p"
+},
+{
+"w": "insect",
+"emoji": "lady_beetle",
+"ml": "പ്രാണി",
+"parts": "i n s e c t",
+"sound": null
+},
+{
+"w": "injection",
+"emoji": "syringe",
+"ml": "കുത്തിവെപ്പ്",
+"parts": null,
+"sound": "i"
+},
+{
+"w": "inch",
+"emoji": null,
+"ml": "ഇഞ്ച്",
+"parts": "i n ch",
+"sound": null
+},
+{
+"w": "nest",
+"emoji": "nest_with_eggs",
+"ml": "കിളിക്കൂട്",
+"parts": "n e s t",
+"sound": null
+},
+{
+"w": "net",
+"emoji": "goal_net",
+"ml": "വല",
+"parts": "n e t",
+"sound": null
+},
+{
+"w": "nose",
+"emoji": "nose",
+"ml": "മൂക്ക്",
+"parts": "n o_e z=s",
+"sound": null
+},
+{
+"w": "pan",
+"emoji": "cooking",
+"ml": "ചട്ടി",
+"parts": "p a n",
+"sound": null
+},
+{
+"w": "pin",
+"emoji": "pushpin",
+"ml": "മൊട്ടുസൂചി",
+"parts": "p i n",
+"sound": null
+},
+{
+"w": "tin",
+"emoji": "canned_food",
+"ml": "ടിൻ പാത്രം",
+"parts": "t i n",
+"sound": null
+},
+{
+"w": "tap",
+"emoji": "potable_water",
+"ml": "പൈപ്പ്",
+"parts": "t a p",
+"sound": null
+},
+{
+"w": "nap",
+"emoji": "sleeping_face",
+"ml": "ചെറിയ ഉറക്കം",
+"parts": "n a p",
+"sound": null
+},
+{
+"w": "sat",
+"emoji": null,
+"ml": "ഇരുന്നു",
+"parts": "s a t",
+"sound": null
+},
+{
+"w": "pat",
+"emoji": null,
+"ml": "തട്ടുക",
+"parts": "p a t",
+"sound": null
+},
+{
+"w": "tan",
+"emoji": null,
+"ml": "തവിട്ടുനിറം",
+"parts": "t a n",
+"sound": null
+},
+{
+"w": "pit",
+"emoji": null,
+"ml": "കുഴി",
+"parts": "p i t",
+"sound": null
+},
+{
+"w": "tip",
+"emoji": null,
+"ml": "അറ്റം",
+"parts": "t i p",
+"sound": null
+},
+{
+"w": "sip",
+"emoji": null,
+"ml": "കുറച്ച് കുടിക്കുക",
+"parts": "s i p",
+"sound": null
+},
+{
+"w": "sit",
+"emoji": null,
+"ml": "ഇരിക്കുക",
+"parts": "s i t",
+"sound": null
+},
+{
+"w": "an",
+"emoji": null,
+"ml": "ഒരു",
+"parts": "a n",
+"sound": null
+},
+{
+"w": "in",
+"emoji": null,
+"ml": "അകത്ത്",
+"parts": "i n",
+"sound": null
+},
+{
+"w": "it",
+"emoji": null,
+"ml": "അത്",
+"parts": "i t",
+"sound": null
+},
+{
+"w": "nip",
+"emoji": null,
+"ml": "നുള്ളുക",
+"parts": "n i p",
+"sound": null
+},
+{
+"w": "snap",
+"emoji": null,
+"ml": "ഞൊടിക്കുക",
+"parts": "s n a p",
+"sound": null
+},
+{
+"w": "spin",
+"emoji": null,
+"ml": "കറങ്ങുക",
+"parts": "s p i n",
+"sound": null
+},
+{
+"w": "pins",
+"emoji": null,
+"ml": "മൊട്ടുസൂചികൾ",
+"parts": "p i n s",
+"sound": null
+},
+{
+"w": "ants",
+"emoji": null,
+"ml": "ഉറുമ്പുകൾ",
+"parts": "a n t s",
+"sound": null
+},
+{
+"w": "mango",
+"emoji": "mango",
+"ml": "മാങ്ങ",
+"parts": null,
+"sound": "m"
+},
+{
+"w": "monkey",
+"emoji": "monkey_face",
+"ml": "കുരങ്ങൻ",
+"parts": null,
+"sound": "m"
+},
+{
+"w": "moon",
+"emoji": "crescent_moon",
+"ml": "ചന്ദ്രൻ",
+"parts": "m oo2=oo n",
+"sound": null
+},
+{
+"w": "map",
+"emoji": "world_map",
+"ml": "ഭൂപടം",
+"parts": "m a p",
+"sound": null
+},
+{
+"w": "man",
+"emoji": "man",
+"ml": "പുരുഷൻ",
+"parts": "m a n",
+"sound": null
+},
+{
+"w": "dog",
+"emoji": "dog_face",
+"ml": "നായ",
+"parts": "d o g",
+"sound": null
+},
+{
+"w": "duck",
+"emoji": "duck",
+"ml": "താറാവ്",
+"parts": "d u ck",
+"sound": null
+},
+{
+"w": "drum",
+"emoji": "long_drum",
+"ml": "ചെണ്ട",
+"parts": "d r u m",
+"sound": null
+},
+{
+"w": "door",
+"emoji": "door",
+"ml": "വാതിൽ",
+"parts": "d or=oor",
+"sound": null
+},
+{
+"w": "goat",
+"emoji": "goat",
+"ml": "ആട്",
+"parts": "g oa t",
+"sound": null
+},
+{
+"w": "guitar",
+"emoji": "guitar",
+"ml": "ഗിറ്റാർ",
+"parts": null,
+"sound": "g"
+},
+{
+"w": "grapes",
+"emoji": "grapes",
+"ml": "മുന്തിരി",
+"parts": "g r a_e p s",
+"sound": null
+},
+{
+"w": "gift",
+"emoji": "wrapped_gift",
+"ml": "സമ്മാനം",
+"parts": "g i f t",
+"sound": null
+},
+{
+"w": "octopus",
+"emoji": "octopus",
+"ml": "നീരാളി",
+"parts": null,
+"sound": "o"
+},
+{
+"w": "ox",
+"emoji": "ox",
+"ml": "കാള",
+"parts": "o x",
+"sound": null
+},
+{
+"w": "orange",
+"emoji": "tangerine",
+"ml": "ഓറഞ്ച്",
+"parts": null,
+"sound": "o"
+},
+{
+"w": "cat",
+"emoji": "cat_face",
+"ml": "പൂച്ച",
+"parts": "c a t",
+"sound": null
+},
+{
+"w": "cow",
+"emoji": "cow_face",
+"ml": "പശു",
+"parts": "c ow",
+"sound": null
+},
+{
+"w": "coconut",
+"emoji": "coconut",
+"ml": "തേങ്ങ",
+"parts": null,
+"sound": "c"
+},
+{
+"w": "cap",
+"emoji": "billed_cap",
+"ml": "തൊപ്പി",
+"parts": "c a p",
+"sound": null
+},
+{
+"w": "car",
+"emoji": "automobile",
+"ml": "കാർ",
+"parts": "c ar",
+"sound": null
+},
+{
+"w": "kite",
+"emoji": "kite",
+"ml": "പട്ടം",
+"parts": "k i_e t",
+"sound": null
+},
+{
+"w": "key",
+"emoji": "key",
+"ml": "താക്കോൽ",
+"parts": null,
+"sound": "k"
+},
+{
+"w": "kangaroo",
+"emoji": "kangaroo",
+"ml": "കംഗാരു",
+"parts": null,
+"sound": "k"
+},
+{
+"w": "kid",
+"emoji": "child",
+"ml": "കുട്ടി",
+"parts": "k i d",
+"sound": null
+},
+{
+"w": "pot",
+"emoji": "pot_of_food",
+"ml": "കലം",
+"parts": "p o t",
+"sound": null
+},
+{
+"w": "mad",
+"emoji": "angry_face",
+"ml": "ദേഷ്യം",
+"parts": "m a d",
+"sound": null
+},
+{
+"w": "sad",
+"emoji": "disappointed_face",
+"ml": "സങ്കടം",
+"parts": "s a d",
+"sound": null
+},
+{
+"w": "tag",
+"emoji": "label",
+"ml": "ടാഗ്",
+"parts": "t a g",
+"sound": null
+},
+{
+"w": "pod",
+"emoji": "pea_pod",
+"ml": "പയർ",
+"parts": "p o d",
+"sound": null
+},
+{
+"w": "mat",
+"emoji": null,
+"ml": "പായ",
+"parts": "m a t",
+"sound": null
+},
+{
+"w": "dad",
+"emoji": null,
+"ml": "അച്ഛൻ",
+"parts": "d a d",
+"sound": null
+},
+{
+"w": "dig",
+"emoji": null,
+"ml": "കുഴിക്കുക",
+"parts": "d i g",
+"sound": null
+},
+{
+"w": "dot",
+"emoji": null,
+"ml": "കുത്ത്",
+"parts": "d o t",
+"sound": null
+},
+{
+"w": "got",
+"emoji": null,
+"ml": "കിട്ടി",
+"parts": "g o t",
+"sound": null
+},
+{
+"w": "top",
+"emoji": null,
+"ml": "മുകൾഭാഗം",
+"parts": "t o p",
+"sound": null
+},
+{
+"w": "mop",
+"emoji": null,
+"ml": "മോപ്പ്",
+"parts": "m o p",
+"sound": null
+},
+{
+"w": "can",
+"emoji": null,
+"ml": "കഴിയും",
+"parts": "c a n",
+"sound": null
+},
+{
+"w": "nod",
+"emoji": null,
+"ml": "തലയാട്ടുക",
+"parts": "n o d",
+"sound": null
+},
+{
+"w": "gap",
+"emoji": null,
+"ml": "വിടവ്",
+"parts": "g a p",
+"sound": null
+},
+{
+"w": "dip",
+"emoji": null,
+"ml": "മുക്കുക",
+"parts": "d i p",
+"sound": null
+},
+{
+"w": "did",
+"emoji": null,
+"ml": "ചെയ്തു",
+"parts": "d i d",
+"sound": null
+},
+{
+"w": "on",
+"emoji": null,
+"ml": "മുകളിൽ",
+"parts": "o n",
+"sound": null
+},
+{
+"w": "not",
+"emoji": null,
+"ml": "അല്ല",
+"parts": "n o t",
+"sound": null
+},
+{
+"w": "kit",
+"emoji": null,
+"ml": "ഉപകരണപ്പെട്ടി",
+"parts": "k i t",
+"sound": null
+},
+{
+"w": "dim",
+"emoji": null,
+"ml": "മങ്ങിയ",
+"parts": "d i m",
+"sound": null
+},
+{
+"w": "clock",
+"emoji": "alarm_clock",
+"ml": "ഘടികാരം",
+"parts": "c l o ck",
+"sound": null
+},
+{
+"w": "rock",
+"emoji": "rock",
+"ml": "പാറ",
+"parts": "r o ck",
+"sound": null
+},
+{
+"w": "lock",
+"emoji": "locked",
+"ml": "പൂട്ട്",
+"parts": "l o ck",
+"sound": null
+},
+{
+"w": "egg",
+"emoji": "egg",
+"ml": "മുട്ട",
+"parts": "e g=gg",
+"sound": null
+},
+{
+"w": "elephant",
+"emoji": "elephant",
+"ml": "ആന",
+"parts": null,
+"sound": "e"
+},
+{
+"w": "envelope",
+"emoji": "envelope",
+"ml": "കവർ",
+"parts": null,
+"sound": "e"
+},
+{
+"w": "umbrella",
+"emoji": "umbrella",
+"ml": "കുട",
+"parts": null,
+"sound": "u"
+},
+{
+"w": "up",
+"emoji": "up_arrow",
+"ml": "മുകളിലേക്ക്",
+"parts": "u p",
+"sound": null
+},
+{
+"w": "cup",
+"emoji": "hot_beverage",
+"ml": "കപ്പ്",
+"parts": "c u p",
+"sound": null
+},
+{
+"w": "rabbit",
+"emoji": "rabbit_face",
+"ml": "മുയൽ",
+"parts": null,
+"sound": "r"
+},
+{
+"w": "rocket",
+"emoji": "rocket",
+"ml": "റോക്കറ്റ്",
+"parts": "r o ck e t",
+"sound": null
+},
+{
+"w": "robot",
+"emoji": "robot",
+"ml": "റോബോട്ട്",
+"parts": null,
+"sound": "r"
+},
+{
+"w": "hen",
+"emoji": "chicken",
+"ml": "കോഴി",
+"parts": "h e n",
+"sound": null
+},
+{
+"w": "horse",
+"emoji": "horse_face",
+"ml": "കുതിര",
+"parts": "h or s=se",
+"sound": null
+},
+{
+"w": "house",
+"emoji": "house",
+"ml": "വീട്",
+"parts": "h ow=ou s=se",
+"sound": null
+},
+{
+"w": "hat",
+"emoji": "top_hat",
+"ml": "തൊപ്പി",
+"parts": "h a t",
+"sound": null
+},
+{
+"w": "ball",
+"emoji": "soccer_ball",
+"ml": "പന്ത്",
+"parts": null,
+"sound": "b"
+},
+{
+"w": "bus",
+"emoji": "bus",
+"ml": "ബസ്",
+"parts": "b u s",
+"sound": null
+},
+{
+"w": "banana",
+"emoji": "banana",
+"ml": "പഴം",
+"parts": null,
+"sound": "b"
+},
+{
+"w": "bat",
+"emoji": "cricket_game",
+"ml": "ബാറ്റ്",
+"parts": "b a t",
+"sound": null
+},
+{
+"w": "bed",
+"emoji": "bed",
+"ml": "കിടക്ക",
+"parts": "b e d",
+"sound": null
+},
+{
+"w": "bell",
+"emoji": "bell",
+"ml": "മണി",
+"parts": "b e l=ll",
+"sound": null
+},
+{
+"w": "bag",
+"emoji": "backpack",
+"ml": "ബാഗ്",
+"parts": "b a g",
+"sound": null
+},
+{
+"w": "bug",
+"emoji": "bug",
+"ml": "പുഴു",
+"parts": "b u g",
+"sound": null
+},
+{
+"w": "sick",
+"emoji": "face_with_thermometer",
+"ml": "സുഖമില്ല",
+"parts": "s i ck",
+"sound": null
+},
+{
+"w": "tick",
+"emoji": "check_mark_button",
+"ml": "ശരി അടയാളം",
+"parts": "t i ck",
+"sound": null
+},
+{
+"w": "red",
+"emoji": "red_circle",
+"ml": "ചുവപ്പ്",
+"parts": "r e d",
+"sound": null
+},
+{
+"w": "pen",
+"emoji": "pen",
+"ml": "പേന",
+"parts": "p e n",
+"sound": null
+},
+{
+"w": "ten",
+"emoji": "keycap_10",
+"ml": "പത്ത്",
+"parts": "t e n",
+"sound": null
+},
+{
+"w": "hut",
+"emoji": "hut",
+"ml": "കുടിൽ",
+"parts": "h u t",
+"sound": null
+},
+{
+"w": "tub",
+"emoji": "bathtub",
+"ml": "കുളിത്തൊട്ടി",
+"parts": "t u b",
+"sound": null
+},
+{
+"w": "hug",
+"emoji": "people_hugging",
+"ml": "കെട്ടിപ്പിടിത്തം",
+"parts": "h u g",
+"sound": null
+},
+{
+"w": "rat",
+"emoji": "rat",
+"ml": "എലി",
+"parts": "r a t",
+"sound": null
+},
+{
+"w": "hot",
+"emoji": "hot_face",
+"ml": "ചൂട്",
+"parts": "h o t",
+"sound": null
+},
+{
+"w": "bin",
+"emoji": "wastebasket",
+"ml": "ചവറ്റുകൊട്ട",
+"parts": "b i n",
+"sound": null
+},
+{
+"w": "cab",
+"emoji": "taxi",
+"ml": "ടാക്സി",
+"parts": "c a b",
+"sound": null
+},
+{
+"w": "run",
+"emoji": "person_running",
+"ml": "ഓടുക",
+"parts": "r u n",
+"sound": null
+},
+{
+"w": "back",
+"emoji": null,
+"ml": "പുറം",
+"parts": "b a ck",
+"sound": null
+},
+{
+"w": "pack",
+"emoji": null,
+"ml": "കെട്ട്",
+"parts": "p a ck",
+"sound": null
+},
+{
+"w": "kick",
+"emoji": null,
+"ml": "ചവിട്ടുക",
+"parts": "k i ck",
+"sound": null
+},
+{
+"w": "neck",
+"emoji": null,
+"ml": "കഴുത്ത്",
+"parts": "n e ck",
+"sound": null
+},
+{
+"w": "pick",
+"emoji": null,
+"ml": "എടുക്കുക",
+"parts": "p i ck",
+"sound": null
+},
+{
+"w": "get",
+"emoji": null,
+"ml": "കിട്ടുക",
+"parts": "g e t",
+"sound": null
+},
+{
+"w": "pet",
+"emoji": null,
+"ml": "വളർത്തുമൃഗം",
+"parts": "p e t",
+"sound": null
+},
+{
+"w": "men",
+"emoji": null,
+"ml": "പുരുഷന്മാർ",
+"parts": "m e n",
+"sound": null
+},
+{
+"w": "mug",
+"emoji": null,
+"ml": "മഗ്",
+"parts": "m u g",
+"sound": null
+},
+{
+"w": "rug",
+"emoji": null,
+"ml": "ചവിട്ടി",
+"parts": "r u g",
+"sound": null
+},
+{
+"w": "nut",
+"emoji": null,
+"ml": "അണ്ടിപ്പരിപ്പ്",
+"parts": "n u t",
+"sound": null
+},
+{
+"w": "mud",
+"emoji": null,
+"ml": "ചെളി",
+"parts": "m u d",
+"sound": null
+},
+{
+"w": "bun",
+"emoji": null,
+"ml": "ബൺ",
+"parts": "b u n",
+"sound": null
+},
+{
+"w": "big",
+"emoji": null,
+"ml": "വലിയ",
+"parts": "b i g",
+"sound": null
+},
+{
+"w": "rub",
+"emoji": null,
+"ml": "ഉരയ്ക്കുക",
+"parts": "r u b",
+"sound": null
+},
+{
+"w": "hop",
+"emoji": null,
+"ml": "ചാടുക",
+"parts": "h o p",
+"sound": null
+},
+{
+"w": "hit",
+"emoji": null,
+"ml": "അടിക്കുക",
+"parts": "h i t",
+"sound": null
+},
+{
+"w": "but",
+"emoji": null,
+"ml": "പക്ഷേ",
+"parts": "b u t",
+"sound": null
+},
+{
+"w": "rip",
+"emoji": null,
+"ml": "കീറുക",
+"parts": "r i p",
+"sound": null
+},
+{
+"w": "hum",
+"emoji": null,
+"ml": "മൂളുക",
+"parts": "h u m",
+"sound": null
+},
+{
+"w": "fish",
+"emoji": "tropical_fish",
+"ml": "മീൻ",
+"parts": "f i sh",
+"sound": null
+},
+{
+"w": "frog",
+"emoji": "frog",
+"ml": "തവള",
+"parts": "f r o g",
+"sound": null
+},
+{
+"w": "fox",
+"emoji": "fox",
+"ml": "കുറുക്കൻ",
+"parts": "f o x",
+"sound": null
+},
+{
+"w": "fire",
+"emoji": "fire",
+"ml": "തീ",
+"parts": null,
+"sound": "f"
+},
+{
+"w": "feather",
+"emoji": "feather",
+"ml": "തൂവൽ",
+"parts": "f e=ea thv=th er",
+"sound": null
+},
+{
+"w": "fan",
+"emoji": "folding_hand_fan",
+"ml": "വിശറി",
+"parts": "f a n",
+"sound": null
+},
+{
+"w": "fog",
+"emoji": "fog",
+"ml": "മൂടൽമഞ്ഞ്",
+"parts": "f o g",
+"sound": null
+},
+{
+"w": "lion",
+"emoji": "lion",
+"ml": "സിംഹം",
+"parts": null,
+"sound": "l"
+},
+{
+"w": "leaf",
+"emoji": "leaf_fluttering_in_wind",
+"ml": "ഇല",
+"parts": null,
+"sound": "l"
+},
+{
+"w": "lemon",
+"emoji": "lemon",
+"ml": "നാരങ്ങ",
+"parts": null,
+"sound": "l"
+},
+{
+"w": "lamp",
+"emoji": "diya_lamp",
+"ml": "വിളക്ക്",
+"parts": "l a m p",
+"sound": null
+},
+{
+"w": "leg",
+"emoji": "leg",
+"ml": "കാൽ",
+"parts": "l e g",
+"sound": null
+},
+{
+"w": "lips",
+"emoji": "mouth",
+"ml": "ചുണ്ടുകൾ",
+"parts": "l i p s",
+"sound": null
+},
+{
+"w": "log",
+"emoji": "wood",
+"ml": "മരത്തടി",
+"parts": "l o g",
+"sound": null
+},
+{
+"w": "jellyfish",
+"emoji": "jellyfish",
+"ml": "ജെല്ലിഫിഷ്",
+"parts": null,
+"sound": "j"
+},
+{
+"w": "juice",
+"emoji": "beverage_box",
+"ml": "ജ്യൂസ്",
+"parts": null,
+"sound": "j"
+},
+{
+"w": "jeans",
+"emoji": "jeans",
+"ml": "ജീൻസ്",
+"parts": null,
+"sound": "j"
+},
+{
+"w": "jar",
+"emoji": "jar",
+"ml": "ഭരണി",
+"parts": "j ar",
+"sound": null
+},
+{
+"w": "jet",
+"emoji": "airplane_departure",
+"ml": "ജെറ്റ് വിമാനം",
+"parts": "j e t",
+"sound": null
+},
+{
+"w": "van",
+"emoji": "minibus",
+"ml": "വാൻ",
+"parts": "v a n",
+"sound": null
+},
+{
+"w": "violin",
+"emoji": "violin",
+"ml": "വയലിൻ",
+"parts": null,
+"sound": "v"
+},
+{
+"w": "volcano",
+"emoji": "volcano",
+"ml": "അഗ്നിപർവതം",
+"parts": null,
+"sound": "v"
+},
+{
+"w": "watch",
+"emoji": "watch",
+"ml": "വാച്ച്",
+"parts": null,
+"sound": "w"
+},
+{
+"w": "web",
+"emoji": "spider_web",
+"ml": "ചിലന്തിവല",
+"parts": "w e b",
+"sound": null
+},
+{
+"w": "watermelon",
+"emoji": "watermelon",
+"ml": "തണ്ണിമത്തൻ",
+"parts": null,
+"sound": "w"
+},
+{
+"w": "window",
+"emoji": "window",
+"ml": "ജനൽ",
+"parts": null,
+"sound": "w"
+},
+{
+"w": "worm",
+"emoji": "worm",
+"ml": "പുഴു",
+"parts": null,
+"sound": "w"
+},
+{
+"w": "yoyo",
+"emoji": "yo-yo",
+"ml": "യോയോ",
+"parts": null,
+"sound": "y"
+},
+{
+"w": "yarn",
+"emoji": "yarn",
+"ml": "നൂലുണ്ട",
+"parts": "y ar n",
+"sound": null
+},
+{
+"w": "yawn",
+"emoji": "yawning_face",
+"ml": "കോട്ടുവാ",
+"parts": null,
+"sound": "y"
+},
+{
+"w": "yellow",
+"emoji": "yellow_circle",
+"ml": "മഞ്ഞ",
+"parts": null,
+"sound": "y"
+},
+{
+"w": "kiss",
+"emoji": "kiss_mark",
+"ml": "ഉമ്മ",
+"parts": "k i s=ss",
+"sound": null
+},
+{
+"w": "pill",
+"emoji": "pill",
+"ml": "ഗുളിക",
+"parts": "p i l=ll",
+"sound": null
+},
+{
+"w": "milk",
+"emoji": "glass_of_milk",
+"ml": "പാൽ",
+"parts": "m i l k",
+"sound": null
+},
+{
+"w": "flag",
+"emoji": "triangular_flag",
+"ml": "പതാക",
+"parts": "f l a g",
+"sound": null
+},
+{
+"w": "clap",
+"emoji": "clapping_hands",
+"ml": "കൈയടി",
+"parts": "c l a p",
+"sound": null
+},
+{
+"w": "plug",
+"emoji": "electric_plug",
+"ml": "പ്ലഗ്",
+"parts": "p l u g",
+"sound": null
+},
+{
+"w": "crab",
+"emoji": "crab",
+"ml": "ഞണ്ട്",
+"parts": "c r a b",
+"sound": null
+},
+{
+"w": "hand",
+"emoji": "raised_hand",
+"ml": "കൈ",
+"parts": "h a n d",
+"sound": null
+},
+{
+"w": "wind",
+"emoji": "wind_face",
+"ml": "കാറ്റ്",
+"parts": "w i n d",
+"sound": null
+},
+{
+"w": "yum",
+"emoji": "face_savoring_food",
+"ml": "നല്ല രുചി",
+"parts": "y u m",
+"sound": null
+},
+{
+"w": "fat",
+"emoji": null,
+"ml": "തടിച്ച",
+"parts": "f a t",
+"sound": null
+},
+{
+"w": "fit",
+"emoji": null,
+"ml": "പാകമാകുക",
+"parts": "f i t",
+"sound": null
+},
+{
+"w": "fun",
+"emoji": null,
+"ml": "രസം",
+"parts": "f u n",
+"sound": null
+},
+{
+"w": "fill",
+"emoji": null,
+"ml": "നിറയ്ക്കുക",
+"parts": "f i l=ll",
+"sound": null
+},
+{
+"w": "off",
+"emoji": null,
+"ml": "ഓഫ്",
+"parts": "o f=ff",
+"sound": null
+},
+{
+"w": "puff",
+"emoji": null,
+"ml": "ഊതുക",
+"parts": "p u f=ff",
+"sound": null
+},
+{
+"w": "lid",
+"emoji": null,
+"ml": "അടപ്പ്",
+"parts": "l i d",
+"sound": null
+},
+{
+"w": "let",
+"emoji": null,
+"ml": "അനുവദിക്കുക",
+"parts": "l e t",
+"sound": null
+},
+{
+"w": "lot",
+"emoji": null,
+"ml": "ധാരാളം",
+"parts": "l o t",
+"sound": null
+},
+{
+"w": "lap",
+"emoji": null,
+"ml": "മടിത്തട്ട്",
+"parts": "l a p",
+"sound": null
+},
+{
+"w": "left",
+"emoji": null,
+"ml": "ഇടത്",
+"parts": "l e f t",
+"sound": null
+},
+{
+"w": "help",
+"emoji": null,
+"ml": "സഹായം",
+"parts": "h e l p",
+"sound": null
+},
+{
+"w": "jam",
+"emoji": null,
+"ml": "ജാം",
+"parts": "j a m",
+"sound": null
+},
+{
+"w": "jog",
+"emoji": null,
+"ml": "പതുക്കെ ഓടുക",
+"parts": "j o g",
+"sound": null
+},
+{
+"w": "job",
+"emoji": null,
+"ml": "ജോലി",
+"parts": "j o b",
+"sound": null
+},
+{
+"w": "jug",
+"emoji": null,
+"ml": "ജഗ്",
+"parts": "j u g",
+"sound": null
+},
+{
+"w": "vet",
+"emoji": null,
+"ml": "മൃഗഡോക്ടർ",
+"parts": "v e t",
+"sound": null
+},
+{
+"w": "win",
+"emoji": null,
+"ml": "ജയിക്കുക",
+"parts": "w i n",
+"sound": null
+},
+{
+"w": "wet",
+"emoji": null,
+"ml": "നനഞ്ഞ",
+"parts": "w e t",
+"sound": null
+},
+{
+"w": "well",
+"emoji": null,
+"ml": "കിണർ",
+"parts": "w e l=ll",
+"sound": null
+},
+{
+"w": "yes",
+"emoji": null,
+"ml": "അതെ",
+"parts": "y e s",
+"sound": null
+},
+{
+"w": "yell",
+"emoji": null,
+"ml": "ഉറക്കെ വിളിക്കുക",
+"parts": "y e l=ll",
+"sound": null
+},
+{
+"w": "doll",
+"emoji": null,
+"ml": "പാവ",
+"parts": "d o l=ll",
+"sound": null
+},
+{
+"w": "hill",
+"emoji": null,
+"ml": "കുന്ന്",
+"parts": "h i l=ll",
+"sound": null
+},
+{
+"w": "tell",
+"emoji": null,
+"ml": "പറയുക",
+"parts": "t e l=ll",
+"sound": null
+},
+{
+"w": "belt",
+"emoji": null,
+"ml": "ബെൽറ്റ്",
+"parts": "b e l t",
+"sound": null
+},
+{
+"w": "box",
+"emoji": "package",
+"ml": "പെട്ടി",
+"parts": "b o x",
+"sound": null
+},
+{
+"w": "six",
+"emoji": "keycap_6",
+"ml": "ആറ്",
+"parts": "s i x",
+"sound": null
+},
+{
+"w": "zebra",
+"emoji": "zebra",
+"ml": "സീബ്ര",
+"parts": null,
+"sound": "z"
+},
+{
+"w": "zero",
+"emoji": "keycap_0",
+"ml": "പൂജ്യം",
+"parts": null,
+"sound": "z"
+},
+{
+"w": "zip",
+"emoji": "zipper-mouth_face",
+"ml": "സിപ്പ്",
+"parts": "z i p",
+"sound": null
+},
+{
+"w": "queen",
+"emoji": "princess",
+"ml": "രാജ്ഞി",
+"parts": "qu ee n",
+"sound": null
+},
+{
+"w": "question",
+"emoji": "red_question_mark",
+"ml": "ചോദ്യം",
+"parts": null,
+"sound": "qu"
+},
+{
+"w": "quiet",
+"emoji": "shushing_face",
+"ml": "നിശ്ശബ്ദം",
+"parts": null,
+"sound": "qu"
+},
+{
+"w": "chair",
+"emoji": "chair",
+"ml": "കസേര",
+"parts": null,
+"sound": "ch"
+},
+{
+"w": "cheese",
+"emoji": "cheese_wedge",
+"ml": "ചീസ്",
+"parts": null,
+"sound": "ch"
+},
+{
+"w": "cherry",
+"emoji": "cherries",
+"ml": "ചെറി",
+"parts": null,
+"sound": "ch"
+},
+{
+"w": "chick",
+"emoji": "baby_chick",
+"ml": "കോഴിക്കുഞ്ഞ്",
+"parts": "ch i ck",
+"sound": null
+},
+{
+"w": "chocolate",
+"emoji": "chocolate_bar",
+"ml": "ചോക്ലേറ്റ്",
+"parts": null,
+"sound": "ch"
+},
+{
+"w": "chips",
+"emoji": null,
+"ml": "ചിപ്സ്",
+"parts": "ch i p s",
+"sound": null
+},
+{
+"w": "lunch",
+"emoji": "bento_box",
+"ml": "ഉച്ചഭക്ഷണം",
+"parts": "l u n ch",
+"sound": null
+},
+{
+"w": "ship",
+"emoji": "ship",
+"ml": "കപ്പൽ",
+"parts": "sh i p",
+"sound": null
+},
+{
+"w": "shell",
+"emoji": "spiral_shell",
+"ml": "ശംഖ്",
+"parts": "sh e l=ll",
+"sound": null
+},
+{
+"w": "shark",
+"emoji": "shark",
+"ml": "സ്രാവ്",
+"parts": "sh ar k",
+"sound": null
+},
+{
+"w": "shoe",
+"emoji": "running_shoe",
+"ml": "ഷൂ",
+"parts": null,
+"sound": "sh"
+},
+{
+"w": "shirt",
+"emoji": "t-shirt",
+"ml": "ഷർട്ട്",
+"parts": "sh ur=ir t",
+"sound": null
+},
+{
+"w": "dish",
+"emoji": "shallow_pan_of_food",
+"ml": "പാത്രം",
+"parts": "d i sh",
+"sound": null
+},
+{
+"w": "shop",
+"emoji": "convenience_store",
+"ml": "കട",
+"parts": "sh o p",
+"sound": null
+},
+{
+"w": "brush",
+"emoji": "toothbrush",
+"ml": "ബ്രഷ്",
+"parts": "b r u sh",
+"sound": null
+},
+{
+"w": "ring",
+"emoji": "ring",
+"ml": "മോതിരം",
+"parts": "r i ng",
+"sound": null
+},
+{
+"w": "king",
+"emoji": "person_with_crown",
+"ml": "രാജാവ്",
+"parts": "k i ng",
+"sound": null
+},
+{
+"w": "wing",
+"emoji": "wing",
+"ml": "ചിറക്",
+"parts": "w i ng",
+"sound": null
+},
+{
+"w": "sing",
+"emoji": "singer",
+"ml": "പാടുക",
+"parts": "s i ng",
+"sound": null
+},
+{
+"w": "mix",
+"emoji": null,
+"ml": "കലർത്തുക",
+"parts": "m i x",
+"sound": null
+},
+{
+"w": "fix",
+"emoji": null,
+"ml": "ശരിയാക്കുക",
+"parts": "f i x",
+"sound": null
+},
+{
+"w": "wax",
+"emoji": null,
+"ml": "മെഴുക്",
+"parts": "w a x",
+"sound": null
+},
+{
+"w": "next",
+"emoji": null,
+"ml": "അടുത്തത്",
+"parts": "n e x t",
+"sound": null
+},
+{
+"w": "buzz",
+"emoji": null,
+"ml": "മൂളൽ",
+"parts": "b u z=zz",
+"sound": null
+},
+{
+"w": "quiz",
+"emoji": null,
+"ml": "ക്വിസ്",
+"parts": "qu i z",
+"sound": null
+},
+{
+"w": "quit",
+"emoji": null,
+"ml": "നിർത്തുക",
+"parts": "qu i t",
+"sound": null
+},
+{
+"w": "quick",
+"emoji": null,
+"ml": "വേഗം",
+"parts": "qu i ck",
+"sound": null
+},
+{
+"w": "chin",
+"emoji": null,
+"ml": "താടി",
+"parts": "ch i n",
+"sound": null
+},
+{
+"w": "chop",
+"emoji": null,
+"ml": "അരിയുക",
+"parts": "ch o p",
+"sound": null
+},
+{
+"w": "chat",
+"emoji": null,
+"ml": "സംസാരിക്കുക",
+"parts": "ch a t",
+"sound": null
+},
+{
+"w": "much",
+"emoji": null,
+"ml": "ധാരാളം",
+"parts": "m u ch",
+"sound": null
+},
+{
+"w": "rich",
+"emoji": null,
+"ml": "പണക്കാരൻ",
+"parts": "r i ch",
+"sound": null
+},
+{
+"w": "shed",
+"emoji": null,
+"ml": "ഷെഡ്",
+"parts": "sh e d",
+"sound": null
+},
+{
+"w": "shut",
+"emoji": null,
+"ml": "അടയ്ക്കുക",
+"parts": "sh u t",
+"sound": null
+},
+{
+"w": "wish",
+"emoji": null,
+"ml": "ആഗ്രഹം",
+"parts": "w i sh",
+"sound": null
+},
+{
+"w": "cash",
+"emoji": null,
+"ml": "പണം",
+"parts": "c a sh",
+"sound": null
+},
+{
+"w": "rush",
+"emoji": null,
+"ml": "തിരക്ക്",
+"parts": "r u sh",
+"sound": null
+},
+{
+"w": "long",
+"emoji": null,
+"ml": "നീളമുള്ള",
+"parts": "l o ng",
+"sound": null
+},
+{
+"w": "song",
+"emoji": null,
+"ml": "പാട്ട്",
+"parts": "s o ng",
+"sound": null
+},
+{
+"w": "hang",
+"emoji": null,
+"ml": "തൂക്കുക",
+"parts": "h a ng",
+"sound": null
+},
+{
+"w": "thumb",
+"emoji": "thumbs_up",
+"ml": "തള്ളവിരൽ",
+"parts": "th u m=mb",
+"sound": null
+},
+{
+"w": "three",
+"emoji": "keycap_3",
+"ml": "മൂന്ന്",
+"parts": "th r ee",
+"sound": null
+},
+{
+"w": "thread",
+"emoji": "thread",
+"ml": "നൂൽ",
+"parts": "th r e=ea d",
+"sound": null
+},
+{
+"w": "bath",
+"emoji": "person_taking_bath",
+"ml": "കുളി",
+"parts": "b ar=a th",
+"sound": null
+},
+{
+"w": "this",
+"emoji": "backhand_index_pointing_down",
+"ml": "ഇത്",
+"parts": "thv=th i s",
+"sound": null
+},
+{
+"w": "that",
+"emoji": "backhand_index_pointing_right",
+"ml": "അത്",
+"parts": "thv=th a t",
+"sound": null
+},
+{
+"w": "rain",
+"emoji": "cloud_with_rain",
+"ml": "മഴ",
+"parts": "r ai n",
+"sound": null
+},
+{
+"w": "snail",
+"emoji": "snail",
+"ml": "ഒച്ച്",
+"parts": "s n ai l",
+"sound": null
+},
+{
+"w": "train",
+"emoji": "locomotive",
+"ml": "തീവണ്ടി",
+"parts": "t r ai n",
+"sound": null
+},
+{
+"w": "paint",
+"emoji": "artist_palette",
+"ml": "ചായം",
+"parts": "p ai n t",
+"sound": null
+},
+{
+"w": "sail",
+"emoji": "sailboat",
+"ml": "കപ്പൽപ്പായ്",
+"parts": "s ai l",
+"sound": null
+},
+{
+"w": "chain",
+"emoji": "chains",
+"ml": "ചങ്ങല",
+"parts": "ch ai n",
+"sound": null
+},
+{
+"w": "bee",
+"emoji": "honeybee",
+"ml": "തേനീച്ച",
+"parts": "b ee",
+"sound": null
+},
+{
+"w": "tree",
+"emoji": "deciduous_tree",
+"ml": "മരം",
+"parts": "t r ee",
+"sound": null
+},
+{
+"w": "sheep",
+"emoji": "ewe",
+"ml": "ചെമ്മരിയാട്",
+"parts": "sh ee p",
+"sound": null
+},
+{
+"w": "feet",
+"emoji": "footprints",
+"ml": "പാദങ്ങൾ",
+"parts": "f ee t",
+"sound": null
+},
+{
+"w": "seed",
+"emoji": "seedling",
+"ml": "വിത്ത്",
+"parts": "s ee d",
+"sound": null
+},
+{
+"w": "teeth",
+"emoji": "tooth",
+"ml": "പല്ലുകൾ",
+"parts": "t ee th",
+"sound": null
+},
+{
+"w": "green",
+"emoji": "green_circle",
+"ml": "പച്ച",
+"parts": "g r ee n",
+"sound": null
+},
+{
+"w": "sweet",
+"emoji": "candy",
+"ml": "മിഠായി",
+"parts": "s w ee t",
+"sound": null
+},
+{
+"w": "light",
+"emoji": "light_bulb",
+"ml": "വെളിച്ചം",
+"parts": "l igh t",
+"sound": null
+},
+{
+"w": "night",
+"emoji": "night_with_stars",
+"ml": "രാത്രി",
+"parts": "n igh t",
+"sound": null
+},
+{
+"w": "right",
+"emoji": "right_arrow",
+"ml": "വലത്",
+"parts": "r igh t",
+"sound": null
+},
+{
+"w": "boat",
+"emoji": "canoe",
+"ml": "വള്ളം",
+"parts": "b oa t",
+"sound": null
+},
+{
+"w": "coat",
+"emoji": "coat",
+"ml": "കോട്ട്",
+"parts": "c oa t",
+"sound": null
+},
+{
+"w": "soap",
+"emoji": "soap",
+"ml": "സോപ്പ്",
+"parts": "s oa p",
+"sound": null
+},
+{
+"w": "road",
+"emoji": "motorway",
+"ml": "റോഡ്",
+"parts": "r oa d",
+"sound": null
+},
+{
+"w": "thin",
+"emoji": null,
+"ml": "നേർത്ത",
+"parts": "th i n",
+"sound": null
+},
+{
+"w": "thick",
+"emoji": null,
+"ml": "കട്ടിയുള്ള",
+"parts": "th i ck",
+"sound": null
+},
+{
+"w": "path",
+"emoji": null,
+"ml": "വഴി",
+"parts": "p ar=a th",
+"sound": null
+},
+{
+"w": "with",
+"emoji": null,
+"ml": "കൂടെ",
+"parts": "w i thv=th",
+"sound": null
+},
+{
+"w": "then",
+"emoji": null,
+"ml": "പിന്നെ",
+"parts": "thv=th e n",
+"sound": null
+},
+{
+"w": "them",
+"emoji": null,
+"ml": "അവരെ",
+"parts": "thv=th e m",
+"sound": null
+},
+{
+"w": "tail",
+"emoji": null,
+"ml": "വാൽ",
+"parts": "t ai l",
+"sound": null
+},
+{
+"w": "nail",
+"emoji": null,
+"ml": "നഖം",
+"parts": "n ai l",
+"sound": null
+},
+{
+"w": "wait",
+"emoji": null,
+"ml": "കാത്തിരിക്കുക",
+"parts": "w ai t",
+"sound": null
+},
+{
+"w": "mail",
+"emoji": null,
+"ml": "തപാൽ",
+"parts": "m ai l",
+"sound": null
+},
+{
+"w": "see",
+"emoji": null,
+"ml": "കാണുക",
+"parts": "s ee",
+"sound": null
+},
+{
+"w": "need",
+"emoji": null,
+"ml": "ആവശ്യം",
+"parts": "n ee d",
+"sound": null
+},
+{
+"w": "keep",
+"emoji": null,
+"ml": "സൂക്ഷിക്കുക",
+"parts": "k ee p",
+"sound": null
+},
+{
+"w": "deep",
+"emoji": null,
+"ml": "ആഴമുള്ള",
+"parts": "d ee p",
+"sound": null
+},
+{
+"w": "week",
+"emoji": null,
+"ml": "ആഴ്ച",
+"parts": "w ee k",
+"sound": null
+},
+{
+"w": "high",
+"emoji": null,
+"ml": "ഉയരത്തിൽ",
+"parts": "h igh",
+"sound": null
+},
+{
+"w": "fight",
+"emoji": null,
+"ml": "വഴക്ക്",
+"parts": "f igh t",
+"sound": null
+},
+{
+"w": "toad",
+"emoji": null,
+"ml": "തവള",
+"parts": "t oa d",
+"sound": null
+},
+{
+"w": "load",
+"emoji": null,
+"ml": "ഭാരം",
+"parts": "l oa d",
+"sound": null
+},
+{
+"w": "float",
+"emoji": null,
+"ml": "പൊങ്ങിക്കിടക്കുക",
+"parts": "f l oa t",
+"sound": null
+},
+{
+"w": "book",
+"emoji": "open_book",
+"ml": "പുസ്തകം",
+"parts": "b oo k",
+"sound": null
+},
+{
+"w": "foot",
+"emoji": "foot",
+"ml": "കാൽപാദം",
+"parts": "f oo t",
+"sound": null
+},
+{
+"w": "cook",
+"emoji": "cook",
+"ml": "പാചകക്കാരൻ",
+"parts": "c oo k",
+"sound": null
+},
+{
+"w": "hook",
+"emoji": "hook",
+"ml": "കൊളുത്ത്",
+"parts": "h oo k",
+"sound": null
+},
+{
+"w": "look",
+"emoji": "eyes",
+"ml": "നോക്കൂ",
+"parts": "l oo k",
+"sound": null
+},
+{
+"w": "spoon",
+"emoji": "spoon",
+"ml": "സ്പൂൺ",
+"parts": "s p oo2=oo n",
+"sound": null
+},
+{
+"w": "boot",
+"emoji": "hiking_boot",
+"ml": "ബൂട്ട്",
+"parts": "b oo2=oo t",
+"sound": null
+},
+{
+"w": "broom",
+"emoji": "broom",
+"ml": "ചൂൽ",
+"parts": "b r oo2=oo m",
+"sound": null
+},
+{
+"w": "star",
+"emoji": "glowing_star",
+"ml": "നക്ഷത്രം",
+"parts": "s t ar",
+"sound": null
+},
+{
+"w": "arm",
+"emoji": "flexed_biceps",
+"ml": "കൈ",
+"parts": "ar m",
+"sound": null
+},
+{
+"w": "fork",
+"emoji": "fork_and_knife",
+"ml": "ഫോർക്ക്",
+"parts": "f or k",
+"sound": null
+},
+{
+"w": "corn",
+"emoji": "ear_of_corn",
+"ml": "ചോളം",
+"parts": "c or n",
+"sound": null
+},
+{
+"w": "torch",
+"emoji": "flashlight",
+"ml": "ടോർച്ച്",
+"parts": "t or ch",
+"sound": null
+},
+{
+"w": "storm",
+"emoji": "cloud_with_lightning",
+"ml": "കൊടുങ്കാറ്റ്",
+"parts": "s t or m",
+"sound": null
+},
+{
+"w": "turtle",
+"emoji": "turtle",
+"ml": "ആമ",
+"parts": "t ur t l=le",
+"sound": null
+},
+{
+"w": "purse",
+"emoji": "purse",
+"ml": "പഴ്സ്",
+"parts": "p ur s=se",
+"sound": null
+},
+{
+"w": "nurse",
+"emoji": "health_worker",
+"ml": "നഴ്സ്",
+"parts": "n ur s=se",
+"sound": null
+},
+{
+"w": "burger",
+"emoji": "hamburger",
+"ml": "ബർഗർ",
+"parts": "b ur g er",
+"sound": null
+},
+{
+"w": "owl",
+"emoji": "owl",
+"ml": "മൂങ്ങ",
+"parts": "ow l",
+"sound": null
+},
+{
+"w": "crown",
+"emoji": "crown",
+"ml": "കിരീടം",
+"parts": "c r ow n",
+"sound": null
+},
+{
+"w": "clown",
+"emoji": "clown_face",
+"ml": "കോമാളി",
+"parts": "c l ow n",
+"sound": null
+},
+{
+"w": "down",
+"emoji": "down_arrow",
+"ml": "താഴേക്ക്",
+"parts": "d ow n",
+"sound": null
+},
+{
+"w": "flower",
+"emoji": "hibiscus",
+"ml": "പൂവ്",
+"parts": "f l ow er",
+"sound": null
+},
+{
+"w": "surf",
+"emoji": "person_surfing",
+"ml": "തിരമാലയിൽ സർഫിങ്",
+"parts": "s ur f",
+"sound": null
+},
+{
+"w": "good",
+"emoji": null,
+"ml": "നല്ലത്",
+"parts": "g oo d",
+"sound": null
+},
+{
+"w": "took",
+"emoji": null,
+"ml": "എടുത്തു",
+"parts": "t oo k",
+"sound": null
+},
+{
+"w": "wood",
+"emoji": null,
+"ml": "തടി",
+"parts": "w oo d",
+"sound": null
+},
+{
+"w": "soon",
+"emoji": null,
+"ml": "ഉടനെ",
+"parts": "s oo2=oo n",
+"sound": null
+},
+{
+"w": "zoo",
+"emoji": null,
+"ml": "മൃഗശാല",
+"parts": "z oo2=oo",
+"sound": null
+},
+{
+"w": "food",
+"emoji": null,
+"ml": "ഭക്ഷണം",
+"parts": "f oo2=oo d",
+"sound": null
+},
+{
+"w": "root",
+"emoji": null,
+"ml": "വേര്",
+"parts": "r oo2=oo t",
+"sound": null
+},
+{
+"w": "cool",
+"emoji": null,
+"ml": "തണുത്ത",
+"parts": "c oo2=oo l",
+"sound": null
+},
+{
+"w": "pool",
+"emoji": null,
+"ml": "നീന്തൽക്കുളം",
+"parts": "p oo2=oo l",
+"sound": null
+},
+{
+"w": "dark",
+"emoji": null,
+"ml": "ഇരുണ്ട",
+"parts": "d ar k",
+"sound": null
+},
+{
+"w": "farm",
+"emoji": null,
+"ml": "കൃഷിയിടം",
+"parts": "f ar m",
+"sound": null
+},
+{
+"w": "park",
+"emoji": null,
+"ml": "പാർക്ക്",
+"parts": "p ar k",
+"sound": null
+},
+{
+"w": "short",
+"emoji": null,
+"ml": "നീളം കുറഞ്ഞ",
+"parts": "sh or t",
+"sound": null
+},
+{
+"w": "horn",
+"emoji": null,
+"ml": "കൊമ്പ്",
+"parts": "h or n",
+"sound": null
+},
+{
+"w": "fur",
+"emoji": null,
+"ml": "രോമം",
+"parts": "f ur",
+"sound": null
+},
+{
+"w": "burn",
+"emoji": null,
+"ml": "കത്തുക",
+"parts": "b ur n",
+"sound": null
+},
+{
+"w": "turn",
+"emoji": null,
+"ml": "തിരിയുക",
+"parts": "t ur n",
+"sound": null
+},
+{
+"w": "hurt",
+"emoji": null,
+"ml": "വേദനിക്കുക",
+"parts": "h ur t",
+"sound": null
+},
+{
+"w": "now",
+"emoji": null,
+"ml": "ഇപ്പോൾ",
+"parts": "n ow",
+"sound": null
+},
+{
+"w": "how",
+"emoji": null,
+"ml": "എങ്ങനെ",
+"parts": "h ow",
+"sound": null
+},
+{
+"w": "town",
+"emoji": null,
+"ml": "പട്ടണം",
+"parts": "t ow n",
+"sound": null
+},
+{
+"w": "wow",
+"emoji": null,
+"ml": "വൗ",
+"parts": "w ow",
+"sound": null
+},
+{
+"w": "coin",
+"emoji": "coin",
+"ml": "നാണയം",
+"parts": "c oi n",
+"sound": null
+},
+{
+"w": "oil",
+"emoji": "oil_drum",
+"ml": "എണ്ണ",
+"parts": "oi l",
+"sound": null
+},
+{
+"w": "boy",
+"emoji": "boy",
+"ml": "ആൺകുട്ടി",
+"parts": "b oi=oy",
+"sound": null
+},
+{
+"w": "toy",
+"emoji": "teddy_bear",
+"ml": "കളിപ്പാട്ടം",
+"parts": "t oi=oy",
+"sound": null
+},
+{
+"w": "hammer",
+"emoji": "hammer",
+"ml": "ചുറ്റിക",
+"parts": "h a m=mm er",
+"sound": null
+},
+{
+"w": "ladder",
+"emoji": "ladder",
+"ml": "ഏണി",
+"parts": "l a d=dd er",
+"sound": null
+},
+{
+"w": "letter",
+"emoji": "love_letter",
+"ml": "കത്ത്",
+"parts": "l e t=tt er",
+"sound": null
+},
+{
+"w": "butter",
+"emoji": "butter",
+"ml": "വെണ്ണ",
+"parts": "b u t=tt er",
+"sound": null
+},
+{
+"w": "cake",
+"emoji": "birthday_cake",
+"ml": "കേക്ക്",
+"parts": "c a_e k",
+"sound": null
+},
+{
+"w": "plane",
+"emoji": "airplane",
+"ml": "വിമാനം",
+"parts": "p l a_e n",
+"sound": null
+},
+{
+"w": "game",
+"emoji": "video_game",
+"ml": "കളി",
+"parts": "g a_e m",
+"sound": null
+},
+{
+"w": "face",
+"emoji": "smiling_face_with_smiling_eyes",
+"ml": "മുഖം",
+"parts": "f a_e s=c",
+"sound": null
+},
+{
+"w": "bike",
+"emoji": "motorcycle",
+"ml": "ബൈക്ക്",
+"parts": "b i_e k",
+"sound": null
+},
+{
+"w": "five",
+"emoji": "keycap_5",
+"ml": "അഞ്ച്",
+"parts": "f i_e v",
+"sound": null
+},
+{
+"w": "nine",
+"emoji": "keycap_9",
+"ml": "ഒൻപത്",
+"parts": "n i_e n",
+"sound": null
+},
+{
+"w": "slide",
+"emoji": "playground_slide",
+"ml": "സ്ലൈഡ്",
+"parts": "s l i_e d",
+"sound": null
+},
+{
+"w": "smile",
+"emoji": "slightly_smiling_face",
+"ml": "പുഞ്ചിരി",
+"parts": "s m i_e l",
+"sound": null
+},
+{
+"w": "rose",
+"emoji": "rose",
+"ml": "റോസാപ്പൂവ്",
+"parts": "r o_e z=s",
+"sound": null
+},
+{
+"w": "bone",
+"emoji": "bone",
+"ml": "എല്ല്",
+"parts": "b o_e n",
+"sound": null
+},
+{
+"w": "home",
+"emoji": "house_with_garden",
+"ml": "വീട്",
+"parts": "h o_e m",
+"sound": null
+},
+{
+"w": "phone",
+"emoji": "mobile_phone",
+"ml": "ഫോൺ",
+"parts": "f=ph o_e n",
+"sound": null
+},
+{
+"w": "globe",
+"emoji": "globe_showing_asia-australia",
+"ml": "ഭൂഗോളം",
+"parts": "g l o_e b",
+"sound": null
+},
+{
+"w": "cube",
+"emoji": "ice",
+"ml": "ക്യൂബ്",
+"parts": "c u_e b",
+"sound": null
+},
+{
+"w": "flute",
+"emoji": "flute",
+"ml": "ഓടക്കുഴൽ",
+"parts": "f l oo2=u_e t",
+"sound": null
+},
+{
+"w": "tube",
+"emoji": "test_tube",
+"ml": "ട്യൂബ്",
+"parts": "t u_e b",
+"sound": null
+},
+{
+"w": "seven",
+"emoji": "keycap_7",
+"ml": "ഏഴ്",
+"parts": "s e v e n",
+"sound": null
+},
+{
+"w": "vest",
+"emoji": "safety_vest",
+"ml": "വെസ്റ്റ്",
+"parts": "v e s t",
+"sound": null
+},
+{
+"w": "lizard",
+"emoji": "lizard",
+"ml": "പല്ലി",
+"parts": "l i z er=ar d",
+"sound": null
+},
+{
+"w": "puzzle",
+"emoji": "puzzle_piece",
+"ml": "പസിൽ",
+"parts": "p u z=zz l=le",
+"sound": null
+},
+{
+"w": "squid",
+"emoji": "squid",
+"ml": "കണവ",
+"parts": "s qu i d",
+"sound": null
+},
+{
+"w": "mosquito",
+"emoji": "mosquito",
+"ml": "കൊതുക്",
+"parts": "m o s k=qu ee=i t oa=o",
+"sound": null
+},
+{
+"w": "flamingo",
+"emoji": "flamingo",
+"ml": "ഫ്ലമിംഗോ",
+"parts": "f l a m i ng oa=o",
+"sound": null
+},
+{
+"w": "cockroach",
+"emoji": "cockroach",
+"ml": "പാറ്റ",
+"parts": "c o ck r oa ch",
+"sound": null
+},
+{
+"w": "scooter",
+"emoji": "motor_scooter",
+"ml": "സ്കൂട്ടർ",
+"parts": "s c oo2=oo t er",
+"sound": null
+},
+{
+"w": "school",
+"emoji": "school",
+"ml": "സ്കൂൾ",
+"parts": "s c=ch oo2=oo l",
+"sound": null
+},
+{
+"w": "toolbox",
+"emoji": "toolbox",
+"ml": "ടൂൾബോക്സ്",
+"parts": "t oo2=oo l b o x",
+"sound": null
+},
+{
+"w": "popcorn",
+"emoji": "popcorn",
+"ml": "പോപ്‌കോൺ",
+"parts": "p o p c or n",
+"sound": null
+},
+{
+"w": "shorts",
+"emoji": "shorts",
+"ml": "നിക്കർ",
+"parts": "sh or t s",
+"sound": null
+},
+{
+"w": "unicorn",
+"emoji": "unicorn",
+"ml": "യൂണികോൺ",
+"parts": "u_e=u n i c or n",
+"sound": null
+},
+{
+"w": "bird",
+"emoji": "bird",
+"ml": "പക്ഷി",
+"parts": "b ur=ir d",
+"sound": null
+},
+{
+"w": "girl",
+"emoji": "girl",
+"ml": "പെൺകുട്ടി",
+"parts": "g ur=ir l",
+"sound": null
+},
+{
+"w": "church",
+"emoji": "church",
+"ml": "പള്ളി",
+"parts": "ch ur ch",
+"sound": null
+},
+{
+"w": "cloud",
+"emoji": "cloud",
+"ml": "മേഘം",
+"parts": "c l ow=ou d",
+"sound": null
+},
+{
+"w": "mouse",
+"emoji": "mouse_face",
+"ml": "ചുണ്ടെലി",
+"parts": "m ow=ou s=se",
+"sound": null
+},
+{
+"w": "toilet",
+"emoji": "toilet",
+"ml": "ടോയ്‌ലറ്റ്",
+"parts": "t oi l e t",
+"sound": null
+},
+{
+"w": "whale",
+"emoji": "spouting_whale",
+"ml": "തിമിംഗലം",
+"parts": "w=wh a_e l",
+"sound": null
+},
+{
+"w": "skate",
+"emoji": "roller_skate",
+"ml": "സ്കേറ്റ്",
+"parts": "s k a_e t",
+"sound": null
+},
+{
+"w": "wave",
+"emoji": "water_wave",
+"ml": "തിരമാല",
+"parts": "w a_e v",
+"sound": null
+},
+{
+"w": "rice",
+"emoji": "cooked_rice",
+"ml": "ചോറ്",
+"parts": "r i_e s=c",
+"sound": null
+},
+{
+"w": "dice",
+"emoji": "game_die",
+"ml": "ഡൈസ്",
+"parts": "d i_e s=c",
+"sound": null
+},
+{
+"w": "computer",
+"emoji": "desktop_computer",
+"ml": "കമ്പ്യൂട്ടർ",
+"parts": "c o m p u_e=u t er",
+"sound": null
+},
+{
+"w": "paintbrush",
+"emoji": "paintbrush",
+"ml": "പെയിന്റ് ബ്രഷ്",
+"parts": "p ai n t b r u sh",
+"sound": null
+},
+{
+"w": "thermometer",
+"emoji": "thermometer",
+"ml": "തെർമോമീറ്റർ",
+"parts": "th er m o m e t er",
+"sound": null
+},
+{
+"w": "soil",
+"emoji": null,
+"ml": "മണ്ണ്",
+"parts": "s oi l",
+"sound": null
+},
+{
+"w": "join",
+"emoji": null,
+"ml": "ചേരുക",
+"parts": "j oi n",
+"sound": null
+},
+{
+"w": "boil",
+"emoji": null,
+"ml": "തിളപ്പിക്കുക",
+"parts": "b oi l",
+"sound": null
+},
+{
+"w": "joy",
+"emoji": null,
+"ml": "സന്തോഷം",
+"parts": "j oi=oy",
+"sound": null
+},
+{
+"w": "sister",
+"emoji": null,
+"ml": "സഹോദരി",
+"parts": "s i s t er",
+"sound": null
+},
+{
+"w": "dinner",
+"emoji": null,
+"ml": "അത്താഴം",
+"parts": "d i n=nn er",
+"sound": null
+},
+{
+"w": "summer",
+"emoji": null,
+"ml": "വേനൽ",
+"parts": "s u m=mm er",
+"sound": null
+},
+{
+"w": "make",
+"emoji": null,
+"ml": "ഉണ്ടാക്കുക",
+"parts": "m a_e k",
+"sound": null
+},
+{
+"w": "name",
+"emoji": null,
+"ml": "പേര്",
+"parts": "n a_e m",
+"sound": null
+},
+{
+"w": "same",
+"emoji": null,
+"ml": "ഒരുപോലെയുള്ള",
+"parts": "s a_e m",
+"sound": null
+},
+{
+"w": "gate",
+"emoji": null,
+"ml": "ഗേറ്റ്",
+"parts": "g a_e t",
+"sound": null
+},
+{
+"w": "like",
+"emoji": null,
+"ml": "ഇഷ്ടം",
+"parts": "l i_e k",
+"sound": null
+},
+{
+"w": "time",
+"emoji": null,
+"ml": "സമയം",
+"parts": "t i_e m",
+"sound": null
+},
+{
+"w": "ride",
+"emoji": null,
+"ml": "സവാരി",
+"parts": "r i_e d",
+"sound": null
+},
+{
+"w": "line",
+"emoji": null,
+"ml": "വര",
+"parts": "l i_e n",
+"sound": null
+},
+{
+"w": "hope",
+"emoji": null,
+"ml": "പ്രതീക്ഷ",
+"parts": "h o_e p",
+"sound": null
+},
+{
+"w": "note",
+"emoji": null,
+"ml": "കുറിപ്പ്",
+"parts": "n o_e t",
+"sound": null
+},
+{
+"w": "hole",
+"emoji": null,
+"ml": "ദ്വാരം",
+"parts": "h o_e l",
+"sound": null
+},
+{
+"w": "cute",
+"emoji": null,
+"ml": "ഭംഗിയുള്ള",
+"parts": "c u_e t",
+"sound": null
+},
+{
+"w": "tune",
+"emoji": "musical_note",
+"ml": "ഈണം",
+"parts": "t u_e n",
+"sound": null
+},
+{
+"w": "balloon",
+"emoji": "balloon",
+"ml": "ബലൂൺ",
+"parts": null,
+"sound": "b"
+},
+{
+"w": "candle",
+"emoji": "candle",
+"ml": "മെഴുകുതിരി",
+"parts": null,
+"sound": "c"
+},
+{
+"w": "mirror",
+"emoji": "mirror",
+"ml": "കണ്ണാടി",
+"parts": null,
+"sound": "m"
+},
+{
+"w": "cucumber",
+"emoji": "cucumber",
+"ml": "വെള്ളരിക്ക",
+"parts": null,
+"sound": "c"
+},
+{
+"w": "crayon",
+"emoji": "crayon",
+"ml": "ക്രയോൺ",
+"parts": null,
+"sound": "c"
+}
+]
+}

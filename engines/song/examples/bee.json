@@ -1,0 +1,178 @@
+{
+ "kind": "song",
+ "name": "ee-song",
+ "sound": "ee",
+ "soundId": "ee",
+ "sing": "ee",
+ "soundColor": "#FF3D5F",
+ "letters": [
+  {
+   "g": "e",
+   "color": "#FF4F70"
+  },
+  {
+   "g": "e",
+   "color": "#FFC23C"
+  }
+ ],
+ "gag": "bee",
+ "worlds": {
+  "intro": "spice",
+  "walk": "munnar"
+ },
+ "returnToIntro": true,
+ "words": [
+  {
+   "w": "bee",
+   "ml": "തേനീച്ച",
+   "emoji": "honeybee",
+   "place": "sky"
+  },
+  {
+   "w": "tree",
+   "ml": "മരം",
+   "emoji": "deciduous_tree",
+   "place": "ground"
+  },
+  {
+   "w": "sheep",
+   "ml": "ചെമ്മരിയാട്",
+   "emoji": "ewe",
+   "place": "ground"
+  },
+  {
+   "w": "feet",
+   "ml": "പാദങ്ങൾ",
+   "emoji": "footprints",
+   "place": "ground"
+  },
+  {
+   "w": "seed",
+   "ml": "വിത്ത്",
+   "emoji": "seedling",
+   "place": "ground"
+  },
+  {
+   "w": "queen",
+   "ml": "രാജ്ഞി",
+   "emoji": "princess",
+   "place": "ground"
+  }
+ ],
+ "cues": [
+  [
+   "title",
+   "E and E"
+  ],
+  [
+   "gagA",
+   "A bee"
+  ],
+  [
+   "gagB",
+   "Big smile"
+  ],
+  [
+   "gagBSound",
+   "<S>"
+  ],
+  [
+   "together",
+   "E and E together"
+  ],
+  [
+   "merge",
+   "say"
+  ],
+  [
+   "mergeSound",
+   "<S>"
+  ],
+  [
+   "word:bee",
+   "bee"
+  ],
+  [
+   "word:tree",
+   "tree"
+  ],
+  [
+   "word:sheep",
+   "sheep"
+  ],
+  [
+   "word:feet",
+   "feet"
+  ],
+  [
+   "word:seed",
+   "seed"
+  ],
+  [
+   "word:queen",
+   "queen"
+  ],
+  [
+   "recap",
+   "E and E say"
+  ],
+  [
+   "outro",
+   "<S>"
+  ]
+ ],
+ "cueOverrides": {},
+ "song": {
+  "model_id": "music_v2_5",
+  "chunks": [
+   {
+    "text": "[Verse]\nE and E, what do they say?\nA bee is buzzing in the tree all day.\nBig smile, long and happy: eee!\nE and E together say ee!",
+    "duration_ms": 11000,
+    "positive_styles": [
+     "cheerful children's nursery song",
+     "Indian English female singer",
+     "sweet clear vocal",
+     "slow enough that every word is easy to hear",
+     "ukulele",
+     "glockenspiel",
+     "soft handclaps",
+     "simple catchy melody",
+     "108 bpm",
+     "bright and playful",
+     "great production quality"
+    ],
+    "negative_styles": [
+     "rap",
+     "heavy drums",
+     "autotune",
+     "distorted",
+     "mumbled lyrics",
+     "male vocal"
+    ]
+   },
+   {
+    "text": "[Chorus]\nEe, ee, bee! Ee, ee, tree!\nEe, ee, sheep! Ee, ee, feet!\nEe, ee, seed! Ee, ee, queen!",
+    "duration_ms": 9000,
+    "positive_styles": [
+     "same singer",
+     "bouncy chorus",
+     "handclaps on the beat",
+     "clear diction"
+    ],
+    "negative_styles": [
+     "rap",
+     "mumbled lyrics"
+    ]
+   },
+   {
+    "text": "[Outro]\nE and E say ee!",
+    "duration_ms": 5000,
+    "positive_styles": [
+     "soft ending",
+     "music fades gently"
+    ],
+    "negative_styles": []
+   }
+  ]
+ }
+}

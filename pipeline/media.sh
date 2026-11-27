@@ -1,0 +1,18 @@
+#!/bin/bash
+# usage: pipeline/media.sh <id>: puts out/<id>/video.mp4, cover.jpg and post.json on the "media" branch (served by
+# GitHub Pages, so Instagram and Threads can fetch the video by URL). Keeps the newest 9 videos only.
+set -e
+id=$1; src="$PWD/out/$id"
+work=$(mktemp -d)
+if git ls-remote --exit-code --heads origin media >/dev/null 2>&1; then
+  git clone -q --depth 1 --branch media "$(git remote get-url origin)" "$work"
+else
+  git init -q "$work"; git -C "$work" checkout -q -b media
+  git -C "$work" remote add origin "$(git remote get-url origin)"
+fi
+cd "$work"
+git config user.name kutty-bot; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+touch .nojekyll
+cp "$src/video.mp4" "$id.mp4"; cp "$src/cover.jpg" "$id.jpg"; cp "$src/post.json" "$id.post.json"
+ls -1 *.mp4 | sort | head -n -9 | while read f; do b=${f%.mp4}; rm -f "$b.mp4" "$b.jpg" "$b.post.json"; done
+git add -A && git commit -qm "media: $id" && git push -q origin media

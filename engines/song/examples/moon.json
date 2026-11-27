@@ -1,0 +1,158 @@
+{
+ "kind": "song",
+ "name": "oo-song",
+ "sound": "oo",
+ "soundId": "oo2",
+ "sing": "oo",
+ "soundColor": "#FF3D5F",
+ "letters": [
+  {
+   "g": "o",
+   "color": "#FF3D5F"
+  },
+  {
+   "g": "o",
+   "color": "#7B4BFF"
+  }
+ ],
+ "gag": "moon",
+ "worlds": {
+  "intro": "night",
+  "walk": "night"
+ },
+ "returnToIntro": true,
+ "words": [
+  {
+   "w": "moon",
+   "ml": "ചന്ദ്രൻ",
+   "emoji": "crescent_moon",
+   "place": "sky"
+  },
+  {
+   "w": "spoon",
+   "ml": "സ്പൂൺ",
+   "emoji": "spoon",
+   "place": "ground"
+  },
+  {
+   "w": "boot",
+   "ml": "ബൂട്ട്",
+   "emoji": "hiking_boot",
+   "place": "ground"
+  },
+  {
+   "w": "broom",
+   "ml": "ചൂൽ",
+   "emoji": "broom",
+   "place": "ground"
+  }
+ ],
+ "cues": [
+  [
+   "title",
+   "O and O"
+  ],
+  [
+   "gagA",
+   "Look up"
+  ],
+  [
+   "gagB",
+   "Round"
+  ],
+  [
+   "gagBSound",
+   "<S>"
+  ],
+  [
+   "together",
+   "O and O together"
+  ],
+  [
+   "merge",
+   "say"
+  ],
+  [
+   "mergeSound",
+   "<S>"
+  ],
+  [
+   "word:moon",
+   "moon"
+  ],
+  [
+   "word:spoon",
+   "spoon"
+  ],
+  [
+   "word:boot",
+   "boot"
+  ],
+  [
+   "word:broom",
+   "broom"
+  ],
+  [
+   "recap",
+   "O and O say"
+  ],
+  [
+   "outro",
+   "<S>"
+  ]
+ ],
+ "cueOverrides": {},
+ "song": {
+  "model_id": "music_v2_5",
+  "chunks": [
+   {
+    "text": "[Verse]\nO and O, what do they say?\nLook up high, the moon is on its way!\nRound and bright, we say ooo!\nO and O together say oo!",
+    "duration_ms": 11000,
+    "positive_styles": [
+     "cheerful children's nursery song",
+     "Indian English female singer",
+     "sweet clear vocal",
+     "slow enough that every word is easy to hear",
+     "ukulele",
+     "glockenspiel",
+     "soft handclaps",
+     "simple catchy melody",
+     "108 bpm",
+     "bright and playful",
+     "great production quality"
+    ],
+    "negative_styles": [
+     "rap",
+     "heavy drums",
+     "autotune",
+     "distorted",
+     "mumbled lyrics",
+     "male vocal"
+    ]
+   },
+   {
+    "text": "[Chorus]\nOo, oo, moon! Oo, oo, spoon!\nOo, oo, boot! Oo, oo, broom!",
+    "duration_ms": 8000,
+    "positive_styles": [
+     "same singer",
+     "bouncy chorus",
+     "handclaps on the beat",
+     "clear diction"
+    ],
+    "negative_styles": [
+     "rap",
+     "mumbled lyrics"
+    ]
+   },
+   {
+    "text": "[Outro]\nO and O say oo!",
+    "duration_ms": 5000,
+    "positive_styles": [
+     "soft ending",
+     "music fades gently"
+    ],
+    "negative_styles": []
+   }
+  ]
+ }
+}

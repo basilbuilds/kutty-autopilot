@@ -1,0 +1,168 @@
+{
+ "kind": "song",
+ "name": "oa-song",
+ "sound": "oa",
+ "soundId": "oa",
+ "sing": "oh",
+ "soundColor": "#FF3D5F",
+ "letters": [
+  {
+   "g": "o",
+   "color": "#FF3D5F"
+  },
+  {
+   "g": "a",
+   "color": "#FFC23C"
+  }
+ ],
+ "gag": "boat",
+ "worlds": {
+  "intro": "backwaters",
+  "walk": "kovalam"
+ },
+ "returnToIntro": true,
+ "words": [
+  {
+   "w": "boat",
+   "ml": "വള്ളം",
+   "emoji": "canoe",
+   "place": "sea"
+  },
+  {
+   "w": "goat",
+   "ml": "ആട്",
+   "emoji": "goat",
+   "place": "sand"
+  },
+  {
+   "w": "coat",
+   "ml": "കോട്ട്",
+   "emoji": "coat",
+   "place": "sand"
+  },
+  {
+   "w": "soap",
+   "ml": "സോപ്പ്",
+   "emoji": "soap",
+   "place": "sand"
+  },
+  {
+   "w": "road",
+   "ml": "റോഡ്",
+   "emoji": "motorway",
+   "place": "sand"
+  }
+ ],
+ "cues": [
+  [
+   "title",
+   "O and A"
+  ],
+  [
+   "gagA",
+   "O hops"
+  ],
+  [
+   "gagB",
+   "Wobble"
+  ],
+  [
+   "gagBSound",
+   "says <S>"
+  ],
+  [
+   "together",
+   "O and A together"
+  ],
+  [
+   "merge",
+   "say"
+  ],
+  [
+   "mergeSound",
+   "<S>"
+  ],
+  [
+   "word:boat",
+   "boat"
+  ],
+  [
+   "word:goat",
+   "goat"
+  ],
+  [
+   "word:coat",
+   "coat"
+  ],
+  [
+   "word:soap",
+   "soap"
+  ],
+  [
+   "word:road",
+   "road"
+  ],
+  [
+   "recap",
+   "O and A say"
+  ],
+  [
+   "outro",
+   "<S>"
+  ]
+ ],
+ "cueOverrides": {},
+ "song": {
+  "model_id": "music_v2_5",
+  "chunks": [
+   {
+    "text": "[Verse]\nO and A, what do they say?\nO hops in a boat and floats away.\nWobble, wobble, O says oh!\nO and A together say oh!",
+    "duration_ms": 11000,
+    "positive_styles": [
+     "cheerful children's nursery song",
+     "Indian English female singer",
+     "sweet clear vocal",
+     "slow enough that every word is easy to hear",
+     "ukulele",
+     "glockenspiel",
+     "soft handclaps",
+     "simple catchy melody",
+     "108 bpm",
+     "bright and playful",
+     "great production quality"
+    ],
+    "negative_styles": [
+     "rap",
+     "heavy drums",
+     "autotune",
+     "distorted",
+     "mumbled lyrics",
+     "male vocal"
+    ]
+   },
+   {
+    "text": "[Chorus]\nOh, oh, boat! Oh, oh, goat!\nOh, oh, coat! Oh, oh, soap!\nOh, oh, road!",
+    "duration_ms": 9000,
+    "positive_styles": [
+     "same singer",
+     "bouncy chorus",
+     "handclaps on the beat",
+     "clear diction"
+    ],
+    "negative_styles": [
+     "rap",
+     "mumbled lyrics"
+    ]
+   },
+   {
+    "text": "[Outro]\nO and A say oh!",
+    "duration_ms": 5000,
+    "positive_styles": [
+     "soft ending",
+     "music fades gently"
+    ],
+    "negative_styles": []
+   }
+  ]
+ }
+}

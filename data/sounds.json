@@ -1,0 +1,965 @@
+{
+ "sounds": [
+  {
+   "id": "s",
+   "g": "s",
+   "ml": "സ്",
+   "vowel": false,
+   "kw": [
+    "sun",
+    "snake",
+    "sock"
+   ],
+   "intro_en": "Meet the letter S! Listen to the sound it makes.",
+   "intro_ml": "ഇതാ നമ്മുടെ പുതിയ കൂട്ടുകാരൻ, S എന്ന അക്ഷരം! ഇതിന്റെ ശബ്ദം കേട്ടോളൂ.",
+   "tip_en": "Keep your teeth close together and let the air hiss out, like a snake.",
+   "tip_ml": "പല്ലുകൾ ചേർത്തുപിടിച്ച്, ഒരു പാമ്പിനെപ്പോലെ കാറ്റ് പതുക്കെ പുറത്തേക്ക് വിടൂ.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "a",
+   "g": "a",
+   "ml": "ആ",
+   "vowel": true,
+   "kw": [
+    "ant",
+    "apple",
+    "axe"
+   ],
+   "intro_en": "Here is A, our first vowel friend! Vowels are special sounds. Listen.",
+   "intro_ml": "ഇതാ A, നമ്മുടെ ആദ്യത്തെ vowel കൂട്ടുകാരി! Vowel-കൾ സ്പെഷ്യൽ ശബ്ദങ്ങളാണ്. കേട്ടോളൂ.",
+   "tip_en": "Open your mouth wide, like you are surprised to see an ant on your apple.",
+   "tip_ml": "ആപ്പിളിൽ ഒരു ഉറുമ്പിനെ കണ്ട് ഞെട്ടിയതുപോലെ, വായ നന്നായി തുറക്കൂ.",
+   "note_en": "Malayalam has no exact English short a. Kerala classrooms say it like ആ, as in ആപ്പിൾ, and that is the sound used here.",
+   "note_ml": "മലയാളത്തിൽ ഇംഗ്ലീഷിലെ ഈ a ശബ്ദം കൃത്യമായി ഇല്ല. കേരളത്തിലെ ക്ലാസ്മുറികളിൽ ആപ്പിൾ എന്നതിലെ ആ പോലെയാണ് പറയുന്നത്; ഇവിടെയും അങ്ങനെ തന്നെ."
+  },
+  {
+   "id": "t",
+   "g": "t",
+   "ml": "ട്",
+   "vowel": false,
+   "kw": [
+    "tiger",
+    "tent",
+    "tomato"
+   ],
+   "intro_en": "This is the letter T. Listen to its quick sound.",
+   "intro_ml": "ഇത് T എന്ന അക്ഷരം. ഇതിന്റെ ചെറിയ, വേഗത്തിലുള്ള ശബ്ദം കേൾക്കൂ.",
+   "tip_en": "Touch your tongue behind your top teeth, then let it go quickly. Tick, tick, like a clock!",
+   "tip_ml": "നാവിന്റെ അറ്റം മുകളിലെ പല്ലിന് പിന്നിൽ തൊട്ട് പെട്ടെന്ന് വിടൂ. ക്ലോക്കിനെപ്പോലെ, ടിക് ടിക്!",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "p",
+   "g": "p",
+   "ml": "പ്",
+   "vowel": false,
+   "kw": [
+    "pig",
+    "panda",
+    "parrot"
+   ],
+   "intro_en": "Here comes the letter P. Listen.",
+   "intro_ml": "ഇതാ വരുന്നു P എന്ന അക്ഷരം. ശ്രദ്ധിച്ച് കേൾക്കൂ.",
+   "tip_en": "Press your lips together and pop them open. Hold your hand in front of your mouth and feel the puff of air.",
+   "tip_ml": "ചുണ്ടുകൾ ചേർത്ത് അമർത്തി, പെട്ടെന്ന് തുറക്കൂ. കൈ വായുടെ മുന്നിൽ പിടിച്ചാൽ കാറ്റ് തട്ടുന്നത് അറിയാം.",
+   "note_en": "Malayalam പ is softer. At the start of an English word (pig, pen), p has a small puff of air.",
+   "note_ml": "മലയാളത്തിലെ പ കുറച്ചുകൂടി മൃദുവാണ്. ഇംഗ്ലീഷ് വാക്കിന്റെ തുടക്കത്തിൽ (pig, pen) p പറയുമ്പോൾ ചെറിയൊരു കാറ്റ് പുറത്തുവരും."
+  },
+  {
+   "id": "i",
+   "g": "i",
+   "ml": "ഇ",
+   "vowel": true,
+   "kw": [
+    "insect",
+    "injection",
+    "pin"
+   ],
+   "intro_en": "Here is I, another vowel friend. Listen to its short sound.",
+   "intro_ml": "ഇതാ I, നമ്മുടെ മറ്റൊരു vowel കൂട്ടുകാരി. ഇതിന്റെ ചെറിയ ശബ്ദം കേൾക്കൂ.",
+   "tip_en": "Smile a little and say it short and quick, like a little mouse squeaking.",
+   "tip_ml": "ചെറുതായി ചിരിച്ച്, ഒരു കുഞ്ഞെലിയെപ്പോലെ ചെറുതായും വേഗത്തിലും പറയൂ.",
+   "note_en": "Keep it short: sit is not seat. Malayali learners often stretch this into ഈ.",
+   "note_ml": "ചെറുതായി തന്നെ പറയണം: sit എന്നത് seat അല്ല. പലരും ഇത് ഈ എന്ന് നീട്ടിപ്പറയാറുണ്ട്."
+  },
+  {
+   "id": "n",
+   "g": "n",
+   "ml": "ന്",
+   "vowel": false,
+   "kw": [
+    "nest",
+    "net",
+    "nose"
+   ],
+   "intro_en": "This is the letter N. Listen to its humming sound.",
+   "intro_ml": "ഇത് N എന്ന അക്ഷരം. മൂക്കിലൂടെ വരുന്ന ഇതിന്റെ മൂളൽ കേൾക്കൂ.",
+   "tip_en": "Put your tongue up behind your teeth and hum through your nose, like an aeroplane.",
+   "tip_ml": "നാവ് മുകളിലെ പല്ലിന് പിന്നിൽ വെച്ച്, ഒരു വിമാനം പോലെ മൂക്കിലൂടെ മൂളൂ.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "m",
+   "g": "m",
+   "ml": "മ്",
+   "vowel": false,
+   "kw": [
+    "mango",
+    "monkey",
+    "moon"
+   ],
+   "intro_en": "Meet the letter M. It sounds yummy! Listen.",
+   "intro_ml": "ഇതാ M എന്ന അക്ഷരം. മധുരമുള്ള മാമ്പഴം കഴിക്കുമ്പോൾ നമ്മൾ മ്മ്മ് എന്ന് പറയില്ലേ? അതാണ് M-ന്റെ ശബ്ദം! കേട്ടോളൂ.",
+   "tip_en": "Close your lips and hum, like you are eating a sweet mango.",
+   "tip_ml": "ചുണ്ടുകൾ അടച്ച്, നല്ല മധുരമുള്ള മാമ്പഴം കഴിക്കുന്നതുപോലെ മൂളൂ.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "d",
+   "g": "d",
+   "ml": "ഡ്",
+   "vowel": false,
+   "kw": [
+    "dog",
+    "duck",
+    "drum"
+   ],
+   "intro_en": "Here is the letter D. Listen.",
+   "intro_ml": "ഇതാ D എന്ന അക്ഷരം. ശ്രദ്ധിച്ച് കേൾക്കൂ.",
+   "tip_en": "Tap your tongue behind your top teeth, like beating a drum.",
+   "tip_ml": "ഒരു ചെണ്ട കൊട്ടുന്നതുപോലെ, നാവ് മുകളിലെ പല്ലിന് പിന്നിൽ തട്ടൂ.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "g",
+   "g": "g",
+   "ml": "ഗ്",
+   "vowel": false,
+   "kw": [
+    "goat",
+    "guitar",
+    "grapes"
+   ],
+   "intro_en": "This is the letter G. Listen to its sound from the throat.",
+   "intro_ml": "ഇത് G എന്ന അക്ഷരം. തൊണ്ടയിൽ നിന്ന് വരുന്ന ഇതിന്റെ ശബ്ദം കേൾക്കൂ.",
+   "tip_en": "Lift the back of your tongue and make a gulping sound, like drinking water.",
+   "tip_ml": "വെള്ളം കുടിക്കുമ്പോൾ വരുന്നതുപോലെ, തൊണ്ടയിൽ നിന്ന് ശബ്ദം ഉണ്ടാക്കൂ.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "o",
+   "g": "o",
+   "ml": "ഒ",
+   "vowel": true,
+   "kw": [
+    "octopus",
+    "ox",
+    "orange"
+   ],
+   "intro_en": "Here is O, a round vowel friend. Listen.",
+   "intro_ml": "ഇതാ O, ഉരുണ്ട ഒരു vowel കൂട്ടുകാരി. കേട്ടോളൂ.",
+   "tip_en": "Make your mouth round like the letter O, and say it short.",
+   "tip_ml": "O എന്ന അക്ഷരം പോലെ വായ വട്ടത്തിലാക്കി, ചെറുതായി പറയൂ.",
+   "note_en": "In dog and hot, keep o short and round. Do not stretch it into ഓ.",
+   "note_ml": "Dog, hot എന്നിവയിൽ o ചെറുതായും ഉരുണ്ടും പറയണം. ഓ എന്ന് നീട്ടരുത്."
+  },
+  {
+   "id": "c",
+   "g": "c",
+   "ml": "ക്",
+   "vowel": false,
+   "kw": [
+    "cat",
+    "cow",
+    "coconut"
+   ],
+   "intro_en": "This is the letter C. Listen to the sound it makes in cat.",
+   "intro_ml": "ഇത് C എന്ന അക്ഷരം. Cat എന്നതിൽ കേൾക്കുന്ന ശബ്ദമാണ് ഇതിന്. കേട്ടോളൂ.",
+   "tip_en": "Open your mouth and make a little click at the back, like a crow.",
+   "tip_ml": "വായ തുറന്ന്, ഒരു കാക്കയെപ്പോലെ പിന്നിൽ നിന്ന് ചെറിയ ശബ്ദം ഉണ്ടാക്കൂ.",
+   "note_en": "c and k usually make the same sound. Here c is the one in cat, cow and coconut.",
+   "note_ml": "c-യും k-യും മിക്കപ്പോഴും ഒരേ ശബ്ദമാണ്. Cat, cow, coconut എന്നിവയിലെ c ആണ് ഇവിടെ."
+  },
+  {
+   "id": "k",
+   "g": "k",
+   "ml": "ക്",
+   "vowel": false,
+   "kw": [
+    "kite",
+    "key",
+    "kangaroo"
+   ],
+   "intro_en": "Meet the letter K. It makes the same sound as C! Listen.",
+   "intro_ml": "ഇതാ K എന്ന അക്ഷരം. C-യുടെ അതേ ശബ്ദം തന്നെയാണ് ഇതിനും! കേട്ടോളൂ.",
+   "tip_en": "Same as C: a quick sound from the back of your mouth. Fly your kite!",
+   "tip_ml": "C പോലെ തന്നെ, വായുടെ പിന്നിൽ നിന്ന് ഒരു ചെറിയ ശബ്ദം. നമുക്ക് പട്ടം പറത്താം!",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "ck",
+   "g": "ck",
+   "ml": "ക്",
+   "vowel": false,
+   "kw": [
+    "duck",
+    "sock",
+    "clock"
+   ],
+   "intro_en": "Look! C and K are holding hands. Together they make one sound at the end of a word.",
+   "intro_ml": "നോക്കൂ! C-യും K-യും കൈ കോർത്തു പിടിച്ചിരിക്കുന്നു. വാക്കിന്റെ അവസാനം ഇവർ ഒരുമിച്ച് ഒരൊറ്റ ശബ്ദം ഉണ്ടാക്കും.",
+   "tip_en": "Listen to the end of duck, sock and clock. Two letters, one sound.",
+   "tip_ml": "Duck, sock, clock എന്നിവയുടെ അവസാനം ശ്രദ്ധിക്കൂ. രണ്ട് അക്ഷരം, ഒരു ശബ്ദം.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "e",
+   "g": "e",
+   "ml": "എ",
+   "vowel": true,
+   "kw": [
+    "egg",
+    "elephant",
+    "envelope"
+   ],
+   "intro_en": "Here is E, a vowel friend. Elephants love this sound! Listen.",
+   "intro_ml": "ഇതാ E, ഒരു vowel കൂട്ടുകാരി. Elephant തുടങ്ങുന്നത് ഈ ശബ്ദത്തിലാണ്! കേട്ടോളൂ.",
+   "tip_en": "Open your mouth a little and say it short, like in egg.",
+   "tip_ml": "വായ കുറച്ച് തുറന്ന്, egg എന്നതിലെ പോലെ ചെറുതായി പറയൂ.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "u",
+   "g": "u",
+   "ml": "അ",
+   "vowel": true,
+   "kw": [
+    "umbrella",
+    "up",
+    "cup"
+   ],
+   "intro_en": "Meet U, a vowel friend who lives under the umbrella. Listen.",
+   "intro_ml": "ഇതാ U, ഒരു vowel കൂട്ടുകാരി. Umbrella-യും under-ഉം തുടങ്ങുന്നത് ഈ ശബ്ദത്തിലാണ്. കേട്ടോളൂ.",
+   "tip_en": "Relax your mouth and say a short sound, like in up and cup.",
+   "tip_ml": "വായ അയച്ചുവിട്ട്, up, cup എന്നതിലെ പോലെ ചെറിയൊരു ശബ്ദം പറയൂ.",
+   "note_en": "This is the short അ of up, cup and sun. It is different from the a in cat.",
+   "note_ml": "Up, cup, sun എന്നിവയിലെ ചെറിയ അ ആണിത്. Cat എന്നതിലെ a-യിൽ നിന്ന് വ്യത്യസ്തമാണ്."
+  },
+  {
+   "id": "r",
+   "g": "r",
+   "ml": "ർ",
+   "vowel": false,
+   "kw": [
+    "rabbit",
+    "rocket",
+    "robot"
+   ],
+   "intro_en": "Here is the letter R. Its sound is smooth and long. Listen.",
+   "intro_ml": "ഇതാ R എന്ന അക്ഷരം. ഇതിന്റെ ശബ്ദം മൃദുവും നീണ്ടതുമാണ്. കേട്ടോളൂ.",
+   "tip_en": "Pull your tongue back a little and round your lips. Your tongue must not touch the top, and must not shake. Keep it smooth!",
+   "tip_ml": "നാവ് അൽപം പിന്നിലേക്ക് വലിച്ച്, ചുണ്ടുകൾ ചെറുതായി വട്ടത്തിലാക്കൂ. നാവ് മുകളിൽ തൊടരുത്, വിറയ്ക്കുകയും അരുത്. മൃദുവായി നീട്ടൂ!",
+   "note_en": "Malayali learners often roll or tap R, like റ. The English R is smooth: the tongue never touches the top of the mouth and never shakes.",
+   "note_ml": "മലയാളികൾ R പലപ്പോഴും റ പോലെ ഉരുട്ടി പറയും. ഇംഗ്ലീഷിലെ R മൃദുവാണ്: നാവ് വായുടെ മുകളിൽ തൊടുകയോ വിറയ്ക്കുകയോ ചെയ്യുന്നില്ല."
+  },
+  {
+   "id": "h",
+   "g": "h",
+   "ml": "ഹ്",
+   "vowel": false,
+   "kw": [
+    "hen",
+    "horse",
+    "house"
+   ],
+   "intro_en": "This is the letter H. It is a breathy sound. Listen.",
+   "intro_ml": "ഇത് H എന്ന അക്ഷരം. വെറും ശ്വാസം കൊണ്ടുള്ള ശബ്ദമാണ്. കേട്ടോളൂ.",
+   "tip_en": "Breathe out, like warming your hands on a cold morning.",
+   "tip_ml": "തണുപ്പുള്ള രാവിലെ കൈ ചൂടാക്കുന്നതുപോലെ, വായിലൂടെ ശ്വാസം പുറത്തേക്ക് വിടൂ.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "b",
+   "g": "b",
+   "ml": "ബ്",
+   "vowel": false,
+   "kw": [
+    "ball",
+    "bus",
+    "banana"
+   ],
+   "intro_en": "Here comes the letter B, bouncing like a ball! Listen.",
+   "intro_ml": "ഇതാ ഒരു പന്ത് പോലെ ചാടിച്ചാടി B വരുന്നു! കേട്ടോളൂ.",
+   "tip_en": "Press your lips together and bounce them open, with your voice on.",
+   "tip_ml": "ചുണ്ടുകൾ ചേർത്ത്, ശബ്ദത്തോടെ പെട്ടെന്ന് തുറക്കൂ. പന്ത് ചാടുന്നതുപോലെ!",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "f",
+   "g": "f",
+   "ml": "ഫ്",
+   "vowel": false,
+   "kw": [
+    "fish",
+    "frog",
+    "fox"
+   ],
+   "intro_en": "Meet the letter F. Listen to its windy sound.",
+   "intro_ml": "ഇതാ F എന്ന അക്ഷരം. കാറ്റ് പോലെയുള്ള ഇതിന്റെ ശബ്ദം കേൾക്കൂ.",
+   "tip_en": "Put your top teeth gently on your bottom lip and blow, like air from a bicycle tyre.",
+   "tip_ml": "മുകളിലെ പല്ലുകൾ താഴത്തെ ചുണ്ടിൽ പതുക്കെ വെച്ച്, സൈക്കിൾ ടയറിൽ നിന്ന് കാറ്റ് പോകുന്നതുപോലെ ഊതൂ.",
+   "note_en": "Many learners say ഫ as a p with a puff. Keep the top teeth on the lower lip and blow.",
+   "note_ml": "പലരും ഫ എന്നത് പ്ഹ എന്ന പോലെ പറയും. മുകളിലെ പല്ലുകൾ താഴത്തെ ചുണ്ടിൽ വെച്ച് ഊതിയാൽ ശരിയായ f കിട്ടും."
+  },
+  {
+   "id": "l",
+   "g": "l",
+   "ml": "ല്",
+   "vowel": false,
+   "kw": [
+    "lion",
+    "leaf",
+    "lemon"
+   ],
+   "intro_en": "This is the letter L. Listen, it sings like a song!",
+   "intro_ml": "ഇത് L എന്ന അക്ഷരം. ഒരു പാട്ട് മൂളുന്നതുപോലെ! കേട്ടോളൂ.",
+   "tip_en": "Lift your tongue behind your top teeth and sing.",
+   "tip_ml": "നാവ് മുകളിലെ പല്ലിന് പിന്നിൽ ഉയർത്തി പാടൂ.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "j",
+   "g": "j",
+   "ml": "ജ്",
+   "vowel": false,
+   "kw": [
+    "jellyfish",
+    "juice",
+    "jeans"
+   ],
+   "intro_en": "Here is the letter J. Let's jump! Listen.",
+   "intro_ml": "ഇതാ J എന്ന അക്ഷരം. നമുക്ക് ചാടാം! കേട്ടോളൂ.",
+   "tip_en": "Push your lips forward a little and say it with a jump.",
+   "tip_ml": "ചുണ്ടുകൾ കുറച്ച് മുന്നോട്ട് തള്ളി, ഒരു ചാട്ടം പോലെ പറയൂ.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "v",
+   "g": "v",
+   "ml": "വ്",
+   "vowel": false,
+   "kw": [
+    "van",
+    "violin",
+    "volcano"
+   ],
+   "intro_en": "Meet the letter V. It buzzes on your lip! Listen.",
+   "intro_ml": "ഇതാ V എന്ന അക്ഷരം. ഇത് ചുണ്ടിൽ ഇക്കിളിയാക്കും! കേട്ടോളൂ.",
+   "tip_en": "Put your top teeth on your bottom lip and buzz, like a car engine.",
+   "tip_ml": "മുകളിലെ പല്ലുകൾ താഴത്തെ ചുണ്ടിൽ വെച്ച്, ഒരു വണ്ടിയുടെ എഞ്ചിൻ പോലെ മൂളൂ.",
+   "note_en": "Malayalam വ sits between v and w. For v, the top teeth touch the lower lip.",
+   "note_ml": "മലയാളത്തിലെ വ, v-ക്കും w-നും ഇടയിലാണ്. v പറയുമ്പോൾ മുകളിലെ പല്ലുകൾ താഴത്തെ ചുണ്ടിൽ തൊടണം."
+  },
+  {
+   "id": "w",
+   "g": "w",
+   "ml": "വ്",
+   "vowel": false,
+   "kw": [
+    "watch",
+    "web",
+    "watermelon"
+   ],
+   "intro_en": "This is the letter W. Make your lips round and listen.",
+   "intro_ml": "ഇത് W എന്ന അക്ഷരം. ചുണ്ടുകൾ വട്ടത്തിലാക്കി, കേട്ടോളൂ.",
+   "tip_en": "Make your lips small and round, like blowing out a candle, then open them.",
+   "tip_ml": "മെഴുകുതിരി ഊതുന്നതുപോലെ ചുണ്ടുകൾ ചെറുതായി വട്ടത്തിലാക്കി, പിന്നെ തുറക്കൂ.",
+   "note_en": "For w, the teeth do not touch the lip. Round lips only, as in water and web.",
+   "note_ml": "w പറയുമ്പോൾ പല്ലുകൾ ചുണ്ടിൽ തൊടില്ല. ചുണ്ടുകൾ വട്ടത്തിലാക്കുക മാത്രം: water, web."
+  },
+  {
+   "id": "y",
+   "g": "y",
+   "ml": "യ്",
+   "vowel": false,
+   "kw": [
+    "yoyo",
+    "yarn",
+    "yawn"
+   ],
+   "intro_en": "Here is the letter Y. Yes, yes, yes! Listen.",
+   "intro_ml": "ഇതാ Y എന്ന അക്ഷരം. Yes, yes, yes! കേട്ടോളൂ.",
+   "tip_en": "Smile and slide your tongue, like saying yes!",
+   "tip_ml": "ചിരിച്ചുകൊണ്ട്, yes എന്ന് പറയുന്നതുപോലെ പറയൂ.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "x",
+   "g": "x",
+   "ml": "ക്സ്",
+   "vowel": false,
+   "kw": [
+    "box",
+    "fox",
+    "six"
+   ],
+   "intro_en": "Meet the letter X. It hides at the end of words like box and fox. Listen.",
+   "intro_ml": "ഇതാ X എന്ന അക്ഷരം. Box, fox പോലുള്ള വാക്കുകളുടെ അവസാനം ഇത് ഒളിച്ചിരിക്കും. കേട്ടോളൂ.",
+   "tip_en": "Say k and s quickly together.",
+   "tip_ml": "ക്-ഉം സ്-ഉം വേഗത്തിൽ ഒരുമിച്ച് പറയൂ: ക്സ്.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "z",
+   "g": "z",
+   "ml": "സ്സ്",
+   "vowel": false,
+   "kw": [
+    "zebra",
+    "zero",
+    "zip"
+   ],
+   "intro_en": "Here is the letter Z. It buzzes like a bee! Listen.",
+   "intro_ml": "ഇതാ Z എന്ന അക്ഷരം. ഇത് ഒരു തേനീച്ചയെപ്പോലെ മൂളും! കേട്ടോളൂ.",
+   "tip_en": "Teeth together like s, but turn your voice on and buzz like a bee.",
+   "tip_ml": "S പോലെ പല്ലുകൾ ചേർത്ത്, പക്ഷേ തൊണ്ടയിൽ നിന്ന് ശബ്ദത്തോടെ, ഒരു തേനീച്ചയെപ്പോലെ മൂളൂ.",
+   "note_en": "Malayali learners often say s for z (zoo becomes സൂ). Put a hand on your throat and feel the buzz.",
+   "note_ml": "പലരും z-ന് പകരം s പറയും (zoo എന്നത് സൂ ആകും). തൊണ്ടയിൽ കൈ വെച്ചാൽ മൂളൽ അറിയാം."
+  },
+  {
+   "id": "qu",
+   "g": "qu",
+   "ml": "ക്വ",
+   "vowel": false,
+   "kw": [
+    "queen",
+    "question"
+   ],
+   "intro_en": "Q never goes anywhere without his friend U. Listen to them together.",
+   "intro_ml": "Q എവിടെ പോയാലും കൂട്ടുകാരൻ U കൂടെയുണ്ടാകും. ഇവർ ഒരുമിച്ച് പറയുന്നത് കേൾക്കൂ.",
+   "tip_en": "Say k, then round your lips for w. Like a duck saying quack!",
+   "tip_ml": "ആദ്യം ക്, പിന്നെ ചുണ്ടുകൾ വട്ടത്തിലാക്കി വ: ക്വ. താറാവ് പറയുന്ന quack പോലെ!",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "ch",
+   "g": "ch",
+   "ml": "ച്",
+   "vowel": false,
+   "kw": [
+    "chair",
+    "cheese",
+    "cherry"
+   ],
+   "intro_en": "Look, C and H make a new sound together, like a train! Listen.",
+   "intro_ml": "നോക്കൂ, C-യും H-ഉം ചേർന്ന് ഒരു പുതിയ ശബ്ദം ഉണ്ടാക്കുന്നു, തീവണ്ടി പോലെ! കേട്ടോളൂ.",
+   "tip_en": "Push your lips out and make a short sound, like a train going ch, ch.",
+   "tip_ml": "ചുണ്ടുകൾ മുന്നോട്ട് തള്ളി, ഒരു തീവണ്ടി പോലെ ച്, ച് എന്ന് പറയൂ.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "sh",
+   "g": "sh",
+   "ml": "ഷ്",
+   "vowel": false,
+   "kw": [
+    "ship",
+    "shell",
+    "shark"
+   ],
+   "intro_en": "S and H together say shh, like when the baby is sleeping. Listen.",
+   "intro_ml": "S-ഉം H-ഉം ചേർന്നാൽ ഷ്ഷ്! വാവ ഉറങ്ങുമ്പോൾ പറയുന്നതുപോലെ. കേട്ടോളൂ.",
+   "tip_en": "Put your finger on your lips and say it quietly.",
+   "tip_ml": "ചുണ്ടിൽ വിരൽ വെച്ച്, പതുക്കെ ഷ്ഷ് എന്ന് പറയൂ.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "ng",
+   "g": "ng",
+   "ml": "ങ്",
+   "vowel": false,
+   "kw": [
+    "ring",
+    "king",
+    "wing"
+   ],
+   "intro_en": "N and G together make a ringing sound at the end of words. Listen.",
+   "intro_ml": "N-ഉം G-യും ചേർന്ന് വാക്കിന്റെ അവസാനം ഒരു മണിയടി പോലെയുള്ള ശബ്ദം ഉണ്ടാക്കും. കേട്ടോളൂ.",
+   "tip_en": "Lift the back of your tongue and hum through your nose, like a ringing bell.",
+   "tip_ml": "നാവിന്റെ പിൻഭാഗം ഉയർത്തി, മണി മുഴങ്ങുന്നതുപോലെ മൂക്കിലൂടെ മൂളൂ. മലയാളത്തിലെ ങ പോലെ.",
+   "note_en": "Malayalam has this sound: ങ as in മാങ്ങ. In king, do not add a hard g at the end.",
+   "note_ml": "ഈ ശബ്ദം മലയാളത്തിലുണ്ട്: മാങ്ങ എന്നതിലെ ങ. King പറയുമ്പോൾ അവസാനം കട്ടിയുള്ള g ചേർക്കരുത്."
+  },
+  {
+   "id": "th",
+   "g": "th",
+   "ml": "ത്",
+   "vowel": false,
+   "kw": [
+    "thumb",
+    "three",
+    "thread"
+   ],
+   "intro_en": "T and H together make a tongue-out sound. Don't be shy! Listen.",
+   "intro_ml": "T-യും H-ഉം ചേർന്ന് നാവ് പുറത്തുകാട്ടുന്ന ഒരു ശബ്ദം ഉണ്ടാക്കും. നാണിക്കേണ്ട! കേട്ടോളൂ.",
+   "tip_en": "Put the tip of your tongue between your teeth and blow gently, like in thumb.",
+   "tip_ml": "നാവിന്റെ അറ്റം പല്ലുകൾക്കിടയിൽ വെച്ച്, പതുക്കെ ഊതൂ: thumb എന്നതിലെ പോലെ.",
+   "note_en": "Kerala English often uses ത here (three becomes ത്രീ). What you hear is the English sound: the tongue between the teeth and a gentle blow.",
+   "note_ml": "കേരള ഇംഗ്ലീഷിൽ ഇവിടെ ത ആണ് പതിവ് (three എന്നത് ത്രീ). ഇവിടെ കേൾക്കുന്നത് ഇംഗ്ലീഷ് ശബ്ദമാണ്: നാവ് പല്ലുകൾക്കിടയിൽ വെച്ച് പതുക്കെ ഊതുന്നത്."
+  },
+  {
+   "id": "thv",
+   "g": "th",
+   "ml": "ദ്",
+   "vowel": false,
+   "kw": [
+    "this",
+    "that",
+    "feather"
+   ],
+   "intro_en": "Here is the other th. This one uses your voice, like in this and that. Listen.",
+   "intro_ml": "ഇതാ മറ്റൊരു th. This, that എന്നിവയിലെ പോലെ ഇത് പറയുമ്പോൾ തൊണ്ട മൂളും. കേട്ടോളൂ.",
+   "tip_en": "Tongue between your teeth again, but now turn your voice on: this, that, mother.",
+   "tip_ml": "വീണ്ടും നാവ് പല്ലുകൾക്കിടയിൽ, പക്ഷേ ഇത്തവണ ശബ്ദത്തോടെ: this, that, mother.",
+   "note_en": "Kerala English uses ദ for this sound (this becomes ദിസ്).",
+   "note_ml": "കേരള ഇംഗ്ലീഷിൽ ഈ ശബ്ദത്തിന് ദ ആണ് (this എന്നത് ദിസ്)."
+  },
+  {
+   "id": "ai",
+   "g": "ai",
+   "ml": "എയ്",
+   "vowel": true,
+   "kw": [
+    "rain",
+    "snail",
+    "train"
+   ],
+   "intro_en": "A and I are friends. Together they make the sound in rain. Listen.",
+   "intro_ml": "A-യും I-യും കൂട്ടുകാരാണ്. ഇവർ ഒരുമിച്ച് rain എന്നതിലെ ശബ്ദം ഉണ്ടാക്കും. കേട്ടോളൂ.",
+   "tip_en": "Start with the e in egg, and slide to the i in it: ay, like the rain on our roof.",
+   "tip_ml": "എ-യിൽ തുടങ്ങി ഇ-യിലേക്ക് നീട്ടൂ: എയ്. വീടിന്റെ മേൽക്കൂരയിൽ വീഴുന്ന മഴ പോലെ.",
+   "note_en": "Kerala English often says a plain ഏ here (rain becomes റേൻ). Both are understood.",
+   "note_ml": "കേരള ഇംഗ്ലീഷിൽ ഇവിടെ പലപ്പോഴും ഏ മാത്രം പറയും (rain എന്നത് റേൻ). രണ്ടും മനസ്സിലാകും."
+  },
+  {
+   "id": "ee",
+   "g": "ee",
+   "ml": "ഈ",
+   "vowel": true,
+   "kw": [
+    "bee",
+    "tree",
+    "sheep"
+   ],
+   "intro_en": "Two E's together make a long, happy sound. Listen.",
+   "intro_ml": "രണ്ട് E ഒരുമിച്ച് വന്നാൽ നീണ്ട, സന്തോഷമുള്ള ഒരു ശബ്ദമാകും. കേട്ടോളൂ.",
+   "tip_en": "Give a big smile and stretch it long, like a bee in a tree.",
+   "tip_ml": "നന്നായി ചിരിച്ച് നീട്ടി പറയൂ: ഈ. മരത്തിലെ തേനീച്ച പോലെ.",
+   "note_en": "Long ee (sheep) and short i (ship) mean different things. Stretch ee, keep i short.",
+   "note_ml": "നീണ്ട ee (sheep), ചെറിയ i (ship): അർത്ഥം മാറും. ee നീട്ടണം, i ചെറുതാക്കണം."
+  },
+  {
+   "id": "igh",
+   "g": "igh",
+   "ml": "ഐ",
+   "vowel": true,
+   "kw": [
+    "light",
+    "night",
+    "right"
+   ],
+   "intro_en": "Three letters, I, G and H, make just one sound. Listen.",
+   "intro_ml": "I, G, H എന്നീ മൂന്ന് അക്ഷരങ്ങൾ ചേർന്ന് ഒരൊറ്റ ശബ്ദം മാത്രം ഉണ്ടാക്കുന്നു. കേട്ടോളൂ.",
+   "tip_en": "Open wide and slide into a smile, like a light in the night.",
+   "tip_ml": "വായ നന്നായി തുറന്ന് ചിരിയിലേക്ക് നീട്ടൂ: ഐ. രാത്രിയിലെ വെളിച്ചം പോലെ.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "oa",
+   "g": "oa",
+   "ml": "ഓ",
+   "vowel": true,
+   "kw": [
+    "boat",
+    "goat",
+    "coat"
+   ],
+   "intro_en": "O and A together say oh, like a boat on the water. Listen.",
+   "intro_ml": "O-യും A-യും ചേർന്ന് വെള്ളത്തിലെ boat പോലെ ഓ എന്ന് പറയും. കേട്ടോളൂ.",
+   "tip_en": "Round your lips and say oh, like you just saw a big boat!",
+   "tip_ml": "ചുണ്ടുകൾ വട്ടത്തിലാക്കി, ഒരു വലിയ വള്ളം കണ്ടതുപോലെ ഓ എന്ന് പറയൂ!",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "oo",
+   "g": "oo",
+   "ml": "ഉ",
+   "vowel": true,
+   "kw": [
+    "book",
+    "foot",
+    "cook"
+   ],
+   "intro_en": "Two O's can make a short sound, like in book. Listen.",
+   "intro_ml": "രണ്ട് O ചേർന്ന് book എന്നതിലെ പോലെ ചെറിയൊരു ശബ്ദം ഉണ്ടാക്കും. കേട്ടോളൂ.",
+   "tip_en": "Round your lips a little and say it short. Look at my book!",
+   "tip_ml": "ചുണ്ടുകൾ കുറച്ച് വട്ടത്തിലാക്കി, ചെറുതായി ഉ എന്ന് പറയൂ. Look at my book!",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "oo2",
+   "g": "oo",
+   "ml": "ഊ",
+   "vowel": true,
+   "kw": [
+    "moon",
+    "spoon",
+    "boot"
+   ],
+   "intro_en": "Two O's can also make a long sound, like the moon. Listen.",
+   "intro_ml": "രണ്ട് O ചേർന്ന് നീണ്ട ശബ്ദവും ഉണ്ടാക്കും, moon എന്നതിലെ പോലെ. കേട്ടോളൂ.",
+   "tip_en": "Push your lips out, like a little owl, and stretch the sound.",
+   "tip_ml": "ഒരു കുഞ്ഞു മൂങ്ങയെപ്പോലെ ചുണ്ടുകൾ മുന്നോട്ട് നീട്ടി, ഊ എന്ന് നീട്ടി പറയൂ.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "ar",
+   "g": "ar",
+   "ml": "ആർ",
+   "vowel": true,
+   "kw": [
+    "car",
+    "star",
+    "jar"
+   ],
+   "intro_en": "A and R together make the sound in car and star. Listen.",
+   "intro_ml": "A-യും R-ഉം ചേർന്നാൽ car, star എന്നിവയിലെ ശബ്ദം. കേട്ടോളൂ.",
+   "tip_en": "Open wide like at the doctor and say ar, as in star.",
+   "tip_ml": "ഡോക്ടറുടെ അടുത്ത് ചെയ്യുന്നതുപോലെ വായ വലുതായി തുറന്ന് ആർ എന്ന് പറയൂ, star-ലെ പോലെ.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "or",
+   "g": "or",
+   "ml": "ഓർ",
+   "vowel": true,
+   "kw": [
+    "fork",
+    "corn",
+    "horse"
+   ],
+   "intro_en": "O and R together make the sound in fork and corn. Listen.",
+   "intro_ml": "O-യും R-ഉം ചേർന്നാൽ fork, corn എന്നിവയിലെ ശബ്ദം. കേട്ടോളൂ.",
+   "tip_en": "Round your lips and say or, as in fork and horse.",
+   "tip_ml": "ചുണ്ടുകൾ വട്ടത്തിലാക്കി ഓർ എന്ന് പറയൂ, fork, horse എന്നിവയിലെ പോലെ.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "ur",
+   "g": "ur",
+   "ml": "എർ",
+   "vowel": true,
+   "kw": [
+    "turtle",
+    "purse",
+    "nurse"
+   ],
+   "intro_en": "U and R together make the sound in turtle and nurse. Listen.",
+   "intro_ml": "U-വും R-ഉം ചേർന്നാൽ turtle, nurse എന്നിവയിലെ ശബ്ദം. കേട്ടോളൂ.",
+   "tip_en": "Keep your mouth relaxed and say it slowly, like a turtle.",
+   "tip_ml": "വായ അയച്ചുവിട്ട്, പതുക്കെ നീങ്ങുന്ന ആമയെപ്പോലെ പറയൂ.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "ow",
+   "g": "ow",
+   "ml": "ഔ",
+   "vowel": true,
+   "kw": [
+    "cow",
+    "owl",
+    "crown"
+   ],
+   "intro_en": "O and W together say ow, like when you bump your toe! Listen.",
+   "intro_ml": "O-യും W-ഉം ചേർന്നാൽ ഔ! കാൽ എവിടെയെങ്കിലും തട്ടുമ്പോൾ പറയുന്നതുപോലെ. കേട്ടോളൂ.",
+   "tip_en": "Open wide, then round your lips, like a cow saying hello.",
+   "tip_ml": "വായ തുറന്ന്, പിന്നെ ചുണ്ടുകൾ വട്ടത്തിലാക്കൂ: ഔ. പശു ഹലോ പറയുന്നതുപോലെ.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "oi",
+   "g": "oi",
+   "ml": "ഒയ്",
+   "vowel": true,
+   "kw": [
+    "coin",
+    "oil",
+    "toilet"
+   ],
+   "intro_en": "O and I together make a fun sound, like in coin and oil. Listen.",
+   "intro_ml": "O-യും I-യും ചേർന്ന് coin, oil എന്നിവയിലെ രസമുള്ള ശബ്ദം ഉണ്ടാക്കും. കേട്ടോളൂ.",
+   "tip_en": "Start with a round o and slide into a smile, like calling a friend.",
+   "tip_ml": "ഉരുണ്ട ഒ-യിൽ തുടങ്ങി ചിരിയിലേക്ക് നീട്ടൂ: ഒയ്! ഒരു കൂട്ടുകാരനെ വിളിക്കുന്നതുപോലെ.",
+   "note_en": "At the end of a word this sound is written oy, as in boy and toy.",
+   "note_ml": "വാക്കിന്റെ അവസാനം ഈ ശബ്ദം oy എന്നാണ് എഴുതുക: boy, toy."
+  },
+  {
+   "id": "er",
+   "g": "er",
+   "ml": "അർ",
+   "vowel": true,
+   "kw": [
+    "hammer",
+    "ladder",
+    "letter"
+   ],
+   "intro_en": "E and R together make the soft sound at the end of hammer and ladder. Listen.",
+   "intro_ml": "E-യും R-ഉം ചേർന്ന് hammer, ladder എന്നിവയുടെ അവസാനത്തെ ശബ്ദം ഉണ്ടാക്കും. കേട്ടോളൂ.",
+   "tip_en": "Relax and say it softly at the end of the word: ham-mer, lad-der.",
+   "tip_ml": "വായ അയച്ചുവിട്ട്, വാക്കിന്റെ അവസാനം പതുക്കെ പറയൂ: ham-mer, lad-der.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "a_e",
+   "g": "a_e",
+   "ml": "എയ്",
+   "vowel": true,
+   "kw": [
+    "cake",
+    "snake",
+    "plane"
+   ],
+   "intro_en": "Magic E! When E sits at the end, it makes A say its name. Listen.",
+   "intro_ml": "മാജിക് E! അവസാനം E വന്നിരുന്നാൽ, A സ്വന്തം പേര് പറയും. കേട്ടോളൂ.",
+   "tip_en": "Cap becomes cape! The magic E is quiet, but it changes the sound of A.",
+   "tip_ml": "Cap എന്നത് cape ആകും! മാജിക് E ഒന്നും പറയില്ല, പക്ഷേ A-യുടെ ശബ്ദം മാറ്റും.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "i_e",
+   "g": "i_e",
+   "ml": "ഐ",
+   "vowel": true,
+   "kw": [
+    "kite",
+    "bike",
+    "five"
+   ],
+   "intro_en": "Magic E makes I say its name too! Listen.",
+   "intro_ml": "മാജിക് E, I-യെക്കൊണ്ടും സ്വന്തം പേര് പറയിക്കും! കേട്ടോളൂ.",
+   "tip_en": "Kit becomes kite! Pin becomes pine! Can you hear the change?",
+   "tip_ml": "Kit എന്നത് kite ആകും! Pin എന്നത് pine ആകും! മാറ്റം കേൾക്കുന്നുണ്ടോ?",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "o_e",
+   "g": "o_e",
+   "ml": "ഓ",
+   "vowel": true,
+   "kw": [
+    "rose",
+    "nose",
+    "bone"
+   ],
+   "intro_en": "Magic E makes O say its name. Listen.",
+   "intro_ml": "മാജിക് E, O-യെക്കൊണ്ട് സ്വന്തം പേര് പറയിക്കും. കേട്ടോളൂ.",
+   "tip_en": "Hop becomes hope! Not becomes note! The O says oh.",
+   "tip_ml": "Hop എന്നത് hope ആകും! Not എന്നത് note ആകും! O ഇപ്പോൾ ഓ എന്ന് പറയുന്നു.",
+   "note_en": "",
+   "note_ml": ""
+  },
+  {
+   "id": "u_e",
+   "g": "u_e",
+   "ml": "യൂ",
+   "vowel": true,
+   "kw": [
+    "cube",
+    "tube",
+    "tune"
+   ],
+   "intro_en": "Magic E makes U say its name. Listen.",
+   "intro_ml": "മാജിക് E, U-വിനെക്കൊണ്ട് സ്വന്തം പേര് പറയിക്കും. കേട്ടോളൂ.",
+   "tip_en": "Cub becomes cube! Tub becomes tube! The U says you.",
+   "tip_ml": "Cub എന്നത് cube ആകും! Tub എന്നത് tube ആകും! U ഇപ്പോൾ യൂ എന്ന് പറയുന്നു.",
+   "note_en": "",
+   "note_ml": ""
+  }
+ ],
+ "worlds": [
+  {
+   "id": 1,
+   "key": "backwaters",
+   "en": "Backwaters",
+   "ml": "കായൽ",
+   "sounds": [
+    "s",
+    "a",
+    "t",
+    "p",
+    "i",
+    "n"
+   ],
+   "sort": [
+    "a",
+    "i"
+   ]
+  },
+  {
+   "id": 2,
+   "key": "munnar",
+   "en": "Munnar Hills",
+   "ml": "മൂന്നാർ",
+   "sounds": [
+    "m",
+    "d",
+    "g",
+    "o",
+    "c",
+    "k"
+   ],
+   "sort": [
+    "a",
+    "o"
+   ]
+  },
+  {
+   "id": 3,
+   "key": "kovalam",
+   "en": "Kovalam Beach",
+   "ml": "കോവളം",
+   "sounds": [
+    "ck",
+    "e",
+    "u",
+    "r",
+    "h",
+    "b"
+   ],
+   "sort": [
+    "e",
+    "u"
+   ]
+  },
+  {
+   "id": 4,
+   "key": "spice",
+   "en": "Spice Forest",
+   "ml": "സുഗന്ധവനം",
+   "sounds": [
+    "f",
+    "l",
+    "j",
+    "v",
+    "w",
+    "y"
+   ],
+   "sort": [
+    "i",
+    "e"
+   ]
+  },
+  {
+   "id": 5,
+   "key": "pooram",
+   "en": "Thrissur Pooram",
+   "ml": "തൃശൂർ പൂരം",
+   "sounds": [
+    "x",
+    "z",
+    "qu",
+    "ch",
+    "sh",
+    "ng"
+   ],
+   "sort": [
+    "sh",
+    "ch"
+   ]
+  },
+  {
+   "id": 6,
+   "key": "vallamkali",
+   "en": "Vallam Kali",
+   "ml": "വള്ളംകളി",
+   "sounds": [
+    "th",
+    "thv",
+    "ai",
+    "ee",
+    "igh",
+    "oa"
+   ],
+   "sort": [
+    "ai",
+    "ee"
+   ]
+  },
+  {
+   "id": 7,
+   "key": "onam",
+   "en": "Onam",
+   "ml": "ഓണം",
+   "sounds": [
+    "oo",
+    "oo2",
+    "ar",
+    "or",
+    "ur",
+    "ow"
+   ],
+   "sort": [
+    "ar",
+    "or"
+   ]
+  },
+  {
+   "id": 8,
+   "key": "kathakali",
+   "en": "Kathakali",
+   "ml": "കഥകളി",
+   "sounds": [
+    "oi",
+    "er",
+    "a_e",
+    "i_e",
+    "o_e",
+    "u_e"
+   ],
+   "sort": [
+    "a",
+    "a_e"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "s": {
+  "say": "സ്സ്സ്",
+  "lang": "ml"
+ },
+ "a": {
+  "say": "ആ",
+  "lang": "ml"
+ },
+ "t": {
+  "say": "ട്",
+  "lang": "ml",
+  "pure": "burst"
+ },
+ "p": {
+  "say": "പ്",
+  "lang": "ml",
+  "pure": "burst"
+ },
+ "i": {
+  "say": "ഇ.",
+  "lang": "ml"
+ },
+ "n": {
+  "say": "ന്ന്ന്",
+  "lang": "ml"
+ },
+ "m": {
+  "say": "മ്മ്മ്",
+  "lang": "ml"
+ },
+ "d": {
+  "say": "ഡ്",
+  "lang": "ml",
+  "pure": "short"
+ },
+ "g": {
+  "say": "ഗ്",
+  "lang": "ml",
+  "pure": "short"
+ },
+ "o": {
+  "say": "ഒ",
+  "lang": "ml"
+ },
+ "c": {
+  "say": "കു്",
+  "lang": "ml",
+  "pure": "burst"
+ },
+ "k": {
+  "say": "കു്",
+  "lang": "ml",
+  "pure": "burst"
+ },
+ "ck": {
+  "say": "കു്",
+  "lang": "ml",
+  "pure": "burst"
+ },
+ "e": {
+  "say": "എ.",
+  "lang": "ml"
+ },
+ "u": {
+  "say": "അ",
+  "lang": "ml"
+ },
+ "r": {
+  "say": "ർർർ",
+  "lang": "ml",
+  "say_en": "ർ",
+  "lang_en": "ml",
+  "say_ml": "ർ",
+  "lang_ml": "ml",
+  "pure": "recorded"
+ },
+ "h": {
+  "say": "ഹ്",
+  "lang": "ml",
+  "say_en": "hhh",
+  "lang_en": "en",
+  "say_ml": "hhh",
+  "lang_ml": "en",
+  "pure": "recorded"
+ },
+ "b": {
+  "say": "ബ്",
+  "lang": "ml",
+  "pure": "short"
+ },
+ "f": {
+  "say": "ഫ്ഫ്ഫ്",
+  "lang": "ml"
+ },
+ "l": {
+  "say": "ല്ല്ല്",
+  "lang": "ml"
+ },
+ "j": {
+  "say": "ജ്",
+  "lang": "ml",
+  "pure": "short"
+ },
+ "v": {
+  "say": "vvvv",
+  "lang": "en"
+ },
+ "w": {
+  "say": "wuh",
+  "lang": "en"
+ },
+ "y": {
+  "say": "യ്",
+  "lang": "ml"
+ },
+ "x": {
+  "say": "ക്സ്",
+  "lang": "ml"
+ },
+ "z": {
+  "say": "zzzz",
+  "lang": "en"
+ },
+ "qu": {
+  "say": "ക്വ",
+  "lang": "ml"
+ },
+ "ch": {
+  "say": "ച്ച്",
+  "lang": "ml"
+ },
+ "sh": {
+  "say": "ഷ്ഷ്ഷ്",
+  "lang": "ml"
+ },
+ "ng": {
+  "say": "ങ്ങ്",
+  "lang": "ml"
+ },
+ "th": {
+  "say": "ത്",
+  "lang": "ml",
+  "say_en": "Thhh!",
+  "lang_en": "en",
+  "say_ml": "thhhh",
+  "lang_ml": "en",
+  "pure": "burst"
+ },
+ "thv": {
+  "say": "ദ്",
+  "lang": "ml",
+  "pure": "short"
+ },
+ "ai": {
+  "say": "എയ്",
+  "lang": "ml"
+ },
+ "ee": {
+  "say": "ഈ",
+  "lang": "ml"
+ },
+ "igh": {
+  "say": "ഐ",
+  "lang": "ml"
+ },
+ "oa": {
+  "say": "ഓ",
+  "lang": "ml"
+ },
+ "oo": {
+  "say": "ഉ",
+  "lang": "ml"
+ },
+ "oo2": {
+  "say": "ഊ",
+  "lang": "ml"
+ },
+ "ar": {
+  "say": "ആർ",
+  "lang": "ml",
+  "say_ml": "ആർ.",
+  "lang_ml": "ml",
+  "pure": "trim_r"
+ },
+ "or": {
+  "say": "ഓർ",
+  "lang": "ml",
+  "say_ml": "ഓർ",
+  "lang_ml": "ml",
+  "pure": "trim_r"
+ },
+ "ur": {
+  "say": "എർ",
+  "lang": "ml",
+  "say_ml": "എർ",
+  "lang_ml": "ml",
+  "pure": "tail"
+ },
+ "ow": {
+  "say": "ഔ",
+  "lang": "ml"
+ },
+ "oi": {
+  "say": "ഒയ്",
+  "lang": "ml"
+ },
+ "er": {
+  "say": "അർ",
+  "lang": "ml",
+  "say_ml": "Er.",
+  "lang_ml": "ml",
+  "pure": "tail"
+ },
+ "a_e": {
+  "say": "എയ്",
+  "lang": "ml"
+ },
+ "i_e": {
+  "say": "ഐ",
+  "lang": "ml"
+ },
+ "o_e": {
+  "say": "ഓ",
+  "lang": "ml"
+ },
+ "u_e": {
+  "say": "യൂ",
+  "lang": "ml"
+ }
+}

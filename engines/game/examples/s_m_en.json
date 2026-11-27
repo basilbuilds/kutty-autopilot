@@ -1,0 +1,9 @@
+{
+  "kind": "game",
+  "lang": "en",
+  "world": "backwaters",
+  "rounds": [
+    {"sound": "s", "choices": ["tiger", "snake", "apple"], "answer": 1},
+    {"sound": "m", "choices": ["moon", "fish", "cat"], "answer": 0}
+  ]
+}

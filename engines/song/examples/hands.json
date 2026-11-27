@@ -1,0 +1,184 @@
+{
+ "kind": "song",
+ "name": "ck-song",
+ "sound": "ck",
+ "soundId": "ck",
+ "sing": "k",
+ "soundColor": "#2F6BFF",
+ "letters": [
+  {
+   "g": "c",
+   "color": "#7B4BFF"
+  },
+  {
+   "g": "k",
+   "color": "#22B573"
+  }
+ ],
+ "gag": "hands",
+ "worlds": {
+  "intro": "munnar",
+  "walk": "kovalam"
+ },
+ "returnToIntro": true,
+ "words": [
+  {
+   "w": "sock",
+   "ml": "സോക്സ്",
+   "emoji": "socks",
+   "place": "sand"
+  },
+  {
+   "w": "clock",
+   "ml": "ഘടികാരം",
+   "emoji": "alarm_clock",
+   "place": "sky"
+  },
+  {
+   "w": "rock",
+   "ml": "പാറ",
+   "emoji": "rock",
+   "place": "sand"
+  },
+  {
+   "w": "lock",
+   "ml": "പൂട്ട്",
+   "emoji": "locked",
+   "place": "sand"
+  },
+  {
+   "w": "rocket",
+   "ml": "റോക്കറ്റ്",
+   "emoji": "rocket",
+   "place": "sky"
+  },
+  {
+   "w": "duck",
+   "ml": "താറാവ്",
+   "emoji": "duck",
+   "place": "sea"
+  }
+ ],
+ "cues": [
+  [
+   "title",
+   "C and K"
+  ],
+  [
+   "gagA",
+   "They hold"
+  ],
+  [
+   "gagB",
+   "Put them"
+  ],
+  [
+   "gagBSound",
+   "duck"
+  ],
+  [
+   "together",
+   "C and K together"
+  ],
+  [
+   "merge",
+   "say"
+  ],
+  [
+   "mergeSound",
+   "<S>"
+  ],
+  [
+   "word:sock",
+   "sock"
+  ],
+  [
+   "word:clock",
+   "clock"
+  ],
+  [
+   "word:rock",
+   "rock"
+  ],
+  [
+   "word:lock",
+   "lock"
+  ],
+  [
+   "word:rocket",
+   "rocket"
+  ],
+  [
+   "word:duck",
+   "duck"
+  ],
+  [
+   "end",
+   "end"
+  ],
+  [
+   "recap",
+   "C and K say"
+  ],
+  [
+   "outro",
+   "<S>"
+  ]
+ ],
+ "cueOverrides": {},
+ "song": {
+  "model_id": "music_v2_5",
+  "chunks": [
+   {
+    "text": "[Verse]\nC and K, what do they say?\nThey hold hands at the end of the day.\nPut them at the end: du, duck!\nC and K together say k!",
+    "duration_ms": 11000,
+    "positive_styles": [
+     "cheerful children's nursery song",
+     "Indian English female singer",
+     "sweet clear vocal",
+     "slow enough that every word is easy to hear",
+     "ukulele",
+     "glockenspiel",
+     "soft handclaps",
+     "simple catchy melody",
+     "108 bpm",
+     "bright and playful",
+     "great production quality"
+    ],
+    "negative_styles": [
+     "rap",
+     "heavy drums",
+     "autotune",
+     "distorted",
+     "mumbled lyrics",
+     "male vocal"
+    ]
+   },
+   {
+    "text": "[Chorus]\nK, k, sock! K, k, clock!\nK, k, rock! K, k, lock!\nK, k, rocket! K, k, duck!\nSock! Duck! Ck at the end!",
+    "duration_ms": 9000,
+    "positive_styles": [
+     "same singer",
+     "bouncy chorus",
+     "handclaps on the beat",
+     "clear diction"
+    ],
+    "negative_styles": [
+     "rap",
+     "mumbled lyrics"
+    ]
+   },
+   {
+    "text": "[Outro]\nC and K say k!",
+    "duration_ms": 5000,
+    "positive_styles": [
+     "soft ending",
+     "music fades gently"
+    ],
+    "negative_styles": []
+   }
+  ]
+ },
+ "gagWord": "duck",
+ "gagEmoji": "duck"
+}
