@@ -1,0 +1,43 @@
+{
+ "id": "test-20261127-1718",
+ "kind": "story",
+ "started": "2026-11-27T17:19:06Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "a"
+   },
+   "render": "exit 4"
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "a"
+   },
+   "render": "exit 4"
+  }
+ ],
+ "topic": {
+  "fact": "a"
+ },
+ "summary": "3D story for parents. Hook: {'lines': ['പൂച്ച'], 'gold': 'കടലിലോ?!'}. Lines: അമ്മേ! cat കടലിൽ! / cat-ലെ a ശബ്ദം മലയാളത്തിൽ ഉണ്ടോ? / മലയാളത്തിൽ ഈ ശബ്ദം കൃത്യമായി ഇല്ല. / cat-ലും mango-യിലും ഒരേ ശബ്ദം: apple-ലെ ആ. / ആദ്യം ശബ്ദം കേൾക്കണം, പിന്നെയാണ് അക്ഷരം. / Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഇത് പറഞ്ഞുതരും. / ആ... cat! ആ... apple! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 11291,
+   "out": 5019,
+   "cost_equiv_usd": 0.1571271,
+   "turns": 1
+  },
+  {
+   "in": 2,
+   "cache_read": 11291,
+   "out": 5867,
+   "cost_equiv_usd": 0.1663831,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-11-27T17:21:07Z"
+}
