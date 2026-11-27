@@ -1,0 +1,112 @@
+{
+ "id": "test-20261127-2129",
+ "kind": "story",
+ "started": "2026-11-27T21:29:50Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "a"
+   },
+   "review": {
+    "scores": {
+     "hook": 5,
+     "clarity": 7,
+     "phonics": 9,
+     "kid_safe": 8,
+     "brand": 9,
+     "visuals": 7
+    },
+    "pass": false,
+    "problems": [
+     "kid_safe: the third word card is an axe (a sharp tool, shown with a red-headed axe icon) in a video made for 3 to 8 year olds. A parent could read it as unsafe. Anything doubtful fails.",
+     "hook: the first still shows a calm cat with a closed mouth. The planned hook ('പൂച്ച' plus the gold 'വായ തുറന്നോ?!') is not visible in the still. The only caption is 'a... a...', which gives no reason to keep watching.",
+     "hook and clarity: the line says 'the cat opened its mouth!' but the cat's mouth is closed in both cat stills. Without sound, the picture contradicts the words.",
+     "visuals: the mother and child in the three card shots have half-lidded, smug eyes and mannequin-like hands. They look sleepy or slightly uncanny rather than warm for a children's video.",
+     "visuals: in the app-lesson still, the caption box sits tight against the lesson speech bubble. The shot shows only the 'ant' word card, but the narration covers three words.",
+     "clarity: the app-lesson shot says the teachers teach 'ഈ a' while the on-screen bubble shows the Malayalam letter ആ. A parent could take 'a' and 'ആ' as the same sound, although the English short a is not the long ആ."
+    ],
+    "fixes": [
+     "Replace the axe with a safe 'a' word from data/words.json, such as 'ant', 'apple', 'ant', 'add', 'arm' or 'actor'. Drop the line 'a... axe!' and change the count line to 'ഈ വാക്കുകളുടെയെല്ലാം ആദ്യ ശബ്ദം ഒന്ന്: a!'.",
+     "Make the first frame the hook. Show the gold text 'പൂച്ച വായ തുറന്നോ?!' from frame 0 and the cat with its mouth wide open, saying 'a'. Start the caption with the hook, not 'a... a...'.",
+     "Animate or swap in a mouth-open cat for the first 2 seconds so the picture matches 'പൂച്ച വായ തുറന്നു!'.",
+     "Soften the family characters: open the eyes wider, use a friendlier smile and raise the eyelids.",
+     "In the app-lesson shot, move the caption lower or shorten it so it clears the speech bubble. If the Malayalam ആ stays on screen, make sure the narration is clearly the short English a (as in ant, apple, cat)."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "a"
+   },
+   "review": {
+    "scores": {
+     "hook": 5,
+     "clarity": 5,
+     "phonics": 3,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 5
+    },
+    "pass": false,
+    "problems": [
+     "Phonics fact is wrong. The line says 'ഈ വാക്കുകളുടെയെല്ലാം ആദ്യ ശബ്ദം ഒന്ന്: a!' (the first sound of all these words is the same: a), but 'cat' starts with the sound k. The /a/ in cat is in the middle. 'a... cat!' also teaches the wrong pattern. One wrong phonics fact fails the video.",
+     "The cat is shown as the thing that 'says' a, then is used as a 'starts with a' word. This confuses the single idea.",
+     "Hook: the first still (shot 01) shows the cat with the caption 'കേൾക്കൂ: a...'. The hook text 'പൂച്ച' and the gold line 'എന്താ പറഞ്ഞത്?!' are not visible, and the spoken first line (0.05 to 2.28s) does not match the caption on screen. The cat's mouth is closed, so nothing looks like it is speaking. The first 2 seconds are weak.",
+     "Shot 05 (app lesson): the caption box 'Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും' covers the lower part of the ant card and sits on top of the app's speech bubble. Text overlaps and the caption is split mid-sentence.",
+     "Shot 05 shows app text with the word 'vowel'. The video never explains it and the lesson line differs from the narration, which adds clutter.",
+     "The characters' half-lidded, smirking eyes in the show-card shots look sleepy or sly rather than warm. Only shot 04 reads as happy.",
+     "The ending repeats 'a... ant! a... apple!' with the same cards as before. It is repetitive, and the final shot (cat with the app panel) is separate from the lesson."
+    ],
+    "fixes": [
+     "Drop 'cat' from the first-sound list. Use words that really start with /a/: 'a... ant! a... apple! a... ax' (or 'alligator' only if it is in data/words.json). Check each word against the app's word list.",
+     "Rewrite the sound line to 'ഈ വാക്കുകളുടെയെല്ലാം ആദ്യ ശബ്ദം ഒന്ന്: a!' only after the cat is removed from the list.",
+     "If the cat stays as the hook, make it a separate reveal: the cat is the one making the 'a...' sound, and the cat is not one of the words.",
+     "Make the hook visible on frame 1: show 'എന്താ പറഞ്ഞത്?!' in the hook position and give the cat an open mouth. Make sure the first caption matches the first spoken line.",
+     "In shot 05, move the caption below the app card so it does not cover the ant or the speech bubble. Shorten it to 'Naina Teacher + Arun Sir' or break it at a natural phrase boundary.",
+     "Use happier eye shapes (smiling or wide) for Ammu and the mother in the card shots, not half-lidded ones.",
+     "Replace the repeated 'a... ant! a... apple!' ending with a short recap of all the correct words, or go straight to the APP call to action."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "fact": "a"
+ },
+ "summary": "3D story for parents about the sound a. Hook: {'lines': ['പൂച്ച'], 'gold': 'എന്താ പറഞ്ഞത്?!'}. Lines: അമ്മേ! പൂച്ച എന്തോ പറയുന്നു! / കേൾക്കൂ: a... a... / a... cat! a... ant! a... apple! / ഈ വാക്കുകളുടെയെല്ലാം ആദ്യ ശബ്ദം ഒന്ന്: a! / Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ a പറഞ്ഞുതരും. / a... ant! a... apple! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 3642,
+   "cost_equiv_usd": 0.195332,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 32809,
+   "out": 2203,
+   "cost_equiv_usd": 0.09331890000000001,
+   "turns": 7
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 3928,
+   "cost_equiv_usd": 0.1589614,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34714,
+   "out": 2462,
+   "cost_equiv_usd": 0.1000074,
+   "turns": 9
+  }
+ ],
+ "finished": "2026-11-27T22:26:00Z"
+}
