@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Which slot should this run make? Prints "<id> <kind>" (id = YYYY-MM-DD-HHMM in India time) or nothing.
 
-    python3 pipeline/slot.py            the next slot starting within the next 3 hours (or up to 90 minutes late)
+    python3 pipeline/slot.py            the next slot starting within its lead time (lead_hours in brand.json,
+                                        default 3; the story has 5: GitHub renders it on the CPU) or up to 90 minutes late
                                         that has no entry in data/history.json yet
     python3 pipeline/slot.py --any      the next slot without an entry, however far ahead (manual runs)
 
@@ -23,7 +24,7 @@ def slots(now, days=2):
         for s in brand['slots']:
             h, m = map(int, s['time'].split(':'))
             at = dt.datetime(day.year, day.month, day.day, h, m, tzinfo=tz)
-            yield at, f'{day.isoformat()}-{h:02d}{m:02d}', s['type']
+            yield at, f'{day.isoformat()}-{h:02d}{m:02d}', s['type'], s.get('lead_hours', 3)
 
 
 def taken():
@@ -35,13 +36,13 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     done = taken()
     anyslot = '--any' in sys.argv
-    for at, sid, kind in sorted(slots(now)):
+    for at, sid, kind, lead in sorted(slots(now)):
         if sid in done:
             continue
         ahead = (at - now).total_seconds() / 3600
         if anyslot and ahead > -1.5:
             print(sid, kind); return
-        if -1.5 <= ahead <= 3:
+        if -1.5 <= ahead <= lead:
             print(sid, kind); return
 
 

@@ -38,10 +38,6 @@ permissions:
   id-token: write
   issues: write
 
-concurrency:
-  group: daily-kutty
-  cancel-in-progress: false
-
 jobs:
   guard:
     runs-on: ubuntu-latest
@@ -75,19 +71,36 @@ jobs:
     needs: guard
     if: needs.guard.outputs.id != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 300
+    # One video is made at a time. Only this job takes turns: waiting for a post time never blocks the next video.
+    # A run that waited here picks its slot again from the fresh history (another run may have made it meanwhile).
+    concurrency:
+      group: daily-kutty-make
+      cancel-in-progress: false
     outputs:
+      id: ${{ steps.pick.outputs.id }}
       held: ${{ steps.daily.outputs.held }}
       kind: ${{ steps.daily.outputs.kind }}
     steps:
       - uses: actions/checkout@v4
+      - id: pick
+        run: |
+          id="${{ needs.guard.outputs.id }}"; kind="${{ needs.guard.outputs.kind }}"
+          if [ "${{ github.event_name }}" = schedule ]; then
+            line="$(python3 pipeline/slot.py)"; id=$(echo "$line" | cut -d' ' -f1); kind=$(echo "$line" | cut -d' ' -f2)
+          fi
+          echo "slot: ${id:-nothing left to make} ${kind}"
+          echo "id=$id" >> "$GITHUB_OUTPUT"; echo "kind=$kind" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
+        if: steps.pick.outputs.id != ''
         with:
           node-version: 22
       - uses: actions/setup-python@v5
+        if: steps.pick.outputs.id != ''
         with:
           python-version: '3.12'
       - name: Install tools
+        if: steps.pick.outputs.id != ''
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
           npm install --no-audit --no-fund
@@ -96,40 +109,44 @@ jobs:
           pip install -q jsonschema numpy
       - name: Write, voice, render, review
         id: daily
+        if: steps.pick.outputs.id != ''
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           KUTTY_HEADLESS_GL: swiftshader
-        run: python3 pipeline/daily.py --id "${{ needs.guard.outputs.id }}" --kind "${{ needs.guard.outputs.kind }}" ${{ inputs.render_only && '--render-only' || '' }}
+        run: python3 pipeline/daily.py --id "${{ steps.pick.outputs.id }}" --kind "${{ steps.pick.outputs.kind }}" ${{ inputs.render_only && '--render-only' || '' }}
       - name: Keep the video as a run artifact
-        if: always()
+        if: always() && steps.pick.outputs.id != ''
         uses: actions/upload-artifact@v4
         with:
-          name: video-${{ needs.guard.outputs.id }}
+          name: video-${{ steps.pick.outputs.id }}
           path: |
-            out/${{ needs.guard.outputs.id }}/video.mp4
-            out/${{ needs.guard.outputs.id }}/cover.jpg
-            out/${{ needs.guard.outputs.id }}/stills/
-            out/${{ needs.guard.outputs.id }}/*.json
+            out/${{ steps.pick.outputs.id }}/video.mp4
+            out/${{ steps.pick.outputs.id }}/cover.jpg
+            out/${{ steps.pick.outputs.id }}/stills/
+            out/${{ steps.pick.outputs.id }}/*.json
           retention-days: 30
       - name: Save the record and the history
-        if: always()
+        if: always() && steps.pick.outputs.id != ''
         run: |
           git config user.name kutty-bot
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add data/ || true
-          git commit -qm "video: ${{ needs.guard.outputs.id }} (${{ steps.daily.outputs.kind }})" || echo "nothing to commit"
+          git commit -qm "video: ${{ steps.pick.outputs.id }} (${{ steps.daily.outputs.kind }})" || echo "nothing to commit"
           git pull -q --rebase origin main && git push -q origin HEAD:main
       - name: Add the video to the media branch
         if: steps.daily.outputs.held == 'false'
-        run: bash pipeline/media.sh "${{ needs.guard.outputs.id }}"
+        run: bash pipeline/media.sh "${{ steps.pick.outputs.id }}"
 
   publish:
     needs: [guard, make]
     if: needs.make.outputs.held == 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    concurrency:
+      group: daily-kutty-pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -143,11 +160,20 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
-      - id: deploy
+      - id: deploy1
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+      - name: Wait before trying the deploy again
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 60
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      - id: deploy
+        run: echo "page_url=${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}" >> "$GITHUB_OUTPUT"
       - name: Check the video is reachable
         run: |
-          url="${{ steps.deploy.outputs.page_url }}${{ needs.guard.outputs.id }}.mp4"
+          url="${{ steps.deploy.outputs.page_url }}${{ needs.make.outputs.id }}.mp4"
           for i in $(seq 1 20); do
             read -r code type < <(curl -s -o /dev/null -w '%{http_code} %{content_type}\n' "$url")
             echo "$code $type"; if [ "$code" = 200 ] && [[ "$type" == video/mp4* ]]; then exit 0; fi; sleep 15
@@ -156,9 +182,9 @@ jobs:
 
   post:
     needs: [guard, make, publish]
-    if: needs.make.outputs.held == 'false' && vars.POSTING == 'on' && !startsWith(needs.guard.outputs.id, 'test-')
+    if: needs.make.outputs.held == 'false' && vars.POSTING == 'on' && !startsWith(needs.make.outputs.id, 'test-')
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
@@ -169,7 +195,7 @@ jobs:
           path: media
       - name: Wait for the slot time
         if: ${{ !inputs.post_now }}
-        run: python3 pipeline/wait.py "${{ needs.guard.outputs.id }}"
+        run: python3 pipeline/wait.py "${{ needs.make.outputs.id }}"
       - name: Post to Instagram, Facebook, YouTube and Threads
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -182,13 +208,13 @@ jobs:
           TH_USER_ID: ${{ secrets.TH_USER_ID }}
           TH_TOKEN: ${{ secrets.TH_TOKEN }}
         run: |
-          id="${{ needs.guard.outputs.id }}"; base="${{ needs.publish.outputs.page_url }}"
+          id="${{ needs.make.outputs.id }}"; base="${{ needs.publish.outputs.page_url }}"
           mkdir -p out/$id && cp media/$id.mp4 out/$id/video.mp4 && cp media/$id.post.json out/$id/post.json
           python3 pipeline/post.py --dir out/$id --video-url "$base$id.mp4" --cover-url "$base$id.jpg"
       - name: Record what was posted
         if: always()
         run: |
-          id="${{ needs.guard.outputs.id }}"
+          id="${{ needs.make.outputs.id }}"
           python3 pipeline/record.py "$id" out/$id/posted.json
           git config user.name kutty-bot
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
@@ -206,5 +232,5 @@ jobs:
         run: |
           what="failed"; [ "${{ needs.make.outputs.held }}" = true ] && what="held by the review (not posted)"
           gh issue create --repo "${{ github.repository }}" \
-            --title "Kutty video ${{ needs.guard.outputs.id }} ${what}" \
-            --body "Kind: ${{ needs.guard.outputs.kind }}. Logs and the video: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} . The review and the record are in data/reels/${{ needs.guard.outputs.id }}.json."
+            --title "Kutty video ${{ needs.make.outputs.id || needs.guard.outputs.id }} ${what}" \
+            --body "Kind: ${{ needs.make.outputs.kind || needs.guard.outputs.kind }}. Logs and the video: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} . The review and the record are in data/reels/${{ needs.make.outputs.id || needs.guard.outputs.id }}.json."

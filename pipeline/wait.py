@@ -7,4 +7,4 @@ at = dt.datetime.fromisoformat(f'{d}T{hm[:2]}:{hm[2:]}:00').replace(tzinfo=ZoneI
 left = (at - dt.datetime.now(dt.timezone.utc)).total_seconds()
 print(f'slot {at.isoformat()}: {max(0, left) / 60:.0f} minutes to wait')
 if left > 0:
-    time.sleep(min(left, 6900))
+    time.sleep(left)
