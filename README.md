@@ -36,8 +36,9 @@ Every video keeps [brand/rules.md](brand/rules.md): children watch these, so the
 Repository variables: `DAILY=on` makes videos on the schedule, `POSTING=on` posts them. Manual runs (Actions > Daily
 Kutty video > Run workflow) are test runs by default and never post.
 
-Secrets: `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`), `ELEVENLABS_API_KEY`, `GEMINI_API_KEY` (voice fallback),
-and the Kutty Phonics account tokens for Instagram, Facebook, YouTube and Threads. None of them are in this repository.
+Secrets: `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`), `ELEVENLABS_API_KEY`, `GEMINI_API_KEY` (the fallback when
+ElevenLabs is out: Gemini voices work on the free tier, Lyria songs need a paid Gemini API tier; without one a song slot
+becomes a game), and the Kutty Phonics account tokens for Instagram, Facebook, YouTube and Threads. None of them are in this repository.
 
 ## Licence
 

@@ -34,6 +34,10 @@ Never call the sound by its Malayalam letter ("the sound is ആ"): the bridge on
    not on screen fails the review. Props and animals are still pictures: they never talk, sing, open their mouths or
    move on their own, and no hook or line says they do (a cat that "said something" with its mouth shut failed the
    review). The surprise is in the picture: a prop where it should not be, a giant one, the wrong word card.
+   The hook picture is one of the story's OWN words (the topic's props, or "prop": "card:<word>", the app's picture
+   card standing in the set). Never a prop that only has the sound inside: for a, a cat hook (its first sound is k)
+   read as "a... is the cat's sound" and failed the review twice. The question the hook asks is answered by the
+   payoff with the same picture.
 2. The sound itself, said on its own and cleanly, by line 1 at the latest: Ammu or the narrator says the lesson's
    Malayalam sound bridge alone ("ആ... ആ..." in say, "a... a..." in show), before the words, so a child hears the
    sound. Say it again later with the words ("ആ... ant! ആ... apple!").

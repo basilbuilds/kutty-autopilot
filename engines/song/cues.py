@@ -112,6 +112,13 @@ def _near(a, b):
     return any(l[:k] + l[k + 1:] == s for k in range(len(l)))
 
 
+def _onset_dropped(a, b, spec):
+    """a sung word heard without its first consonants: "bee" heard as "E", "tree" as "ee" (the ee song of 2026-11-27
+    heard "Ee, ee, bee!" as "E, E, E", so the bee card was timed by a guess); only when what is left is the sound"""
+    rest = re.sub(r'^[^aeiou]+', '', a)
+    return len(a) >= 3 and rest != a and bool(rest) and is_sound(b, spec) and (rest == b or is_sound(rest, spec))
+
+
 def align(lyr, heard, spec):
     """the best word-by-word match of the lyrics to the heard words, in order. Returns {lyric index: (heard index,
     part, parts)}: a heard word can stand for two lyric words sung together ("smiley" for "smile, eee", "Eee" for
@@ -122,7 +129,9 @@ def align(lyr, heard, spec):
     def w(a, b):
         if a == b:
             return 3 if len(a) > 2 else 2
-        return 1.5 if _same(a, b, spec) or _near(a, b) else 0
+        if _same(a, b, spec) or _near(a, b):
+            return 1.5
+        return 1 if _onset_dropped(a, b, spec) else 0
     def merged(i, j):   # lyric i and i + 1 heard as the one word j
         if i + 1 >= n or lyr[i]['line'] != lyr[i + 1]['line']:
             return 0

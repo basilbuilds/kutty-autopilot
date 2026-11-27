@@ -154,10 +154,25 @@ _VIRAMA, _CHILLU = '്', {'ൺ': 'ണ', 'ൻ': 'ന', 'ർ': 'ര', 'ൽ': 'ല
 _PUNCT = '.,!?…:;"“”\'’()-'
 
 
+# sounds that share a Malayalam bridge but are two English sounds: the app teaches v and w both with വ്, yet
+# "v... watermelon!" is wrong
+NOT_SAME = [{'v', 'w'}]
+
+
+def _same(snd):
+    """the sounds that count as this one: the same Malayalam bridge (c, k and ck are all ക്; ai and a_e are എയ്), but
+    never a NOT_SAME pair"""
+    same = {i for i, s in SOUNDS.items() if s['ml'] == SOUNDS[snd]['ml']}
+    for pair in NOT_SAME:
+        if snd in pair:
+            same -= pair - {snd}
+    return same
+
+
 def _has_sound(w, snd):
     """the app's own breakdown first (parts, first sound), then the letters. Sounds with the same Malayalam bridge are
     one sound here (c, k and ck are all ക്: a story that c and k sound the same is one idea)"""
-    same = {i for i, s in SOUNDS.items() if s['ml'] == SOUNDS[snd]['ml']}
+    same = _same(snd)
     if w.get('parts'):
         return bool(same & {p.split('=')[0] for p in w['parts'].split()})
     if w.get('sound'):
@@ -167,7 +182,7 @@ def _has_sound(w, snd):
 
 def _starts(w, snd):
     """does the word start with the sound (the app's breakdown first, then the letters; same-bridge sounds are one)?"""
-    same = {i for i, s in SOUNDS.items() if s['ml'] == SOUNDS[snd]['ml']}
+    same = _same(snd)
     f = _first(w)
     if f:
         return f in same
@@ -233,18 +248,24 @@ def _cue_line(c):
     return (int(m[1]), bool(m[2] or m[4] or m[5])) if m else (None, False)
 
 
+def _prop_word(prop, prop_word):
+    """the app word a prop shows: its PROP_WORD entry, or the word on a picture-card standee ("card:thumb")"""
+    if isinstance(prop, str) and prop.startswith('card:'):
+        return prop[5:]
+    return prop_word.get(prop) if prop else None
+
+
 def _shown(shot, sound, prop_word):
     """the app words a shot shows (props and their words, cards, the keyword on the app screen)"""
     t, p = shot.get('template'), shot.get('params') or {}
     out = set()
     for k in ('prop', 'rider', 'vehicle'):
-        if p.get(k) in prop_word:
-            out.add(prop_word[p[k]])
-    if isinstance(p.get('with'), dict) and p['with'].get('prop') in prop_word:
-        out.add(prop_word[p['with']['prop']])
+        out.add(_prop_word(p.get(k), prop_word))
+    if isinstance(p.get('with'), dict):
+        out.add(_prop_word(p['with'].get('prop'), prop_word))
     for side in ('left', 'right'):
         if isinstance(p.get(side), dict):
-            out |= {prop_word.get(p[side].get('prop')), p[side].get('word')}
+            out |= {_prop_word(p[side].get('prop'), prop_word), p[side].get('word')}
     if t == 'show_card' or (t == 'two_shot' and p.get('screen') == 'card' and p.get('mode') == 'show'):
         out.add(p.get('word'))
     lesson = t == 'app_lesson' or (t == 'two_shot' and p.get('screen') == 'lesson' and p.get('mode') == 'show')
@@ -326,6 +347,15 @@ def check_story(spec, sound):
             err.append(f'the hook names {", ".join(sorted(miss))} but the first shot does not show it: the first shot must show what the hook is about (shot 0 shows {", ".join(sorted(shown[0])) or "no prop or card"})')
         elif not (hook_named | (named[0] if named else set())) & shown[0] and shown[0]:
             err.append(f'the first shot shows {", ".join(sorted(shown[0]))}, which neither the hook nor line 0 names: the hook and the first picture must be about the same thing')
+    # the hook's picture is one of the story's own words: for a, the cat (a inside, k first) was the hook, and a parent
+    # heard "a... a..." over it as the cat's sound (test-20261127-2236, both attempts)
+    if shots and shown[0]:
+        off = sorted(w for w in shown[0] if w in STORY_WORDS and not _fits(STORY_WORDS[w], sound))
+        if off:
+            fit = [w for w in sorted(set(prop_word.values())) if w in STORY_WORDS and _fits(STORY_WORDS[w], sound)]
+            alt = (f'the prop {" or ".join(fit)}' if fit else 'a picture card standee')
+            alt += f' (or "prop": "card:<word>" for any of: {", ".join(_start_words(sound)[:6]) if len(_start_words(sound)) >= 2 else "the topic words"})'
+            err.append(f'the first shot shows {", ".join(off)}, which does not {"start with" if len(_start_words(sound)) >= 2 else "have"} the sound {SOUNDS[sound]["g"]}: the hook picture must be one of the story\'s words; use {alt}')
     # the sound said on its own early, so a child hears it before the words
     snd = SOUNDS[sound]
     if not any(_says_sound(l.get('say', ''), sound) for l in lines[:2]):
@@ -412,8 +442,11 @@ def _story_topic(snd):
          if len(first) >= 2 else
          f"No app words start with this sound: the story's words HAVE it ({', '.join(w['w'] for w in words[:40])}); never say \"first sound\" or \"starts with\"."),
         f"Other app words with pictures that have this sound somewhere (not for first-sound lines): {', '.join([w['w'] for w in words if w['w'] not in first][:40])}.",
-        f"Props for this sound's words: {', '.join(lead) or 'none (show the words on cards: show_card, compare_props)'}."
-        + (f" (Props with the sound only inside, never as a \"{s['g']}... word!\": {', '.join(w for w in props if w not in lead)}.)" if len(lead) < len(props) else ''),
+        f"Props for this sound's words: {', '.join(lead) or 'none yet'}."
+        + (f" (Props with the sound only inside, never the hook and never a \"{s['g']}... word!\": {', '.join(w for w in props if w not in lead)}.)" if len(lead) < len(props) else '')
+        + f" Any of the story's words can also stand in a set as its app picture card: \"prop\": \"card:<word>\" (prop_in_world,"
+        + f" compare_props), e.g. card:{(first or [w['w'] for w in words] or ['word'])[0]}. The hook picture (the first shot's prop) is one of"
+        + " these props or a card of one of the story's words, never a prop that only has the sound inside.",
         f"Background only, from the app's teacher notes (NEVER say or caption this; it is not in brand/facts.md): {s.get('note_en', '')}",
     ])
 

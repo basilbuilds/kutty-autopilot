@@ -177,8 +177,10 @@ def stills(work, out, tl):
     ms = C.get('mergeSound', C.get('mergeSh'))
     ws = [C['word:' + w['w']] for w in spec['words']]
     moments = [('0-hook', min(answer_at(C) + 0.45, 3.0)), ('1-intro', (C['gagA'] + C['gagB']) / 2), ('2-gag', C.get('gagBSound', C.get('gagBSh', C['gagB'] + 0.6)) + 0.35),
-               ('3-merge', ms + 0.25), ('4-walk', ws[0] + 0.35), ('5-words', ws[len(ws) // 2] + 0.35),
-               ('6-recap', C['recap'] + 0.7), ('7-end', min(tl['duration'] - 0.2, C['logo'] + 0.9))]
+               ('3-merge', ms + 0.25)]
+    # one still per word, so the reviewer sees every word's card (with two, it reported the others as missing)
+    moments += [(f'4-word{k + 1}-{w["w"]}', t + 0.35) for k, (w, t) in enumerate(zip(spec['words'], ws))]
+    moments += [('6-recap', C['recap'] + 0.7), ('7-end', min(tl['duration'] - 0.2, C['logo'] + 0.9))]
     sd = os.path.join(out, 'stills')
     os.makedirs(sd, exist_ok=True)
     tmp = os.path.join(work, 'stills_raw')
@@ -337,7 +339,7 @@ def finish(out, work, tl, spec, silent, t0):
     bad = sorted(heard & NEVER)
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video], capture_output=True, text=True).stdout.strip())
     checks = {'loudness_lufs': lufs, 'true_peak_db': peak, 'loudness_ok': lufs is not None and abs(lufs + 14) <= 1.5 and peak is not None and peak <= -0.5,
-              'banned_words': bad, 'cues_heard': len(tl.get('found', [])), 'cues_placed': len(tl.get('warnings', [])),
+              'banned_words': bad, 'cues_heard': len(tl.get('found', [])), 'cues_guessed': len(tl.get('warnings', [])),
               'song_lead_cut_s': tl.get('lead_cut', 0)}
     warnings = list(tl.get('warnings', []))
     if not checks['loudness_ok']:

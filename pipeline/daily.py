@@ -9,7 +9,8 @@
 3. review   Claude looks at every still and the transcript (prompts/critic.md); a failed review gets one rewrite with
             the reviewer's fixes, then the video is held (not posted, an issue is opened)
 4. captions Claude writes the four post texts (prompts/captions.md), checked by code
-Writes out/<id>/ (video.mp4, cover.jpg, post.json, review.json) and data/reels/<id>.json, data/history.json.
+Writes out/<id>/ (video.mp4, cover.jpg, post.json, review.json, record.json, entry.json) and data/reels/<id>.json,
+data/history.json (on GitHub, pipeline/save.py commits them on top of the newest main).
 Sets the GitHub outputs held (true/false) and kind.
 """
 import argparse, json, os, re, subprocess, sys, time
@@ -134,7 +135,9 @@ def main():
     hist = history()
     record = {'id': sid, 'kind': kind, 'started': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'attempts': []}
     feedback, held, verdict, summary, topic = None, True, None, '', None
-    for attempt in range(2):
+    attempt = 0
+    while attempt < 2:
+        attempt += 1
         spec, summary, topic = kinds.plan(kind, sid, hist, feedback)
         spec_path = os.path.join(odir, 'spec.json')
         json.dump(spec, open(spec_path, 'w'), indent=1, ensure_ascii=False)
@@ -142,8 +145,8 @@ def main():
         if rc == 3 and kind != 'game':
             print(f'{kind}: out of voice or music credits, making a game instead')
             record['attempts'].append({'kind': kind, 'render': 'no credits'})
-            kind = 'game'; feedback = None
-            continue
+            kind = 'game'; feedback = None; attempt = 0   # the game gets its own two tries (a song that ran out on
+            continue                                       # its rewrite once ended with no video at all)
         if rc != 0:
             record['attempts'].append({'kind': kind, 'topic': topic, 'render': f'exit {rc}'})
             feedback = f'the render failed (exit {rc}); keep to the schema and the examples exactly'
@@ -162,10 +165,15 @@ def main():
         record['post'] = post
     record.update({'kind': kind, 'topic': topic, 'summary': summary, 'held': held, 'claude_usage': claude.LOG,
                    'finished': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())})
+    # out/<id>/record.json and entry.json are what pipeline/save.py applies on top of the newest main; data/ is
+    # written too, for runs on a Mac
+    json.dump(record, open(os.path.join(odir, 'record.json'), 'w'), indent=1, ensure_ascii=False)
     os.makedirs(os.path.join(ROOT, 'data', 'reels'), exist_ok=True)
     json.dump(record, open(os.path.join(ROOT, 'data', 'reels', f'{sid}.json'), 'w'), indent=1, ensure_ascii=False)
     if not test:
-        hist.append({'id': sid, 'kind': kind, 'topic': topic, 'status': 'held' if held else 'made', 'summary': summary})
+        entry = {'id': sid, 'kind': kind, 'topic': topic, 'status': 'held' if held else 'made', 'summary': summary}
+        json.dump(entry, open(os.path.join(odir, 'entry.json'), 'w'), indent=1, ensure_ascii=False)
+        hist.append(entry)
         json.dump(hist, open(os.path.join(ROOT, 'data', 'history.json'), 'w'), indent=1, ensure_ascii=False)
     out('held', 'true' if held else 'false')
     out('kind', kind)
