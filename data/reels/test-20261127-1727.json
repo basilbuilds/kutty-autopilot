@@ -1,0 +1,107 @@
+{
+ "id": "test-20261127-1727",
+ "kind": "story",
+ "started": "2026-11-27T17:28:27Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "a"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 6,
+     "phonics": 7,
+     "kid_safe": 9,
+     "brand": 8,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "Phonics: the script says the sound does not exist exactly in Malayalam. It then says 'ant, apple, axe: എല്ലാം ആ!' and 'classrooms say it like ആ'. That reads as if the sound is ആ. The app teaches ആ only as a Malayalam sound bridge (the in-app badge says 'In Malayalam ആ'). The classroom claim is not in the facts, and the 'ആ... apple!' payoff repeats the same idea.",
+     "Clarity: the video says the sound is missing, then says it is the same as ആ, and a parent is left unsure which is true. The line 'ശബ്ദം ശരിയായി കേൾക്കുന്നതാണ് phonics-ന്റെ തുടക്കം' is also not in the facts.",
+     "Hook: the first still shows the elephant but no apple, so the 'ആനയ്ക്ക് വേണ്ടത് ആപ്പിൾ?!' line has nothing visual to land on. The first spoken line is cut to 'അമ്മേ! ആന' on screen. The question is mildly curious but does not make anyone need the next second.",
+     "Visuals: in shot 2 the mother's head and ear touch the left frame edge, and her heavy-lidded, sleepy expression looks odd with the 'ശബ്ദം' caption. In shot 10 a tiny elephant stands on a bus roof, small and off-topic. That is slightly unsafe-looking for children, and the 'ആ... ant!' line has no ant in the picture. The shot 7 caption splits the teacher names across lines ('Naina Teacher' / 'മലയാളത്തിലും'), which reads as naming one teacher alone when the shot is seen without sound."
+    ],
+    "fixes": [
+     "Reword the middle lines so they stay true and match the app. For example: 'മലയാളത്തിൽ ഈ ശബ്ദത്തിന് കൃത്യമായ അക്ഷരമില്ല. Kutty Phonics ആ എന്ന മലയാളം ബ്രിഡ്ജ് വഴി ഈ ശബ്ദം പരിചയപ്പെടുത്തുന്നു.' Then 'ant, apple, axe: എല്ലാം ഒരേ ശബ്ദത്തിൽ തുടങ്ങുന്നു.' Remove the 'ക്ലാസ്മുറികളിൽ ... പോലെയാണ് പറയുന്നത്' line.",
+     "Cut or replace 'ശബ്ദം ശരിയായി കേൾക്കുന്നതാണ് phonics-ന്റെ തുടക്കം' with a fact line such as 'ഓരോ പാഠത്തിലും ശബ്ദം, വായ് ടിപ്പ്, മലയാളം ബ്രിഡ്ജ് എന്നിവ ഉണ്ട്.'",
+     "Strengthen the hook. Show the elephant reaching toward an apple card or emoji in the first still, and let the spoken line carry the full 'അമ്മേ! ആന apple ചോദിക്കുന്നു!' text on screen.",
+     "Reframe shot 2 so the mother's face sits fully inside the frame with a friendlier, wide-open expression. Replace the shot 10 elephant-on-bus scene with the apple and ant cards, or the elephant close up on the ground.",
+     "Keep the caption 'Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും' together on one card so both teachers are named in the same frame."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "a"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 7,
+     "phonics": 8,
+     "kid_safe": 9,
+     "brand": 7,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "Brand: line 2 says the first sound of apple is not exactly there in Malayalam. This is a language claim that is not in brand/facts.md, and the rule is 'if a claim is not here, do not make it'.",
+     "Hook: the first still has no elephant, so the hook line 'ആനയ്ക്ക് വേണ്ടത് ആപ്പിൾ?!' is not explained by the picture. The first spoken line (ആന apple ചോദിക്കുന്നു) is a joke with no visual. It also hides the real idea, the 'a' sound.",
+     "Clarity: the mix of elephant joke, missing-sound claim, three words, lesson structure and teachers is more than one idea. Shot 4 and shot 5 show ant and axe cards, but 'ant' appears only in the app screen.",
+     "Visuals: the 3D characters look glitchy. In shot 2 the mouth is a stack of disjointed pieces and the face is clipped at the left edge. In shot 1 a hand floats away from its arm. In shot 6 a hand is detached from the arm, with a visible gap. These could look odd or unsettling to children.",
+     "Visuals: the shot 5 app screen is mostly small text, such as the bubble 'ഇതാ A, നമ്മുടെ ആദ്യത്തെ vowel കൂട്ടുകാരി!'. It is unreadable at phone size and the video does not point to it. The caption 'ആ എന്ന മലയാളം ബ്രിഡ്ജ്' says the bridge is ആ, but the screen mainly shows the letter A.",
+     "Phonics: the narration never says the actual sound (/æ/, 'a' as in apple) aloud. It only describes it, so a child hears no clean model of the sound until the final 'apple! ant! axe!'."
+    ],
+    "fixes": [
+     "Replace line 2 with a facts-only line, e.g. 'apple, ant, axe: മൂന്നിന്റെയും ആദ്യ ശബ്ദം ഒന്നുതന്നെ: a, a, a!'. Remove the claim that the sound is not in Malayalam.",
+     "Show an elephant (the emoji card or a 3D toy) in the first still, so the hook is understood with the sound off. Make the hook name the sound, e.g. 'apple, ant, axe: ഒരേ ശബ്ദം!'.",
+     "Cut the teacher line or the 'every lesson has' line so the video has one idea: three words, one sound. Keep the end card, which already shows both stores and 'APP' in a comment.",
+     "Re-render the shots with detached hands and the stacked mouth (shots 1, 2, 6). Reframe shot 2 so the whole face is inside the frame, and zoom the app lesson shot onto the 'a / In Malayalam ആ / ant' part.",
+     "Have the narrator say the sound itself ('a... a... apple') before the three words, as the app teaches it."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "fact": "a"
+ },
+ "summary": "3D story for parents. Hook: {'lines': ['ആനയ്ക്ക് വേണ്ടത്'], 'gold': 'ആപ്പിൾ?!'}. Lines: അമ്മേ! ആന apple ചോദിക്കുന്നു! / apple-ലെ ആദ്യ ശബ്ദം മലയാളത്തിൽ കൃത്യമായി ഇല്ല! / ant, apple, axe: മൂന്നും ഒരേ ശബ്ദത്തിൽ തുടങ്ങുന്നു. / Kutty Phonics ഇതിനെ ആ എന്ന മലയാളം ബ്രിഡ്ജ് വഴി പരിചയപ്പെടുത്തുന്നു. / ഓരോ പാഠത്തിലും ശബ്ദം, വായ് ടിപ്പ്, മലയാളം ബ്രിഡ്ജ് എന്നിവ ഉണ്ട്. / Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഇത് പറഞ്ഞുതരും. / apple! ant! axe! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 5438,
+   "cost_equiv_usd": 0.1611214,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 33181,
+   "out": 3603,
+   "cost_equiv_usd": 0.1193961,
+   "turns": 9
+  },
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 7645,
+   "cost_equiv_usd": 0.230506,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34972,
+   "out": 3430,
+   "cost_equiv_usd": 0.1107292,
+   "turns": 9
+  }
+ ],
+ "finished": "2026-11-27T19:39:45Z"
+}
