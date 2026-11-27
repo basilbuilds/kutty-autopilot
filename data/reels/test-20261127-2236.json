@@ -1,0 +1,107 @@
+{
+ "id": "test-20261127-2236",
+ "kind": "story",
+ "started": "2026-11-27T22:37:21Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "a"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 5,
+     "phonics": 8,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 7
+    },
+    "pass": false,
+    "problems": [
+     "The hook promises a puzzle about the cat ('പൂച്ച' / 'ഏത് വാക്ക്?!'), but the payoff is ant and apple. The cat never comes back as an answer, so the opening question goes unanswered and the video feels like two different ideas.",
+     "The cat is the first thing shown, Ammu says 'ഇതാ ഒരു പൂച്ച!', and then comes 'a... a... ഈ ശബ്ദം കേട്ടോ?'. A parent can reasonably take that to mean 'cat' starts with /a/. It starts with /k/. The shot 7 still reinforces the mistake, with the cat on screen under the caption 'a... a...'.",
+     "The line 'രണ്ടിന്റെയും ആദ്യ ശബ്ദം ഒന്ന്: a!' is correct for ant and apple. But the video never separates the /a/ in the middle of 'cat' from the first sound of the other two words. This is a risk of teaching the wrong thing to a parent who is watching.",
+     "The Malayalam captions in shots 2 and 5 sit mid-frame over the character's body. The app-screen caption in shot 6 runs to three rows and crowds the ant card. Both are readable but cluttered.",
+     "In shots 3 and 4, Ammu's half-closed eyes make her look sleepy or sad. This is a minor point against the warm tone.",
+     "The video has no ant or apple picture in the hook, so the first two seconds show the cat but nothing of the lesson."
+    ],
+    "fixes": [
+     "Make the hook match the payoff. Use a first line like 'a... ഇത് ഏത് വാക്കിന്റെ ആദ്യ ശബ്ദം?' with the gold line 'ഏത് വാക്ക്?!'. Put the ant card or the apple card in the first still, not the cat.",
+     "Or keep the cat and make it part of the lesson. Ammu says 'അമ്മേ, ഇതാ ഒരു പൂച്ച! cat... c, c, cat', and then moves on to 'a... ant! a... apple!' as a different sound. Do not put the cat on screen during 'a... a...'.",
+     "Replace the shot 7 cat visual with the ant or apple card, or with Ammu's face, so that 'a... a...' is never shown over the cat.",
+     "Shorten the shot 6 caption to 'Naina Teacher + Arun Sir' with a second line of 'മലയാളത്തിലും ഇംഗ്ലീഷിലും', so it fits in two rows clear of the 'ant' card.",
+     "Raise Ammu's upper lids in shots 3 and 4 so she looks open and bright."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "a"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 6,
+     "phonics": 7,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "The cat is the wrong prop for the sound a. The hook shows a cat, and Ammu says 'ഇതൊരു പൂച്ച!' and then 'a... a... ഈ ശബ്ദം കേട്ടോ?'. The word 'cat' is never said or written. A parent will hear the 'a... a...' as the sound of a cat, whose first sound is k. The next lines teach the sound as the FIRST sound of ant and apple, so the opening and the lesson don't match.",
+     "Clarity: the video starts with a cat, then moves to ant and apple, then to the app, and ends with the cat again. The cat is not tied to the idea. With the sound off, a viewer would not see why a cat is on screen. The 'ഏത് ശബ്ദം?!' hook also has no clear answer to it.",
+     "Ammu's face is stern in the close-ups (shots 2 and 6). Her brows slope down and inward and her eyes are heavy-lidded, so she looks cross or sleepy when she should look curious and warm. In shot 2 she looks down at nothing, not at the cat. The night scene is dark and dull for a children's video.",
+     "In the app screen (shot 5), the teacher avatar badge sits at the bottom-left edge, outside the safe area (y above 1600, x under 60). The three-line caption sits on the water and crowds the ant card and the lesson.",
+     "The captions in shots 1 and 3 cut the lines: 'അമ്മേ! ഇതൊരു' and 'a... a...'. In shot 1 the caption sits low, just under the cat's feet, and is easy to miss against the grass."
+    ],
+    "fixes": [
+     "Replace the cat with a word that starts with a, such as an ant or an apple. Make the hook 'ഉറുമ്പ്' with gold 'ഏത് ശബ്ദം?!', and let Ammu say 'അമ്മേ! ഇതൊരു ant!'. Then 'a... a... ant തുടങ്ങുന്ന ശബ്ദം കേട്ടോ?'. The end then returns to the same prop. If you keep the cat, say 'cat' and teach the middle sound ('c-a-t, നടുവിലെ ശബ്ദം a'), because the app teaches a as a first sound.",
+     "Give the video one idea in one line: 'ant, apple: രണ്ടിന്റെയും ആദ്യ ശബ്ദം a'. Open on the ant or apple, not on an unrelated animal. Close on the same prop, not on a different one.",
+     "Re-render Ammu with raised, soft brows and wider, open eyes. Have her look at the prop or at the card. Add warmer light to the night scene.",
+     "Keep the app screen's teacher badge and the caption inside the safe area. Shorten the caption to 'Naina Teacher · Arun Sir', or split it so it does not run to three lines over the lesson card."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "fact": "a"
+ },
+ "summary": "3D story for parents about the sound a. Hook: {'lines': ['പൂച്ച'], 'gold': 'ഏത് ശബ്ദം?!'}. Lines: അമ്മേ! ഇതൊരു പൂച്ച! / a... a... ഈ ശബ്ദം കേട്ടോ? / ant, apple: രണ്ടിന്റെയും ആദ്യ ശബ്ദം ഒന്ന്: a! / Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ a പറഞ്ഞുതരും. / a... a... a! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 4563,
+   "cost_equiv_usd": 0.1622154,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34933,
+   "out": 2571,
+   "cost_equiv_usd": 0.11323130000000001,
+   "turns": 10
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 4758,
+   "cost_equiv_usd": 0.1677134,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34829,
+   "out": 2664,
+   "cost_equiv_usd": 0.1084509,
+   "turns": 9
+  }
+ ],
+ "finished": "2026-11-27T23:36:52Z"
+}
