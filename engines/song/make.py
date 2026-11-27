@@ -20,6 +20,14 @@ sys.path.insert(0, HERE)
 import cues as cuesmod  # noqa: E402
 
 GAGS = ['shush', 'train', 'shy', 'bell', 'friends', 'hands', 'bee', 'boat', 'rain', 'moon', 'coconut']
+# Pictures that name their word at a glance (a 3 year old says this word for it): the only words a song may use
+PICTURES = json.load(open(os.path.join(ROOT, 'data', 'picture_words.json')))
+CLEAR = set(PICTURES['clear'])
+APP_WORDS = {w['w']: w for w in json.load(open(os.path.join(ROOT, 'data', 'words.json')))['words'] if w.get('emoji')}
+SAFE = (60, 290, 918, 1600)          # brand/brand.json safe_area: x0, y0, x1, y1
+HOOK_BY = 3.05                       # the answer and the gag's things on screen by this time (s)
+DEAD_GAP = 2.6                       # the longest stretch allowed with nothing new on screen (s)
+FIRST_LINE_WORDS = 9                 # the first sung line, ending with the sound: sung in under 3 s
 WORLDS = ['backwaters', 'munnar', 'kovalam', 'spice', 'pooram', 'vallamkali', 'onam', 'night']
 PLACES = ['sea', 'jump', 'sky', 'sand', 'ground']
 NEVER = {'shit', 'shits', 'shitty', 'fuck', 'fucking', 'bitch', 'ass', 'damn', 'sex', 'sexy', 'kill', 'dick', 'crap', 'hell', 'piss', 'slut', 'whore'}
@@ -35,6 +43,23 @@ def run(cmd, **kw):
     if r.returncode:
         fail(4, f'failed: {" ".join(cmd[:4])} ... (exit {r.returncode})')
     return r
+
+
+def has_sound(word, sound_id, grapheme):
+    """does the app's own sound breakdown of `word` (data/words.json parts) have this sound?"""
+    w = APP_WORDS.get(word)
+    if not w or grapheme not in word:
+        return False
+    ids = {sound_id, *PICTURES.get('same_sound', {}).get(sound_id, [])}
+    if w.get('parts'):
+        return any(p.split('=')[0] in ids for p in w['parts'].split())
+    nots = PICTURES.get('not_the_sound', {})
+    return word not in nots.get(sound_id, []) and word not in nots.get(grapheme, [])
+
+
+def song_words(sound_id, grapheme):
+    """the app's words a song for this sound may use: the sound is in them, and their picture names them"""
+    return [w for w in APP_WORDS.values() if w['w'] in CLEAR and has_sound(w['w'], sound_id, grapheme)]
 
 
 def check_spec(spec):
@@ -59,14 +84,34 @@ def check_spec(spec):
             errs.append(f'no picture assets/emoji/{x.get("emoji")}.webp for {x.get("w")}')
         if x.get('place', 'ground') not in PLACES:
             errs.append(f'place of {x.get("w")} must be one of {PLACES}')
-        if spec['sound'] not in x.get('w', ''):
-            errs.append(f'"{x.get("w")}" does not contain "{spec["sound"]}"')
+        wd = x.get('w', '')
+        if spec['sound'] not in wd:
+            errs.append(f'"{wd}" does not contain "{spec["sound"]}"')
+        elif wd not in CLEAR:
+            errs.append(f'"{wd}": its picture does not name the word at a glance (only the words in data/picture_words.json "clear")')
+        elif not has_sound(wd, spec.get('soundId', spec['sound']), spec['sound']):
+            errs.append(f'"{wd}" does not have the {spec["sound"]} sound in the app\'s breakdown of it ({APP_WORDS[wd].get("parts")})')
+        elif x.get('emoji') != APP_WORDS[wd]['emoji']:
+            errs.append(f'"{wd}" must use the app\'s own picture "{APP_WORDS[wd]["emoji"]}"')
     names = [c[0] for c in spec['cues']]
-    for need in ('title', 'gagA', 'gagB', 'together', 'recap', 'outro'):
+    for need in ('title', 'answer', 'gagA', 'gagB', 'together', 'recap', 'outro'):
         if need not in names:
-            errs.append(f'cue {need} missing')
+            errs.append(f'cue {need} missing' + (': the first line ends with the sound ("S and H, what do they say? Sh!") and the cue "answer" is that sound' if need == 'answer' else ''))
     if not ('mergeSound' in names or 'mergeSh' in names):
         errs.append('cue mergeSound missing')
+    if not errs:
+        # every cue phrase is sung in the lyrics, in order, and the first line is short and ends with the sound
+        try:
+            lyr, at, missing = cuesmod.locate(spec)
+        except (KeyError, TypeError, AttributeError) as e:
+            return errs + [f'song.chunks need a "text" with the lyrics and words need "w" ({e})']
+        for n in missing:
+            errs.append(f'cue {n}: its phrase is not in the lyrics after the cue before it; write the first sung words of that moment exactly')
+        line0 = [t for t in lyr if lyr and t['line'] == lyr[0]['line']]
+        if len(line0) > FIRST_LINE_WORDS:
+            errs.append(f'the first line has {len(line0)} words; keep it to {FIRST_LINE_WORDS} or fewer, ending with the sound, so the answer is sung within 3 s')
+        if 'answer' in at and lyr[at['answer'][0]]['line'] != lyr[0]['line']:
+            errs.append('the "answer" cue must be the sound at the end of the first line')
     lyrics = ' '.join(c['text'] for c in spec['song'].get('chunks', [])).lower()
     for bad in NEVER:
         if re.search(rf'\b{bad}\b', lyrics):
@@ -106,11 +151,17 @@ def render(work, mp4, fps, frm=None, to=None):
     run(cmd)
 
 
+def answer_at(C):
+    """when the title card shows the sound (main.js ANSWER): the first line's sound, never after 3 s"""
+    a = C.get('answer', C.get('mergeSound', C.get('mergeSh', 3.0)))
+    return min(3.0, max(0.9, a if a is not None else 3.0))
+
+
 def stills(work, out, tl):
     C, spec = tl['cues'], json.load(open(os.path.join(work, 'spec.json')))
     ms = C.get('mergeSound', C.get('mergeSh'))
     ws = [C['word:' + w['w']] for w in spec['words']]
-    moments = [('1-intro', (C['gagA'] + C['gagB']) / 2), ('2-gag', C.get('gagBSound', C.get('gagBSh', C['gagB'] + 0.6)) + 0.35),
+    moments = [('0-hook', min(answer_at(C) + 0.45, 3.0)), ('1-intro', (C['gagA'] + C['gagB']) / 2), ('2-gag', C.get('gagBSound', C.get('gagBSh', C['gagB'] + 0.6)) + 0.35),
                ('3-merge', ms + 0.25), ('4-walk', ws[0] + 0.35), ('5-words', ws[len(ws) // 2] + 0.35),
                ('6-recap', C['recap'] + 0.7), ('7-end', min(tl['duration'] - 0.2, C['logo'] + 0.9))]
     sd = os.path.join(out, 'stills')
@@ -144,6 +195,93 @@ def mix(work, silent, out_mp4, tl, spec):
     run(args)
 
 
+def _inside(box, tol=4):
+    return box[0] >= SAFE[0] - tol and box[1] >= SAFE[1] - tol and box[2] <= SAFE[2] + tol and box[3] <= SAFE[3] + tol
+
+
+def _overlap(a, b):
+    w, h = min(a[2], b[2]) - max(a[0], b[0]), min(a[3], b[3]) - max(a[1], b[1])
+    if w <= 0 or h <= 0:
+        return 0.0
+    return w * h / max(1, min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1])))
+
+
+def probe_checks(work):
+    """What every frame drew (render.mjs probe, 10 a second), checked in code. Each check is {"ok": bool, ...};
+    the daily review holds a video with a failed one."""
+    pr = json.load(open(os.path.join(work, 'probe.json')))
+    T, frames = pr['times'], pr['frames']
+    walk, logo = T['walk'], T['logo']
+    back = T['outroScene'] + 0.5 if T.get('outroScene') is not None else 1e9
+    up, out_props, out_text, overlaps, out_letters = (0.0, ''), [], [], [], []
+    off_max, off_at, centred_frames = 0.0, '', 0
+    seen, events, gag_at, word_px = {}, [0.0], None, {}
+    for f in frames:
+        t, items = f['t'], f['items']
+        vis = [i for i in items if i.get('alpha', 1) >= 0.5]
+        for i in items:
+            if i.get('img') and i.get('alpha', 1) > 0.05 and i['up'] > up[0]:
+                up = (i['up'], f"{i['name']} at {t:.1f} s")
+        props = [i for i in vis if i['role'] == 'prop']
+        for i in props:
+            if not _inside(i['box']):
+                out_props.append(f"{i['name']} at {t:.1f} s {i['box']}")
+            if i.get('img') and (i.get('group') or '').startswith('word:'):
+                g = i['group'][5:]; word_px[g] = max(word_px.get(g, 0), max(i['box'][2] - i['box'][0], i['box'][3] - i['box'][1]))
+        for i in vis:
+            if (i['role'] == 'cardbox' or (i['role'] == 'mark' and i.get('box'))) and not _inside(i.get('box')):
+                out_text.append(f"{i['name']}{' ' + i['text'] if i.get('text') else ''} at {t:.1f} s {i['box']}")
+        # things that may not overlap: props of different groups, and in the gag's world (no walk) props and scenery
+        pool = props + ([i for i in vis if i['role'] == 'decor'] if (t < walk or t >= back) else [])
+        for a in range(len(pool)):
+            for b in range(a + 1, len(pool)):
+                x, y = pool[a], pool[b]
+                if (x.get('group') and x.get('group') == y.get('group')) or x['role'] == y['role'] == 'decor':
+                    continue
+                o = _overlap(x['box'], y['box'])
+                if o > 0.08:
+                    overlaps.append(f"{x['name']} and {y['name']} at {t:.1f} s ({o:.0%})")
+        letters = [i for i in vis if i['role'] == 'letter']
+        for L in letters:
+            if not L.get('entering') and not _inside(L['box']):
+                out_letters.append(f"{L['name']} at {t:.1f} s {L['box']}")
+        if len(letters) == 2 and not any(L.get('free') or L.get('entering') or abs(L.get('scale', 1) - 1) > 0.01 for L in letters):
+            centred_frames += 1
+            off = (min(L['body'][0] for L in letters) + max(L['body'][1] for L in letters)) / 2 - T['CX']
+            if abs(off) > off_max:
+                off_max, off_at = abs(off), f'{t:.1f} s'
+        # something new: a card, a burst, a puff, a world, a pose, a picture that was not there a moment ago
+        keys = {i['name'] for i in vis if i['role'] == 'mark'} | {'prop:' + (i.get('group') or '') + ':' + i['name'] for i in props}
+        for k in keys:
+            if k not in seen or t - seen[k] > 0.35:
+                if t > 0:
+                    events.append(t)
+            seen[k] = t
+        if gag_at is None and t < walk and (props or any(i['name'].startswith('gag:') for i in vis if i['role'] == 'mark')):
+            gag_at = t
+    ev = sorted(e for e in set(events) if e <= logo) + [logo]
+    gaps = [(b - a, a, b) for a, b in zip(ev, ev[1:])]
+    worst = max(gaps) if gaps else (0, 0, 0)
+    few = lambda xs: xs[:4] + ([f'... {len(xs) - 4} more'] if len(xs) > 4 else [])
+    small = {w: px for w, px in word_px.items() if px < 180}
+    return {
+        'hook_by_3s': {'ok': answer_ok(T['answer']) and gag_at is not None and gag_at <= HOOK_BY,
+                       'answer_s': T['answer'], 'gag_object_s': gag_at},
+        'max_dead_gap_s': {'ok': worst[0] <= DEAD_GAP, 'seconds': round(worst[0], 2), 'from': round(worst[1], 2), 'to': round(worst[2], 2)},
+        'no_upscaled_emoji': {'ok': up[0] <= 1.15, 'max_scale': up[0], 'at': up[1]},
+        'props_in_safe_area': {'ok': not out_props, 'outside': few(out_props)},
+        'props_no_overlap': {'ok': not overlaps, 'overlaps': few(overlaps)},
+        'cards_in_safe_area': {'ok': not out_text, 'outside': few(out_text)},
+        'letters_in_safe_area': {'ok': not out_letters, 'outside': few(out_letters)},
+        'letters_centred': {'ok': centred_frames > 0 and off_max <= 30, 'max_off_px': round(off_max), 'at': off_at, 'frames': centred_frames},
+        'word_pictures_big': {'ok': bool(word_px) and not small, 'min_px': min(word_px.values()) if word_px else 0, 'small': small},
+    }
+
+
+def answer_ok(a):
+    return a is not None and a <= HOOK_BY
+
+
 def loudness(mp4):
     r = subprocess.run(['ffmpeg', '-nostats', '-i', mp4, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True)
     i = re.findall(r'I:\s+(-?[\d.]+) LUFS', r.stderr)
@@ -172,11 +310,19 @@ def finish(out, work, tl, spec, silent, t0):
     bad = sorted(heard & NEVER)
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video], capture_output=True, text=True).stdout.strip())
     checks = {'loudness_lufs': lufs, 'true_peak_db': peak, 'loudness_ok': lufs is not None and abs(lufs + 14) <= 1.5 and peak is not None and peak <= -0.5,
-              'banned_words': bad, 'cues_heard': len(tl.get('found', [])), 'cues_placed': len(tl.get('warnings', [])),
-              'safe_area': 'by layout (cards y 300 to 650, letters y 900 to 1430, badges y 1478 to 1582, x 60 to 918)'}
+              'banned_words': bad, 'cues_heard': len(tl.get('found', [])), 'cues_placed': len(tl.get('warnings', []))}
     warnings = list(tl.get('warnings', []))
     if not checks['loudness_ok']:
         warnings.append(f'loudness {lufs} LUFS, peak {peak}')
+    # the picture checks: every frame drawn again without pictures, 10 a second, and what it drew checked in code
+    r = subprocess.run(['node', os.path.join(ENGINE, 'render.mjs'), work, 'probe', os.path.join(work, 'probe.json'), '0.1'], capture_output=True, text=True)
+    if r.returncode:
+        checks['picture_checks'] = {'ok': False, 'error': (r.stderr or r.stdout)[-300:]}
+    else:
+        checks.update(probe_checks(work))
+    for k, v in checks.items():
+        if isinstance(v, dict) and v.get('ok') is False:
+            warnings.append(f'check {k} failed: ' + json.dumps({a: b for a, b in v.items() if a != 'ok'}, ensure_ascii=False))
     voices = ['elevenlabs-music'] if not (spec.get('fake_song') or spec.get('song_file')) else (['test-song'])
     report = {'kind': 'song', 'sound': spec['sound'], 'gag': spec['gag'], 'duration': round(dur, 2), 'voices': voices,
               'checks': checks, 'warnings': warnings, 'transcript': transcript(tl), 'cues': tl['cues'],

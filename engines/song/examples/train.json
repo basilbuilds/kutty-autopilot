@@ -53,9 +53,9 @@
    "place": "ground"
   },
   {
-   "w": "lunch",
-   "ml": "ഉച്ചഭക്ഷണം",
-   "emoji": "bento_box",
+   "w": "torch",
+   "ml": "ടോർച്ച്",
+   "emoji": "flashlight",
    "place": "ground"
   }
  ],
@@ -63,6 +63,10 @@
   [
    "title",
    "C and H"
+  ],
+  [
+   "answer",
+   "<S>"
   ],
   [
    "gagA",
@@ -109,8 +113,8 @@
    "chocolate"
   ],
   [
-   "word:lunch",
-   "lunch"
+   "word:torch",
+   "torch"
   ],
   [
    "recap",
@@ -126,7 +130,7 @@
   "model_id": "music_v2_5",
   "chunks": [
    {
-    "text": "[Verse]\nC and H, what do they say?\nC sees a train come down the way!\nH is the driver: ch, ch, ch!\nC and H together say ch!",
+    "text": "[Verse]\nC and H, what do they say? Ch!\nC sees a train come down the way!\nH is the driver: ch, ch, ch!\nC and H together say ch!",
     "duration_ms": 11000,
     "positive_styles": [
      "cheerful children's nursery song",
@@ -151,7 +155,7 @@
     ]
    },
    {
-    "text": "[Chorus]\nCh, ch, chair! Ch, ch, cheese!\nCh, ch, cherry! Ch, ch, chick!\nCh, ch, chocolate! Ch, ch, lunch!",
+    "text": "[Chorus]\nCh, ch, chair! Ch, ch, cheese!\nCh, ch, cherry! Ch, ch, chick!\nCh, ch, chocolate! Ch, ch, torch!",
     "duration_ms": 9000,
     "positive_styles": [
      "same singer",

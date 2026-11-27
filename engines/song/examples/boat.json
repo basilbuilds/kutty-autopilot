@@ -59,6 +59,10 @@
    "O and A"
   ],
   [
+   "answer",
+   "<S>"
+  ],
+  [
    "gagA",
    "O hops"
   ],
@@ -116,7 +120,7 @@
   "model_id": "music_v2_5",
   "chunks": [
    {
-    "text": "[Verse]\nO and A, what do they say?\nO hops in a boat and floats away.\nWobble, wobble, O says oh!\nO and A together say oh!",
+    "text": "[Verse]\nO and A, what do they say? Oh!\nO hops in a boat and floats away.\nWobble, wobble, O says oh!\nO and A together say oh!",
     "duration_ms": 11000,
     "positive_styles": [
      "cheerful children's nursery song",

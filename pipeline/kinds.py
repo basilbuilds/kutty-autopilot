@@ -89,9 +89,10 @@ def _recent(hist, kind, k=6):
     return json.dumps([h.get('summary', '') for h in hist if h.get('kind') == kind][-k:], ensure_ascii=False)
 
 
-def _words_with(sound):
-    g = SOUNDS[sound]['g']
-    return [{'w': w['w'], 'emoji': w['emoji'], 'ml': w['ml']} for w in WORDS if w.get('emoji') and g in w['w']]
+def _song_words(song, ex):
+    """the words a song for this example's sound may use: the sound is in them by the app's own breakdown and their
+    picture names them at a glance (data/picture_words.json, the same idea as QUIZ_OK); the engine refuses others"""
+    return [{'w': w['w'], 'emoji': w['emoji'], 'ml': w['ml']} for w in song.song_words(ex.get('soundId', ex['sound']), ex['sound'])]
 
 
 def _validate(kind, spec):
@@ -108,17 +109,23 @@ def _fill(template, values):
 
 
 def plan_song(sid, hist, feedback=None):
+    song = _engine('song')
     exs = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(ROOT, 'engines', 'song', 'examples', '*.json')))]
-    exs = [e for e in exs if e.get('sound')]
+    # only sounds with at least 3 words whose picture names them (qu has one today: squid)
+    exs = [e for e in exs if e.get('sound') and len(_song_words(song, e)) >= 3]
     k = len(_past(hist, 'song', 1000))
     ex = dict(exs[k % len(exs)])
     ex.pop('song_file', None); ex.pop('stt_file', None)
-    sound = ex['sound']
+    sound, sid_ = ex['sound'], ex.get('soundId', ex['sound'])
     prompt = _fill(claude.read('prompts/write_song.md'), {
-        'topic': f"{sound} ({SOUNDS[sound]['intro_en']})", 'example': json.dumps(ex, ensure_ascii=False),
-        'words': json.dumps(_words_with(sound), ensure_ascii=False), 'engine': claude.read('engines/song/README.md')[:8000],
+        'topic': f"{sound} ({SOUNDS[sid_]['intro_en']})", 'example': json.dumps(ex, ensure_ascii=False),
+        'words': json.dumps(_song_words(song, ex), ensure_ascii=False), 'engine': claude.read('engines/song/README.md')[:8000],
         'recent': _recent(hist, 'song'), 'rules': claude.read('brand/rules.md'), 'feedback': feedback or ''})
     spec = claude.ask_json(prompt)
+    # the engine's own rules (words whose picture names them, the hook line, cue phrases in the lyrics): one fix-up
+    errs = song.check_spec(spec)
+    if errs:
+        spec = claude.ask_json(prompt + '\n\nYour spec broke these rules of the engine, fix them and return the whole spec again: ' + '; '.join(errs))
     spec.pop('song_file', None); spec.pop('stt_file', None)
     _validate('song', spec)
     words = ', '.join(w['w'] if isinstance(w, dict) else str(w) for w in spec.get('words', []))

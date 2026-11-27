@@ -1,6 +1,7 @@
 // The app's world scenery (app/lib/ui/widgets/scene.dart ScenePainter), ported to canvas, with a scroll
 // offset so the ground can move under characters walking on the spot. Palettes from theme.dart WorldTheme.
-import { lighten, rgba, rrect, drawImg, rnd } from './draw.js';
+import { lighten, rgba, rrect, drawImg, rnd, asRole, probeMark } from './draw.js';
+import { palmTree, leafyTree } from './props2.js';
 
 export const WORLDS = {
   backwaters: { skyTop: '#6FD3FF', skyBottom: '#CFF4FF', far: '#7CCB8A', near: '#3DBE6C', ground: '#2FA35A', water: '#19B4C6', accent: '#0FB5AE', accentDark: '#07867F', decor: 'backwaters' },
@@ -43,8 +44,9 @@ function cloud(ctx, x, y, r) {
 }
 
 // t: seconds (drifting clouds, waves), scroll: px the ground has moved left
-export function paintWorld(ctx, world, t, scroll, seed = 3) {
+export function paintWorld(ctx, world, t, scroll, seed = 3, opts = {}) {
   const w = WORLDS[world];
+  probeMark('world:' + world, ctx.globalAlpha);
   const unit = W;
   const g = ctx.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, w.skyTop); g.addColorStop(0.55, w.skyBottom); g.addColorStop(1, w.skyBottom);
@@ -75,6 +77,8 @@ export function paintWorld(ctx, world, t, scroll, seed = 3) {
     cloud(ctx, W * 1.15 - x, HORIZON * (0.14 + 0.13 * k), unit * (0.05 + 0.012 * k));
   }
 
+  // something behind the hills (a gag's moon rising)
+  if (opts.sky) opts.sky(ctx);
   // far and near hills
   ctx.fillStyle = w.far; hills(ctx, HORIZON, unit * 0.11, 2.2, 0.7, seed, scroll * 0.15); ctx.fill();
   if (w.decor === 'kovalam') lighthouse(ctx, 300 - scroll * 0.05, HORIZON + 10, 330);
@@ -129,20 +133,28 @@ export function lighthouse(ctx, x, base, h) {
   ctx.beginPath(); ctx.moveTo(x - wt / 2 - 4, base - h - 46); ctx.lineTo(x, base - h - 76); ctx.lineTo(x + wt / 2 + 4, base - h - 46); ctx.closePath(); ctx.fill();
 }
 
-// Scenery things that sit in the world and scroll with the ground (emoji from the app's set)
+// Scenery that sits in the walk's world and scrolls with the ground: boats (small emoji) and palms or trees drawn as
+// shapes (sharp at any size). The intro and outro worlds have none: the gag's own things are the scenery there.
 export function paintDecor(ctx, world, t, scroll, img, opts = {}) {
+  if (opts.none) return;
   const span = W * 2.2;
-  const at = (x0) => (((x0 - scroll) % span) + span) % span - 300;
-  if (world === 'backwaters') {
-    drawImg(ctx, img.canoe, at(260) * 1 + 0, GROUND_TOP + 70 + Math.sin(t * 2) * 4, 150);
-    drawImg(ctx, img.sailboat, at(1500), GROUND_TOP + 40 + Math.sin(t * 1.7) * 4, 120);
-    if (!opts.noPalms) for (const x0 of [40, 1250, 1900]) drawImg(ctx, img.palm_tree, at(x0), WATER_BOTTOM - 200, 420);
-  } else if (world === 'kovalam') {
-    drawImg(ctx, img.sailboat, 760 - scroll * 0.08, GROUND_TOP + 45 + Math.sin(t * 1.7) * 4, 110);
-    for (const x0 of [180, 1100, 1800]) drawImg(ctx, img.palm_tree, at(x0), WATER_BOTTOM - 170, 380);
-  } else {
-    for (const x0 of [100, 1300]) drawImg(ctx, img.palm_tree, at(x0), GROUND_TOP - 120, 360);
-  }
+  const at = (x0, par = 1) => (((x0 - scroll * par) % span) + span) % span - 300;
+  asRole('decor', null, () => {
+    if (world === 'backwaters') {
+      drawImg(ctx, img.canoe, at(260), GROUND_TOP + 70 + Math.sin(t * 2) * 4, 150);
+      drawImg(ctx, img.sailboat, at(1500), GROUND_TOP + 40 + Math.sin(t * 1.7) * 4, 120);
+      for (const x0 of [40, 1250, 1900]) palmTree(ctx, at(x0), WATER_BOTTOM + 10, 330, t, { lean: 60, seed: x0 });
+    } else if (world === 'kovalam') {
+      drawImg(ctx, img.sailboat, 760 - scroll * 0.08, GROUND_TOP + 45 + Math.sin(t * 1.7) * 4, 110);
+      for (const x0 of [180, 1100, 1800]) palmTree(ctx, at(x0), WATER_BOTTOM + 20, 320, t, { lean: -50, seed: x0 });
+    } else if (world === 'munnar' || world === 'spice') {
+      for (const x0 of [100, 1300]) leafyTree(ctx, at(x0, 0.55), GROUND_TOP + 20, 230, 230, t, { flowers: false });
+    } else if (world === 'night') {
+      for (const x0 of [100, 1300]) palmTree(ctx, at(x0, 0.55), GROUND_TOP + 30, 260, t, { lean: 50, seed: x0, color: '#2E7D6A', colorBack: '#1F5A4C', coconuts: false });
+    } else {
+      for (const x0 of [100, 1300]) palmTree(ctx, at(x0, 0.55), GROUND_TOP + 30, 260, t, { lean: 50, seed: x0 });
+    }
+  });
 }
 
 export const shadowAt = (ctx, x, y, rx, a = 0.16) => { ctx.fillStyle = rgba('#2B2350', a); ctx.beginPath(); ctx.ellipse(x, y, rx, rx * 0.18, 0, 0, Math.PI * 2); ctx.fill(); };

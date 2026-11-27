@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Kutty Phonics sound song",
-  "description": "One spec per video. Start from engines/song/examples/<gag>.json for the sound you want and change only the words, the lyric lines and the cue phrases. LYRIC RULES: (1) never put the sound right before a word it can run into and be heard as something rude (\"sh too\" was heard as a swear word on 2026-11-27); make.py refuses the commonest ones and pipeline/music.py throws away any take that is heard as one. (2) Sing the sound before each word (\"sh, sh, ship!\"). (3) Keep the verse to four lines: \"<L1> and <L2>, what do they say?\", the gag line about the first letter, the gag line about the second letter, \"<L1> and <L2> together say <sound>!\". (4) Only the app's own words with pictures (data/words.json), 3 to 6 of them, each containing the sound.",
+  "description": "One spec per video. Start from engines/song/examples/<gag>.json for the sound you want and change only the words, the lyric lines and the cue phrases. LYRIC RULES: (1) The hook: the first line is short and ends with the sound, \"<L1> and <L2>, what do they say? <Sound>!\" (at most 9 words), and the cue \"answer\" is that sound (\"<S>\"), so the answer is sung and shown within 3 seconds; make.py refuses a longer first line. (2) Never put the sound right before a word it can run into and be heard as something rude (\"sh too\" was heard as a swear word on 2026-11-27); make.py refuses the commonest ones and pipeline/music.py throws away any take that is heard as one. (3) Sing the sound before each word (\"sh, sh, ship!\"). (4) The verse is the hook line and four more: the gag line about the first letter, the gag line about the second letter (with the sound in it), \"<L1> and <L2> together say <sound>!\". (5) Only the app's own words with pictures, 3 to 6 of them, each with the sound in the app's breakdown of it (data/words.json parts) and a picture that names it at a glance (data/picture_words.json clear: no colours, numbers, faces, people, arrows or scenes); the daily plan lists exactly these. (6) Every cue phrase is the first sung words of its moment, written exactly as in the lyrics, in song order; make.py refuses a phrase that is not in the lyrics.",
   "type": "object",
   "required": ["kind", "sound", "letters", "gag", "words", "cues", "song"],
   "properties": {
@@ -16,12 +16,13 @@
     "gag": {"enum": ["shush", "train", "shy", "bell", "friends", "hands", "bee", "boat", "rain", "moon", "coconut"], "description": "the little story (engines/song/README.md lists what each one shows)"},
     "worlds": {"type": "object", "properties": {"intro": {"$ref": "#/definitions/world"}, "walk": {"$ref": "#/definitions/world"}}, "description": "the app's world for the gag and for the word walk; the gag's own world is the default intro"},
     "returnToIntro": {"type": "boolean", "default": true, "description": "end back in the intro world with the gag's last pose"},
-    "words": {"type": "array", "minItems": 3, "maxItems": 6, "items": {"type": "object", "required": ["w", "ml", "emoji", "place"], "properties": {
-      "w": {"type": "string", "description": "the English word, from data/words.json"},
+    "words": {"type": "array", "minItems": 3, "maxItems": 6, "description": "3 to 6 of the app's words: the sound is in each by the app's breakdown (data/words.json parts) and its picture names it at a glance (data/picture_words.json clear)", "items": {"type": "object", "required": ["w", "ml", "emoji", "place"], "properties": {
+      "w": {"type": "string", "description": "the English word, from data/words.json and data/picture_words.json clear"},
       "ml": {"type": "string", "description": "its Malayalam meaning, from data/words.json"},
       "emoji": {"type": "string", "description": "its picture: assets/emoji/<emoji>.webp, from data/words.json"},
-      "place": {"enum": ["sea", "jump", "sky", "sand", "ground"], "description": "where its picture pops up during the walk: sea and jump need a world with water (backwaters, kovalam, vallamkali, night)"}}}},
-    "cues": {"type": "array", "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}}, "description": "[name, the first sung words of that moment], in song order. Names: title, gagA, (baby for shush), gagB, gagBSound, together, merge, mergeSound, word:<w> for each word, optional end, recap, outro. Write <S> for the sound. Single letters match their spoken names."},
+      "place": {"enum": ["sea", "jump", "sky", "sand", "ground"], "description": "where its picture appears during the walk: sea and jump float or jump on the water left of the pair and need a walk world with water (backwaters, kovalam, vallamkali, night); sky, sand and ground appear right of the pair in a white circle"}}}},
+    "cues": {"type": "array", "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}}, "description": "[name, the first sung words of that moment], in song order. Names: title, answer (the sound ending the first line), gagA, (baby for shush), gagB, gagBSound, together, merge, mergeSound, word:<w> for each word, optional end, recap, outro. Write <S> for the sound. Single letters match their spoken names.",
+      "allOf": [{"contains": {"type": "array", "items": [{"const": "title"}]}}, {"contains": {"type": "array", "items": [{"const": "answer"}]}}, {"contains": {"type": "array", "items": [{"const": "gagA"}]}}, {"contains": {"type": "array", "items": [{"const": "gagB"}]}}, {"contains": {"type": "array", "items": [{"const": "together"}]}}, {"contains": {"type": "array", "items": [{"const": "recap"}]}}, {"contains": {"type": "array", "items": [{"const": "outro"}]}}]},
     "cueOverrides": {"type": "object", "additionalProperties": {"type": "number"}, "description": "seconds for a cue speech-to-text misheard (normally empty; missing cues are placed between their neighbours)"},
     "song": {"type": "object", "required": ["chunks"], "properties": {
       "model_id": {"enum": ["music_v2_5", "music_v2", "music_v1"], "default": "music_v2_5"},
@@ -29,7 +30,7 @@
         "text": {"type": "string", "description": "[Section] then lyric lines; {direction} in braces is allowed"},
         "duration_ms": {"type": "integer", "minimum": 3000, "maximum": 120000},
         "positive_styles": {"type": "array", "items": {"type": "string"}},
-        "negative_styles": {"type": "array", "items": {"type": "string"}}}}}}, "description": "an ElevenLabs Music composition plan: verse about 11 s, chorus 8 to 9 s, outro about 5 s"},
+        "negative_styles": {"type": "array", "items": {"type": "string"}}}}}}, "description": "an ElevenLabs Music composition plan: verse about 11 s (the hook line first), chorus 8 to 9 s, outro about 5 s"},
     "gagWord": {"type": "string", "description": "hands only: the word the sign completes (default duck)"},
     "gagEmoji": {"type": "string", "description": "hands only: the picture shown when the sign is complete (default duck)"},
     "coverAt": {"type": "number", "description": "the cover's time in seconds (default: just after the sound is said together)"},

@@ -2,6 +2,7 @@
 // /assets/, the project (spec.json, timeline.json, song.mp3) at /p/.
 //   node render.mjs <project> stills 0.5,3,7.2 <out-dir>                 PNG stills (t_<s>.png)
 //   node render.mjs <project> video <out.mp4> [fps] [from] [to]          frames piped to ffmpeg (no audio)
+//   node render.mjs <project> probe <out.json> [step]                    what every frame drew (for make.py's checks)
 import { chromium } from 'playwright';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -35,7 +36,18 @@ try { await page.waitForFunction(() => window.renderAt && window.ready, null, { 
 catch (e) { console.error('page did not get ready:', pageError || e.message); await browser.close(); server.close(); process.exit(4); }
 const shot = () => page.screenshot({ clip: { x: 0, y: 0, width: 1080, height: 1920 }, type: 'png' });
 
-if (mode === 'stills') {
+if (mode === 'probe') {
+  // no pictures: draws every step seconds and records what each frame drew (boxes, roles, cards, poses)
+  const step = Number(b || 0.1), dur = await page.evaluate(() => window.DURATION);
+  const frames = await page.evaluate(({ step, dur }) => {
+    const out = [];
+    for (let i = 0; i * step <= dur + 1e-6; i++) { const t = +(i * step).toFixed(3); out.push({ t, items: window.probeAt(t) }); }
+    return out;
+  }, { step, dur });
+  const times = await page.evaluate(() => window.TIMES);
+  fs.writeFileSync(a, JSON.stringify({ step, duration: dur, times, frames }));
+  console.log(`probe: ${frames.length} frames -> ${a}`);
+} else if (mode === 'stills') {
   fs.mkdirSync(b, { recursive: true });
   for (const t of a.split(',').map(Number)) {
     await page.evaluate(t => window.renderAt(t), t);

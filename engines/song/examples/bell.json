@@ -29,21 +29,21 @@
    "place": "ground"
   },
   {
-   "w": "king",
-   "ml": "രാജാവ്",
-   "emoji": "person_with_crown",
-   "place": "ground"
-  },
-  {
    "w": "wing",
    "ml": "ചിറക്",
    "emoji": "wing",
    "place": "sky"
   },
   {
-   "w": "sing",
-   "ml": "പാടുക",
-   "emoji": "singer",
+   "w": "mango",
+   "ml": "മാങ്ങ",
+   "emoji": "mango",
+   "place": "ground"
+  },
+  {
+   "w": "kangaroo",
+   "ml": "കംഗാരു",
+   "emoji": "kangaroo",
    "place": "ground"
   },
   {
@@ -57,6 +57,10 @@
   [
    "title",
    "N and G"
+  ],
+  [
+   "answer",
+   "<S>"
   ],
   [
    "gagA",
@@ -87,16 +91,16 @@
    "ring"
   ],
   [
-   "word:king",
-   "king"
-  ],
-  [
    "word:wing",
    "wing"
   ],
   [
-   "word:sing",
-   "sing"
+   "word:mango",
+   "mango"
+  ],
+  [
+   "word:kangaroo",
+   "kangaroo"
   ],
   [
    "word:flamingo",
@@ -120,7 +124,7 @@
   "model_id": "music_v2_5",
   "chunks": [
    {
-    "text": "[Verse]\nN and G, what do they say?\nN rings the temple bell today!\nThe bell goes ding, G hums ng, ng!\nN and G together say ng!",
+    "text": "[Verse]\nN and G, what do they say? Ng!\nN rings the temple bell today!\nThe bell goes ding, G hums ng, ng!\nN and G together say ng!",
     "duration_ms": 11000,
     "positive_styles": [
      "cheerful children's nursery song",
@@ -145,7 +149,7 @@
     ]
    },
    {
-    "text": "[Chorus]\nNg, ng, ring! Ng, ng, king!\nNg, ng, wing! Ng, ng, sing!\nNg, ng, flamingo!\nRing! King! Ng at the end!",
+    "text": "[Chorus]\nNg, ng, ring! Ng, ng, wing!\nNg, ng, mango! Ng, ng, kangaroo!\nNg, ng, flamingo!\nRing! Wing! Ng at the end!",
     "duration_ms": 9000,
     "positive_styles": [
      "same singer",

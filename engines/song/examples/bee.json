@@ -41,21 +41,9 @@
    "place": "ground"
   },
   {
-   "w": "feet",
-   "ml": "പാദങ്ങൾ",
-   "emoji": "footprints",
-   "place": "ground"
-  },
-  {
-   "w": "seed",
-   "ml": "വിത്ത്",
-   "emoji": "seedling",
-   "place": "ground"
-  },
-  {
-   "w": "queen",
-   "ml": "രാജ്ഞി",
-   "emoji": "princess",
+   "w": "cheese",
+   "ml": "ചീസ്",
+   "emoji": "cheese_wedge",
    "place": "ground"
   }
  ],
@@ -63,6 +51,10 @@
   [
    "title",
    "E and E"
+  ],
+  [
+   "answer",
+   "<S>"
   ],
   [
    "gagA",
@@ -101,16 +93,8 @@
    "sheep"
   ],
   [
-   "word:feet",
-   "feet"
-  ],
-  [
-   "word:seed",
-   "seed"
-  ],
-  [
-   "word:queen",
-   "queen"
+   "word:cheese",
+   "cheese"
   ],
   [
    "recap",
@@ -126,7 +110,7 @@
   "model_id": "music_v2_5",
   "chunks": [
    {
-    "text": "[Verse]\nE and E, what do they say?\nA bee is buzzing in the tree all day.\nBig smile, long and happy: eee!\nE and E together say ee!",
+    "text": "[Verse]\nE and E, what do they say? Ee!\nA bee is buzzing in the tree all day.\nBig smile, long and happy: eee!\nE and E together say ee!",
     "duration_ms": 11000,
     "positive_styles": [
      "cheerful children's nursery song",
@@ -151,8 +135,8 @@
     ]
    },
    {
-    "text": "[Chorus]\nEe, ee, bee! Ee, ee, tree!\nEe, ee, sheep! Ee, ee, feet!\nEe, ee, seed! Ee, ee, queen!",
-    "duration_ms": 9000,
+    "text": "[Chorus]\nEe, ee, bee! Ee, ee, tree!\nEe, ee, sheep! Ee, ee, cheese!",
+    "duration_ms": 8000,
     "positive_styles": [
      "same singer",
      "bouncy chorus",

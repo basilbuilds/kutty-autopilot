@@ -1,5 +1,5 @@
 // Cards, bursts, puffs, Unni's cradle and the end badge.
-import { K, clamp, lerp, rrect, ellipse, drawImg, rgba, darken, lighten, pop, range, easeOut } from './draw.js';
+import { K, clamp, lerp, rrect, ellipse, drawImg, rgba, darken, lighten, pop, range, easeOut, SAFE, probeBox, probeMark, asRole } from './draw.js';
 
 // Text in pieces of different colours, centred on x. parts: [{text, color}], returns the width.
 export function measureParts(ctx, parts, font) {
@@ -32,7 +32,8 @@ export function wordParts(word, graph, color, inkColor = K.ink) {
   ].filter(p => p.text);
 }
 
-// The app's PlaceCard: a white card on a lip of its colour. (x, y) is the card's centre.
+// The app's PlaceCard: a white card on a lip of its colour. (x, y) is the card's centre. A card never leaves the
+// safe area: one wider than the room on either side of x (or opts.maxW) is drawn smaller.
 export function card(ctx, x, y, scale, lines, lip, opts = {}) {
   if (scale <= 0.01) return;
   const padX = opts.padX ?? 56, padY = opts.padY ?? 30;
@@ -40,8 +41,13 @@ export function card(ctx, x, y, scale, lines, lip, opts = {}) {
   for (const l of lines) { const lw = l.parts ? measureParts(ctx, l.parts, l.font) : (ctx.font = l.font, ctx.measureText(l.text).width); w = Math.max(w, lw + (l.img ? l.size * 1.1 : 0)); h += l.lh; }
   w = Math.max(w + padX * 2, opts.minW ?? 0); h += padY * 2;
   const r = opts.r ?? 40, lipH = opts.lipH ?? 14;
+  const maxW = opts.maxW ?? 2 * Math.min(x - SAFE.x0, SAFE.x1 - x), maxH = 2 * Math.min(y - SAFE.y0, SAFE.y1 - y) - lipH;
+  const text = lines.map(l => l.parts ? l.parts.map(p => p.text).join('') : l.text).join(' / ');
+  probeMark('card:' + text, Math.min(1, scale * 2 - 0.6) * (opts.alpha ?? 1));
+  scale = Math.min(scale, maxW / w, maxH / h);   // a pop or a pulse never takes it past the safe area either
   ctx.save();
   ctx.translate(x, y); ctx.scale(scale, scale);
+  probeBox(ctx, 'card', -w / 2, -h / 2, w / 2, h / 2 + lipH, { role: 'cardbox', extra: { text } });
   if (opts.rot) ctx.rotate(opts.rot);
   ctx.globalAlpha *= opts.alpha ?? 1;
   ctx.fillStyle = 'rgba(43,35,80,0.18)'; rrect(ctx, -w / 2 + 6, -h / 2 + lipH + 10, w, h, r); ctx.fill();
@@ -52,7 +58,7 @@ export function card(ctx, x, y, scale, lines, lip, opts = {}) {
     const base = cy + l.lh * 0.78;
     if (l.img) {
       const tw = l.parts ? measureParts(ctx, l.parts, l.font) : 0;
-      drawImg(ctx, l.img, -tw / 2 - l.size * 0.05, cy + l.lh / 2, l.size);
+      asRole('card', 'card', () => drawImg(ctx, l.img, -tw / 2 - l.size * 0.05, cy + l.lh / 2, l.size));
       ctx.save(); ctx.translate(l.size * 0.55, 0);
       drawParts(ctx, l.parts, 0, base, l.font); ctx.restore();
     } else if (l.parts) drawParts(ctx, l.parts, 0, base, l.font);
@@ -63,10 +69,13 @@ export function card(ctx, x, y, scale, lines, lip, opts = {}) {
   return { w: w * scale, h: h * scale };
 }
 
-// A comic starburst with a word in it ("sh!")
+// A comic starburst with a word in it ("sh!"), kept inside the safe area
 export function burst(ctx, x, y, s, parts, opts = {}) {
   if (s <= 0.01) return;
   const R = 120, spikes = 12;
+  const hw = R * 1.25 * Math.max(s, 1) + 6, hh = R * Math.max(s, 1) + 6;
+  x = clamp(x, SAFE.x0 + hw, SAFE.x1 - hw); y = clamp(y, SAFE.y0 + hh, SAFE.y1 - hh);
+  probeMark('burst:' + parts.map(p => p.text).join(''), Math.min(1, s * 2 - 0.6), { box: [x - hw, y - hh, x + hw, y + hh].map(Math.round) });
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(opts.rot ?? -0.12);
   ctx.beginPath();
   for (let i = 0; i <= spikes * 2; i++) {
@@ -83,6 +92,7 @@ export function burst(ctx, x, y, s, parts, opts = {}) {
 // Little "sss" puffs floating out of a mouth
 export function puff(ctx, x, y, text, color, a, s = 1) {
   if (a <= 0) return;
+  probeMark('fx:' + text, a);
   ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(s, s);
   ctx.font = '700 64px Andika'; ctx.textAlign = 'center';
   ctx.lineWidth = 12; ctx.lineJoin = 'round'; ctx.strokeStyle = '#FFFFFF'; ctx.strokeText(text, 0, 0);
@@ -94,7 +104,7 @@ export function puff(ctx, x, y, text, color, a, s = 1) {
 // hanging from a palm. (x, y) is where the ropes are tied.
 export function cradle(ctx, t, x, y, img, opts = {}) {
   const swing = Math.sin(t * 1.6) * 0.05 + (opts.jolt || 0);
-  const len = 170, cw = 300, ch = 140;
+  const len = opts.len ?? 170, cw = 300, ch = 140;
   ctx.save(); ctx.translate(x, y); ctx.rotate(swing);
   ctx.strokeStyle = '#8A5A2B'; ctx.lineWidth = 6; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-cw / 2 + 10, len); ctx.moveTo(0, 0); ctx.lineTo(cw / 2 - 10, len); ctx.stroke();
@@ -117,6 +127,7 @@ export function cradle(ctx, t, x, y, img, opts = {}) {
   ctx.strokeStyle = '#D9A21B'; ctx.lineWidth = 12; ctx.stroke();
   ctx.strokeStyle = '#B8860B'; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(-cw / 2 + 20, by + 6); ctx.quadraticCurveTo(0, by + ch * 1.28, cw / 2 - 20, by + 6); ctx.stroke();
+  probeBox(ctx, 'cradle', -cw / 2 - 6, 0, cw / 2 + 6, by + ch * 0.8);
   ctx.restore();
   return { x: x + Math.sin(swing) * by, y: y + by };
 }
@@ -130,9 +141,27 @@ export function zzz(ctx, t, x, y, img, a = 1) {
   }
 }
 
+// Little four-point stars bursting out of (x, y) from t0 (the answer appears)
+export function sparkles(ctx, x, y, t, t0, color = '#FFC23C', n = 9, R = 330) {
+  const u = range(t, t0, t0 + 0.7);
+  if (u <= 0 || u >= 1) return;
+  probeMark('fx:sparkles', 1 - u);
+  ctx.save(); ctx.globalAlpha *= 1 - u * u;
+  for (let k = 0; k < n; k++) {
+    const a = k / n * Math.PI * 2 + 0.3, d = easeOut(u) * R * (0.75 + 0.25 * ((k * 7) % 3) / 2), r = 26 * (1 - u * 0.6);
+    const px = x + Math.cos(a) * d * 1.25, py = y + Math.sin(a) * d * 0.55;
+    ctx.fillStyle = k % 2 ? color : '#FFFFFF'; ctx.strokeStyle = rgba(K.ink, 0.25); ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) { const aa = i / 8 * Math.PI * 2, rr = i % 2 ? r * 0.35 : r; i ? ctx.lineTo(px + Math.cos(aa) * rr, py + Math.sin(aa) * rr) : ctx.moveTo(px + Math.cos(aa) * rr, py + Math.sin(aa) * rr); }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  ctx.restore();
+}
+
 // The end badge: app icon, name in English and Malayalam
 export function badge(ctx, x, y, s, icon) {
   if (s <= 0.01) return;
+  probeMark('card:Kutty Phonics', Math.min(1, s));
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   const w = 640, h = 170;
   ctx.fillStyle = 'rgba(43,35,80,0.18)'; rrect(ctx, -w / 2 + 6, -h / 2 + 12, w, h, h / 2); ctx.fill();
@@ -148,6 +177,7 @@ export function badge(ctx, x, y, s, icon) {
 // Never recolour or redraw them (Apple's and Google's badge rules); only scale.
 export function storeBadges(ctx, x, y, h, gp, as, s = 1) {
   if (s <= 0.01) return;
+  probeMark('card:store badges', Math.min(1, s));
   const wg = h * gp.width / gp.height, wa = h * 119.66407 / 40, gap = h * 0.25;
   const total = wg + gap + wa;
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);

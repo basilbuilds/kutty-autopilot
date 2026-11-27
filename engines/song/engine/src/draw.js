@@ -45,18 +45,82 @@ export function ellipse(ctx, x, y, rx, ry, rot = 0) {
   ctx.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), rot, 0, Math.PI * 2);
 }
 
-// an image centred on (x, y), `size` px across its longer side
+// The safe area (brand/brand.json): text, faces and the things the video is about stay inside it.
+export const SAFE = { x0: 60, x1: 918, y0: 290, y1: 1600 };
+// The emoji are 256 px Fluent pictures: drawn bigger they go soft, so nothing asks for more than this.
+// (A pop's overshoot goes about 12 % over for a tenth of a second; the check allows that.)
+export const EMOJI_MAX = 256;
+
+// ---------- the probe: what a frame drew, for the engine's checks (make.py reads it through render.mjs)
+// Every picture drawn with drawImg and every box given to probeBox is recorded in canvas pixels with its role:
+//   prop    a thing the video is about (the gag's things, the word pictures): inside the safe area, never overlapping
+//   decor   scenery (boats, palms): must not overlap a prop
+//   card    pictures inside cards (they move with the card)
+//   letter  the two letter characters
+//   mark    something new on screen that is not a picture (a card's text, a burst, a world, a pose)
+// `group` joins things drawn as one (Unni in her cradle, the bee in its tree): they may overlap each other.
+export const probe = { on: false, items: [], role: 'prop', group: null, alphaMul: 1 };
+export function probeReset() { probe.items = []; probe.role = 'prop'; probe.group = null; probe.alphaMul = 1; }
+// run fn with a role and group for everything it draws
+export function asRole(role, group, fn) {
+  const r = probe.role, g = probe.group;
+  probe.role = role; probe.group = group;
+  try { return fn(); } finally { probe.role = r; probe.group = g; }
+}
+// a box in the current transform's space (x0, y0)-(x1, y1), recorded in canvas pixels
+export function probeBox(ctx, name, x0, y0, x1, y1, o = {}) {
+  if (!probe.on) return;
+  const m = ctx.getTransform();
+  const pts = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  probe.items.push({ name, role: o.role ?? probe.role, group: o.group ?? probe.group ?? null,
+    alpha: +(ctx.globalAlpha * probe.alphaMul * (o.alpha ?? 1)).toFixed(3),
+    box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)].map(v => Math.round(v)), ...(o.extra || {}) });
+}
+// something new on screen that is not a picture (a card's text, a burst, a pose); alpha is how visible it is
+export function probeMark(name, alpha = 1, o = {}) {
+  if (!probe.on || alpha <= 0) return;
+  probe.items.push({ name, role: 'mark', alpha: +(alpha * probe.alphaMul).toFixed(3), ...o });
+}
+
+// where a picture's visible pixels are (its alpha box), in 0..1 of its size; worked out once per picture
+function visibleBox(img) {
+  if (img._vis) return img._vis;
+  try {
+    const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, w, h).data;
+    let x0 = w, y0 = h, x1 = 0, y1 = 0;
+    for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) if (d[(y * w + xx) * 4 + 3] > 40) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    img._vis = x1 > x0 ? [x0 / w, y0 / h, (x1 + 1) / w, (y1 + 1) / h] : [0, 0, 1, 1];
+  } catch (e) { img._vis = [0, 0, 1, 1]; }
+  return img._vis;
+}
+const imgName = (img) => decodeURIComponent((img.src || '').split('/').pop().replace(/\.\w+$/, ''));
+
+// an image centred on (x, y), `size` px across its longer side, never more than the picture's own size (a bigger
+// picture is blurry: draw a bigger thing with the vector props in props2.js instead)
 export function drawImg(ctx, img, x, y, size, rot = 0, alpha = 1) {
   if (!img || size <= 0 || alpha <= 0) return;
+  size = Math.min(size, Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
   const s = size / Math.max(img.width, img.height);
   ctx.save();
   ctx.globalAlpha *= alpha;
   ctx.translate(x, y);
   if (rot) ctx.rotate(rot);
-  ctx.drawImage(img, -img.width * s / 2, -img.height * s / 2, img.width * s, img.height * s);
+  const w = img.width * s, h = img.height * s;
+  ctx.drawImage(img, -w / 2, -h / 2, w, h);
+  if (probe.on) {
+    const m = ctx.getTransform(), v = visibleBox(img);
+    // how many screen pixels each of the picture's own pixels covers (over 1: drawn bigger than it is)
+    const nat = Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height);
+    const up = Math.max(Math.hypot(m.a, m.b), Math.hypot(m.c, m.d)) * size / nat;
+    probeBox(ctx, imgName(img), -w / 2 + v[0] * w, -h / 2 + v[1] * h, -w / 2 + v[2] * w, -h / 2 + v[3] * h, { extra: { up: +up.toFixed(3), img: 1 } });
+  }
   ctx.restore();
 }
 
 export function loadImage(src) {
-  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('image ' + src)); i.src = src; });
+  return new Promise((res, rej) => { const i = new Image(); i.onload = () => { visibleBox(i); res(i); }; i.onerror = () => rej(new Error('image ' + src)); i.src = src; });
 }

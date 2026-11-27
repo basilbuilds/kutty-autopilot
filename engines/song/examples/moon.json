@@ -45,12 +45,28 @@
    "ml": "ചൂൽ",
    "emoji": "broom",
    "place": "ground"
+  },
+  {
+   "w": "balloon",
+   "ml": "ബലൂൺ",
+   "emoji": "balloon",
+   "place": "sky"
+  },
+  {
+   "w": "scooter",
+   "ml": "സ്കൂട്ടർ",
+   "emoji": "motor_scooter",
+   "place": "ground"
   }
  ],
  "cues": [
   [
    "title",
    "O and O"
+  ],
+  [
+   "answer",
+   "<S>"
   ],
   [
    "gagA",
@@ -93,6 +109,14 @@
    "broom"
   ],
   [
+   "word:balloon",
+   "balloon"
+  ],
+  [
+   "word:scooter",
+   "scooter"
+  ],
+  [
    "recap",
    "O and O say"
   ],
@@ -106,7 +130,7 @@
   "model_id": "music_v2_5",
   "chunks": [
    {
-    "text": "[Verse]\nO and O, what do they say?\nLook up high, the moon is on its way!\nRound and bright, we say ooo!\nO and O together say oo!",
+    "text": "[Verse]\nO and O, what do they say? Oo!\nLook up high, the moon is on its way!\nRound and bright, we say ooo!\nO and O together say oo!",
     "duration_ms": 11000,
     "positive_styles": [
      "cheerful children's nursery song",
@@ -131,8 +155,8 @@
     ]
    },
    {
-    "text": "[Chorus]\nOo, oo, moon! Oo, oo, spoon!\nOo, oo, boot! Oo, oo, broom!",
-    "duration_ms": 8000,
+    "text": "[Chorus]\nOo, oo, moon! Oo, oo, spoon!\nOo, oo, boot! Oo, oo, broom!\nOo, oo, balloon! Oo, oo, scooter!",
+    "duration_ms": 9000,
     "positive_styles": [
      "same singer",
      "bouncy chorus",

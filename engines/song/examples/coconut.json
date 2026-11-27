@@ -41,18 +41,6 @@
    "place": "ground"
   },
   {
-   "w": "clown",
-   "ml": "കോമാളി",
-   "emoji": "clown_face",
-   "place": "ground"
-  },
-  {
-   "w": "down",
-   "ml": "താഴേക്ക്",
-   "emoji": "down_arrow",
-   "place": "ground"
-  },
-  {
    "w": "flower",
    "ml": "പൂവ്",
    "emoji": "hibiscus",
@@ -63,6 +51,10 @@
   [
    "title",
    "O and W"
+  ],
+  [
+   "answer",
+   "<S>"
   ],
   [
    "gagA",
@@ -101,14 +93,6 @@
    "crown"
   ],
   [
-   "word:clown",
-   "clown"
-  ],
-  [
-   "word:down",
-   "down"
-  ],
-  [
    "word:flower",
    "flower"
   ],
@@ -126,7 +110,7 @@
   "model_id": "music_v2_5",
   "chunks": [
    {
-    "text": "[Verse]\nO and W, what do they say?\nUnder the palm they like to play.\nBonk! A coconut! W says ow!\nO and W together say ow!",
+    "text": "[Verse]\nO and W, what do they say? Ow!\nUnder the palm they like to play.\nBonk! A coconut! W says ow!\nO and W together say ow!",
     "duration_ms": 11000,
     "positive_styles": [
      "cheerful children's nursery song",
@@ -151,8 +135,8 @@
     ]
    },
    {
-    "text": "[Chorus]\nOw, ow, cow! Ow, ow, owl!\nOw, ow, crown! Ow, ow, clown!\nOw, ow, down! Ow, ow, flower!",
-    "duration_ms": 9000,
+    "text": "[Chorus]\nOw, ow, cow! Ow, ow, owl!\nOw, ow, crown! Ow, ow, flower!",
+    "duration_ms": 8000,
     "positive_styles": [
      "same singer",
      "bouncy chorus",

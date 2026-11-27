@@ -1,13 +1,13 @@
 // A letter that comes alive: the app's letter font (Andika Bold) made chunky, soft 3D shading like the
 // app's Fluent emoji, a face placed where the letter is thickest, arms, legs and shoes.
 // Works for any single letter: the face, shoulders and hips are found from the glyph's own shape.
-import { K, clamp, lerp, lighten, darken, rgba, ellipse, rrect, rnd } from './draw.js';
+import { K, clamp, lerp, lighten, darken, rgba, ellipse, rrect, rnd, probe } from './draw.js';
 
 const FONT = 'Andika';
 
 export class Letter {
-  constructor(g, color, F = 520, seed = 1) {
-    this.g = g; this.color = color; this.F = F; this.seed = seed;
+  constructor(g, color, F = 520, seed = 1, id = '') {
+    this.g = g; this.color = color; this.F = F; this.seed = seed; this.id = id || g;
     this.fat = F * 0.05;         // extra stroke that makes the glyph a little chunkier
     this.rim = F * 0.014;        // darker outline around it
     this.legLen = F * 0.15;
@@ -131,7 +131,14 @@ export class Letter {
 
   // s: {t, x, y (ground), scale, rot, squash, hop, walk (phase or null), look, eyes, mouth, mouthAmt,
   //     armL, armR (pose or {pose, to, k}), alpha, shadow}
+  // a point (with a radius) of this frame's drawing, kept in canvas pixels: the letter's box for the checks
+  _pt(ctx, x, y, r = 0) {
+    const m = ctx.getTransform(), k = Math.hypot(m.a, m.b);
+    this._pts.push([m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f, r * k]);
+  }
+
   draw(ctx, s) {
+    this._pts = [];
     const F = this.F, sc = s.scale ?? 1;
     const walking = s.walk != null;
     const bob = walking ? Math.abs(Math.sin(s.walk)) * F * 0.025 : 0;
@@ -156,6 +163,7 @@ export class Letter {
       ctx.quadraticCurveTo((hx + fx) / 2 + (i ? 1 : -1) * F * 0.012, (hipY + fy) / 2, fx, fy - F * 0.018);
       ctx.stroke();
       const side = i ? 1 : -1;
+      this._pt(ctx, fx + side * F * 0.02, fy - F * 0.012, F * 0.05);
       ctx.fillStyle = ink; ellipse(ctx, fx + side * F * 0.02, fy - F * 0.012, F * 0.048, F * 0.026, s.tiptoe ? side * 0.4 : 0); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,0.35)'; ellipse(ctx, fx + side * F * 0.03, fy - F * 0.022, F * 0.018, F * 0.008); ctx.fill();
     });
@@ -167,6 +175,7 @@ export class Letter {
     const sq = s.squash || 0;
     ctx.scale(1 + sq * 0.6, 1 - sq);
     ctx.drawImage(this.canvas, -this.cx, -this.cy);
+    for (const [x, y] of [[this.left, this.top], [this.right, this.top], [this.left, this.bottom], [this.right, this.bottom]]) this._pt(ctx, x - this.cx, y - this.cy);
     this.drawFace(ctx, s);
     for (const side of [-1, 1]) this.drawArm(ctx, s, side);
     ctx.restore();
@@ -177,6 +186,11 @@ export class Letter {
       top: yb + sc * (this.top - this.cy), mouth: { x: s.x + sc * this.face.x, y: yb + sc * (this.face.y + this.face.r * 0.5) },
       x: s.x, left: s.x + sc * (this.left - this.cx), right: s.x + sc * (this.right - this.cx),
     };
+    // the whole letter (body, hands, shoes) in canvas pixels
+    const P = this._pts;
+    this.last.box = [Math.min(...P.map(p => p[0] - p[2])), Math.min(...P.map(p => p[1] - p[2])), Math.max(...P.map(p => p[0] + p[2])), Math.max(...P.map(p => p[1] + p[2]))].map(v => Math.round(v));
+    if (probe.on) probe.items.push({ name: 'letter:' + this.id, role: 'letter', box: this.last.box, alpha: +(ctx.globalAlpha * probe.alphaMul).toFixed(3),
+      free: !!s.free, entering: !!s.entering, x: Math.round(s.x), scale: sc, body: [Math.round(this.last.left), Math.round(this.last.right)] });
     ctx.restore();
   }
 
@@ -203,6 +217,8 @@ export class Letter {
       rrect(ctx, hx - fw / 2, hy - fh, fw, fh, fw / 2); ctx.fill(); ctx.stroke();
     }
     ctx.beginPath(); ctx.arc(hx, hy, F * 0.036, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    this._pt(ctx, hx, hy, F * 0.04);
+    if (shush) this._pt(ctx, hx, hy - F * 0.075);
   }
 
   drawFace(ctx, s) {

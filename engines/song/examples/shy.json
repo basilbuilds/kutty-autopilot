@@ -29,27 +29,21 @@
    "place": "ground"
   },
   {
-   "w": "three",
-   "ml": "മൂന്ന്",
-   "emoji": "keycap_3",
-   "place": "sky"
-  },
-  {
    "w": "thread",
    "ml": "നൂൽ",
    "emoji": "thread",
    "place": "ground"
   },
   {
-   "w": "bath",
-   "ml": "കുളി",
-   "emoji": "person_taking_bath",
-   "place": "ground"
+   "w": "feather",
+   "ml": "തൂവൽ",
+   "emoji": "feather",
+   "place": "sky"
   },
   {
-   "w": "teeth",
-   "ml": "പല്ലുകൾ",
-   "emoji": "tooth",
+   "w": "thermometer",
+   "ml": "തെർമോമീറ്റർ",
+   "emoji": "thermometer",
    "place": "ground"
   }
  ],
@@ -57,6 +51,10 @@
   [
    "title",
    "T and H"
+  ],
+  [
+   "answer",
+   "<S>"
   ],
   [
    "gagA",
@@ -87,20 +85,16 @@
    "thumb"
   ],
   [
-   "word:three",
-   "three"
-  ],
-  [
    "word:thread",
    "thread"
   ],
   [
-   "word:bath",
-   "bath"
+   "word:feather",
+   "feather"
   ],
   [
-   "word:teeth",
-   "teeth"
+   "word:thermometer",
+   "thermometer"
   ],
   [
    "recap",
@@ -116,7 +110,7 @@
   "model_id": "music_v2_5",
   "chunks": [
    {
-    "text": "[Verse]\nT and H, what do they say?\nT is shy and hides away.\nH sticks out its tongue: th, th, th!\nT and H together say th!",
+    "text": "[Verse]\nT and H, what do they say? Th!\nT is shy and hides away.\nH sticks out its tongue: th, th, th!\nT and H together say th!",
     "duration_ms": 11000,
     "positive_styles": [
      "cheerful children's nursery song",
@@ -141,8 +135,8 @@
     ]
    },
    {
-    "text": "[Chorus]\nTh, th, thumb! Th, th, three!\nTh, th, thread! Th, th, bath!\nTh, th, teeth!",
-    "duration_ms": 9000,
+    "text": "[Chorus]\nTh, th, thumb! Th, th, thread!\nTh, th, feather! Th, th, thermometer!",
+    "duration_ms": 8000,
     "positive_styles": [
      "same singer",
      "bouncy chorus",

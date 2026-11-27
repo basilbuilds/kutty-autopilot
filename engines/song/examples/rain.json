@@ -41,21 +41,15 @@
    "place": "sand"
   },
   {
-   "w": "paint",
-   "ml": "ചായം",
-   "emoji": "artist_palette",
-   "place": "sand"
-  },
-  {
-   "w": "sail",
-   "ml": "കപ്പൽപ്പായ്",
-   "emoji": "sailboat",
-   "place": "sea"
-  },
-  {
    "w": "chain",
    "ml": "ചങ്ങല",
    "emoji": "chains",
+   "place": "sand"
+  },
+  {
+   "w": "paintbrush",
+   "ml": "പെയിന്റ് ബ്രഷ്",
+   "emoji": "paintbrush",
    "place": "sand"
   }
  ],
@@ -63,6 +57,10 @@
   [
    "title",
    "A and I"
+  ],
+  [
+   "answer",
+   "<S>"
   ],
   [
    "gagA",
@@ -101,16 +99,12 @@
    "train"
   ],
   [
-   "word:paint",
-   "paint"
-  ],
-  [
-   "word:sail",
-   "sail"
-  ],
-  [
    "word:chain",
    "chain"
+  ],
+  [
+   "word:paintbrush",
+   "paintbrush"
   ],
   [
    "recap",
@@ -126,7 +120,7 @@
   "model_id": "music_v2_5",
   "chunks": [
    {
-    "text": "[Verse]\nA and I, what do they say?\nHere comes the rain, a rainy day!\nDrip, drop on the roof: ay, ay!\nA and I together say ay!",
+    "text": "[Verse]\nA and I, what do they say? Ay!\nHere comes the rain, a rainy day!\nDrip, drop on the roof: ay, ay!\nA and I together say ay!",
     "duration_ms": 11000,
     "positive_styles": [
      "cheerful children's nursery song",
@@ -151,7 +145,7 @@
     ]
    },
    {
-    "text": "[Chorus]\nAy, ay, rain! Ay, ay, snail!\nAy, ay, train! Ay, ay, paint!\nAy, ay, sail! Ay, ay, chain!",
+    "text": "[Chorus]\nAy, ay, rain! Ay, ay, snail!\nAy, ay, train! Ay, ay, chain!\nAy, ay, paintbrush!",
     "duration_ms": 9000,
     "positive_styles": [
      "same singer",

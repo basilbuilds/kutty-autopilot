@@ -35,15 +35,15 @@
    "place": "sand"
   },
   {
-   "w": "shark",
-   "ml": "സ്രാവ്",
-   "emoji": "shark",
-   "place": "sea"
-  },
-  {
    "w": "shoe",
    "ml": "ഷൂ",
    "emoji": "running_shoe",
+   "place": "sand"
+  },
+  {
+   "w": "sheep",
+   "ml": "ചെമ്മരിയാട്",
+   "emoji": "ewe",
    "place": "sand"
   },
   {
@@ -63,6 +63,10 @@
   [
    "title",
    "S and H"
+  ],
+  [
+   "answer",
+   "<S>"
   ],
   [
    "gagA",
@@ -101,12 +105,12 @@
    "shell"
   ],
   [
-   "word:shark",
-   "shark"
-  ],
-  [
    "word:shoe",
    "shoe"
+  ],
+  [
+   "word:sheep",
+   "sheep"
   ],
   [
    "word:fish",
@@ -134,7 +138,7 @@
   "model_id": "music_v2_5",
   "chunks": [
    {
-    "text": "[Verse]\nS and H, what do they say?\nS goes sss, sss, all the day!\nBaby's sleeping... H says shhh!\nS and H together say sh!",
+    "text": "[Verse]\nS and H, what do they say? Sh!\nS goes sss, sss, all the day!\nBaby's sleeping... H says shhh!\nS and H together say sh!",
     "duration_ms": 11000,
     "positive_styles": [
      "cheerful children's nursery song",
@@ -159,7 +163,7 @@
     ]
    },
    {
-    "text": "[Chorus]\nSh, sh, ship! Sh, sh, shell!\nSh, sh, shark! Sh, sh, shoe!\nSh, sh, fish! Sh, sh, brush!\nFish! Brush! Sh at the end!",
+    "text": "[Chorus]\nSh, sh, ship! Sh, sh, shell!\nSh, sh, shoe! Sh, sh, sheep!\nSh, sh, fish! Sh, sh, brush!\nFish! Brush! Sh at the end!",
     "duration_ms": 9000,
     "positive_styles": [
      "same singer",
