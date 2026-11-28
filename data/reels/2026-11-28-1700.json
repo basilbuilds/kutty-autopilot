@@ -1,0 +1,111 @@
+{
+ "id": "2026-11-28-1700",
+ "kind": "game",
+ "started": "2026-11-28T08:32:24Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "render": "no credits"
+  },
+  {
+   "kind": "game",
+   "topic": {
+    "sounds": [
+     "sh",
+     "n"
+    ],
+    "words": [
+     "book",
+     "ship",
+     "train",
+     "puzzle",
+     "horse",
+     "nest"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 7
+    },
+    "pass": true,
+    "problems": [
+     "Hook: the first still is a plain quiz headline with three pictures. Nothing creates a need for the next second beyond the question itself, and the voice opens on a bare 'shhh' with no spoken lead-in.",
+     "The 'nnn' in the headline is drawn in a rounded font where the letters look like small boxes or arches ('ɴɴɴ'). It is less readable than 'shhh', and a parent with the sound off may not read it as 'n'.",
+     "The Malayalam praise caption 'സൂപ്പർ! ശരിയാണ്.' in the Nest reveal still is almost invisible. It is probably mid fade-in, but it should be fully visible for most of its time on screen.",
+     "Clouds sit behind the headline and the picture cards (ask0, ask1, count1). This is minor, but it slightly lowers contrast and looks cluttered.",
+     "There are about 3 seconds of countdown and silence in each round (4.2 s to 7.4 s, 17.1 s to 20.3 s). That is fine for a kids' game, but it is slow for a short-form feed."
+    ],
+    "fixes": [
+     "Open the first still and line with a stronger prompt, for example 'Can you hear it? Shhh!' with the ship picture already moving, or a Malayalam line such as 'ഈ ശബ്ദം കേട്ടോ? ഏത് ചിത്രം?'. Start the voice at 0.0 s.",
+     "Show the sound as 'n' (for example 'n  nnn') or use a font where the n clearly reads as an n. Check that the highlighted sound text is crisp.",
+     "Make the 'സൂപ്പർ! ശരിയാണ്.' caption fade in faster, or hold it at full opacity from the moment the answer is revealed.",
+     "Keep clouds from passing behind the headline text, or lower their opacity while the headline is on screen.",
+     "Shorten each countdown from 3 seconds to 2 seconds."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഇന്നത്തെ sound game: sh എന്ന sound-ൽ തുടങ്ങുന്നത് ഏത്? book, ship, train. n എന്ന sound-ൽ തുടങ്ങുന്നത് ഏത്? puzzle, horse, nest. കുട്ടിയോടൊപ്പം കളിച്ചു നോക്കൂ, ഉത്തരം വീഡിയോയിൽ ഉണ്ട്. Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir English-ലും പഠിപ്പിക്കും.\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഇന്നത്തെ sound game: sh എന്ന sound-ൽ തുടങ്ങുന്നത് ഏത്? book, ship, train. n എന്ന sound-ൽ തുടങ്ങുന്നത് ഏത്? puzzle, horse, nest. കുട്ടിയോടൊപ്പം കളിച്ചു നോക്കൂ, ഉത്തരം വീഡിയോയിൽ ഉണ്ട്. Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir English-ലും പഠിപ്പിക്കും.\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nഇന്നത്തെ sound game: sh എന്ന sound-ൽ തുടങ്ങുന്നത് ഏത്? book, ship, train. n എന്ന sound-ൽ തുടങ്ങുന്നത് ഏത്? puzzle, horse, nest. കുട്ടിയോടൊപ്പം കളിച്ചു നോക്കൂ, ഉത്തരം വീഡിയോയിൽ ഉണ്ട്. Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir English-ലും പഠിപ്പിക്കും.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Sound Game: Which Word Starts With sh and n? | Kutty Phonics",
+  "youtube_description": "A phonics sound game for children: listen to the sound sh, then the sound n, and pick the picture that starts with it.\nPlay along: say the sound with your child, look at the three choices, and guess which one it is before the video tells you.\nകുട്ടിയോടൊപ്പം ഈ sound game കളിച്ചു നോക്കൂ. Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir English-ലും പഠിപ്പിക്കും.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "sounds": [
+   "sh",
+   "n"
+  ],
+  "words": [
+   "book",
+   "ship",
+   "train",
+   "puzzle",
+   "horse",
+   "nest"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice): which one starts with sh? book, ship, train: the answer is ship; which one starts with n? puzzle, horse, nest: the answer is nest",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1571,
+   "cost_equiv_usd": 0.061414500000000004,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 32743,
+   "out": 2200,
+   "cost_equiv_usd": 0.1400063,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1764,
+   "cost_equiv_usd": 0.0428654,
+   "turns": 1
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1823,
+   "cost_equiv_usd": 0.0435474,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-11-28T08:34:37Z"
+}

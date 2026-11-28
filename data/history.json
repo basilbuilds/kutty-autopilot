@@ -36,5 +36,26 @@
   "status": "ready",
   "summary": "3D story for parents about the sound a. Hook: {'lines': ['ആപ്പിളിൽ'], 'gold': 'ഉറുമ്പോ?!'}. Lines: അമ്മേ! ആപ്പിളിൽ ഒരു ഉറുമ്പ്! / a... a... ഈ ശബ്ദം കേൾക്കൂ. / ant, apple: രണ്ടിന്റെയും ആദ്യ ശബ്ദം ഒന്ന്: a! / Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ a പറഞ്ഞുതരും. / a... ant! a... apple! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
   "source": "the approved story sample: GitHub test run test-20261128-0005-r17 (its voices), re-rendered on the Mac with the face, prop and caption fixes 1d687e5 and 05aba0a"
+ },
+ {
+  "id": "2026-11-28-1700",
+  "kind": "game",
+  "topic": {
+   "sounds": [
+    "sh",
+    "n"
+   ],
+   "words": [
+    "book",
+    "ship",
+    "train",
+    "puzzle",
+    "horse",
+    "nest"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice): which one starts with sh? book, ship, train: the answer is ship; which one starts with n? puzzle, horse, nest: the answer is nest"
  }
 ]
