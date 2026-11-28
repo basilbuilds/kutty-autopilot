@@ -6,7 +6,7 @@
                                         that has no entry in data/history.json yet
     python3 pipeline/slot.py --any      the next slot without an entry, however far ahead (manual runs)
     python3 pipeline/slot.py --ready [ID]   a slot whose video was made outside the daily run (its entry has
-                                        "status": "ready"), due within 5.5 hours or up to 3 hours late; with ID, that
+                                        "status": "ready"), due within 5 hours or up to 3 hours late; with ID, that
                                         slot if it is ready, whatever its time (post.yml)
 
 GitHub runs the workflow every 30 minutes but delays or drops scheduled runs, so every slot gets several chances;
@@ -48,7 +48,7 @@ def ready(now, want=None):
             continue
         d, hm = h['id'][:10], h['id'][11:15]
         at = dt.datetime.fromisoformat(f'{d}T{hm[:2]}:{hm[2:]}:00').replace(tzinfo=tz)
-        if -3 <= (at - now).total_seconds() / 3600 <= 5.5:
+        if -3 <= (at - now).total_seconds() / 3600 <= 5:
             return h['id']
     return None
 
