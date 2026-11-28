@@ -80,9 +80,19 @@ export const CAPTIONS = [];
 for (const L of lines) {
   const ws = L.words;
   let cards = (spec.lines[L.i] || {}).cards;
-  if (!cards) {   // about two words or 20 letters a card
+  if (!cards) {   // whole phrases: up to 3 words or 24 letters a card, a new card after ! ? : or a full stop and after the
+    // sound said on its own ("a... a..." | "ഈ ശബ്ദം കേൾക്കൂ."), never between Naina Teacher, Arun Sir or Kutty Phonics
+    // (two words a card cut Malayalam phrases in half: "രണ്ടിന്റെയും ആദ്യ" | "ശബ്ദം ഒന്ന്", review of 2026-11-28)
+    const glue = (a, b) => /^(Naina|Arun|Kutty)$/.test(a) && /^(Teacher|Sir|Phonics\S*)$/.test(b);
+    const ends = (w) => /[!?:]$/.test(w) || /[^.]\.$/.test(w);
+    const dots = (w) => /(\.\.\.|…)$/.test(w);
     cards = []; let cur = [];
-    for (const w of ws) { const t = [...cur, w.w].join(' '); if (cur.length && (cur.length >= 2 || t.length > 20)) { cards.push(cur.join(' ')); cur = [w.w]; } else cur.push(w.w); }
+    for (const { w } of ws) {
+      const t = [...cur, w].join(' '), last = cur[cur.length - 1];
+      const full = cur.length >= 3 || t.length > 24 || (last && dots(last) && !dots(w));
+      if (cur.length && full && !glue(last, w)) { cards.push(cur.join(' ')); cur = [w]; } else cur.push(w);
+      if (ends(w)) { cards.push(cur.join(' ')); cur = []; }
+    }
     if (cur.length) cards.push(cur.join(' '));
   }
   const counts = cards.map(c => c.split(' ').length);

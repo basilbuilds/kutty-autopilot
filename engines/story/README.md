@@ -67,8 +67,11 @@ or Papa says one short line and the narrator carries the rest. There is no male 
 
 ### Captions
 
-Each line's caption is its `show` text, shown as short cards timed to the spoken words: by default about two words or
-20 letters a card, or exactly the split in `cards` (the cards together must be the `show` words). `show` should have the
+Each line's caption is its `show` text, shown as short cards timed to the spoken words: by default whole phrases (up to
+3 words or 24 letters a card, a new card after ! ? : or a full stop and after the sound said on its own, never between
+Naina Teacher, Arun Sir or Kutty Phonics), or exactly the split in `cards` (the cards together must be the `show`
+words). Give `cards` only to keep a longer phrase together; never cut a phrase in half ("രണ്ടിന്റെയും ആദ്യ" | "ശബ്ദം
+ഒന്ന്: a!" read as two broken pieces). `show` should have the
 same number of words as `say` (without `[tags]`); when it does not, the words are spread by position and the report
 warns. Ammu's lines are in the quote style (italic, pale gold). Every caption sits on the same soft dark pill (`"back":
 false` on a shot removes it), at y 1260 of 1920, or at y 1500 under the phone or the card (app_lesson, show_card,
