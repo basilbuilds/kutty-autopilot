@@ -1,0 +1,130 @@
+{
+ "id": "2026-11-29-0800",
+ "kind": "game",
+ "started": "2026-11-28T23:45:37Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "sounds": [
+     "f",
+     "l"
+    ],
+    "words": [
+     "key",
+     "crown",
+     "fish",
+     "panda",
+     "leaf",
+     "fan"
+    ],
+    "lang": "en"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 7
+    },
+    "pass": true,
+    "problems": [
+     "The engine flagged the safe area: at 8.67s the correct-answer card (fish) with its green tick badge reaches x 922. The limit is x 918, so it is 4 px over. The badge is not cut off or unreadable.",
+     "The hook is only fair. The cover is a plain quiz card, and the first spoken line is just the bare sound 'fff'. Nothing tells a parent why to stay, such as a challenge or a cute character.",
+     "The two rounds are identical, and the 3 second wait with a '2' countdown is slow for a short video.",
+     "In the 'l' round the distractor is a fan, which starts with the 'f' sound from round one. A child who just learned 'fff' may be confused, though it is phonically correct and a fair test.",
+     "The fish picture is a stylised blue shape. It reads as a fish but is less clear than the other pictures, so it is a small risk for 3 year olds.",
+     "engine checks failed: safe_area_ok"
+    ],
+    "fixes": [
+     "Shrink or inset the tick badge and the selected-card scale by about 10 px, or pull the card row in, so the right edge stays at or below x 918 and the safe-area check passes.",
+     "Make the cover a challenge. For example, the headline 'Can you hear it? fff!' with a bigger first picture, or open with 'Ready? Listen!' before the sound.",
+     "Cut the pause before the answer to about 2 seconds, and shorten the first round so both rounds end sooner.",
+     "Consider replacing 'fan' with a distractor that does not start with 'f' in the 'l' round, for example a drum or a bus.",
+     "Use a clearer, more recognisable fish picture from the app's own emoji set if one is available."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "game",
+   "topic": {
+    "sounds": [
+     "f",
+     "l"
+    ],
+    "words": [
+     "key",
+     "crown",
+     "fish",
+     "panda",
+     "leaf",
+     "fan"
+    ],
+    "lang": "en"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 7
+    },
+    "pass": true,
+    "problems": [
+     "The headline spells the sound as 'lll' in a rounded font. The three l's look like capital I's, so a parent may read it as 'Ill' or 'III'. The 'fff' headline has no such problem.",
+     "The engine's safe-area check failed. At 8.67s the green tick badge on the fish card runs to x 922, which is 4 px past the x 918 limit. Nothing important is cut off, but it is out of bounds.",
+     "The hook is only moderate. The cover frame is a plain quiz with no motion or surprise, and the first spoken line is just the sound 'fff'. A parent has no strong reason to wait for the next second.",
+     "The count-down frames (count0 and count1) show a bare '2' circle. This is fine for a child, but it adds dead time with no cue for a viewer with the sound off.",
+     "In the second round the fan emoji is a distractor that starts with f, the previous round's sound. It is not wrong, but it may briefly confuse a child who has just heard 'fff'.",
+     "engine checks failed: safe_area_ok"
+    ],
+    "fixes": [
+     "Show the l sound as 'l' or 'lll' in a font where the l's have clear tops and tails, or write it as 'l (lll)'. Alternatively, put the letter in a highlighted chip, as in 'starts with the sound l'.",
+     "Shrink the tick badge, or move it inward so its right edge is at x 918 or less (for example, offset it by 10 px).",
+     "Open with a punchier first line and headline, such as 'Can you hear it? fff!' or 'Quick! Which one says fff?', and put the sound's mouth shape or a pulsing sound icon on the cover.",
+     "Use a panda, a cat or a sun in place of the fan in round 2, so the distractor does not repeat round 1's sound."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "sounds": [
+   "f",
+   "l"
+  ],
+  "words": [
+   "key",
+   "crown",
+   "fish",
+   "panda",
+   "leaf",
+   "fan"
+  ],
+  "lang": "en"
+ },
+ "summary": "Sound game (Arun Sir's English voice): which one starts with f? key, crown, fish: the answer is fish; which one starts with l? panda, leaf, fan: the answer is leaf",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 32555,
+   "out": 1967,
+   "cost_equiv_usd": 0.1369055,
+   "turns": 8
+  },
+  {
+   "in": 4,
+   "cache_read": 61048,
+   "out": 1962,
+   "cost_equiv_usd": 0.0257328,
+   "turns": 8
+  }
+ ],
+ "finished": "2026-11-28T23:48:30Z"
+}

@@ -81,5 +81,26 @@
   "status": "ready",
   "summary": "Sound song for ee (gag bee): two letters sing their sound, then bee, tree, sheep, cheese.",
   "source": "the GitHub song test test-20261128-1301-r31, held only by a gate bug (cues_guessed 0 and song_lead_cut_s 0.0 read as failures; fixed the same day); second review passed (hook 6, clarity 7, phonics 8, kid_safe 9, brand 8, visuals 6); the reviewer's missing-cheese notes were frame timing (the cheese card and recap tile are in the video); Bazi asked to post the test as the next slot instead of wasting it"
+ },
+ {
+  "id": "2026-11-29-0800",
+  "kind": "game",
+  "topic": {
+   "sounds": [
+    "f",
+    "l"
+   ],
+   "words": [
+    "key",
+    "crown",
+    "fish",
+    "panda",
+    "leaf",
+    "fan"
+   ],
+   "lang": "en"
+  },
+  "status": "held",
+  "summary": "Sound game (Arun Sir's English voice): which one starts with f? key, crown, fish: the answer is fish; which one starts with l? panda, leaf, fan: the answer is leaf"
  }
 ]
