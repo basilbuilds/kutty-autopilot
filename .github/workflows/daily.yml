@@ -107,6 +107,14 @@ jobs:
           npx playwright install --with-deps chromium
           npm install -g @anthropic-ai/claude-code@2.1.322
           pip install -q jsonschema numpy
+      # the teachers' ElevenLabs lines from earlier runs: a game's repeating lines cost credits only once
+      - name: Restore the voice cache
+        if: steps.pick.outputs.id != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: voice-cache
+          key: voice-${{ github.run_id }}
+          restore-keys: voice-
       - name: Write, voice, render, review
         id: daily
         if: steps.pick.outputs.id != ''
@@ -115,7 +123,15 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           KUTTY_HEADLESS_GL: swiftshader
+          KUTTY_VOICE_CACHE: ${{ github.workspace }}/voice-cache
         run: python3 pipeline/daily.py --id "${{ steps.pick.outputs.id }}" --kind "${{ steps.pick.outputs.kind }}" ${{ inputs.render_only && '--render-only' || '' }}
+      - name: Keep the voice cache
+        if: always() && steps.pick.outputs.id != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: voice-cache
+          key: voice-${{ github.run_id }}
       - name: Keep the video as a run artifact
         if: always() && steps.pick.outputs.id != ''
         uses: actions/upload-artifact@v4

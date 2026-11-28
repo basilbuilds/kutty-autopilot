@@ -143,12 +143,20 @@ class Voices:
     def __init__(self, out, prefer=None):
         self.dir = out / 'cache'
         self.dir.mkdir(parents=True, exist_ok=True)
+        # KUTTY_VOICE_CACHE: a folder GitHub keeps between runs (actions/cache). The teachers' ElevenLabs lines are
+        # kept there, so a game's repeating lines (the question, "Well done!", each sound, each word) cost credits once
+        self.shared = Path(os.environ['KUTTY_VOICE_CACHE']) if os.environ.get('KUTTY_VOICE_CACHE') else None
+        if self.shared:
+            self.shared.mkdir(parents=True, exist_ok=True)
         self.engines = []
         self.prefer = prefer
 
     def line(self, role, text, kind='line', pure=None):
         key = hashlib.sha1(f'{role}|{text}|{kind}|{pure}'.encode()).hexdigest()[:14]
         mp3, js = self.dir / f'{key}.mp3', self.dir / f'{key}.json'
+        kept = (self.shared / f'{key}.mp3', self.shared / f'{key}.json') if self.shared and self.prefer != 'gemini' else None
+        if not (mp3.exists() and js.exists()) and kept and kept[0].exists() and kept[1].exists():
+            shutil.copy(kept[0], mp3); shutil.copy(kept[1], js)
         if not (mp3.exists() and js.exists()):
             raw = self.dir / f'{key}.raw.mp3'
             cmd = [sys.executable, str(ROOT / 'pipeline' / 'voice.py'), '--role', role, '--text', text, '--out', str(raw),
@@ -159,10 +167,12 @@ class Voices:
             if r.returncode != 0:
                 msg = (r.stderr or r.stdout).strip()
                 if 'credits' in msg or 'no ELEVENLABS' in msg:
-                    raise Credits(msg)
+                    raise Credits(f'{text!r}: {msg}')
                 raise RuntimeError(f'voice failed for {text!r}: {msg}')
             self.trim(raw, mp3, js, kind, pure)
             raw.unlink()
+            if kept and json.loads(js.read_text()).get('engine') == 'elevenlabs':   # never keep a fallback voice
+                shutil.copy(mp3, kept[0]); shutil.copy(js, kept[1])
         d = json.loads(js.read_text())
         self.engines.append(d.get('engine', '?'))
         return {'mp3': str(mp3), 'dur': dur(mp3), 'words': d.get('words', []), 'text': text, 'role': role}
