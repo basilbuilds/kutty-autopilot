@@ -10,8 +10,15 @@ official APIs. Tokens come only from the environment (GitHub Secrets) and are ne
 
 Reads <dir>/post.json (captions per platform, YouTube title, made_for_kids) and writes <dir>/posted.json with each
 platform's id and link. A platform that fails does not stop the others; the exit code is 1 if any failed.
+
+Never posts a video twice (the 20:00 story of 2026-11-28 went out twice; the workflows now claim a slot first with
+claim.py). Here, before each platform:
+  1. a platform that data/posts/<id>.json on the newest main already has is skipped (a re-run, a second run);
+  2. the account's own posts of the last 48 hours are read, and if one has the same caption (YouTube: the same
+     title), that post is recorded and nothing is uploaded. If that read fails, posting goes ahead (step 1 and the
+     claim still stand).
 """
-import argparse, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, datetime as dt, json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 FBG = 'https://graph.facebook.com/v27.0'
 THG = 'https://graph.threads.net/v1.0'
@@ -151,19 +158,112 @@ def threads(p, video_url):
     return {'id': pid, 'url': info.get('permalink', '')}
 
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RECENT = dt.timedelta(hours=48)
+
+
+def on_main(sid):
+    """data/posts/<sid>.json on the newest main: the platforms already posted, {} if none or unreadable."""
+    try:
+        subprocess.run(['git', 'fetch', '-q', 'origin', '+refs/heads/main:refs/remotes/origin/main'], cwd=ROOT,
+                       check=True, capture_output=True, timeout=120)
+        r = subprocess.run(['git', 'show', f'origin/main:data/posts/{sid}.json'], cwd=ROOT, capture_output=True, text=True)
+        rec = json.loads(r.stdout) if r.returncode == 0 else {}
+    except Exception as e:
+        print(f'could not read data/posts/{sid}.json on main: {e}', file=sys.stderr)
+        return {}
+    return {k: v for k, v in rec.items() if isinstance(v, dict) and v.get('id')}
+
+
+def _when(s):
+    s = s.replace('Z', '+00:00')
+    if len(s) > 5 and s[-5] in '+-' and s[-3] != ':':
+        s = s[:-2] + ':' + s[-2:]   # 2026-11-28T14:31:46+0000 -> +00:00
+    return dt.datetime.fromisoformat(s)
+
+
+def _same(a, b):
+    # Threads turns the first hashtag into a topic and drops its '#', so '#' marks are ignored
+    norm = lambda s: ' '.join((s or '').replace('#', '').split())
+    return norm(a) == norm(b)
+
+
+def already_on(plat, p):
+    """The account's post from the last 48 hours with this video's caption (YouTube: title), or None."""
+    since = dt.datetime.now(dt.timezone.utc) - RECENT
+    if plat == 'instagram':
+        uid, tok = env('IG_USER_ID'), env('IG_TOKEN')
+        items = req('GET', f'{FBG}/{uid}/media', {'fields': 'id,caption,timestamp,permalink', 'limit': 15,
+                                                 'access_token': tok}, hide=[tok])[0].get('data', [])
+        hits = [(m['id'], m.get('permalink'), m.get('timestamp')) for m in items if _same(m.get('caption'), p['instagram'])]
+    elif plat == 'facebook':
+        pid, tok = env('FB_PAGE_ID'), env('FB_PAGE_TOKEN')
+        items = req('GET', f'{FBG}/{pid}/video_reels', {'fields': 'id,description,created_time,permalink_url', 'limit': 15,
+                                                       'access_token': tok}, hide=[tok])[0].get('data', [])
+        hits = [(m['id'], m.get('permalink_url') or f"https://www.facebook.com/reel/{m['id']}", m.get('created_time'))
+                for m in items if _same(m.get('description'), p['facebook'])]
+    elif plat == 'threads':
+        uid, tok = env('TH_USER_ID'), env('TH_TOKEN')
+        items = req('GET', f'{THG}/{uid}/threads', {'fields': 'id,text,timestamp,permalink', 'limit': 15,
+                                                    'access_token': tok}, hide=[tok])[0].get('data', [])
+        hits = [(m['id'], m.get('permalink'), m.get('timestamp')) for m in items if _same(m.get('text'), p['threads'][:500])]
+    else:
+        auth = {'Authorization': 'Bearer ' + yt_token()}
+        ch = req('GET', f'{YT}/channels', {'part': 'contentDetails', 'mine': 'true'}, headers=auth)[0]['items'][0]
+        up = ch['contentDetails']['relatedPlaylists']['uploads']
+        items = req('GET', f'{YT}/playlistItems', {'part': 'snippet', 'playlistId': up, 'maxResults': 15}, headers=auth)[0].get('items', [])
+        hits = [(s['resourceId']['videoId'], f"https://youtube.com/shorts/{s['resourceId']['videoId']}", s.get('publishedAt'))
+                for s in (i['snippet'] for i in items) if _same(s.get('title'), p['youtube_title'][:100])]
+    for mid, url, at in hits:
+        if at and _when(at) >= since:
+            if plat == 'facebook' and url.startswith('/'):
+                url = 'https://www.facebook.com' + url
+            return {'id': mid, 'url': url, 'note': f'already on {plat} since {at}; not posted again'}
+    return None
+
+
+_yt = {}
+
+
+def yt_token():
+    if 'tok' not in _yt:
+        cs, rt = env('YT_CLIENT_SECRET'), env('YT_REFRESH_TOKEN')
+        _yt['tok'] = req('POST', 'https://oauth2.googleapis.com/token', {'client_id': env('YT_CLIENT_ID'), 'client_secret': cs,
+                                                                        'refresh_token': rt, 'grant_type': 'refresh_token'},
+                         hide=[cs, rt])[0]['access_token']
+    return _yt['tok']
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--dir', required=True); a.add_argument('--video-url', required=True); a.add_argument('--cover-url')
     a.add_argument('--only', default='instagram,facebook,youtube,threads')
+    a.add_argument('--id', help='slot id (default: the name of --dir)')
     o = a.parse_args()
+    sid = o.id or os.path.basename(os.path.normpath(o.dir))
     p = json.load(open(os.path.join(o.dir, 'post.json')))
     mp4 = os.path.join(o.dir, 'video.mp4')
     done_path = os.path.join(o.dir, 'posted.json')
     done = json.load(open(done_path)) if os.path.exists(done_path) else {}
     failed = False
     for plat in o.only.split(','):
+        if not done.get(plat, {}).get('id'):
+            prev = on_main(sid).get(plat)
+            if prev:
+                done[plat] = prev
         if done.get(plat, {}).get('id'):
             print(f'{plat}: already posted {done[plat]["url"]}')
+            json.dump(done, open(done_path, 'w'), indent=1, ensure_ascii=False)
+            continue
+        try:
+            hit = already_on(plat, p)
+        except Exception as e:   # PostError or a changed response: the claim and data/posts still guard
+            hit = None
+            print(f'{plat}: could not read the account\'s recent posts ({str(e)[:200]}); posting', file=sys.stderr)
+        if hit:
+            done[plat] = {**hit, 'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+            print(f'{plat}: {hit["note"]}: {hit["url"]}')
+            json.dump(done, open(done_path, 'w'), indent=1, ensure_ascii=False)
             continue
         try:
             res = {'instagram': lambda: instagram(p, o.video_url, o.cover_url), 'facebook': lambda: facebook(p, mp4),

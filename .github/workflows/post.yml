@@ -36,8 +36,11 @@ jobs:
     outputs:
       id: ${{ steps.pick.outputs.id }}
     steps:
+      # ref: main, not the commit the run was queued on: on 2026-11-28 a run queued two minutes before the run ahead
+      # of it saved "posted" read the old history and posted the 20:00 story a second time
       - uses: actions/checkout@v4
         with:
+          ref: main
           sparse-checkout: |
             brand
             data
@@ -110,7 +113,16 @@ jobs:
       - name: Wait for the slot time
         if: ${{ !inputs.post_now }}
         run: python3 pipeline/wait.py "${{ needs.guard.outputs.id }}"
+      # one run posts a slot: the claim is a commit on the newest main (pipeline/claim.py); 3 = posted or claimed
+      - name: Claim the slot
+        id: claim
+        run: |
+          git config user.name kutty-bot
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          rc=0; python3 pipeline/claim.py --id "${{ needs.guard.outputs.id }}" --run "${{ github.run_id }}" || rc=$?
+          if [ $rc = 0 ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; elif [ $rc = 3 ]; then echo "ok=false" >> "$GITHUB_OUTPUT"; else exit $rc; fi
       - name: Post to Instagram, Facebook, YouTube and Threads
+        if: steps.claim.outputs.ok == 'true'
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
@@ -126,7 +138,7 @@ jobs:
           mkdir -p out/$id && cp media/$id.mp4 out/$id/video.mp4 && cp media/$id.post.json out/$id/post.json
           python3 pipeline/post.py --dir out/$id --video-url "$base$id.mp4" --cover-url "$base$id.jpg"
       - name: Record what was posted
-        if: always()
+        if: always() && steps.claim.outputs.ok == 'true'
         run: |
           id="${{ needs.guard.outputs.id }}"
           git config user.name kutty-bot

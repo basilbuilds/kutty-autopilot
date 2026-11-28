@@ -41,6 +41,20 @@ The game's voice takes turns, one game Arun Sir in English, the next Naina Teach
 one day each). Stories are told in Malayalam with the English sound and words; songs are sung in English with each
 word's Malayalam meaning on screen.
 
+## Each video is posted once
+
+The 20:00 story of 2026-11-28 went out twice: a queued post run read the history from the commit it was queued on,
+from before the run ahead of it saved "posted". Four checks now stand between a video and a second post, and each one
+alone stops it:
+
+1. Every job that picks a slot checks out the newest `main`, never the commit the run was queued on.
+2. Right before posting, the job claims the slot (`pipeline/claim.py`): a commit on the newest `main`. Git refuses a
+   push that is not on top of the newest `main`, so of two runs only one holds the claim; the other sees it and stops.
+3. `pipeline/post.py` skips every platform that `data/posts/<id>.json` on the newest `main` already has.
+4. Before each upload, `pipeline/post.py` reads the account's posts from the last 48 hours and records the existing
+   post instead if one has the same caption (YouTube: the same title). `pipeline/save.py` never replaces a
+   platform's first post in `data/posts/`.
+
 Secrets: `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`), `ELEVENLABS_API_KEY`, `GEMINI_API_KEY` (the fallback when
 ElevenLabs is out: Gemini voices work on the free tier, Lyria songs need a paid Gemini API tier; without one a song slot
 becomes a game), and the Kutty Phonics account tokens for Instagram, Facebook, YouTube and Threads. None of them are in this repository.

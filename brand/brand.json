@@ -16,7 +16,7 @@
     "site": "https://kuttyphonics.com"
   },
   "platforms": ["instagram", "facebook", "youtube", "threads"],
-  "made_for_kids": {"game": true, "song": true, "story": false},
+  "made_for_kids": {"game": true, "song": true, "story": true},
   "ask": {"instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം."},
   "colors": {"ink": "#2B2350", "inkSoft": "#5D5683", "vowel": "#FF3D5F", "consonant": "#2F6BFF", "hibiscus": "#FF4F70", "mango": "#FFC23C", "teal": "#0FB5AE", "leaf": "#22B573", "sky": "#48B6FF", "royal": "#7B4BFF", "cream": "#FFF7E8"},
   "safe_area": {"top": 290, "bottom": 1600, "left": 60, "right": 918, "width": 1080, "height": 1920}

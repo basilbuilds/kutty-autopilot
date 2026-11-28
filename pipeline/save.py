@@ -46,8 +46,13 @@ def apply(sid, posted_path):
         else:
             old.update(entry)
     if posted_path:
-        posted = load(posted_path, {})
-        dump(posted, os.path.join(ROOT, 'data', 'posts', f'{sid}.json'))
+        # the first post of a platform stays the record: a later run never overwrites it (2026-11-28 a duplicate did)
+        pp = os.path.join(ROOT, 'data', 'posts', f'{sid}.json')
+        posted = load(pp, {})
+        for k, v in load(posted_path, {}).items():
+            if not (isinstance(posted.get(k), dict) and posted[k].get('id')):
+                posted[k] = v
+        dump(posted, pp)
         for h in hist:
             if h['id'] == sid:
                 h['posted'] = {k: v.get('url') or ('FAILED: ' + v.get('error', '')) for k, v in posted.items()}
