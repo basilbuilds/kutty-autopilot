@@ -401,13 +401,17 @@ function buildFace(P, skin) {
     for (const sh of parts.shut) { sh.visible = shut; sh.scale.y = (smile > 0.25 ? 1 : -0.6) * (P.eyeScale || 1); }
     // a smile lifts the lower lids (cheeks) and barely moves the upper ones: upper lids lowered while smiling read as
     // sly or sleepy (review 2026-11-28); only a real squint, sadness or a blink lowers them
-    for (const l of parts.lids) l.rotation.x = LID + Math.max(blink, squint * 0.35, Math.max(0, smile) * 0.04, sad * 0.32, worry * 0.12) * (1.45 - LID);
+    // brows raised high (surprised, puzzled) open the eyes wider: the lids go up past their rest
+    const wide = Math.max(0, brow - 0.6) * 1.1 * (1 - blink);
+    for (const l of parts.lids) l.rotation.x = LID - wide + Math.max(blink, squint * 0.35, Math.max(0, smile) * 0.04, sad * 0.32, worry * 0.12) * (1.45 - LID);
     for (const l of parts.lower) l.rotation.x = LOW - sq * 0.3 - tears * 0.06;
     for (const b of parts.brows) {
       const s = b.userData.s;
       b.position.y = 0.137 + brow * 0.008 + sad * 0.003 + worry * 0.004;
       b.position.x = s * ((child ? 0.039 : 0.037) - worry * 0.003);
-      b.rotation.z = Math.PI / 2 + s * (0.14 - sad * 0.42 - worry * 0.5 + brow * 0.05);
+      // + slopes the inner ends down (cross), - lifts them (surprised, sad): the old rest tilt of 0.14 plus brow * 0.05
+      // made a raised brow look angrier, so Ammu's "surprised" face read as cross (reviews of 2026-11-27 and -28)
+      b.rotation.z = Math.PI / 2 + s * (0.03 - sad * 0.42 - worry * 0.5 - brow * 0.07);
     }
     for (const ir of parts.irises) ir.position.set(look[0] * 0.006, look[1] * 0.005, 0);
     for (const b of parts.blush) b.scale.set(1.05 + Math.max(0, smile) * 0.15 + tears * 0.12, 0.68 + Math.max(0, smile) * 0.12, 0.32);

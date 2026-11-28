@@ -125,9 +125,9 @@ it stands its prop below the hook headline's last row (measured once the fonts a
 | `side` | 1 or -1: which way it turns and which side the camera is on | 1 |
 | `turn` | its yaw toward the camera, radians | the prop's own (`turn`) or 0.28 |
 | `look` | [x, y], -1 to 1: where its eyes look | a little aside |
-| `wave` | cue: it raises a paw (or a wing) and waves | none (with `with`: the paw is up holding the string) |
+| `wave` | cue: it raises a paw (or a wing) and waves | none (with a kite in `with`: the paw is up holding the string) |
 | `tilt` | true: the head tilts in the first second (a puzzled look) | false |
-| `with` | `{prop, offset: [x, y, z], scale, string}`: a second prop beside it, e.g. a kite on a string from the paw | none |
+| `with` | `{prop, offset: [x, y, z], scale, string}`: a second prop beside it, e.g. a kite on a string from the paw (`string` defaults to true only for a kite; anything else just stands beside it) | none |
 
 ### face_react
 

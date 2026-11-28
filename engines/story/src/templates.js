@@ -282,11 +282,14 @@ export const TEMPLATES = {
     const sideK = p.side === -1 ? -1 : 1;
     // an optional second prop beside it (p.with: {prop, offset: [x, y, z], scale, string}), e.g. a kite on a string
     const W2 = p.with ? propOf(p.with.prop, X) : null;
+    // the string and the raised paw only for a kite (or string: true): an apple beside the ant got a kite string, a
+    // white line the review took for a glitch (test-20261128-0005)
+    const tethered = !!(W2 && (p.with.string ?? p.with.prop === 'kite'));
     const off = W2 ? (p.with.offset || [0.42 * sideK, P.h * 0.3, -0.25]) : null;
     let str = null;
     if (W2) {
       O.scene.add(W2.root); W2.root.scale.setScalar(p.with.scale ?? 1); W2.root.userData.subject = p.with.prop;
-      if (p.with.string !== false) { str = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(0, 0, 0), V(0, 1, 0)]), new THREE.LineBasicMaterial({ color: 0xf5f0e6 })); O.scene.add(str); }
+      if (tethered) { str = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(0, 0, 0), V(0, 1, 0)]), new THREE.LineBasicMaterial({ color: 0xf5f0e6 })); O.scene.add(str); }
     }
     return {
       scene: O.scene, camera: c,
@@ -294,7 +297,7 @@ export const TEMPLATES = {
         O.set.update(Tg);
         const ring = placeProp(P, O, 0, 0, Tg, { ring: p.ring });
         P.root.rotation.y = (p.turn ?? P.turn ?? 0.28) * sideK + Math.sin(Tg * 0.6) * 0.08;
-        const wave = p.wave != null ? smooth(range(Tg, p.wave, p.wave + 0.35)) : W2 ? 0.55 : 0;
+        const wave = p.wave != null ? smooth(range(Tg, p.wave, p.wave + 0.35)) : tethered ? 0.55 : 0;
         P.set({ t: Tg, blink: blinkAt(t, [1.2, 2.6, 4.4]), look: p.look || (W2 ? [0.3 * sideK, 0.5] : [-0.3 * sideK, -0.05]), ear: 1, wave, ring });
         if (p.tilt) P.root.children[0] && (P.head ? (P.head.rotation.z += 0.25 * smooth(range(t, 0.2, 0.8))) : 0);
         if (rip) { rip.visible = ring || P.floats; rip.position.set(0, waveAt(0, 0, Tg) + 0.012, 0); rip.update(Tg, Math.max(0.3, P.w * 0.6)); }
