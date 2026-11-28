@@ -1,0 +1,76 @@
+{
+ "id": "test-20261128-0219-r20",
+ "kind": "game",
+ "started": "2026-11-28T02:20:24Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "render": "no credits"
+  },
+  {
+   "kind": "game",
+   "topic": {
+    "sounds": [
+     "sh",
+     "n"
+    ],
+    "words": [
+     "owl",
+     "broom",
+     "ship",
+     "sheep",
+     "brush",
+     "nest"
+    ],
+    "lang": "ml"
+   },
+   "render": "exit 4"
+  },
+  {
+   "kind": "game",
+   "topic": {
+    "sounds": [
+     "sh",
+     "n"
+    ],
+    "words": [
+     "owl",
+     "broom",
+     "ship",
+     "sheep",
+     "brush",
+     "nest"
+    ],
+    "lang": "ml"
+   },
+   "render": "exit 4"
+  }
+ ],
+ "topic": {
+  "sounds": [
+   "sh",
+   "n"
+  ],
+  "words": [
+   "owl",
+   "broom",
+   "ship",
+   "sheep",
+   "brush",
+   "nest"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice): which one starts with sh? owl, broom, ship: the answer is ship; which one starts with n? sheep, brush, nest: the answer is nest",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1528,
+   "cost_equiv_usd": 0.0609765,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-11-28T02:21:24Z"
+}
