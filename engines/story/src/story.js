@@ -120,6 +120,11 @@ const pics = [];
 for (const d of defs) {
   const p = d.params || {};
   for (const w of [p.word, p.left && p.left.word, p.right && p.right.word]) if (w && wordIndex[w]) pics.push(wordIndex[w].emoji);
+  // picture-card standees ("card:thumb") and the props' own app words
+  for (const id of [p.prop, p.rider, p.vehicle, p.with && p.with.prop, p.left && p.left.prop, p.right && p.right.prop]) {
+    const w = typeof id === 'string' && id.startsWith('card:') ? id.split(':')[1] : null;
+    if (w && wordIndex[w]) pics.push(wordIndex[w].emoji);
+  }
   if (p.sound) { const s = soundOf(p.sound); if (s.kwPic) pics.push(s.kwPic); }
 }
 await loadEmoji(pics);

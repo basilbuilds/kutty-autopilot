@@ -21,10 +21,38 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 SR = 48000
 ROLE = {'ammu': 'ammu', 'narr': 'narr_ml', 'amma': 'narr_ml', 'papa': 'narr_ml'}
 TEMPLATES = {'prop_in_world', 'face_react', 'show_card', 'compare_props', 'app_lesson', 'two_shot', 'payoff', 'end_card'}
+# the app words that have a picture: a picture-card standee "card:<word>[:<mark>]" can show any of them
+CARD_WORDS = {w['w'] for w in json.load(open(os.path.join(ROOT, 'data', 'words.json')))['words'] if w.get('emoji')}
+
+
+class _PropWords(dict):
+    """PROP_WORD: the 3D props and the app word each pictures. A card standee "card:<word>[:<mark>]" is in it too on lookup
+    (in, [], get) and pictures its own word, but values() lists the 3D props only (pipeline/kinds.py offers those to the
+    writer as the story's props)."""
+    @staticmethod
+    def _card(k):
+        return isinstance(k, str) and k.startswith('card:') and k.split(':')[1] in CARD_WORDS
+
+    def __contains__(self, k):
+        return dict.__contains__(self, k) or self._card(k)
+
+    def __missing__(self, k):
+        if self._card(k): return k.split(':')[1]
+        raise KeyError(k)
+
+    def get(self, k, default=None):
+        return self[k] if k in self else default
+
+
 # each prop and the app word it pictures (src/library.js PROP_WORD; pipeline/kinds.py checks stories with it)
-PROP_WORD = {'sheep': 'sheep', 'ship': 'ship', 'cat': 'cat', 'dog': 'dog', 'cow': 'cow', 'duck': 'duck', 'hen': 'hen', 'fish': 'fish', 'elephant': 'elephant',
-             'ball': 'ball', 'kite': 'kite', 'mango': 'mango', 'coconut_tree': 'coconut', 'umbrella': 'umbrella', 'boat': 'boat', 'bus': 'bus'}
-PROPS = set(PROP_WORD)
+PROP_WORD = _PropWords({'sheep': 'sheep', 'ship': 'ship', 'cat': 'cat', 'dog': 'dog', 'cow': 'cow', 'duck': 'duck', 'hen': 'hen', 'fish': 'fish', 'elephant': 'elephant',
+                        'ball': 'ball', 'kite': 'kite', 'mango': 'mango', 'coconut_tree': 'coconut', 'umbrella': 'umbrella', 'boat': 'boat', 'bus': 'bus',
+                        'apple': 'apple', 'ant': 'ant', 'pig': 'pig', 'parrot': 'parrot', 'octopus': 'octopus', 'orange': 'orange', 'rabbit': 'rabbit',
+                        'rocket': 'rocket', 'van': 'van', 'violin': 'violin', 'watermelon': 'watermelon', 'whale': 'whale', 'zebra': 'zebra', 'snail': 'snail',
+                        'train': 'train', 'bee': 'bee'})
+PROPS = PROP_WORD   # "p in PROPS": a 3D prop or a card standee
+VEHICLES = {'ship', 'boat', 'bus', 'van', 'train'}   # payoff vehicles (a rider at their seat); only FLOATERS go on the sea
+FLOATERS = {'ship', 'boat'}
 NEED = {'prop_in_world': ['prop'], 'face_react': ['who'], 'show_card': ['word'], 'compare_props': ['left', 'right'], 'app_lesson': ['sound'],
         'two_shot': [], 'payoff': ['vehicle'], 'end_card': []}
 # the sets each template can use (home = the Kerala home at dusk; show_card, app_lesson and two_shot are always at home)
@@ -75,7 +103,9 @@ def check_spec(spec):
             if k not in p: err.append(f'shot {j} ({t}): needs params.{k}')
         for k in ('prop', 'rider'):
             if k in p and p[k] not in PROPS: err.append(f'shot {j}: unknown prop {p[k]!r}')
-        if t == 'payoff' and p.get('vehicle') not in (None, 'ship', 'boat', 'bus'): err.append(f'shot {j}: vehicle must be ship, boat or bus')
+        if t == 'payoff' and p.get('vehicle') not in VEHICLES | {None}: err.append(f'shot {j}: vehicle must be one of {sorted(VEHICLES)}')
+        if t == 'payoff' and p.get('set', 'sea' if p.get('vehicle') in FLOATERS else 'garden') == 'sea' and p.get('vehicle') not in FLOATERS:
+            err.append(f'shot {j}: a {p.get("vehicle")} does not float: set it in the garden or on the porch')
         if isinstance(p.get('with'), dict) and p['with'].get('prop') not in PROPS: err.append(f'shot {j}: unknown with.prop {p["with"].get("prop")!r}')
         for side in ('left', 'right'):
             if side in p and p[side].get('prop') not in PROPS: err.append(f'shot {j}: unknown prop {p[side].get("prop")!r}')

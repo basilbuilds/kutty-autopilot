@@ -118,7 +118,7 @@ it stands its prop below the hook headline's last row (measured once the fonts a
 
 | param | values | default |
 |---|---|---|
-| `prop` | any prop (required) | |
+| `prop` | any prop, or a card standee `card:<word>` (required) | |
 | `set` | `sea`, `garden`, `porch` | `sea` |
 | `camera` | `hero` (the prop fills the middle), `close` (bigger, may run past the sides), `wide` (small, lots of set) | `hero` |
 | `ring` | true or false: the swim ring on the sea | on for props that do not float |
@@ -158,11 +158,13 @@ cross); both faces in the frame. Always at home.
 
 Two props side by side with a word card above each: the cards pop in on their cues (with a tap), the left card's
 marked letters pulse, the right card's stretch (a long sound), and the left prop can turn into the right one and back
-(with a poof and a drop sound). The heart of most stories: "ship" and "sheep", "cat" and "kite".
+(with a poof and a drop sound). The heart of most stories: "ship" and "sheep", "cat" and "kite". Each prop is sized to
+about 0.6 m by its height or its width, whichever is bigger (vehicles a little longer), and a long word gets smaller
+letters on its card, so both props and both cards stay in the frame.
 
 | param | values | default |
 |---|---|---|
-| `left`, `right` | `{prop, word, mark}` (required): the prop, the card's word, the letters to colour | |
+| `left`, `right` | `{prop, word, mark}` (required): the prop (or a card standee `card:<word>`), the card's word, the letters to colour | |
 | `set` | `sea`, `garden`, `porch` | `sea` |
 | `left_card_at`, `right_card_at` | cues: the cards pop in | 0.3 s and 1.2 s into the shot |
 | `pulse_at` | cue: the left marked letters pulse once (a short sound) | none |
@@ -199,12 +201,13 @@ Amma and Ammu together on the cot with the tablet. At home.
 ### payoff
 
 The payoff: a vehicle moving through a set with a prop riding on it, waving at us. The ship and the boat sail on the
-sea; the bus drives along the garden path. Often the last shot, under the end card.
+sea; the bus, the van and the train drive along the garden path (make.py refuses one on the sea). Often the last shot,
+under the end card.
 
 | param | values | default |
 |---|---|---|
-| `vehicle` | `ship`, `boat`, `bus` (required) | |
-| `set` | `sea`, `garden`, `porch` | `sea` (`garden` for the bus) |
+| `vehicle` | `ship`, `boat` (on the sea), `bus`, `van`, `train` (on the ground) (required) | |
+| `set` | `sea`, `garden`, `porch` | `sea` (`garden` for the bus, the van and the train) |
 | `rider` | any prop | none |
 | `wave` | false: the rider does not wave | waves |
 | `direction` | 1 (left to right) or -1 | 1 |
@@ -222,9 +225,14 @@ prop in a set seen wide. (Any template can sit under the end card: `end_at` deci
 
 ## Props
 
-All procedural (no model files), toy-like, the same size scale, each with eyes that blink and look (the animals), and
-the same shape for the templates: `{ id, root, h, w, d, turn, kind, floats, ringY, ringMesh, ringW, seat, set() }`
-(src/library.js). Animals and things get a swim ring for the sea; vehicles carry a rider at their `seat`.
+All procedural (no model files), toy-like, the same size scale, each with eyes that blink and look (the animals and
+the fruit), and the same shape for the templates: `{ id, root, h, w, d, turn, kind, floats, ringY, ringMesh, ringW,
+seat, set() }` (src/library.js). Animals and things get a swim ring for the sea; vehicles carry a rider at their
+`seat`. No prop has a light of its own. Since 2026-11-28 there is a prop for a word that starts with most story
+sounds (a: apple, ant; p: pig, parrot; o: octopus, orange; r: rabbit, rocket; v: van, violin; w: watermelon, whale; z:
+zebra; ai: snail, train; ee: bee), so the hook's picture starts with the sound: a story about a with a cat hook made
+parents hear "a..." as the cat's sound. pipeline/kinds.py offers the writer the props whose word starts with the sound
+(make.py `PROP_WORD`, the same list as here).
 
 | prop | app word | kind | on the sea | notes |
 |---|---|---|---|---|
@@ -244,6 +252,23 @@ the same shape for the templates: `{ id, root, h, w, d, turn, kind, floats, ring
 | `umbrella` | umbrella | thing | ring | an eight-colour umbrella that turns |
 | `boat` | boat | vehicle | floats | a Kerala vallam: long wooden canoe, raised ends, yellow rims, two planks |
 | `bus` | bus | vehicle | no | a toy bus (no brand): red and cream, windows, turning wheels; a rider on the roof |
+| `apple` | apple | thing | floats | a shiny red apple with a stem and a leaf, eyes on its front |
+| `ant` | ant | animal | ring | a toy ant shown side on: big head with the eyes, feelers, six short legs, dark purple like the app's ant |
+| `pig` | pig | animal | ring | pink, a round snout, folded ears, a curly tail |
+| `parrot` | parrot | animal | ring | a green Kerala parakeet: red hooked beak, dark neck ring, long tail, flaps a wing |
+| `octopus` | octopus | animal | floats | lilac, eight arms curling on the ground, waves an arm |
+| `orange` | orange | thing | floats | a dimpled orange with a leaf, eyes on its front |
+| `rabbit` | rabbit | animal | ring | white, long pink-lined ears, big feet, a cotton tail |
+| `rocket` | rocket | thing | ring | a toy rocket on three red fins, a red nose and band, a round window |
+| `van` | van | vehicle | no | a toy van (no brand): teal and cream, windows, turning wheels; a rider on the roof |
+| `violin` | violin | thing | ring | a varnished violin standing on its end: f-holes, strings, the scroll |
+| `watermelon` | watermelon | thing | floats | a big slice (as the app's picture): red with seeds, a white band, green rind, eyes on the red |
+| `whale` | whale | animal | floats | a round blue whale, pale belly, flukes, a little fountain from its blowhole (shown a little side on) |
+| `zebra` | zebra | animal | ring | white with black stripes, a striped mane, a tail tuft |
+| `snail` | snail | animal | ring | soft yellow, eyes on stalks, a brown spiral shell (shown side on) |
+| `train` | train | vehicle | no | a toy steam engine (no face, no brand): red boiler, blue cab, puffing chimney, turning wheels; a rider on the cab |
+| `bee` | bee | animal | ring | a round striped bee that hovers, see-through wings that flutter, feelers, no sting |
+| `card:<word>` | that word | thing | ring | a picture-card standee: the app's card for any app word with a picture (data/words.json), the picture, the word and the Malayalam meaning as show_card draws it, on a thick board with two feet; `card:thumb:th` colours th. For sounds no prop shows (th, thv, ng, oi). It never blinks or waves |
 
 ## Sets
 

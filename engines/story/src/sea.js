@@ -187,7 +187,10 @@ export function wordCard(w = 0.9) {
     g.fillStyle = 'rgba(43,35,80,0.25)'; rr(x0 + 8, y0 + 30, cw, ch); g.fill();
     g.fillStyle = lip; rr(x0, y0 + 18, cw, ch); g.fill();
     g.fillStyle = '#FFFFFF'; rr(x0, y0, cw, ch); g.fill();
+    // long words (watermelon) get smaller letters, so the word stays on the card
     g.font = '700 150px Andika'; g.textBaseline = 'alphabetic';
+    const natural = parts.reduce((a, p) => a + g.measureText(p.text).width + (p.gap || 0), 0);
+    if (natural > cw - 60) g.font = `700 ${Math.floor(150 * (cw - 60) / natural)}px Andika`;
     const widths = parts.map(p => g.measureText(p.text).width * (p.stretch || 1) + (p.gap || 0));
     let x = PX[0] / 2 - widths.reduce((a, b) => a + b, 0) / 2;
     parts.forEach((p, i) => {

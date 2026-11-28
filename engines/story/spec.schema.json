@@ -61,7 +61,9 @@
   },
   "$defs": {
     "cue": {"oneOf": [{"type": "number"}, {"type": "string", "pattern": "^L\\d+"}, {"type": "object", "required": ["line"]}]},
-    "prop": {"enum": ["sheep", "ship", "cat", "dog", "cow", "duck", "hen", "fish", "elephant", "ball", "kite", "mango", "coconut_tree", "umbrella", "boat", "bus"]},
+    "prop": {"anyOf": [{"enum": ["sheep", "ship", "cat", "dog", "cow", "duck", "hen", "fish", "elephant", "ball", "kite", "mango", "coconut_tree", "umbrella", "boat", "bus",
+      "apple", "ant", "pig", "parrot", "octopus", "orange", "rabbit", "rocket", "van", "violin", "watermelon", "whale", "zebra", "snail", "train", "bee"]},
+      {"type": "string", "pattern": "^card:[a-z_]+(:[a-z_]+)?$", "description": "a picture-card standee: the app's card for that word (data/words.json, with a picture), optionally its marked letters, e.g. card:thumb:th"}]},
     "outdoor": {"enum": ["sea", "garden", "porch"]},
     "mood": {"enum": ["puzzled", "surprised", "happy", "proud", "thinking", "listening", "worried"]},
     "card": {"type": "object", "required": ["prop", "word"], "properties": {"prop": {"$ref": "#/$defs/prop"}, "word": {"type": "string"}, "mark": {"type": "string", "description": "the letters to colour, e.g. \"ee\" or \"a_e\""}}},
@@ -84,7 +86,7 @@
       "mode": {"enum": ["down", "show", "each"]}, "screen": {"enum": ["map", "lesson", "card"]}, "sound": {"type": "string"},
       "word": {"type": "string"}, "mark": {"type": "string"}, "sit_in": {"type": "boolean"}, "end": {"type": "boolean"}}},
     "payoff": {"type": "object", "required": ["vehicle"], "properties": {
-      "set": {"$ref": "#/$defs/outdoor"}, "vehicle": {"enum": ["ship", "boat", "bus"]}, "rider": {"$ref": "#/$defs/prop"},
+      "set": {"$ref": "#/$defs/outdoor"}, "vehicle": {"enum": ["ship", "boat", "bus", "van", "train"]}, "rider": {"$ref": "#/$defs/prop"},
       "wave": {"type": "boolean"}, "direction": {"enum": [1, -1]}}},
     "end_card": {"type": "object", "properties": {"set": {"enum": ["home", "sea", "garden", "porch"]}, "prop": {"$ref": "#/$defs/prop"}, "ring": {"type": "boolean"}}}
   }

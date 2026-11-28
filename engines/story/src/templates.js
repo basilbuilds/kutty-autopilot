@@ -83,6 +83,8 @@ export function cardDraw(X, word, markLetters) {
     if (W0 && W0.ml) { g.font = '800 92px Baloo'; g.fillStyle = '#5D5683'; g.textAlign = 'center'; g.fillText(W0.ml, W / 2, 1000); g.textAlign = 'left'; }
   };
 }
+// a prop from the library, or a picture-card standee "card:<word>[:<mark>]" painted like show_card's card
+const propOf = (id, X) => makeProp(id, { cardDraw: (word, mark) => cardDraw(X, word, mark) });
 // "ship", "i" -> [["sh", false], ["i", true], ["p", false]]
 export function splitMark(word, mark) {
   if (!mark) return [[word, false]];
@@ -271,7 +273,7 @@ export const TEMPLATES = {
   // a prop in a set, bobbing on the sea in a swim ring or standing on the ground; blinks, looks, can wave
   prop_in_world({ makeStage, p, X }) {
     const O = outdoor(makeStage, p.set || 'sea');
-    const P = makeProp(p.prop || 'sheep'); O.scene.add(P.root); P.root.userData.subject = p.prop || 'sheep';
+    const P = propOf(p.prop || 'sheep', X); O.scene.add(P.root); P.root.userData.subject = p.prop || 'sheep';
     const rip = O.sea ? ripples() : null; if (rip) O.scene.add(rip);
     const c = cam(30);
     // a swim ring may run a little past the frame's sides in hero and close shots (as the sheep-sea hook does)
@@ -279,7 +281,7 @@ export const TEMPLATES = {
     if (O.porch) { const fillL = new THREE.PointLight(0xffe2c0, 0.9, 5, 1.4); fillL.position.set(0.6, 1.4, 1.6); O.scene.add(fillL); }
     const sideK = p.side === -1 ? -1 : 1;
     // an optional second prop beside it (p.with: {prop, offset: [x, y, z], scale, string}), e.g. a kite on a string
-    const W2 = p.with ? makeProp(p.with.prop) : null;
+    const W2 = p.with ? propOf(p.with.prop, X) : null;
     const off = W2 ? (p.with.offset || [0.42 * sideK, P.h * 0.3, -0.25]) : null;
     let str = null;
     if (W2) {
@@ -424,7 +426,7 @@ export const TEMPLATES = {
   // into the right one (and back) on cue words, its card changing with it
   compare_props({ makeStage, p, X }) {
     const O = outdoor(makeStage, p.set || 'sea');
-    const L = makeProp(p.left.prop), Rr = makeProp(p.right.prop), L2 = makeProp(p.right.prop);
+    const L = propOf(p.left.prop, X), Rr = propOf(p.right.prop, X), L2 = propOf(p.right.prop, X);
     O.scene.add(L.root, Rr.root, L2.root);
     const rip = O.sea ? ripples() : null; if (rip) O.scene.add(rip);
     const cardL = wordCard(0.56), cardR = wordCard(0.56); O.scene.add(cardL, cardR);
@@ -433,7 +435,8 @@ export const TEMPLATES = {
     const colOf = (m) => (/^[aeiou_]+$/.test(m || '') ? '#FF3D5F' : '#2F6BFF');
     const parts = (word, mark, { stretch = 1, pulse = 0 } = {}) => splitMark(word, mark).map(([s, m]) => (m ? { text: s, color: colOf(mark), mark: true, stretch: stretch * (1 + 0.25 * pulse), gap: 30 } : { text: s, color: ink }));
     // sizes: each prop scaled so its visible height is about 0.5 m (the sample's sheep), vehicles a little bigger
-    const fit = (P) => (P.kind === 'vehicle' ? 0.95 / P.w : P.kind === 'tree' ? 0.75 / P.h : 0.62 / Math.max(0.45, P.h));
+    // (and no wider than that: a wide, low thing like the watermelon slice ran out of the frame at its height's size)
+    const fit = (P) => (P.kind === 'vehicle' ? 0.7 / P.w : P.kind === 'tree' ? 0.75 / P.h : 0.62 / Math.max(0.45, P.h, P.w));
     const sL = fit(L), sR = fit(Rr);
     const LX = -0.4, RX = 0.36, LZ = -0.35, RZ = 0.05;
     const c = cam(30);
@@ -552,10 +555,10 @@ export const TEMPLATES = {
 
   // the payoff: a vehicle moves through a set with a rider on it, waving at us (ship or boat on the sea, bus in the garden)
   payoff({ makeStage, p, X }) {
-    const set = p.set || (p.vehicle === 'bus' ? 'garden' : 'sea');
+    const set = p.set || (['bus', 'van', 'train'].includes(p.vehicle) ? 'garden' : 'sea');   // the ship and the boat sail, the rest drive
     const O = outdoor(makeStage, set);
-    const Vh = makeProp(p.vehicle || 'ship'); O.scene.add(Vh.root);
-    const rider = p.rider ? makeProp(p.rider) : null;
+    const Vh = propOf(p.vehicle || 'ship', X); O.scene.add(Vh.root);
+    const rider = p.rider ? propOf(p.rider, X) : null;
     const vScale = Vh.kind === 'vehicle' ? 1.25 / Vh.w : 0.6;
     if (rider) { Vh.root.add(rider.root); rider.root.position.copy(Vh.seat); rider.root.scale.setScalar(Math.min(0.8, 0.62 / rider.h) / vScale * 0.55 * (Vh.id === 'ship' ? 1.45 : 1)); rider.root.rotation.y = -0.35; }
     const c = cam(30);
@@ -569,7 +572,7 @@ export const TEMPLATES = {
         const gy = O.ground || 0;
         if (O.sea) floatAt(Vh.root, x, -0.2, Tg, { lift: 0.02, rock: 0.5 }); else Vh.root.position.set(x - 0.4 * dir, gy, -0.2);
         Vh.root.scale.setScalar(vScale);
-        Vh.root.rotation.y = (Vh.id === 'bus' ? 0.45 : 0.62) * dir + (dir < 0 ? Math.PI : 0);
+        Vh.root.rotation.y = (O.sea ? 0.62 : 0.45) * dir + (dir < 0 ? Math.PI : 0);
         Vh.set({ t: Tg, moving: 1 });
         if (rider) rider.set({ t: Tg, ring: false, wave: p.wave === false ? 0 : smooth(range(t, 0.25, 0.6)), blink: blinkAt(t, [1.8, 3.9]), look: [0.1, 0.05], ear: 1 });
         const k = easeInOut(range(t, 0, 5));

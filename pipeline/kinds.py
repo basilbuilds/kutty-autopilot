@@ -249,9 +249,10 @@ def _cue_line(c):
 
 
 def _prop_word(prop, prop_word):
-    """the app word a prop shows: its PROP_WORD entry, or the word on a picture-card standee ("card:thumb")"""
+    """the app word a prop shows: its PROP_WORD entry, or the word on a picture-card standee ("card:thumb", or
+    "card:thumb:th" with the letters to colour)"""
     if isinstance(prop, str) and prop.startswith('card:'):
-        return prop[5:]
+        return prop[5:].split(':')[0]
     return prop_word.get(prop) if prop else None
 
 
