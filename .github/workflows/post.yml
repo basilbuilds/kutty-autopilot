@@ -3,7 +3,7 @@ name: Post a ready Kutty video
 # Posts a video that was made outside the daily run (an approved sample, a video re-rendered on a Mac) at its slot
 # time, without making it again. To use it: put <id>.mp4, <id>.jpg and <id>.post.json on the media branch, and add
 # the slot's entry to data/history.json on main with "status": "ready" (data/reels/<id>.json keeps its record). The
-# daily run then skips that slot, and this workflow picks it up within 5 hours of its time (the post job may run 350 minutes) (up to 3 hours late),
+# daily run then skips that slot, and this workflow picks it up within 5 hours of its time or up to 3 hours late (the post job may run 350 minutes),
 # deploys Pages, waits for the slot time, posts to Instagram, Facebook, YouTube and Threads, and records the links.
 # Runs take turns (one ready video at a time), so no two runs can post the same slot. Needs POSTING=on.
 on:
