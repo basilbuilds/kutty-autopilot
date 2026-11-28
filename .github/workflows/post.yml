@@ -1,0 +1,147 @@
+name: Post a ready Kutty video
+
+# Posts a video that was made outside the daily run (an approved sample, a video re-rendered on a Mac) at its slot
+# time, without making it again. To use it: put <id>.mp4, <id>.jpg and <id>.post.json on the media branch, and add
+# the slot's entry to data/history.json on main with "status": "ready" (data/reels/<id>.json keeps its record). The
+# daily run then skips that slot, and this workflow picks it up within 5.5 hours of its time (up to 3 hours late),
+# deploys Pages, waits for the slot time, posts to Instagram, Facebook, YouTube and Threads, and records the links.
+# Runs take turns (one ready video at a time), so no two runs can post the same slot. Needs POSTING=on.
+on:
+  schedule:
+    - cron: '22,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      id:
+        description: Slot id of a ready video (YYYY-MM-DD-HHMM); empty = the next ready slot
+        required: false
+      post_now:
+        description: Post as soon as it is up instead of at the slot time
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: kutty-post-ready
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      id: ${{ steps.pick.outputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            brand
+            data
+            pipeline
+      - id: pick
+        run: |
+          id="$(python3 pipeline/slot.py --ready ${{ inputs.id }})"
+          if [ -n "${{ inputs.id }}" ] && [ -z "$id" ]; then echo "::error::${{ inputs.id }} has no ready entry in data/history.json"; exit 1; fi
+          if [ "${{ vars.POSTING }}" != on ]; then echo "POSTING is off"; id=""; fi
+          echo "ready slot: ${id:-nothing to post now}"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: guard
+    if: needs.guard.outputs.id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: daily-kutty-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: media
+      - name: Check the video is on the media branch
+        run: |
+          id="${{ needs.guard.outputs.id }}"
+          for f in "$id.mp4" "$id.jpg" "$id.post.json"; do [ -f "$f" ] || { echo "::error::$f is not on the media branch"; exit 1; }; done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before trying the deploy again
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 60
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      - id: deploy
+        run: echo "page_url=${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}" >> "$GITHUB_OUTPUT"
+      - name: Check the video is reachable
+        run: |
+          url="${{ steps.deploy.outputs.page_url }}${{ needs.guard.outputs.id }}.mp4"
+          for i in $(seq 1 20); do
+            read -r code type < <(curl -s -o /dev/null -w '%{http_code} %{content_type}\n' "$url")
+            echo "$code $type"; if [ "$code" = 200 ] && [[ "$type" == video/mp4* ]]; then exit 0; fi; sleep 15
+          done
+          echo "::error::$url is not serving video/mp4"; exit 1
+
+  post:
+    needs: [guard, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: media
+          path: media
+      - name: Wait for the slot time
+        if: ${{ !inputs.post_now }}
+        run: python3 pipeline/wait.py "${{ needs.guard.outputs.id }}"
+      - name: Post to Instagram, Facebook, YouTube and Threads
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TH_USER_ID: ${{ secrets.TH_USER_ID }}
+          TH_TOKEN: ${{ secrets.TH_TOKEN }}
+        run: |
+          id="${{ needs.guard.outputs.id }}"; base="${{ needs.publish.outputs.page_url }}"
+          mkdir -p out/$id && cp media/$id.mp4 out/$id/video.mp4 && cp media/$id.post.json out/$id/post.json
+          python3 pipeline/post.py --dir out/$id --video-url "$base$id.mp4" --cover-url "$base$id.jpg"
+      - name: Record what was posted
+        if: always()
+        run: |
+          id="${{ needs.guard.outputs.id }}"
+          git config user.name kutty-bot
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          python3 pipeline/save.py --id "$id" --msg "posted: $id" --posted out/$id/posted.json
+
+  report-failure:
+    needs: [guard, publish, post]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "${{ github.repository }}" \
+            --title "Kutty ready video ${{ needs.guard.outputs.id || inputs.id }} not posted" \
+            --body "Logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} . What was posted is in data/posts/${{ needs.guard.outputs.id || inputs.id }}.json."

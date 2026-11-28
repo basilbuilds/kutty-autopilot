@@ -1,0 +1,76 @@
+{
+ "id": "2026-11-28-2000",
+ "kind": "story",
+ "started": "2026-11-28T00:06:14Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "a"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 6
+    },
+    "pass": true,
+    "problems": [
+     "Shot 2 (the girl saying a... a...) is dark and moody: a dim blue-black background, a stiff face with a slight frown and a tiny mouth. It sits oddly next to the bright, cheerful ant and apple shots. A small child could find it slightly eerie, and the mouth shape does not show the a sound.",
+     "In shot 1 and the cover, a thin white line runs from the ant to the apple. It looks like a rendering glitch.",
+     "Shot 6 (end card) shows only the ant, with no apple, so the final frame does not reinforce the sound pair.",
+     "The captions 'അമ്മേ! ആപ്പിളിൽ' and 'രണ്ടിന്റെയും ആദ്യ' are cut mid-sentence, which is slightly hard to follow with the sound off. This is minor.",
+     "The app screen in shot 4 shows only 'ant'. The narration says 'ant, apple', so the screen covers only half of it. This is minor."
+    ],
+    "fixes": [
+     "Re-light the girl in shot 2 with warm, bright lighting. Give her a wide, open-mouth a pose and a friendly raised-brow face, or swap in a brighter close-up.",
+     "Remove or hide the stray white line between the ant and the apple in the 3D scene.",
+     "Show the apple alongside the ant in the end card shot, or add the apple back for a closing 'a... ant! a... apple!' beat.",
+     "Break the captions into complete phrases, for example 'രണ്ടിന്റെയും ആദ്യ ശബ്ദം: a!'."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nആപ്പിളിൽ ഒരു ഉറുമ്പ്! 🍎\nant, apple: രണ്ടിന്റെയും ആദ്യ ശബ്ദം ഒന്നുതന്നെ, a.\nKutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ a പറഞ്ഞുതരും.\nകുട്ടിയോടൊപ്പം പറഞ്ഞുനോക്കൂ: a... ant, a... apple!\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nആപ്പിളിൽ ഒരു ഉറുമ്പ്! 🍎\nant, apple: രണ്ടിന്റെയും ആദ്യ ശബ്ദം ഒന്നുതന്നെ, a.\nKutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ a പറഞ്ഞുതരും.\nകുട്ടിയോടൊപ്പം പറഞ്ഞുനോക്കൂ: a... ant, a... apple!\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nആപ്പിളിൽ ഒരു ഉറുമ്പ്! 🍎\nant, apple: രണ്ടിന്റെയും ആദ്യ ശബ്ദം ഒന്നുതന്നെ, a.\nNaina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ a പറഞ്ഞുതരും.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Learn the Sound A: Ant and Apple Phonics for Kids | Kutty Phonics",
+  "youtube_description": "A fun story about the sound a: an ant on an apple, and both words start with a.\nPlay along: say a... ant! a... apple! with your child.\nകുട്ടിയോടൊപ്പം a... ant, a... apple എന്ന് പറഞ്ഞുനോക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": false
+ },
+ "topic": {
+  "fact": "a"
+ },
+ "summary": "3D story for parents about the sound a. Hook: {'lines': ['ആപ്പിളിൽ'], 'gold': 'ഉറുമ്പോ?!'}. Lines: അമ്മേ! ആപ്പിളിൽ ഒരു ഉറുമ്പ്! / a... a... ഈ ശബ്ദം കേൾക്കൂ. / ant, apple: രണ്ടിന്റെയും ആദ്യ ശബ്ദം ഒന്ന്: a! / Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ a പറഞ്ഞുതരും. / a... ant! a... apple! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 3313,
+   "cost_equiv_usd": 0.1558994,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34795,
+   "out": 1832,
+   "cost_equiv_usd": 0.09479950000000001,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1434,
+   "cost_equiv_usd": 0.041081400000000004,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-11-28T00:26:33Z",
+ "source": "the approved story sample: GitHub test run test-20261128-0005-r17 (its voices), re-rendered on the Mac with the face, prop and caption fixes 1d687e5 and 05aba0a"
+}

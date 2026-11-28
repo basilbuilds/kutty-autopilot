@@ -1,1 +1,34 @@
-[]
+[
+ {
+  "id": "2026-11-28-0800",
+  "kind": "game",
+  "topic": {
+   "sounds": [
+    "s",
+    "m"
+   ],
+   "words": [
+    "snake",
+    "flag",
+    "feather",
+    "bird",
+    "shell",
+    "moon"
+   ],
+   "lang": "en"
+  },
+  "status": "ready",
+  "summary": "Sound game (Arun Sir's English voice): which one starts with s? snake, flag, feather: the answer is snake; which one starts with m? bird, shell, moon: the answer is moon",
+  "source": "the approved game sample, made by GitHub test run test-20261127-1724"
+ },
+ {
+  "id": "2026-11-28-2000",
+  "kind": "story",
+  "topic": {
+   "fact": "a"
+  },
+  "status": "ready",
+  "summary": "3D story for parents about the sound a. Hook: {'lines': ['ആപ്പിളിൽ'], 'gold': 'ഉറുമ്പോ?!'}. Lines: അമ്മേ! ആപ്പിളിൽ ഒരു ഉറുമ്പ്! / a... a... ഈ ശബ്ദം കേൾക്കൂ. / ant, apple: രണ്ടിന്റെയും ആദ്യ ശബ്ദം ഒന്ന്: a! / Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ a പറഞ്ഞുതരും. / a... ant! a... apple! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+  "source": "the approved story sample: GitHub test run test-20261128-0005-r17 (its voices), re-rendered on the Mac with the face, prop and caption fixes 1d687e5 and 05aba0a"
+ }
+]

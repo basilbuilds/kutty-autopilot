@@ -5,6 +5,9 @@
                                         default 3; the story has 5: GitHub renders it on the CPU) or up to 90 minutes late
                                         that has no entry in data/history.json yet
     python3 pipeline/slot.py --any      the next slot without an entry, however far ahead (manual runs)
+    python3 pipeline/slot.py --ready [ID]   a slot whose video was made outside the daily run (its entry has
+                                        "status": "ready"), due within 5.5 hours or up to 3 hours late; with ID, that
+                                        slot if it is ready, whatever its time (post.yml)
 
 GitHub runs the workflow every 30 minutes but delays or drops scheduled runs, so every slot gets several chances;
 a run with nothing to do stops here.
@@ -32,8 +35,32 @@ def taken():
     return {h['id'] for h in json.load(open(p))} if os.path.exists(p) else set()
 
 
+def ready(now, want=None):
+    p = os.path.join(ROOT, 'data', 'history.json')
+    hist = json.load(open(p)) if os.path.exists(p) else []
+    tz = ZoneInfo(json.load(open(os.path.join(ROOT, 'brand', 'brand.json')))['timezone'])
+    for h in sorted(hist, key=lambda h: h['id']):
+        if h.get('status') != 'ready':
+            continue
+        if want:
+            if h['id'] == want:
+                return h['id']
+            continue
+        d, hm = h['id'][:10], h['id'][11:15]
+        at = dt.datetime.fromisoformat(f'{d}T{hm[:2]}:{hm[2:]}:00').replace(tzinfo=tz)
+        if -3 <= (at - now).total_seconds() / 3600 <= 5.5:
+            return h['id']
+    return None
+
+
 def main():
     now = dt.datetime.now(dt.timezone.utc)
+    if '--ready' in sys.argv:
+        rest = sys.argv[sys.argv.index('--ready') + 1:]
+        sid = ready(now, rest[0] if rest else None)
+        if sid:
+            print(sid)
+        return
     done = taken()
     anyslot = '--any' in sys.argv
     for at, sid, kind, lead in sorted(slots(now)):

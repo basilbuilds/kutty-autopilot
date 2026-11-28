@@ -24,6 +24,7 @@ Every video keeps [brand/rules.md](brand/rules.md): children watch these, so the
 | Path | What |
 |---|---|
 | `.github/workflows/daily.yml` | runs every 30 minutes; makes the next slot that has no video, then posts it at its time |
+| `.github/workflows/post.yml` | posts a video made outside the daily run (a sample, a Mac re-render) at its slot time: put `<id>.mp4`, `<id>.jpg` and `<id>.post.json` on the `media` branch and give the slot's entry in `data/history.json` `"status": "ready"` |
 | `engines/game`, `engines/song`, `engines/story` | the three renderers (headless Chromium, Canvas 2D and three.js), one contract: [engines/README.md](engines/README.md) |
 | `pipeline/` | slot picker, planner (`kinds.py`), Claude calls, voice (ElevenLabs, Gemini fallback), music, review, captions, posting |
 | `prompts/` | what Claude is asked (writers, reviewer, captions) |
@@ -35,6 +36,10 @@ Every video keeps [brand/rules.md](brand/rules.md): children watch these, so the
 
 Repository variables: `DAILY=on` makes videos on the schedule, `POSTING=on` posts them. Manual runs (Actions > Daily
 Kutty video > Run workflow) are test runs by default and never post.
+
+The game's voice takes turns, one game Arun Sir in English, the next Naina Teacher in Malayalam (one game a day, so
+one day each). Stories are told in Malayalam with the English sound and words; songs are sung in English with each
+word's Malayalam meaning on screen.
 
 Secrets: `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`), `ELEVENLABS_API_KEY`, `GEMINI_API_KEY` (the fallback when
 ElevenLabs is out: Gemini voices work on the free tier, Lyria songs need a paid Gemini API tier; without one a song slot
