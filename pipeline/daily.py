@@ -44,8 +44,8 @@ def render(kind, spec_path, odir):
 def review(kind, summary, odir):
     rep = json.load(open(os.path.join(odir, 'report.json')))
     stills = sorted(os.path.join(odir, 'stills', f) for f in os.listdir(os.path.join(odir, 'stills')) if f.endswith('.png'))
-    if len(stills) > 8:   # the reviewer reads at most 8, spread over the video
-        stills = [stills[round(i * (len(stills) - 1) / 7)] for i in range(8)]
+    if len(stills) > 10:   # the reviewer reads at most 10, spread over the video (a song has 10: every word card)
+        stills = [stills[round(i * (len(stills) - 1) / 9)] for i in range(10)]
     cover = os.path.join(odir, 'cover.jpg')
     if kind == 'story' and os.path.exists(cover):   # the hook frame: the shot stills are taken after the headline is gone
         stills = [cover] + stills
@@ -59,7 +59,9 @@ def review(kind, summary, odir):
     ok = bool(v.get('pass')) and s.get('kid_safe', 0) >= 9 and s.get('phonics', 0) >= 8 and s.get('brand', 0) >= 8 and \
         all(s.get(k, 0) >= 6 for k in ('hook', 'clarity', 'visuals'))
     # code checks the engine already ran count too
-    bad = [k for k, val in (rep.get('checks') or {}).items() if val in (False, 'fail') or (isinstance(val, dict) and val.get('ok') is False)]
+    # only a real failure: False, 'fail' or {"ok": false}. Counts and seconds are information, and 0 is good there
+    # (`val in (False, 'fail')` matched 0 == False and held a passing song for cues_guessed 0 and song_lead_cut_s 0.0)
+    bad = [k for k, val in (rep.get('checks') or {}).items() if val is False or val == 'fail' or (isinstance(val, dict) and val.get('ok') is False)]
     if bad:
         ok = False
         v.setdefault('problems', []).append('engine checks failed: ' + ', '.join(bad))

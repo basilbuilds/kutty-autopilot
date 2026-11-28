@@ -1,0 +1,126 @@
+{
+ "id": "2026-11-29-1700",
+ "kind": "song",
+ "started": "2026-11-28T13:02:44Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "ee",
+    "gag": "bee"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 6,
+     "phonics": 7,
+     "kid_safe": 9,
+     "brand": 8,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "The song says 'E, E, cheese' at 15.64 to 18.4 s, but I found no cheese card in the stills. The shots go bee, tree, sheep, and the recap shows only bee, tree and sheep. A child hears a word the screen never shows or spells, so the ee pattern is not taught for it with the sound off. This is a mismatch between the audio and the on-screen sound-to-word link, so phonics is scored below 8.",
+     "The recap has three tiles for four sung words. It is also lopsided: bee and tree are stacked on the left, sheep sits top right, and the middle of the frame is empty.",
+     "The hook still (0-hook) has no headline or question text, only the 'e + e = ee' card with two smiling letters. The bee is a small, unexplained prop. The first line, 'E and E, what do they say?', is a fair hook, but a silent scroller gets no reason to stay.",
+     "In the merge shot, the bee flies behind the equation card and its wing is clipped by the card's lower edge, so it looks broken. The 'ee!' burst also overlaps the top of the yellow letter's head.",
+     "The bee appears as a large 3D image in the hook, intro and end stills, and as a small emoji icon on the 'bee' card. Both are the same bee, so this is not an error, but it is inconsistent.",
+     "The lyric 'We smile so wide and singy' is an odd made-up word. It is not unsafe, but it is not clear to a child.",
+     "The end card shows the Google Play and App Store badges. They match the facts, which name both stores, so this is acceptable. Check that the badges are the official ones and that the caption carries the link https://kuttyphonics.com/get. The end still has no 'free to download' line.",
+     "In the sheep card the Malayalam text and picture are fine, and the ee underline is correct. The tree card shows an evergreen-style emoji above a round-canopy tree in the background, which is a minor mismatch.",
+     "engine checks failed: cues_guessed, song_lead_cut_s"
+    ],
+    "fixes": [
+     "Add a fourth word card for cheese (picture, 'ch' + 'ee' + 'se' with the ee underlined, Malayalam meaning). Time it to the sung 'E, E, cheese'. If there is no cheese picture in assets/emoji, cut cheese from the lyric and sing 'E, E, bee. E, E, tree. E, E, sheep.' instead.",
+     "Make the recap a tidy 2x2 grid, or a centred column, that holds every sung word, centred under the headline.",
+     "Put a hook headline on the first frame, for example 'e + e = ee: can you say it?' or 'Listen: E and E say EEE!'. Show the bee larger with the 'bzz' label already visible, so the bee-buzz link starts in the first 2 s.",
+     "Keep the bee inside the tree area, or make the card a layer in front of it, so the bee is never clipped behind the equation card. Move the 'ee!' burst a little lower or to the right so it does not overlap the letter.",
+     "Change the lyric 'singy' to a real word, for example 'We smile so wide, like this: ee!'. Keep the mouth-shape tip.",
+     "Add a small 'Free to download' line near the store badges on the end card, and use the official badges. In the caption use only the facts: free to download, worlds 1 and 2 free, no ads, works offline."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "ee",
+    "gag": "bee"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 7,
+     "phonics": 8,
+     "kid_safe": 9,
+     "brand": 8,
+     "visuals": 6
+    },
+    "pass": true,
+    "problems": [
+     "Cheese is sung as the fourth word, but the stills show only bee, tree and sheep. The recap card also lists only those three. I could not check cheese against the app's word list for ee. If it isn't there, the video breaks 'only the app's own words and pictures'.",
+     "The merge still (3-merge) has the bee flying behind the e+e=ee card. Its wing is cut off, and it overlaps the card in a way that looks broken.",
+     "The hook frame has no spoken or written hook line. It shows only the e+e=ee card, and the first sung line is a plain question. It is cute but not urgent.",
+     "The tree emoji on the tree word card is a soft, swirled green shape. At a glance it could be misread as something else, and it looks different from the big painted tree behind it.",
+     "The sung 'E' is the same as the letter name. For ee that is also the sound, so it is acceptable, but the lyric never says which is which.",
+     "A cloud crosses the left edge of the equation card on the hook still and the intro still. This is minor.",
+     "engine checks failed: cues_guessed, song_lead_cut_s"
+    ],
+    "fixes": [
+     "Add a cheese shot with its picture and Malayalam meaning, and add cheese to the recap card. If cheese is not an ee word in data/words.json, drop it and sing 'E, E, bee. E, E, tree. E, E, sheep.' instead.",
+     "Keep the bee clear of the equation card on the merge shot. Move its path lower, for example y 650 to 900, so the wing is not clipped.",
+     "Give the first line a stronger hook, for example 'Two e's make one sound: ee!' with the bee buzzing in the first second.",
+     "Use the same round, clear tree art on the tree word card as in the background, or a tree emoji with a visible trunk and branches.",
+     "Move the clouds off the card edges, or keep them behind the cards with more spacing."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "sound": "ee",
+  "gag": "bee"
+ },
+ "summary": "Sound song for ee (gag bee): two letters sing their sound, then bee, tree, sheep, cheese.",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1523,
+   "cost_equiv_usd": 0.09698999999999999,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 32681,
+   "out": 2668,
+   "cost_equiv_usd": 0.1558161,
+   "turns": 9
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1590,
+   "cost_equiv_usd": 0.05956940000000001,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 64146,
+   "out": 2136,
+   "cost_equiv_usd": 0.027782600000000005,
+   "turns": 9
+  }
+ ],
+ "finished": "2026-11-28T13:08:31Z",
+ "source": "the GitHub song test test-20261128-1301-r31, held only by a gate bug (cues_guessed 0 and song_lead_cut_s 0.0 read as failures; fixed the same day); second review passed (hook 6, clarity 7, phonics 8, kid_safe 9, brand 8, visuals 6); the reviewer's missing-cheese notes were frame timing (the cheese card and recap tile are in the video); Bazi asked to post the test as the next slot instead of wasting it",
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nരണ്ട് e ഒരുമിച്ച് വന്നാൽ ഒരു നീണ്ട ee sound 🐝\nbee, tree, sheep, cheese: കുട്ടിയോടൊപ്പം ഈ പാട്ട് പാടി നോക്കൂ.\nഓരോ വാക്കിലും ee കേൾക്കുന്നുണ്ടോ എന്ന് കുട്ടിയോട് ചോദിക്കൂ.\nKutty Phonics free ആയി download ചെയ്യാം, ആദ്യ രണ്ട് worlds free ആണ്.\n\n#phonics #malayaliparents #kidssongs #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nരണ്ട് e ഒരുമിച്ച് വന്നാൽ ഒരു നീണ്ട ee sound 🐝\nbee, tree, sheep, cheese: കുട്ടിയോടൊപ്പം ഈ പാട്ട് പാടി നോക്കൂ.\nഓരോ വാക്കിലും ee കേൾക്കുന്നുണ്ടോ എന്ന് കുട്ടിയോട് ചോദിക്കൂ.\nKutty Phonics free ആയി download ചെയ്യാം, ആദ്യ രണ്ട് worlds free ആണ്.\n\n#phonics #malayaliparents #kidssongs #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nരണ്ട് e ഒരുമിച്ച് വന്നാൽ ഒരു നീണ്ട ee sound 🐝\nbee, tree, sheep, cheese: കുട്ടിയോടൊപ്പം ഈ പാട്ട് പാടി നോക്കൂ.\nഓരോ വാക്കിലും ee കേൾക്കുന്നുണ്ടോ എന്ന് കുട്ടിയോട് ചോദിക്കൂ.\nKutty Phonics free ആയി download ചെയ്യാം, ആദ്യ രണ്ട് worlds free ആണ്.\n\n#phonics #malayaliparents #kidssongs #englishforkids",
+  "youtube_title": "Phonics Song: the ee Sound (bee, tree, sheep, cheese) | Kutty Phonics",
+  "youtube_description": "Two e's together make one long ee sound. Sing along with bee, tree, sheep and cheese.\nSay ee with your child after each word, then think of another ee word together.\nകുട്ടിയോടൊപ്പം പാട്ട് പാടി ഓരോ വാക്കിലും ee sound കേട്ടുനോക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ }
+}

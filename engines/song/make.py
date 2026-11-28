@@ -180,7 +180,11 @@ def stills(work, out, tl):
                ('3-merge', ms + 0.25)]
     # one still per word, so the reviewer sees every word's card (with two, it reported the others as missing)
     moments += [(f'4-word{k + 1}-{w["w"]}', t + 0.35) for k, (w, t) in enumerate(zip(spec['words'], ws))]
-    moments += [('6-recap', C['recap'] + 0.7), ('7-end', min(tl['duration'] - 0.2, C['logo'] + 0.9))]
+    # the recap tiles pop one after another (recapStep apart): take the still once the last one is in, before they fade
+    # (at recap + 0.7 the fourth tile was not up yet, and the reviewer reported that word as missing)
+    last_in = C['recap'] + (len(spec['words']) - 1) * (tl.get('recapStep') or 0.1) + 0.35
+    fade = min(C['logo'] - 0.25, C.get('outroScene') or 1e9)
+    moments += [('6-recap', max(C['recap'] + 0.7, min(last_in, fade - 0.05))), ('7-end', min(tl['duration'] - 0.2, C['logo'] + 0.9))]
     sd = os.path.join(out, 'stills')
     os.makedirs(sd, exist_ok=True)
     tmp = os.path.join(work, 'stills_raw')
