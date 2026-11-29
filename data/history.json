@@ -87,20 +87,20 @@
   "kind": "game",
   "topic": {
    "sounds": [
-    "f",
-    "l"
+    "v",
+    "z"
    ],
    "words": [
-    "key",
-    "crown",
-    "fish",
-    "panda",
-    "leaf",
-    "fan"
+    "cap",
+    "lizard",
+    "violin",
+    "nose",
+    "zebra",
+    "pen"
    ],
-   "lang": "en"
+   "lang": "ml"
   },
-  "status": "held",
-  "summary": "Sound game (Arun Sir's English voice): which one starts with f? key, crown, fish: the answer is fish; which one starts with l? panda, leaf, fan: the answer is leaf"
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice): which one starts with v? cap, lizard, violin: the answer is violin; which one starts with z? nose, zebra, pen: the answer is zebra"
  }
 ]

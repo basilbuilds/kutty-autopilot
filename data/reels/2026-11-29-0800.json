@@ -1,69 +1,24 @@
 {
  "id": "2026-11-29-0800",
  "kind": "game",
- "started": "2026-11-28T23:45:37Z",
+ "started": "2026-11-29T03:55:59Z",
  "attempts": [
   {
    "kind": "game",
    "topic": {
     "sounds": [
-     "f",
-     "l"
+     "v",
+     "z"
     ],
     "words": [
-     "key",
-     "crown",
-     "fish",
-     "panda",
-     "leaf",
-     "fan"
+     "cap",
+     "lizard",
+     "violin",
+     "nose",
+     "zebra",
+     "pen"
     ],
-    "lang": "en"
-   },
-   "review": {
-    "scores": {
-     "hook": 6,
-     "clarity": 9,
-     "phonics": 9,
-     "kid_safe": 10,
-     "brand": 9,
-     "visuals": 7
-    },
-    "pass": true,
-    "problems": [
-     "The engine flagged the safe area: at 8.67s the correct-answer card (fish) with its green tick badge reaches x 922. The limit is x 918, so it is 4 px over. The badge is not cut off or unreadable.",
-     "The hook is only fair. The cover is a plain quiz card, and the first spoken line is just the bare sound 'fff'. Nothing tells a parent why to stay, such as a challenge or a cute character.",
-     "The two rounds are identical, and the 3 second wait with a '2' countdown is slow for a short video.",
-     "In the 'l' round the distractor is a fan, which starts with the 'f' sound from round one. A child who just learned 'fff' may be confused, though it is phonically correct and a fair test.",
-     "The fish picture is a stylised blue shape. It reads as a fish but is less clear than the other pictures, so it is a small risk for 3 year olds.",
-     "engine checks failed: safe_area_ok"
-    ],
-    "fixes": [
-     "Shrink or inset the tick badge and the selected-card scale by about 10 px, or pull the card row in, so the right edge stays at or below x 918 and the safe-area check passes.",
-     "Make the cover a challenge. For example, the headline 'Can you hear it? fff!' with a bigger first picture, or open with 'Ready? Listen!' before the sound.",
-     "Cut the pause before the answer to about 2 seconds, and shorten the first round so both rounds end sooner.",
-     "Consider replacing 'fan' with a distractor that does not start with 'f' in the 'l' round, for example a drum or a bus.",
-     "Use a clearer, more recognisable fish picture from the app's own emoji set if one is available."
-    ],
-    "pass_final": false
-   }
-  },
-  {
-   "kind": "game",
-   "topic": {
-    "sounds": [
-     "f",
-     "l"
-    ],
-    "words": [
-     "key",
-     "crown",
-     "fish",
-     "panda",
-     "leaf",
-     "fan"
-    ],
-    "lang": "en"
+    "lang": "ml"
    },
    "review": {
     "scores": {
@@ -72,59 +27,65 @@
      "phonics": 9,
      "kid_safe": 10,
      "brand": 9,
-     "visuals": 7
+     "visuals": 8
     },
     "pass": true,
     "problems": [
-     "The headline spells the sound as 'lll' in a rounded font. The three l's look like capital I's, so a parent may read it as 'Ill' or 'III'. The 'fff' headline has no such problem.",
-     "The engine's safe-area check failed. At 8.67s the green tick badge on the fish card runs to x 922, which is 4 px past the x 918 limit. Nothing important is cut off, but it is out of bounds.",
-     "The hook is only moderate. The cover frame is a plain quiz with no motion or surprise, and the first spoken line is just the sound 'fff'. A parent has no strong reason to wait for the next second.",
-     "The count-down frames (count0 and count1) show a bare '2' circle. This is fine for a child, but it adds dead time with no cue for a viewer with the sound off.",
-     "In the second round the fan emoji is a distractor that starts with f, the previous round's sound. It is not wrong, but it may briefly confuse a child who has just heard 'fff'.",
-     "engine checks failed: safe_area_ok"
+     "The hook is thin. The first still and first line are only a generic question (ഏതാണ് vvv-ൽ തുടങ്ങുന്നത്?) over three emoji. Nothing in the first 2 seconds adds a challenge or a reason to stay.",
+     "The sound is voiced first and the Malayalam question only starts at 1.7s. A parent watching with the sound off sees a plain quiz card with no push to answer.",
+     "Clouds drift behind the title and the picture cards, for example behind the cap and lizard cards and the 'ഏതാണ്' word. This is slightly busy but still readable.",
+     "The end card is dense: the app icon, two lines of text, both store badges, the APP comment prompt and a small trademark line. It is accurate, but the small legal text is hard to read on a phone."
     ],
     "fixes": [
-     "Show the l sound as 'l' or 'lll' in a font where the l's have clear tops and tails, or write it as 'l (lll)'. Alternatively, put the letter in a highlighted chip, as in 'starts with the sound l'.",
-     "Shrink the tick badge, or move it inward so its right edge is at x 918 or less (for example, offset it by 10 px).",
-     "Open with a punchier first line and headline, such as 'Can you hear it? fff!' or 'Quick! Which one says fff?', and put the sound's mouth shape or a pulsing sound icon on the cover.",
-     "Use a panda, a cat or a sun in place of the fan in round 2, so the distractor does not repeat round 1's sound."
+     "Make the opening headline a challenge, for example 'vvv കേൾക്കാമോ? ഏതാണ്?' or 'ഈ ശബ്ദം പിടിക്കാമോ?', so the first still gives a reason to stay.",
+     "Show the 3-2-1 countdown ring from the start of the first question, so a muted viewer sees a game with a clock.",
+     "Keep clouds clear of the headline and the cards, or lower their opacity.",
+     "On the end card, make the trademark line larger or shorter, and keep the APP comment prompt as the one clear call to action."
     ],
-    "pass_final": false
+    "pass_final": true
    }
   }
  ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഇന്നത്തെ sound game 🎧 vvv എന്ന ശബ്ദത്തിൽ തുടങ്ങുന്നത് ഏത്: cap, lizard, violin? zzz എന്ന ശബ്ദത്തിൽ തുടങ്ങുന്നത് ഏത്: nose, zebra, pen?\nകുട്ടിയോടൊപ്പം ഇരുന്ന് കളിച്ചുനോക്കൂ. ഉത്തരം വീഡിയോയിലുണ്ട്.\nKutty Phonics app ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും പഠിപ്പിക്കും.\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഇന്നത്തെ sound game 🎧 vvv എന്ന ശബ്ദത്തിൽ തുടങ്ങുന്നത് ഏത്: cap, lizard, violin? zzz എന്ന ശബ്ദത്തിൽ തുടങ്ങുന്നത് ഏത്: nose, zebra, pen?\nകുട്ടിയോടൊപ്പം ഇരുന്ന് കളിച്ചുനോക്കൂ. ഉത്തരം വീഡിയോയിലുണ്ട്.\nKutty Phonics app ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും പഠിപ്പിക്കും.\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nvvv എന്ന ശബ്ദത്തിൽ തുടങ്ങുന്നത് ഏത്: cap, lizard, violin? zzz എന്ന ശബ്ദത്തിൽ തുടങ്ങുന്നത് ഏത്: nose, zebra, pen? കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ, ഉത്തരം വീഡിയോയിലുണ്ട്.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Sound Game: Which Picture Starts with V or Z? | Kutty Phonics",
+  "youtube_description": "A phonics sound game for kids: listen to the sound, then pick the picture that starts with it. This video plays the v sound and the z sound.\nPlay along with your child, say the sound together and guess which picture it is. The answer is in the video.\nകുട്ടിയോടൊപ്പം ഇരുന്ന് ശബ്ദം കേട്ട് ശരിയായ ചിത്രം കണ്ടുപിടിക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
  "topic": {
   "sounds": [
-   "f",
-   "l"
+   "v",
+   "z"
   ],
   "words": [
-   "key",
-   "crown",
-   "fish",
-   "panda",
-   "leaf",
-   "fan"
+   "cap",
+   "lizard",
+   "violin",
+   "nose",
+   "zebra",
+   "pen"
   ],
-  "lang": "en"
+  "lang": "ml"
  },
- "summary": "Sound game (Arun Sir's English voice): which one starts with f? key, crown, fish: the answer is fish; which one starts with l? panda, leaf, fan: the answer is leaf",
- "held": true,
+ "summary": "Sound game (Naina Teacher's Malayalam voice): which one starts with v? cap, lizard, violin: the answer is violin; which one starts with z? nose, zebra, pen: the answer is zebra",
+ "held": false,
  "claude_usage": [
   {
    "in": 4,
-   "cache_read": 32555,
-   "out": 1967,
-   "cost_equiv_usd": 0.1369055,
+   "cache_read": 32763,
+   "out": 1860,
+   "cost_equiv_usd": 0.1367483,
    "turns": 8
   },
   {
-   "in": 4,
-   "cache_read": 61048,
-   "out": 1962,
-   "cost_equiv_usd": 0.0257328,
-   "turns": 8
+   "in": 2,
+   "cache_read": 0,
+   "out": 1872,
+   "cost_equiv_usd": 0.086512,
+   "turns": 1
   }
  ],
- "finished": "2026-11-28T23:48:30Z"
+ "finished": "2026-11-29T03:57:47Z"
 }
