@@ -142,5 +142,26 @@
    "youtube": "https://youtube.com/shorts/NR0oBB5TiQU",
    "threads": "https://www.threads.com/@kuttyphonics/post/DgVDTC7OlZF"
   }
+ },
+ {
+  "id": "2026-11-30-0800",
+  "kind": "game",
+  "topic": {
+   "sounds": [
+    "th",
+    "s"
+   ],
+   "words": [
+    "duck",
+    "thumb",
+    "cloud",
+    "turtle",
+    "chair",
+    "sun"
+   ],
+   "lang": "en"
+  },
+  "status": "made",
+  "summary": "Sound game (Arun Sir's English voice): which one starts with th? duck, thumb, cloud: the answer is thumb; which one starts with s? turtle, chair, sun: the answer is sun"
  }
 ]

@@ -1,0 +1,92 @@
+{
+ "id": "2026-11-30-0800",
+ "kind": "game",
+ "started": "2026-11-29T23:50:49Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "sounds": [
+     "th",
+     "s"
+    ],
+    "words": [
+     "duck",
+     "thumb",
+     "cloud",
+     "turtle",
+     "chair",
+     "sun"
+    ],
+    "lang": "en"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "Hook is a plain quiz. The first still is a headline and three pictures, with no motion or surprise. It works, but it does not make a parent need the next second.",
+     "The thumb picture is a thumbs-up hand, so a child may hear 'thumbs up' rather than the body-part word. The start sound is still th, so the phonics holds.",
+     "On the reveal stills, confetti overlaps the 'Thumb!' headline (the 'u') and the 'Well' pill. This is a small flaw, not broken.",
+     "In ask1.png the caption highlight sits on 'with' while the voice is on the sound cue ('this' is greyed). Caption timing looks slightly off, though the headline still reads clearly with the sound off.",
+     "The 'th' sound cue is followed by about 3 seconds of silent countdown. That is fine for a game, but the pace is slow for a short video."
+    ],
+    "fixes": [
+     "Open the first 2 seconds with a stronger line over the first still, for example 'Can you hear it? th!' or 'Tap the th picture!'. Make the first card pop in or bounce so the first frame has motion.",
+     "Keep the answer card as is, but have Arun Sir say 'Thumb!' with the picture still showing so the word is anchored. Optionally pick a clearer thumb image than the thumbs-up emoji.",
+     "Start the confetti only after the 'Thumb!' and 'Sun!' headlines settle, or keep it away from the headline and caption pill area (y 340 to 450 and y 1066 to 1160).",
+     "Re-time the caption highlight so it follows the spoken words ('this' on the sound cue, 'sound' last)."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഒരു കുഞ്ഞു phonics game കളിച്ചാലോ? duck, thumb, cloud ഇവയിൽ ഏതാണ് th sound-ൽ തുടങ്ങുന്നത്?\nturtle, chair, sun ഇവയിൽ ഏതാണ് sss sound-ൽ തുടങ്ങുന്നത്?\nകുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ, ഉത്തരം video-യിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഒരു കുഞ്ഞു phonics game കളിച്ചാലോ? duck, thumb, cloud ഇവയിൽ ഏതാണ് th sound-ൽ തുടങ്ങുന്നത്?\nturtle, chair, sun ഇവയിൽ ഏതാണ് sss sound-ൽ തുടങ്ങുന്നത്?\nകുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ, ഉത്തരം video-യിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nഒരു കുഞ്ഞു phonics game കളിച്ചാലോ? duck, thumb, cloud ഇവയിൽ ഏതാണ് th sound-ൽ തുടങ്ങുന്നത്?\nturtle, chair, sun ഇവയിൽ ഏതാണ് sss sound-ൽ തുടങ്ങുന്നത്?\nഉത്തരം video-യിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Sound Game: Which Picture Starts with th and s? | Kutty Phonics",
+  "youtube_description": "A listening game from Kutty Phonics: which picture starts with the th sound, and which starts with the sss sound?\nPlay along with your child: listen to the sound, say it together, and pick the picture. The answers are in the video.\nകുട്ടിയോടൊപ്പം കളിച്ച് th, sss sounds പഠിക്കാം.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "sounds": [
+   "th",
+   "s"
+  ],
+  "words": [
+   "duck",
+   "thumb",
+   "cloud",
+   "turtle",
+   "chair",
+   "sun"
+  ],
+  "lang": "en"
+ },
+ "summary": "Sound game (Arun Sir's English voice): which one starts with th? duck, thumb, cloud: the answer is thumb; which one starts with s? turtle, chair, sun: the answer is sun",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 32521,
+   "out": 2041,
+   "cost_equiv_usd": 0.1375061,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1682,
+   "cost_equiv_usd": 0.0479085,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-11-29T23:52:09Z"
+}
