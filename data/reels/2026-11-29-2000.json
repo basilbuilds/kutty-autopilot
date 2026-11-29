@@ -1,0 +1,87 @@
+{
+ "id": "2026-11-29-2000",
+ "kind": "story",
+ "started": "2026-11-29T10:30:26Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "p",
+    "lang": "en"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 7,
+     "phonics": 8,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 6
+    },
+    "pass": true,
+    "problems": [
+     "Shot 6 (app screen): the caption 'Naina Teacher and Arun Sir' wraps onto two lines and ends mid-sentence ('...show pig' is spoken but not shown). It also sits over the app's water scene and crowds the pig word card.",
+     "Shot 6: the app screenshot has dark rounded edges and a small teacher avatar in the bottom-left corner, so it looks like a raw screen grab rather than a framed shot.",
+     "The bedroom shots (2, 5, 7, 9) are very dark and blue, with barred windows. The girl's face is lit unevenly and her eyes drift off-camera, which looks slightly uncanny and gloomy for a young child's video. This is not scary enough to fail.",
+     "Shot 3: the parrot stands on thin grey stilt-like legs, so the key prop looks odd. The 'Parrot!' beat has no matching caption or label. The 'pig' label is the only word shown, so parrot is not shown with its p highlighted.",
+     "'Press and pop! Feel the puff of air.' is a mouth tip that comes from the engine, not from the facts file. Check that it matches the app's p tip in data/sounds.json. The video says it over a still of the girl's face and shows no mouth or hand-to-lips demonstration.",
+     "The hook line 'Who is here?' is generic, and the cover does not show the phonics payoff. The pig is cute, but parents get no reason to stay beyond curiosity.",
+     "The caption for the line 'Pig! Parrot! Panda! The same first sound!' only shows 'Pig!' and 'The same first sound!', so with the sound off the three-word pattern is only partly readable."
+    ],
+    "fixes": [
+     "Shorten the shot 6 caption to 'Naina Teacher + Arun Sir' or 'Both teachers show pig' so it fits on one line. Move it below the pig card or into the safe lower third, away from the water band. Crop the screenshot to fill the frame without the dark corners.",
+     "Brighten the bedroom lighting and turn the girl's gaze toward the camera or the pig. Keep the warm lamp light and lose the heavy blue night tint.",
+     "Show a parrot caption and label ('parrot' with the p highlighted) in shot 3, matching the 'pig' and 'panda' labels. Fix the parrot's legs or frame it from the chest up.",
+     "Confirm the mouth-tip wording against the app's p intro and tip lines. If it differs, use the app's wording and show the girl's hand in front of her lips.",
+     "Make the hook more specific, for example 'A pig in the garden?!' with 'p... p...' as the first sound. That teaches the sound from the first second."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nതോട്ടത്തിൽ ഒരു pig! 🐷\nPig, Parrot, Panda: മൂന്നിനും ഒരേ first sound, p... p...\nചുണ്ടുകൾ ചേർത്ത് press ചെയ്ത് pop ചെയ്യുമ്പോൾ ഒരു ചെറിയ കാറ്റ് വരും. കുട്ടിയോടൊപ്പം ഒന്ന് നോക്കൂ.\nKutty Phonics-ൽ Naina Teacher-ഉം Arun Sir-ഉം pig കാണിച്ചുതരും.\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nതോട്ടത്തിൽ ഒരു pig! 🐷\nPig, Parrot, Panda: മൂന്നിനും ഒരേ first sound, p... p...\nചുണ്ടുകൾ ചേർത്ത് press ചെയ്ത് pop ചെയ്യുമ്പോൾ ഒരു ചെറിയ കാറ്റ് വരും. കുട്ടിയോടൊപ്പം ഒന്ന് നോക്കൂ.\nKutty Phonics-ൽ Naina Teacher-ഉം Arun Sir-ഉം pig കാണിച്ചുതരും.\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nതോട്ടത്തിൽ ഒരു pig! 🐷\nPig, Parrot, Panda: മൂന്നിനും ഒരേ first sound, p... p...\nചുണ്ടുകൾ ചേർത്ത് press ചെയ്ത് pop ചെയ്യുമ്പോൾ ഒരു ചെറിയ കാറ്റ് വരും.\nNaina Teacher-ഉം Arun Sir-ഉം pig കാണിച്ചുതരും.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Sound p: Pig, Parrot, Panda Share a First Sound | Kutty Phonics",
+  "youtube_description": "Kids hear the sound p (p... p...) in pig, parrot and panda, with a mouth tip: press your lips and pop out a little puff of air.\nPlay along: say p... p... with your child and feel the puff on your hand.\nകുട്ടിയോടൊപ്പം p... p... പറഞ്ഞ് നോക്കൂ. Naina Teacher-ഉം Arun Sir-ഉം Kutty Phonics-ൽ pig കാണിച്ചുതരും.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "fact": "p",
+  "lang": "en"
+ },
+ "summary": "3D story for parents (English) about the sound p. Hook: {'lines': ['Who is here?'], 'gold': 'A pig?!'}. Lines: Amma, a pig in the garden! / p... p... / Pig! Parrot! Panda! The same first sound! / Press and pop! Feel the puff of air. / In Kutty Phonics, Naina Teacher and Arun Sir show pig. / p... p... / Hello, pig! / Want the app link? Comment APP.",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 2201,
+   "cost_equiv_usd": 0.18949000000000002,
+   "turns": 1
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 3260,
+   "cost_equiv_usd": 0.1587854,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 32820,
+   "out": 2636,
+   "cost_equiv_usd": 0.124814,
+   "turns": 11
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1623,
+   "cost_equiv_usd": 0.0413354,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-11-29T11:01:58Z"
+}
