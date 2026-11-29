@@ -7,6 +7,8 @@ credits or down. Keys come from the environment (GitHub Secrets): ELEVENLABS_API
 Roles (who speaks):
     narr_ml     story narrator, Malayalam        ElevenLabs "Aadhira"           Gemini "Kore"
     ammu        Ammu, the child, Malayalam       ElevenLabs "Gudiya"            Gemini "Leda"
+    narr_en     story narrator, English          the same voice as narr_ml, speaking English (the English story days)
+    ammu_en     Ammu, the child, English         the same voice as ammu, speaking English
     teacher_ml  Naina Teacher, Malayalam         ElevenLabs "Samitha"           Gemini "Aoede" (not her voice)
     teacher_en  Arun Sir, English                ElevenLabs "Sid"               Gemini "Charon" (not his voice)
 Writes the audio and, with --align, the words with their start and end in seconds:
@@ -19,6 +21,8 @@ import argparse, base64, json, os, struct, subprocess, sys, urllib.error, urllib
 ROLES = {
     'narr_ml': {'el': 'QddF6FE7j4ZjMcrHQ2BK', 'lang': 'ml', 'stab': 0.45, 'g': 'Kore'},
     'ammu': {'el': 'e3FEEanj39p8QCSMe8iV', 'lang': 'ml', 'stab': 0.4, 'g': 'Leda'},
+    'narr_en': {'el': 'QddF6FE7j4ZjMcrHQ2BK', 'lang': 'en', 'stab': 0.45, 'g': 'Kore'},
+    'ammu_en': {'el': 'e3FEEanj39p8QCSMe8iV', 'lang': 'en', 'stab': 0.4, 'g': 'Leda'},
     'teacher_ml': {'el': 'OPggdAvz9vtogYnK5Ge4', 'lang': 'ml', 'stab': 0.5, 'g': 'Aoede'},
     'teacher_en': {'el': '0muxiGNHAVvmM1qWRtyV', 'lang': 'en', 'stab': 0.5, 'g': 'Charon'},
 }

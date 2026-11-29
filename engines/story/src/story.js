@@ -123,6 +123,7 @@ for (const d of defs) {
 }
 for (const [c, name, gain] of spec.sfx || []) SFX.push([cue(c), name, gain ?? 0.45]);
 export const HOOK = spec.hook || null;
+export const LANG = spec.lang || 'ml';
 export const COVER_T = spec.cover_at != null ? cue(spec.cover_at) : Math.min(hookEnd - 0.4, Math.max(0.6, hookEnd * 0.55));
 
 // the app pictures this story draws (cards, lesson keyword pictures) are loaded before the first frame

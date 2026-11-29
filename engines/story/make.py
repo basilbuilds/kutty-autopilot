@@ -20,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SR = 48000
 ROLE = {'ammu': 'ammu', 'narr': 'narr_ml', 'amma': 'narr_ml', 'papa': 'narr_ml'}
+ROLE_EN = {'ammu': 'ammu_en', 'narr': 'narr_en', 'amma': 'narr_en', 'papa': 'narr_en'}   # "lang": "en": the same voices in English
 TEMPLATES = {'prop_in_world', 'face_react', 'show_card', 'compare_props', 'app_lesson', 'two_shot', 'payoff', 'end_card'}
 # the app words that have a picture: a picture-card standee "card:<word>[:<mark>]" can show any of them
 CARD_WORDS = {w['w'] for w in json.load(open(os.path.join(ROOT, 'data', 'words.json')))['words'] if w.get('emoji')}
@@ -182,7 +183,7 @@ def take_for(spec, i, line, silent, spec_dir):
             d = 0.09 * (len(w) + 2)
             out.append({'w': w, 's': round(t, 3), 'e': round(t + d * 0.9, 3)}); t += d
         return None, {'engine': 'none', 'words': out, 'duration': round(t + 0.15, 3)}
-    role = ROLE[line['who']]
+    role = (ROLE_EN if spec.get('lang') == 'en' else ROLE)[line['who']]
     tag = line.get('tag')
     h = hashlib.sha1(f'{role}|{tag}|{say}'.encode()).hexdigest()[:16]
     cache = os.path.join(ROOT, 'build', 'voice-cache'); os.makedirs(cache, exist_ok=True)

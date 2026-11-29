@@ -3,9 +3,13 @@
 game   planned in code from the app's own data: a rotation of sounds (the held sounds first: they play best), two
        rounds, the right word starts with the sound by the app's sound breakdown, the others share no letters with it
 song   Claude writes it from a gag example of the day's sound (prompts/write_song.md)
-story  Claude writes it from the engine's shot templates and props (prompts/write_story.md)
+story  Claude writes it from the engine's shot templates and props (prompts/write_story.md, write_story_en.md)
+
+Languages by day (Bazi 2026-11-29: one game a day, and the game and the story each alternate day by day): the game is
+Malayalam (Naina Teacher) on 2026-11-29 and every second day from it, English (Arun Sir) in between; the story is the
+other way round (English on 2026-11-29), so a day has one of each. Songs stay English, unchanged.
 """
-import glob, hashlib, importlib.util, json, os, random, re
+import datetime as dt, glob, hashlib, importlib.util, json, os, random, re
 
 import claude
 
@@ -41,22 +45,44 @@ def _first(w):
     return w.get('sound') if w.get('sound') and w['w'].startswith(SOUNDS.get(w.get('sound'), {}).get('g', '#')) else None
 
 
+LANG_DAY0 = dt.date(2026, 11, 29)   # the game is Malayalam and the story English on this day; both alternate daily
+
+
+def _day(sid):
+    """the slot's day from its id (2026-11-29-0800, or test-20261129-0912-r40); today in India for anything else"""
+    m = re.search(r'(\d{4})-?(\d{2})-?(\d{2})', sid)
+    if m:
+        return dt.date(int(m[1]), int(m[2]), int(m[3]))
+    return (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)).date()
+
+
+def game_lang(sid):
+    return 'ml' if (_day(sid) - LANG_DAY0).days % 2 == 0 else 'en'
+
+
+def story_lang(sid):
+    return 'en' if (_day(sid) - LANG_DAY0).days % 2 == 0 else 'ml'
+
+
 def _past(hist, kind, n):
     return [h for h in hist if h.get('kind') == kind][-n:]
 
 
 def plan_game(sid, hist, feedback=None):
-    games = _past(hist, 'game', 1000)
+    games = [h for h in _past(hist, 'game', 1000) if h['id'] != sid]   # a remade slot never counts itself
     k = len(games)
-    lang = 'en' if k % 2 == 0 else 'ml'
+    lang = game_lang(sid)   # by day, not by count: a held game counted twice and repeated a language (2026-11-29)
     rng = _rng(sid)
     used = set()
     for h in games[-12:]:
         used.update((h.get('topic') or {}).get('words', []))
     pics = [w for w in WORDS if w.get('emoji') and w['w'] in QUIZ_OK]
     rounds, words_used = [], []
+    # the sounds go on from the last game's (counting games repeated v and z after a held game was remade, 2026-11-29)
+    last = next((h['topic']['sounds'] for h in reversed(games) if (h.get('topic') or {}).get('sounds')), None)
+    start = GAME_SOUNDS.index(last[-1]) + 1 if last and last[-1] in GAME_SOUNDS else 2 * k
     for r in range(2):
-        snd = GAME_SOUNDS[(2 * k + r) % len(GAME_SOUNDS)]
+        snd = GAME_SOUNDS[(start + r) % len(GAME_SOUNDS)]
         g = SOUNDS[snd]['g']
         # the app's own keywords for the sound first (sun, snake, sock...), then its other picture words
         right = [w for w in pics if w['w'] in SOUNDS[snd]['kw'] and _first(w) == snd and w['w'] not in used and w['w'] not in words_used]
@@ -278,6 +304,13 @@ def _shown(shot, sound, prop_word):
     return {w for w in out if w}
 
 
+def _bridge_tok(tok, sound):
+    """one word that is only the lesson's Malayalam sound bridge, once or repeated (ആ..., സ്സ്സ്)"""
+    ml = SOUNDS[sound]['ml']
+    tok = tok.strip(_PUNCT)
+    return bool(tok) and len(tok) % len(ml) == 0 and tok == ml * (len(tok) // len(ml))
+
+
 def _says_sound(say, sound):
     """the sound said on its own: the lesson's Malayalam sound bridge as a word of its own, once or repeated (ആ..., സ്സ്സ്)"""
     ml = SOUNDS[sound]['ml']
@@ -357,8 +390,22 @@ def check_story(spec, sound):
             alt = (f'the prop {" or ".join(fit)}' if fit else 'a picture card standee')
             alt += f' (or "prop": "card:<word>" for any of: {", ".join(_start_words(sound)[:6]) if len(_start_words(sound)) >= 2 else "the topic words"})'
             err.append(f'the first shot shows {", ".join(off)}, which does not {"start with" if len(_start_words(sound)) >= 2 else "have"} the sound {SOUNDS[sound]["g"]}: the hook picture must be one of the story\'s words; use {alt}')
-    # the sound said on its own early, so a child hears it before the words
     snd = SOUNDS[sound]
+    # an English story: English words, and the sound itself in lines of its own written as the lesson's Malayalam sound
+    # bridge (the game's English voice says the bare sound from that spelling; an English spelling such as "a..." is
+    # read as the letter name)
+    if spec.get('lang') == 'en':
+        mal = re.compile(r'[\u0D00-\u0D7F]')
+        for i, l in enumerate(lines):
+            say = re.sub(r'\[[^\]]*\]', ' ', l.get('say', ''))
+            if mal.search(say) and not all(_bridge_tok(t, sound) for t in say.split() if t.strip(_PUNCT)):
+                err.append(f'line {i} ("{l.get("show", "")}") has Malayalam in say beside other words: this story is in English, so say is '
+                           f'English, and the sound itself goes in a line of its own with only the sound bridge ("{snd["ml"]}... {snd["ml"]}...", show "{snd["g"]}... {snd["g"]}...")')
+            if mal.search(l.get('show', '')):
+                err.append(f'line {i}: show has Malayalam letters, but this story is in English: write the caption in English')
+        if mal.search(hook_text):
+            err.append('the hook has Malayalam letters, but this story is in English: write the hook in English')
+    # the sound said on its own early, so a child hears it before the words
     if not any(_says_sound(l.get('say', ''), sound) for l in lines[:2]):
         err.append(f'line 0 or line 1 must say the sound itself on its own, as the app teaches it: "{snd["ml"]}... {snd["ml"]}..." in say (and "{snd["g"]}... {snd["g"]}..." in show)')
     # one idea: the words in the story have the sound (one mix-up or contrast word may be another)
@@ -455,20 +502,21 @@ def _story_topic(snd):
 def plan_story(sid, hist, feedback=None):
     sounds = [s['id'] for s in SOUNDS.values() if s.get('note_en')]   # the same rotation as before
     k = len(_past(hist, 'story', 1000))
-    sound = sounds[k % len(sounds)]
+    sound = sounds[k % len(sounds)]   # the next sound each day, so the English and the Malayalam days never tell the same story
+    lang = story_lang(sid)
     topic = _story_topic(sound)
     exs = sorted(glob.glob(os.path.join(ROOT, 'engines', 'story', 'examples', '*.json')))
     ex = json.load(open(exs[0])) if exs else {}
     schema = open(os.path.join(ROOT, 'engines', 'story', 'spec.schema.json')).read()
     readme = claude.read('engines/story/README.md')
     readme = readme[:readme.find('## Framing')] if '## Framing' in readme else readme[:16000]   # templates, props and sets
-    prompt = _fill(claude.read('prompts/write_story.md'), {
+    prompt = _fill(claude.read('prompts/write_story_en.md' if lang == 'en' else 'prompts/write_story.md'), {
         'topic': topic, 'engine': readme, 'schema': schema[:12000],
         'example': json.dumps(ex, ensure_ascii=False)[:10000],
         'words': json.dumps([{'w': w['w'], 'emoji': w['emoji'], 'ml': w['ml']} for w in STORY_WORDS.values()], ensure_ascii=False),
         'facts': claude.read('brand/facts.md'), 'rules': claude.read('brand/rules.md'), 'recent': _recent(hist, 'story'),
         'feedback': feedback or ''})
-    spec = fix_story(claude.ask_json(prompt))
+    spec = fix_story(claude.ask_json(prompt)); spec['lang'] = lang
     # the rules code can check: two chances to fix them, then the slot fails here instead of after an hour of rendering
     for attempt in range(3):
         errs = check_story(spec, sound)
@@ -478,10 +526,12 @@ def plan_story(sid, hist, feedback=None):
             raise RuntimeError('the story spec broke the story rules three times: ' + '; '.join(errs))
         print('story spec problems:', *errs, sep='\n  ')
         spec = fix_story(claude.ask_json(prompt + '\n\nYour spec broke these story rules. Fix every one and return the whole spec again:\n- ' + '\n- '.join(errs)))
+        spec['lang'] = lang
     _validate('story', spec)
     hook = spec.get('hook') or spec.get('hook_headline') or ''
     lines = ' / '.join(l.get('show', '') for l in spec.get('lines', []))
-    return spec, f"3D story for parents about the sound {SOUNDS[sound]['g']}. Hook: {hook}. Lines: {lines}", {'fact': sound}
+    lname = 'English' if lang == 'en' else 'Malayalam'
+    return spec, f"3D story for parents ({lname}) about the sound {SOUNDS[sound]['g']}. Hook: {hook}. Lines: {lines}", {'fact': sound, 'lang': lang}
 
 
 def plan(kind, sid, hist, feedback=None):

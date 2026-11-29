@@ -136,7 +136,7 @@ def main():
     os.makedirs(odir, exist_ok=True)
     hist = history()
     record = {'id': sid, 'kind': kind, 'started': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'attempts': []}
-    feedback, held, verdict, summary, topic = None, True, None, '', None
+    feedback, held, verdict, summary, topic, why = None, True, None, '', None, ''
     attempt = 0
     while attempt < 2:
         attempt += 1
@@ -144,11 +144,14 @@ def main():
         spec_path = os.path.join(odir, 'spec.json')
         json.dump(spec, open(spec_path, 'w'), indent=1, ensure_ascii=False)
         rc = render(kind, spec_path, odir)
-        if rc == 3 and kind != 'game':
-            print(f'{kind}: out of voice or music credits, making a game instead')
+        if rc == 3:
+            # out of voice or music credits: the slot is held and an issue says so. No game stands in any more: one game
+            # a day (Bazi 2026-11-29, after the 17:00 song of 2026-11-28 became a second game)
+            why = 'out of voice or music credits'
+            print(f'{kind}: {why}, the slot is held (no other kind stands in: one game a day)')
             record['attempts'].append({'kind': kind, 'render': 'no credits'})
-            kind = 'game'; feedback = None; attempt = 0   # the game gets its own two tries (a song that ran out on
-            continue                                       # its rewrite once ended with no video at all)
+            summary = summary or f'{kind} not made: {why}'
+            break
         if rc != 0:
             record['attempts'].append({'kind': kind, 'topic': topic, 'render': f'exit {rc}'})
             feedback = f'the render failed (exit {rc}); keep to the schema and the examples exactly'
@@ -179,6 +182,7 @@ def main():
         json.dump(hist, open(os.path.join(ROOT, 'data', 'history.json'), 'w'), indent=1, ensure_ascii=False)
     out('held', 'true' if held else 'false')
     out('kind', kind)
+    out('why', why)
 
 
 if __name__ == '__main__':

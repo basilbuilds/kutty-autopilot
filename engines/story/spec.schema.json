@@ -7,7 +7,7 @@
   "properties": {
     "kind": {"const": "story"},
     "id": {"type": "string"},
-    "lang": {"enum": ["ml"]},
+    "lang": {"enum": ["ml", "en"], "description": "ml: Malayalam lines; en: English lines (the sound itself still said in lines of its own as the Malayalam sound bridge)"},
     "note": {"type": "string", "description": "where the fact comes from (the app's own note in data/sounds.json); not shown"},
     "hook": {"type": "object", "required": ["gold"], "properties": {
       "lines": {"type": "array", "items": {"type": "string"}, "maxItems": 2, "description": "white rows above the gold row"},

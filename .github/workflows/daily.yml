@@ -4,7 +4,8 @@ name: Daily Kutty video
 # 20:00 a 3D story. Each run makes the next slot that has no video yet: Claude writes it (except the game, which is
 # planned from the app's own data), the engine voices and renders it, Claude reviews the stills and the words, and
 # only a video that passes is posted at its slot time to Instagram, Facebook, YouTube and Threads. A video that fails
-# the review is held and an issue is opened instead.
+# the review is held and an issue is opened instead; so is a slot that runs out of voice or music credits (no other kind
+# stands in: one game a day). The game and the story change language day by day (pipeline/kinds.py).
 #
 # Switches (repository variables): DAILY=on makes videos on the schedule; POSTING=on posts them. Manual runs always
 # make (test=true never posts).
@@ -84,6 +85,7 @@ jobs:
       id: ${{ steps.pick.outputs.id }}
       held: ${{ steps.daily.outputs.held }}
       kind: ${{ steps.daily.outputs.kind }}
+      why: ${{ steps.daily.outputs.why }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -257,6 +259,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           what="failed"; [ "${{ needs.make.outputs.held }}" = true ] && what="held by the review (not posted)"
+          [ -n "${{ needs.make.outputs.why }}" ] && what="not made: ${{ needs.make.outputs.why }} (not posted)"
           gh issue create --repo "${{ github.repository }}" \
             --title "Kutty video ${{ needs.make.outputs.id || needs.guard.outputs.id }} ${what}" \
             --body "Kind: ${{ needs.make.outputs.kind || needs.guard.outputs.kind }}. Logs and the video: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} . The review and the record are in data/reels/${{ needs.make.outputs.id || needs.guard.outputs.id }}.json."

@@ -135,6 +135,8 @@ const fadeEl = document.getElementById('fade');
 const hookEl = document.getElementById('hook');
 const endEl = document.getElementById('end');
 const hud = document.getElementById('hud');
+// an English story (spec lang "en"): the end card's ask in English (the page's default is the Malayalam one)
+if (EDIT.LANG === 'en') endEl.querySelector('.ask').innerHTML = 'Comment <b style="margin:0 4px">APP</b> for the link';
 if (HOOK) hookEl.innerHTML = `<div class="head">${(HOOK.lines || []).map(l => l.replace(/[<>&]/g, '')).join('<br>')}${HOOK.gold ? `<br><b>${HOOK.gold.replace(/[<>&]/g, '')}</b>` : ''}</div>`;
 else hookEl.style.display = 'none';
 window.STORY = { DURATION, SFX, COVER_T, SHOTS: SHOTS.map(s => ({ start: s.start, end: s.end, template: s.template })), CAPTIONS };
