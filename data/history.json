@@ -78,12 +78,18 @@
    "sound": "ee",
    "gag": "bee"
   },
-  "status": "ready",
+  "status": "posted",
   "summary": "Sound song for ee (gag bee): two letters sing their sound, then bee, tree, sheep, cheese.",
   "source": "the GitHub song test test-20261128-1301-r31, held only by a gate bug (cues_guessed 0 and song_lead_cut_s 0.0 read as failures; fixed the same day); second review passed (hook 6, clarity 7, phonics 8, kid_safe 9, brand 8, visuals 6); the reviewer's missing-cheese notes were frame timing (the cheese card and recap tile are in the video); Bazi asked to post the test as the next slot instead of wasting it",
   "claim": {
    "run": "46234632488",
    "at": "2026-11-29T11:30:00Z"
+  },
+  "posted": {
+   "instagram": "https://www.instagram.com/reel/DgUudp5AB9m/",
+   "facebook": "https://www.facebook.com/reel/1536222728379233/",
+   "youtube": "https://youtube.com/shorts/mdgQfcmBZTg",
+   "threads": "https://www.threads.com/@kuttyphonics/post/DgUutDfgkik"
   }
  },
  {
