@@ -1,0 +1,87 @@
+{
+ "id": "test-20261129-0413-r47",
+ "kind": "story",
+ "started": "2026-11-29T04:13:47Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "p",
+    "lang": "en"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 6
+    },
+    "pass": true,
+    "problems": [
+     "Setting mismatch: the pig and parrot are in a bright garden, but Ammu is in a dark, night-blue room. The face shots look gloomy for a cheerful kids' video, and the garden never connects to her room.",
+     "Ammu's face in the reaction stills (shots 2, 4, 6) is flat. Her mouth is closed while she says 'p... p...', her eyes look down and sideways, and she shows no surprise or delight, so the sound is not modelled with the lips.",
+     "Shot 5 caption 'Naina Teacher and Arun Sir' wraps onto two lines and sits over the lesson card's lower area. It is readable but cramped.",
+     "The parrot's thin grey stick legs and the pig's raised hoof (a flat disc in shot 7) look slightly unfinished.",
+     "The cover hook 'In the garden / A pig?!' is clear, but the first still shows only a calm pig and gives no sense of surprise or action.",
+     "The mouth tip 'Press and pop! Feel the puff.' could not be checked against data/sounds.json here. Confirm it matches the app's tip line for p."
+    ],
+    "fixes": [
+     "Light the Ammu shots like daytime, or add a garden window or doorway, so the room and the garden feel like one place.",
+     "Animate Ammu's lips to close and pop on 'p... p...', and give her a wide-eyed, smiling reaction on the first line.",
+     "Shorten the shot 5 caption to 'Naina Teacher, Arun Sir' so it fits on one line, or move it clear of the pig card.",
+     "Fix the parrot legs and the pig's raised-hoof model, or crop to hide them.",
+     "Strengthen the first frame: put the pig mid-hop or peeking in from the side of the frame, with the headline 'A pig in the garden?!'.",
+     "Verify the 'Press and pop! Feel the puff.' wording against the sounds.json tip for p before posting."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nതോട്ടത്തിൽ ഒരു pig! 🐷 pig, parrot: രണ്ടിന്റെയും ആദ്യത്തെ sound p... p... ഒന്നുതന്നെ.\nചുണ്ടുകൾ അമർത്തി പെട്ടെന്ന് തുറന്ന് ഒരു ചെറിയ കാറ്റ് വിടാൻ കുട്ടിയെ കാണിക്കൂ.\nKutty Phonics ൽ Naina Teacher (മലയാളത്തിൽ) ഉം Arun Sir (English ൽ) ഉം ഈ sound പഠിപ്പിക്കും.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nതോട്ടത്തിൽ ഒരു pig! 🐷 pig, parrot: രണ്ടിന്റെയും ആദ്യത്തെ sound p... p... ഒന്നുതന്നെ.\nചുണ്ടുകൾ അമർത്തി പെട്ടെന്ന് തുറന്ന് ഒരു ചെറിയ കാറ്റ് വിടാൻ കുട്ടിയെ കാണിക്കൂ.\nKutty Phonics ൽ Naina Teacher (മലയാളത്തിൽ) ഉം Arun Sir (English ൽ) ഉം ഈ sound പഠിപ്പിക്കും.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nതോട്ടത്തിൽ ഒരു pig! 🐷 pig, parrot: രണ്ടിന്റെയും ആദ്യത്തെ sound p... p... ഒന്നുതന്നെ.\nചുണ്ടുകൾ അമർത്തി പെട്ടെന്ന് തുറന്ന് ഒരു ചെറിയ കാറ്റ് വിടാൻ കുട്ടിയെ കാണിക്കൂ.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Learn the Sound P: Pig and Parrot Start the Same | Kutty Phonics",
+  "youtube_description": "A pig in the garden! Children learn the first sound p in pig and parrot, and how the lips press and pop.\nPlay along: say p... p... with your child and feel the little puff of air on your hand.\nമലയാളം: pig, parrot എന്നിവയുടെ ആദ്യത്തെ sound p ആണ്. കുട്ടിയോടൊപ്പം പറഞ്ഞുനോക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "fact": "p",
+  "lang": "en"
+ },
+ "summary": "3D story for parents (English) about the sound p. Hook: {'lines': ['In the garden'], 'gold': 'A pig?!'}. Lines: Amma! A pig is in the garden! / p... p... / Pig, parrot: the same first sound! / Press and pop! Feel the puff. / In Kutty Phonics, Naina Teacher and Arun Sir teach the sound in pig. / p... p... / Pig! Parrot! / Want the app link? Comment APP.",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 2419,
+   "cost_equiv_usd": 0.1492234,
+   "turns": 1
+  },
+  {
+   "in": 6,
+   "cache_read": 52915,
+   "out": 3012,
+   "cost_equiv_usd": 0.18997550000000002,
+   "turns": 3
+  },
+  {
+   "in": 6,
+   "cache_read": 70361,
+   "out": 2325,
+   "cost_equiv_usd": 0.1210181,
+   "turns": 12
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1623,
+   "cost_equiv_usd": 0.041379400000000004,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-11-29T04:28:35Z"
+}
