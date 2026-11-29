@@ -18,12 +18,12 @@ h1 em, h2 em { font-style:normal; }
 .pill .app { display:inline-block; font:800 34px/1 Andika, sans-serif; color:var(--ink); background:var(--mango);
   border-radius:12px; padding:8px 14px 6px; margin-right:10px; vertical-align:middle; box-shadow:0 4px 0 var(--mango-d); }
 .opt { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; background:#fff;
-  border-radius:44px; width:232px; height:272px; margin:9px; box-shadow:0 12px 0 rgba(43,35,80,.16);
+  border-radius:44px; width:232px; height:272px; margin:9px 6px; box-shadow:0 12px 0 rgba(43,35,80,.16);
   border:9px solid transparent; position:relative; vertical-align:top; }
 .opt img { width:184px; height:184px; }
 .opt.right { border-color:var(--leaf); background:#EFFFF6; }
 .opt.dim { opacity:.35; filter:grayscale(.8); }
-.tick { position:absolute; right:-22px; top:-26px; width:92px; height:92px; }
+.tick { position:absolute; right:-14px; top:-26px; width:92px; height:92px; }
 .count { position:relative; display:inline-grid; place-items:center; width:210px; height:210px; }
 .count svg { position:absolute; inset:0; transform:rotate(-90deg); }
 .count b { position:relative; z-index:1; font-size:120px; font-weight:800; color:#fff; paint-order:stroke fill; -webkit-text-stroke:14px var(--ink); }
