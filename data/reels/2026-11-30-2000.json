@@ -1,0 +1,125 @@
+{
+ "id": "2026-11-30-2000",
+ "kind": "story",
+ "started": "2026-11-30T10:52:56Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "i",
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 6,
+     "phonics": 8,
+     "kid_safe": 9,
+     "brand": 8,
+     "visuals": 5
+    },
+    "pass": false,
+    "problems": [
+     "Shot 5 (payoff) fails visually. The caption says 'i... fish!', but the fish is almost fully hidden behind the ship, so the thing being named is not in frame. With the sound off, the picture contradicts the word.",
+     "Shot 4 (app lesson) shows the word 'insect' with a ladybird while the voice says 'fish, ship'. The word on screen does not match what is said, which muddles the one idea, especially with the sound off.",
+     "The shot 3 face looks sleepy and half-lidded, in a dark, dim room with a flat expression. It reads as uncanny or slightly sad, not as a child cheerfully saying a sound. It clashes with the bright fish and ship shots.",
+     "'ചെറുതായി ചിരിച്ച്' (smile a little) is a mouth-tip claim that cannot be checked against the facts given. If the app's mouth tip for i says something different, this is a wrong phonics fact.",
+     "The teacher avatar on the app screen sits at the very bottom, below the safe area (y 1600). The shot 6 end card also sits low, around y 1140 to 1530 of 1920, which is acceptable.",
+     "The hook is decent, since a fish in a garden is odd. But the cover shows only the fish and the headline, with no child or reaction, and the phonics idea is not hinted at in the first 2 seconds."
+    ],
+    "fixes": [
+     "Re-frame shot 5 so the fish and the ship are both fully visible side by side, as in shot 2. Alternatively, show the fish alone for 'i... fish!' and then the ship alone for 'i... ship!'.",
+     "Use an app screen for the picture word 'fish' or 'ship' instead of 'insect'. If no such screen exists, use the shot 2 card view during the lesson line, or cut the insect screen and keep the i letter card with the Malayalam pill.",
+     "Re-render the girl in shot 3 with brighter lighting, open eyes and a clear small smile. Or swap in the shot 1 fish reacting, so the face matches the cheerful tone.",
+     "Check the 'smile a little' line against the i tip in data/sounds.json. Use the app's exact tip wording, or drop the line and say only 'ചെറിയ ശബ്ദം: i' (a short sound).",
+     "Put the teacher avatar and the bottom captions inside the safe area, or crop the app screen so the avatar sits above y 1600."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "i",
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 7,
+     "phonics": 9,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 7
+    },
+    "pass": true,
+    "problems": [
+     "Hook: a striped fish lying on grass is intriguing, but the cover has no child or face. The headline sits on a muddy, blurry dark patch over the red wall, which looks a bit rough.",
+     "Shot 4 shows the app screen with the word 'insect' while the voice is still talking about fish and ship. This is a small mismatch for a viewer watching with the sound off.",
+     "Ammu's face in shot 2 is slightly uncanny: the eyes are uneven and the gaze drifts. The caption sits over her chest, which is fine, but the shot is not warm.",
+     "Shot 1 has a second eye bulging on top of the fish's head, which looks odd in the very first frame.",
+     "The fish is out of water on grass. It reads as a funny cartoon, but a very literal child could take it as a stranded fish. Shot 5 returns it to water, which softens this."
+    ],
+    "fixes": [
+     "Redraw the hook headline backing as a clean, rounded, semi-opaque pill, or add a soft outline, so the muddy dark rectangle disappears. Add Ammu's surprised face, or a small 'i' tile, to the cover so it is clearer who is speaking.",
+     "In shot 4, show the app's 'i' screen with the fish or ship word, or keep the 'insect' screen but cut the shot to start at the Naina Teacher and Arun Sir line so it matches what is said.",
+     "Fix the fish's eye placement in shot 1 so only one eye shows on each side, and give Ammu a more even, smiling expression in shot 2.",
+     "Optionally, make the first line 'അമ്മേ! തോട്ടത്തിൽ മീൻ!' with a happy giggle, so the fish on the grass feels playful rather than stranded."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nതോട്ടത്തിൽ ഒരു fish കണ്ടപ്പോൾ കുട്ടി അമ്മയെ വിളിച്ചു! fish, ship: രണ്ടിലും ഒരേ ചെറിയ ശബ്ദം: i.\nKutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ i പറഞ്ഞുതരും.\nകുട്ടിയോടൊപ്പം പറഞ്ഞുനോക്കൂ: i... fish! i... ship!\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nതോട്ടത്തിൽ ഒരു fish കണ്ടപ്പോൾ കുട്ടി അമ്മയെ വിളിച്ചു! fish, ship: രണ്ടിലും ഒരേ ചെറിയ ശബ്ദം: i.\nKutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ i പറഞ്ഞുതരും.\nകുട്ടിയോടൊപ്പം പറഞ്ഞുനോക്കൂ: i... fish! i... ship!\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nതോട്ടത്തിൽ ഒരു fish കണ്ടപ്പോൾ കുട്ടി അമ്മയെ വിളിച്ചു! fish, ship: രണ്ടിലും ഒരേ ചെറിയ ശബ്ദം: i.\nNaina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ i പറഞ്ഞുതരും.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Learn the short i sound with fish and ship | Kutty Phonics",
+  "youtube_description": "A little story about the short i sound, heard in fish and ship.\nSay it along with the video: i... fish! i... ship!\nകുട്ടിയോടൊപ്പം i... fish! i... ship! എന്ന് പറഞ്ഞുനോക്കൂ. Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും പഠിപ്പിക്കും.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "fact": "i",
+  "lang": "ml"
+ },
+ "summary": "3D story for parents (Malayalam) about the sound i. Hook: {'lines': [], 'gold': 'മീനോ?!'}. Lines: അമ്മേ! തോട്ടത്തിൽ ഒരു fish! / i... i... ചെറിയ ശബ്ദം കേൾക്കൂ. / fish, ship: രണ്ടിലും ഒരേ ശബ്ദം: i! / Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ i പറഞ്ഞുതരും. / i... fish! i... ship! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 3665,
+   "cost_equiv_usd": 0.1683305,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 32995,
+   "out": 2224,
+   "cost_equiv_usd": 0.1055435,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 3947,
+   "cost_equiv_usd": 0.1678754,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34634,
+   "out": 2024,
+   "cost_equiv_usd": 0.0960034,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1552,
+   "cost_equiv_usd": 0.0416734,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-11-30T11:32:23Z"
+}
