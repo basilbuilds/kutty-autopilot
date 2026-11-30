@@ -14,7 +14,7 @@
               "description": "scenery: blue sky (backwaters, spice, vallamkali), tea hills (munnar), sunset (kovalam, pooram), festival gold (onam), night (kathakali); without it, the format's own world"},
     "rounds": {
       "type": "array", "minItems": 1, "maxItems": 2,
-      "description": "two rounds make 27 to 31 s with the end card; no picture twice in one video",
+      "description": "two rounds make about 30 s with the end card (a blend about 34 s); no picture twice in one video",
       "items": {
         "type": "object",
         "additionalProperties": false,

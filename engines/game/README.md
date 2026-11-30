@@ -14,7 +14,8 @@ question, its own composition, its own world and its own music key and tempo:
 
 Every round: the question, the teacher (the sound itself said from the app's own spelling of it), a 3-2-1 countdown so a
 parent can pause, then the answer lit green with a burst of light rays and confetti from BEHIND its card, the word, its
-Malayalam meaning (Malayalam days), the sound, a word of praise. Two rounds, 27 to 31 s. It closes on the end card:
+Malayalam meaning (Malayalam days), the sound (not in a blend or an odd one out, whose cards show it), a word of praise.
+Two rounds: about 30 s (a blend about 34 s: every sound is said twice). It closes on the end card:
 icon, Kutty Phonics / കുട്ടി ഫോണിക്സ്, Free to download, the App Store and Google Play badges, "APP എന്ന് കമന്റ്
 ചെയ്യൂ" and the trademark lines; the end card stays up to the last frame.
 

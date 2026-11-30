@@ -1101,7 +1101,9 @@ def main():
             rinfo = render(work, out, meta['total'], o.fps, meta['cover_at'], meta['stills'], frames=False)
             extra = []
             for p in sorted(work.glob('part_*.json')):     # each part checked its own frames
-                extra += json.loads(p.read_text()).get('layout_issues', [])
+                pr = json.loads(p.read_text())
+                extra += pr.get('layout_issues', [])
+                rinfo['checked'] = rinfo.get('checked', 0) + pr.get('checked', 0)
             report = finish(out, work, meta, rinfo, extra)
             for p in parts_:
                 p.unlink()
