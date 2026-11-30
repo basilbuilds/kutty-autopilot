@@ -33,29 +33,29 @@ bridge with English words in one line: "ആ... ant!" is not allowed; write the s
 line ("Ant! Apple!"). Every other line is plain English in both "say" and "show" (the same words), and the hook and all
 captions are English only: no Malayalam letters anywhere except those sound-only "say" lines.
 
-## The shape that works
+## Today's format (each day a different kind of story)
 
-1. The hook (line 0 and the first shot): a funny or surprising picture of a prop. The first shot is prop_in_world
-   (the hook headline covers the top third of the frame, where the faces of the home shots and the cards of
-   compare_props are; prop_in_world stands its prop below it). The headline (2 to 4 short English words a row) names
-   ONLY things that shot shows: if it says elephant, the first shot is the elephant prop. A hook that names something
-   not on screen fails the review. Props and animals are still pictures: they never talk, sing, open their mouths or
-   move on their own, and no hook or line says they do (a cat that "said something" with its mouth shut failed the
-   review). The surprise is in the picture: a prop where it should not be, a giant one, the wrong word card.
-   The hook picture is one of the story's OWN words (the topic's props, or "prop": "card:<word>", the app's picture
-   card standing in the set). Never a prop that only has the sound inside: for a, a cat hook (its first sound is k)
-   read as "a... is the cat's sound" and failed the review twice. The question the hook asks is answered by the
-   payoff with the same picture.
+{{format}}
+
+Follow the format's shape and its shots (its example lines are Malayalam: write yours in English). Line numbers and
+counts there are a guide; keep its first shot, its order of events and its sets.
+
+## Every story, whatever the format
+
+1. The hook (line 0 and the first shot): the headline (2 to 4 short English words a row) names ONLY things the first
+   shot shows (or asks about them without naming them). The first shot is the format's own shot or prop_in_world: they
+   frame their picture below the headline. Props and animals are still pictures: they never talk, sing, open their
+   mouths or move on their own, and no hook or line says they do. The hook picture is one of the story's OWN words
+   (the topic's props, or "prop": "card:<word>"). Never a prop that only has the sound inside: for a, a cat hook (its
+   first sound is k) read as "a... is the cat's sound" and failed the review twice.
 2. The sound itself, said on its own and cleanly, by line 1 at the latest: a sound-only line by Ammu or the narrator
    (say "ആ... ആ...", show "a... a..." for a), before the words, so a child hears the sound. Say it again later in
    another sound-only line before or after the words.
-3. The words side by side (compare_props, or show_card shots cued on each word), each on screen while it is said.
-4. The app: app_lesson for this sound. The line over it points at what the screen shows big (the sound, the letter or
-   the keyword), for example show "In Kutty Phonics, Naina Teacher and Arun Sir teach this a sound." Name BOTH
-   teachers in that one line and keep it on one caption card, or name neither.
-5. The payoff: Ammu gets it right, and the picture from the hook comes back happily. Show each word card once: a
-   second round of the same cards reads as repetition.
-6. The end line: "Want the app link? Comment APP."
+3. The app: one app_lesson shot for this sound; its word card shows a word the story SAYS (params.word). The line over
+   it points at what the screen shows big, for example show "In Kutty Phonics, Naina Teacher and Arun Sir teach this
+   a sound." Name BOTH teachers in that one line and keep it on one caption card, or name neither.
+4. Show each word card once: a second round of the same cards reads as repetition.
+5. The end line: "Want the app link? Comment APP."
 
 ## Pictures match the words
 
@@ -77,7 +77,7 @@ spec back.
 
 The engine (templates, props, sets, parameters): {{engine}}
 Schema: {{schema}}
-A complete example spec (Malayalam; yours is English): {{example}}
+A complete example spec of today's format (Malayalam, another sound; yours is English and your own story): {{example}}
 App words with pictures (w, emoji, ml): {{words}}
 Facts: {{facts}}
 Rules: {{rules}}

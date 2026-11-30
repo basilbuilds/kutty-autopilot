@@ -21,7 +21,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 SR = 48000
 ROLE = {'ammu': 'ammu', 'narr': 'narr_ml', 'amma': 'narr_ml', 'papa': 'narr_ml'}
 ROLE_EN = {'ammu': 'ammu_en', 'narr': 'narr_en', 'amma': 'narr_en', 'papa': 'narr_en'}   # "lang": "en": the same voices in English
-TEMPLATES = {'prop_in_world', 'face_react', 'show_card', 'compare_props', 'app_lesson', 'two_shot', 'payoff', 'end_card'}
+TEMPLATES = {'prop_in_world', 'face_react', 'show_card', 'compare_props', 'app_lesson', 'two_shot', 'payoff', 'end_card',
+             'riddle', 'hunt', 'magic', 'race', 'mystery'}   # the last five: the story formats' own shots (src/formats.js)
 # the app words that have a picture: a picture-card standee "card:<word>[:<mark>]" can show any of them
 CARD_WORDS = {w['w'] for w in json.load(open(os.path.join(ROOT, 'data', 'words.json')))['words'] if w.get('emoji')}
 
@@ -55,10 +56,16 @@ PROPS = PROP_WORD   # "p in PROPS": a 3D prop or a card standee
 VEHICLES = {'ship', 'boat', 'bus', 'van', 'train'}   # payoff vehicles (a rider at their seat); only FLOATERS go on the sea
 FLOATERS = {'ship', 'boat'}
 NEED = {'prop_in_world': ['prop'], 'face_react': ['who'], 'show_card': ['word'], 'compare_props': ['left', 'right'], 'app_lesson': ['sound'],
-        'two_shot': [], 'payoff': ['vehicle'], 'end_card': []}
+        'two_shot': [], 'payoff': ['vehicle'], 'end_card': [],
+        'riddle': ['prop', 'word', 'reveal_at'], 'hunt': ['items', 'sound'], 'magic': ['from', 'to', 'swap_at'], 'race': ['racers', 'win_at'],
+        'mystery': ['prop', 'word', 'reveal_at']}
 # the sets each template can use (home = the Kerala home at dusk; show_card, app_lesson and two_shot are always at home)
-SETS = {'prop_in_world': {'sea', 'garden', 'porch'}, 'face_react': {'home', 'garden', 'porch'}, 'compare_props': {'sea', 'garden', 'porch'},
-        'payoff': {'sea', 'garden', 'porch'}, 'end_card': {'home', 'sea', 'garden', 'porch'}}
+SETS = {'prop_in_world': {'sea', 'garden', 'porch', 'night'}, 'face_react': {'home', 'garden', 'porch', 'night'}, 'compare_props': {'sea', 'garden', 'porch', 'night'},
+        'payoff': {'sea', 'garden', 'porch'}, 'end_card': {'home', 'sea', 'garden', 'porch', 'night'},
+        'riddle': {'sea', 'garden', 'porch', 'night'}, 'hunt': {'garden', 'night'}, 'magic': {'sea', 'garden', 'porch', 'night'},
+        'race': {'sea', 'garden'}, 'mystery': {'garden', 'night'}}   # bushes and paw prints belong outdoors
+# props that walk on feet (paw prints in a mystery)
+WALKERS = {'sheep', 'cat', 'dog', 'cow', 'duck', 'hen', 'elephant', 'ant', 'pig', 'parrot', 'rabbit', 'zebra'}
 MOODS = {'puzzled', 'surprised', 'happy', 'proud', 'thinking', 'listening', 'worried'}
 CUE_RE = re.compile(r'^L(\d+)(?:@(.+?))?(?:#(\d+))?(!end)?(?:~([+-]?\d*\.?\d+))?$')
 
@@ -119,6 +126,23 @@ def check_spec(spec):
         if (t == 'show_card' or p.get('screen') == 'card') and p.get('word') not in words: err.append(f'shot {j}: card word {p.get("word")!r} is not an app word (data/words.json)')
         if t == 'two_shot' and p.get('mode', 'each') not in ('down', 'show', 'each'): err.append(f'shot {j}: mode must be down, show or each')
         if t == 'app_lesson' and p.get('view', 'close') not in ('close', 'phone'): err.append(f'shot {j}: view must be close or phone')
+        if t == 'hunt':
+            its = p.get('items') or []
+            if len(its) != 3: err.append(f'shot {j} (hunt): needs exactly 3 items')
+            for it in its:
+                if not isinstance(it, dict) or it.get('prop') not in PROPS or it.get('word') not in words: err.append(f'shot {j} (hunt): each item needs a prop and an app word ({it})')
+                elif 'at' not in it: err.append(f'shot {j} (hunt): each item needs "at" (the cue it is found on)')
+        if t == 'race':
+            rs = p.get('racers') or []
+            if len(rs) != 2 or any(not isinstance(r, dict) or r.get('prop') not in PROPS or r.get('word') not in words for r in rs): err.append(f'shot {j} (race): needs two racers, each with a prop and an app word')
+            if p.get('set', 'garden') == 'sea' and any(isinstance(r, dict) and r.get('prop') in VEHICLES - FLOATERS for r in rs): err.append(f'shot {j} (race): a land vehicle cannot race on the sea')
+            if p.get('set', 'garden') != 'sea' and any(isinstance(r, dict) and r.get('prop') in FLOATERS | {'fish', 'whale', 'octopus'} for r in rs): err.append(f'shot {j} (race): ships, boats and sea animals race on the sea')
+        if t == 'magic':
+            for k in ('from', 'to'):
+                v = p.get(k)
+                if not isinstance(v, dict) or v.get('prop') not in PROPS or v.get('word') not in words: err.append(f'shot {j} (magic): {k} needs a prop and an app word')
+        if t in ('riddle', 'mystery') and p.get('word') not in words: err.append(f'shot {j} ({t}): word must be an app word')
+        if t == 'mystery' and p.get('prop') not in WALKERS: err.append(f'shot {j} (mystery): the one who left the prints walks on feet: one of {sorted(WALKERS)}')
         if j and 'at' not in s: err.append(f'shot {j}: no "at" cue')
     if spec.get('hook') and '\u2014' in ' '.join(spec['hook'].get('lines', []) + [spec['hook'].get('gold', '')]): err.append('hook: em dash')
     try:   # the JSON Schema, when jsonschema is installed
@@ -380,6 +404,79 @@ def hook_check(edit):
     return sorted(set(bad))
 
 
+CAP_BAND = (1360, 1565)  # px of 1920: the one caption band (index.html #cap), two rows at most
+LAYOUT_SLACK = 4         # px a text box may touch the safe area's edge or another box (rounding, a shadow)
+SUBJECT_SAFE_SLACK = 36  # px a prop, card or vehicle may run past the safe area (a fin, a ring's rim); never past the frame
+
+
+def _overlap(a, b):
+    w = min(a[2], b[2]) - max(a[0], b[0]); h = min(a[3], b[3]) - max(a[1], b[1])
+    return (w, h, max(0, w) * max(0, h))
+
+
+def _area(b):
+    return max(1, (b[2] - b[0]) * (b[3] - b[1]))
+
+
+def layout_check(edit):
+    """The layout at many moments in every shot (edit.json LAYOUT, render.mjs dump: every 0.2 s and at every shot's
+    edges): text boxes (the caption, the hook, the end card, the app screen's pieces) inside the safe area and never on
+    each other, on a face or on a prop, card or vehicle the shot is about; those props never cut by the frame and inside
+    the safe area; nothing left half faded once its own fade is over. Returns the problems (empty when fine); each
+    problem is said once with the first time it happens and how many probes saw it."""
+    if 'LAYOUT' not in edit:
+        return []
+    S, W, H = SAFE, SAFE['width'], SAFE['height']
+    found = {}
+
+    def bad(key, msg):
+        if key not in found: found[key] = [msg, 0]
+        found[key][1] += 1
+    for pr in edit['LAYOUT']:
+        where = f'shot {pr["shot"] + 1} ({pr["template"]}) at {pr["t"]:.2f} s'
+        texts = [x for x in pr['texts'] if x['opacity'] > 0.05]
+        end = max([x['opacity'] for x in texts if x['what'] == 'end card'] or [0])
+        for x in texts:
+            b = x['box']
+            if b[0] < S['left'] - LAYOUT_SLACK or b[2] > S['right'] + LAYOUT_SLACK or b[1] < S['top'] - LAYOUT_SLACK or b[3] > S['bottom'] + LAYOUT_SLACK:
+                bad(('safe', pr['shot'], x['what']), f'{where}: the {x["what"]} {b} runs outside the safe area (x {S["left"]}-{S["right"]}, y {S["top"]}-{S["bottom"]})')
+            if x['what'] == 'caption' and (x.get('rows') or 1) > 2:
+                bad(('rows', pr['shot']), f'{where}: the caption "{x.get("text")}" takes {x["rows"]} rows (two at most): split the line into shorter cards')
+            if x['what'] == 'caption' and (b[1] < CAP_BAND[0] - LAYOUT_SLACK or b[3] > CAP_BAND[1] + LAYOUT_SLACK):
+                bad(('band', pr['shot']), f'{where}: the caption {b} leaves its band (y {CAP_BAND[0]}-{CAP_BAND[1]}): "{x.get("text")}"')
+            if 0.05 < x['opacity'] < 0.95 and not x.get('moving'):
+                bad(('fade', pr['shot'], x['what']), f'{where}: the {x["what"]} is half faded ({x["opacity"]:.2f}) after its own fade is over')
+        for i, a in enumerate(texts):
+            for c in texts[i + 1:]:
+                if 'end card' in (a['what'], c['what']):
+                    continue   # the end card covers the frame on purpose (captions step aside while it shows)
+                w, h, _ = _overlap(a['box'], c['box'])
+                if w > LAYOUT_SLACK and h > LAYOUT_SLACK:
+                    bad(('tt', pr['shot'], a['what'], c['what']), f'{where}: the {a["what"]} and the {c["what"]} overlap')
+        if end > 0.5:
+            continue   # the end card's panel and blur cover the shot under it
+        for x in texts:
+            if x['what'] == 'end card':
+                continue
+            for f in pr['faces']:
+                fb = f['box']
+                if fb[3] - fb[1] < 40 or fb[2] < 0 or fb[0] > W or fb[3] < 0 or fb[1] > H:
+                    continue
+                if _overlap(x['box'], fb)[2] > 0.01 * _area(fb):
+                    bad(('tf', pr['shot'], x['what'], f['who']), f'{where}: the {x["what"]} covers {f["who"]}\'s face ({_overlap(x["box"], fb)[2] / _area(fb):.0%} of it)')
+            for o in pr['subjects']:
+                ob = o['box']; ov = _overlap(x['box'], ob)[2]
+                if ov > 0.03 * _area(ob) or ov > 0.03 * _area(x['box']):
+                    bad(('ts', pr['shot'], x['what'], o['what']), f'{where}: the {x["what"]} covers the {o["what"]} ({ov / _area(ob):.0%} of it)')
+        for o in pr['subjects']:
+            b = o['box']
+            if b[0] < -2 or b[1] < -2 or b[2] > W + 2 or b[3] > H + 2:
+                bad(('cut', pr['shot'], o['what']), f'{where}: the {o["what"]} {b} is cut by the frame\'s edge')
+            elif b[0] < S['left'] - SUBJECT_SAFE_SLACK or b[2] > S['right'] + SUBJECT_SAFE_SLACK or b[1] < S['top'] - SUBJECT_SAFE_SLACK or b[3] > S['bottom'] + SUBJECT_SAFE_SLACK:
+                bad(('osafe', pr['shot'], o['what']), f'{where}: the {o["what"]} {b} runs outside the safe area')
+    return [f'{m} ({n} probes)' if n > 1 else m for m, n in found.values()]
+
+
 def finish(out, fps, draft, stills_only=False):
     tl = json.load(open(os.path.join(out, 'timeline.json'))); spec = tl['spec']; edit = json.load(open(os.path.join(out, 'edit.json')))
     meta = json.load(open(os.path.join(out, 'meta.json'))) if os.path.exists(os.path.join(out, 'meta.json')) else {}
@@ -420,7 +517,10 @@ def finish(out, fps, draft, stills_only=False):
     if 'PROBES' in edit:
         n, cut, unsafe = face_checks(edit)
         hook = hook_check(edit)
-        report['checks'].update({'faces_in_frame': not cut, 'faces_in_safe_area': not unsafe, 'hook_clear': not hook})
+        lay = layout_check(edit)
+        report['checks'].update({'faces_in_frame': not cut, 'faces_in_safe_area': not unsafe, 'hook_clear': not hook, 'layout_ok': not lay})
+        report['layout_probes'] = len(edit.get('LAYOUT', []))
+        report['warnings'] += lay
         report['faces_measured'] = n   # not a check: daily.py reads a 0 in checks as a failure
         report['warnings'] += cut + unsafe + hook
     if not stills_only:
@@ -452,6 +552,21 @@ def finish(out, fps, draft, stills_only=False):
     print(f'done: {out}/video.mp4 ({dur:.1f} s)' if not stills_only else f'stills in {sd}')
 
 
+def hold_on_layout(out, edit, o):
+    """The checks that need no rendering (faces, the hook, the layout at many moments), right after the prepare step: any
+    problem holds the video before the long render (exit 4, report.json says why), unless --no-hold or --stills-only."""
+    _, cut, unsafe = face_checks(edit)
+    hook, lay = hook_check(edit), layout_check(edit)
+    probs = cut + unsafe + hook + lay
+    print(f'layout: {len(edit.get("LAYOUT", []))} probes, {len(probs)} problems')
+    for w in probs: print('  layout:', w)
+    if probs and not (o.no_hold or o.stills_only):
+        rep = {'duration': edit.get('DURATION'), 'voices': [], 'warnings': probs,
+               'checks': {'faces_in_frame': not cut, 'faces_in_safe_area': not unsafe, 'hook_clear': not hook, 'layout_ok': not lay}}
+        json.dump(rep, open(os.path.join(out, 'report.json'), 'w'), ensure_ascii=False, indent=1)
+        die(4, 'held: the layout check failed (report.json lists why); --no-hold renders anyway')
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--spec'); a.add_argument('--out'); a.add_argument('--fps', type=int, default=30)
@@ -459,6 +574,7 @@ def main():
     a.add_argument('--prepare', action='store_true'); a.add_argument('--stills-only', action='store_true')
     a.add_argument('--from', dest='frm', type=float); a.add_argument('--to', type=float); a.add_argument('--part', type=int)
     a.add_argument('--join')
+    a.add_argument('--no-hold', action='store_true', help='render even when the layout check fails (for looking at a problem; the report still says layout_ok false)')
     a.add_argument('--parts', type=int, help='with --out DIR (prepared): print N part ranges as JSON, [[from, to], ...] cut at shot starts, for parallel part jobs')
     a.add_argument('--keep-timeline', action='store_true', help="re-render DIR from its own timeline.json (no voice calls): "
                    "the takes' timing is kept, the shots come from --spec (same lines), a silent sound track when DIR has no vo.wav")
@@ -490,9 +606,8 @@ def main():
         mix(spec, out, edit, tl['duration'])
         meta = json.load(open(os.path.join(out, 'meta.json'))) if os.path.exists(os.path.join(out, 'meta.json')) else {'voices': [], 'warnings': []}
         meta.update({'fps': fps, 'draft': o.draft}); json.dump(meta, open(os.path.join(out, 'meta.json'), 'w'))
-        _, cut, unsafe = face_checks(edit)
         print(f'kept the timeline of {out}: {tl["duration"]:.1f} s, {len(edit["SHOTS"])} shots')
-        for w in cut + unsafe + hook_check(edit): print('  warning:', w)
+        hold_on_layout(out, edit, o)
     elif not os.path.exists(os.path.join(out, 'timeline.json')) or o.prepare or o.part is None:
         tl, voices, warn = compose(spec, out, o.silent, os.path.dirname(os.path.abspath(o.spec)))
         check_cues(spec, tl)
@@ -501,8 +616,8 @@ def main():
         mix(spec, out, edit, tl['duration'])
         json.dump({'voices': voices, 'warnings': warn, 'fps': fps, 'draft': o.draft, 'silent': o.silent}, open(os.path.join(out, 'meta.json'), 'w'))
         print(f'prepared {out}: {tl["duration"]:.1f} s, {len(edit["SHOTS"])} shots, voices {sorted(set(voices))}')
-        _, cut, unsafe = face_checks(edit)   # known before the render: the report holds the video if any is left
-        for w in warn + cut + unsafe + hook_check(edit): print('  warning:', w)
+        for w in warn: print('  warning:', w)
+        hold_on_layout(out, edit, o)   # known before the render: a broken layout holds the video here (exit 4)
     if o.prepare:
         shutil.rmtree(os.path.join(out, 'video-stills'), ignore_errors=True)   # the parts write the new ones
         return

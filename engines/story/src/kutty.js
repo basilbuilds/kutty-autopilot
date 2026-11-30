@@ -25,7 +25,9 @@ const EMOJI = ['parrot', 'clapping_hands', 'woman_teacher', 'spiral_calendar', '
   'locomotive', 'cooking', 'unicorn', 't-rex', 'dragon', 'automobile', 'rocket', 'teddy_bear', 'robot', 'octopus', 'rainbow', 'ice_cream',
   'lollipop', 'sauropod', 'monkey_face', 'dolphin',
   // sheep-sea: the ship picture card
-  'ship', 'ewe'];
+  'ship', 'ewe',
+  // the flat lesson screen and the story formats' badges
+  'man_teacher', 'red_question_mark', 'magnifying_glass_tilted_left', 'check_mark_button', 'zzz', 'trophy', '1st_place_medal', 'chequered_flag', 'paw_prints', 'footprints', 'crescent_moon', 'glowing_star', 'party_popper', 'magic_wand', 'christmas_tree', 'wrapped_gift', 'bell', 'candle', 'birthday_cake'];
 const IMG = {};
 await Promise.all(EMOJI.map(n => new Promise((res) => { const im = new Image(); im.onload = res; im.onerror = () => { console.error('missing emoji ' + n); res(); }; im.src = `/assets/emoji/${n}.webp`; IMG[n] = im; })));
 // any other app picture a story needs (cards, the lesson's keyword picture): load them before the first frame
@@ -107,13 +109,15 @@ function cloud(g, x, y, r) {
   g.beginPath(); g.arc(x, y, r, 0, 7); g.arc(x + r * 0.9, y + r * 0.2, r * 0.8, 0, 7); g.arc(x - r * 0.9, y + r * 0.25, r * 0.7, 0, 7); g.fill();
   rrect(g, x - r * 1.5, y, r * 3.1, r * 0.85, r); g.fill();
 }
-export function scenery(g, w, h, t = 0, { horizon = 0.58, water = 0.55, seed = 1 } = {}) {
+export function scenery(g, w, h, t = 0, { horizon = 0.58, water = 0.55, seed = 1, sunAt = null } = {}) {
   const T = W1, v = t / 40;
   let gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, T.skyTop); gr.addColorStop(1, T.skyBottom); g.fillStyle = gr; g.fillRect(0, 0, w, h);
   const hy = h * horizon, unit = Math.min(w, h);
-  const sun = [w * 0.8, hy * 0.28], sr = unit * 0.075;
+  const sun = sunAt || [w * 0.8, hy * 0.28], sr = unit * 0.075;
+  if (sunAt !== false) {
   g.fillStyle = 'rgba(255,224,102,0.25)'; g.beginPath(); g.arc(sun[0], sun[1], sr * (1.9 + 0.08 * Math.sin(v * Math.PI * 8)), 0, 7); g.fill();
   circle(g, sun[0], sun[1], sr, '#FFD43B');
+  }
   g.fillStyle = 'rgba(255,255,255,0.85)';
   for (let k = 0; k < 4; k++) { const sp = 0.5 + k * 0.17; const x = (((v * sp + k * 0.29) % 1.3) - 0.15) * w; cloud(g, x, hy * (0.12 + 0.13 * k), unit * (0.05 + 0.012 * k)); }
   g.fillStyle = T.far; hills(g, w, hy, unit * 0.11, 2.2, 0.7, seed * 1.0);
@@ -796,4 +800,100 @@ export function feedUI(g, W, H, { t = 0, vid = 0, prog = 0.3, scroll = 0, next =
   circle(g, 44, py + ph + 40, 22, '#3a3f58'); emoji(g, CARTOONS[((vid % CARTOONS.length) + CARTOONS.length) % CARTOONS.length].hero, 44, py + ph + 40, 28);
   g.fillStyle = 'rgba(255,255,255,0.85)'; rrect(g, 80, py + ph + 26, 330, 15, 7.5); g.fill();
   g.fillStyle = 'rgba(255,255,255,0.35)'; rrect(g, 80, py + ph + 50, 190, 11, 5.5); g.fill();
+}
+
+// ---------------------------------------------------------------- the lesson as a flat screen for the video (app_lesson)
+// 2026-11-30 (Bazi: "a stretched app screen with a lot of empty space", the pill still faded, the captions on the word
+// card, the teacher cut off): the lesson's own pieces (world 1 scenery, the game bar, the letter card, the "In
+// Malayalam" pill, a word card, the teachers) in ONE fixed layout made for 1080x1920, all inside the safe area and above
+// the caption band (y 1360). Everything is fully in by 0.5 s into the shot. Returns the boxes of its pieces (1080x1920
+// px) with their opacity and whether they are still popping in, for make.py's layout check.
+// o: { sound (story.js soundOf), word: {w, emoji, ml}, parts: [[text, marked], ...], lt (s into the shot), t }
+export const APP_LAYOUT = { bar: 340, tile: 572, pill: 800, card: [884, 1094], teach: 1180, name: 1294 };
+export function appLesson(g, W, H, { sound, word, parts, lt = 1, t = 0, en = false } = {}) {
+  const k = W / 1080, L = APP_LAYOUT, CX = 489;   // the safe area's middle
+  g.save(); g.setTransform(k, 0, 0, k, 0, 0);
+  scenery(g, 1080, 1920, t, { horizon: 0.6, water: 0.5, sunAt: false });
+  const boxes = [];
+  const pop = (a, d = 0.32) => { const x = clamp((lt - a) / d); return { s: x >= 1 ? 1 : 0.6 + 0.4 * elastic(x), o: clamp(x * 2.2), moving: x < 1 }; };
+  // the game bar: close, progress with a star, the speaker (the app's GameFrame)
+  roundButton(g, 116, L.bar, 38, K.hibiscus, K.hibiscusDark, 'x');
+  roundButton(g, 862, L.bar, 38, K.sky, K.skyDark, 'speaker');
+  g.fillStyle = 'rgba(255,255,255,0.7)'; rrect(g, 176, L.bar - 17, 626, 34, 17); g.fill();
+  g.fillStyle = '#FFA43A'; rrect(g, 176, L.bar - 17, 120, 34, 17); g.fill();
+  circle(g, 194, L.bar, 22, '#fff'); emoji(g, 'star', 194, L.bar, 34);
+  boxes.push({ what: 'game bar', box: [78, L.bar - 40, 900, L.bar + 44], opacity: 1 });
+  // the letter card
+  const SG = sound.g.replace('_', ' _ '), SC = sound.vowel ? K.vowel : K.consonant;
+  const p1 = pop(0);
+  const size = 250;
+  g.font = LET(size * (SG.length > 2 ? 2 / SG.length + 0.15 : 1));
+  const tw = g.measureText(SG).width, tsize = size * (SG.length > 2 ? 2 / SG.length + 0.15 : 1);
+  const cw = tw + tsize * 0.38 + 40, ch = 262;
+  g.save(); g.globalAlpha = p1.o;
+  heroCard(g, CX, L.tile, size, { scale: p1.s, text: SG, color: SC });
+  g.restore();
+  boxes.push({ what: 'letter card', box: [CX - cw / 2, L.tile - ch / 2, CX + cw / 2, L.tile + ch / 2], opacity: p1.o, moving: p1.moving });
+  // "In Malayalam" and the sound bridge
+  const p2 = pop(0.08);
+  g.save(); g.globalAlpha = p2.o;
+  g.font = B(36, 700); const a = g.measureText('In Malayalam  ').width; g.font = B(68, 800); const b = g.measureText(sound.ml).width;
+  const pw = a + b + 64, ph = 100;
+  g.translate(CX, L.pill); g.scale(p2.s, p2.s);
+  shadowed(g, () => { g.fillStyle = K.hibiscus; rrect(g, -pw / 2, -ph / 2, pw, ph, 50); g.fill(); }, { col: 'rgba(214,46,82,0.45)', blur: 14, y: 7 });
+  g.fillStyle = '#fff'; g.textAlign = 'left'; g.textBaseline = 'middle';
+  g.font = B(36, 700); g.fillText('In Malayalam  ', -pw / 2 + 32, 4);
+  g.font = B(68, 800); g.fillText(sound.ml, -pw / 2 + 32 + a, 8);
+  g.restore();
+  boxes.push({ what: 'Malayalam pill', box: [CX - pw / 2, L.pill - ph / 2, CX + pw / 2, L.pill + ph / 2], opacity: p2.o, moving: p2.moving });
+  // the word card: the app's picture, the word with the sound's letters coloured, its Malayalam meaning
+  if (word) {
+    const p3 = pop(0.14);
+    const [y0, y1] = L.card, chh = y1 - y0, pic = 172;
+    g.font = LET(118);
+    let wsz = 118;
+    const textW = () => parts.reduce((s, [x]) => s + g.measureText(x).width, 0);
+    const maxText = 560 - pic - 40;
+    while (textW() > maxText && wsz > 64) { wsz -= 4; g.font = LET(wsz); }
+    g.font = B(42, 700); const mlw = word.ml ? g.measureText(word.ml).width : 0;
+    g.font = LET(wsz);
+    const inner = Math.max(textW(), mlw);
+    const cardW = Math.min(840, pic + 44 + inner + 96);
+    g.save(); g.globalAlpha = p3.o; g.translate(CX, (y0 + y1) / 2); g.scale(p3.s, p3.s);
+    shadowed(g, () => { g.fillStyle = '#fff'; rrect(g, -cardW / 2, -chh / 2, cardW, chh, 44); g.fill(); }, { blur: 22, y: 10, col: 'rgba(43,35,80,0.25)' });
+    g.strokeStyle = K.mango; g.lineWidth = 7; rrect(g, -cardW / 2, -chh / 2, cardW, chh, 44); g.stroke();
+    const x0 = -cardW / 2 + 48;
+    emoji(g, word.emoji, x0 + pic / 2, 0, pic);
+    let x = x0 + pic + 44;
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    const base = word.ml ? 18 : 40;
+    for (const [txt, m] of parts) { g.font = LET(wsz); g.fillStyle = m ? SC : K.ink; g.fillText(txt, x, base); x += g.measureText(txt).width; }
+    if (word.ml) { g.font = B(42, 700); g.fillStyle = K.inkSoft; g.fillText(word.ml, x0 + pic + 44, 84); }
+    g.restore();
+    boxes.push({ what: 'word card', box: [CX - cardW / 2, y0, CX + cardW / 2, y1], opacity: p3.o, moving: p3.moving });
+  }
+  // both teachers, as the app lets a family choose (never one alone: brand/rules.md)
+  const p4 = pop(0.2);
+  g.save(); g.globalAlpha = p4.o;
+  const tx = [CX - 175, CX + 175], names = en ? ['Naina Teacher', 'Arun Sir'] : ['Naina Teacher', 'Arun Sir'];
+  [['woman_teacher', K.hibiscus], ['man_teacher', K.sky]].forEach(([em, col], i) => {
+    const x = tx[i], y = L.teach, s = 140;
+    g.save(); g.translate(x, y); g.scale(p4.s, p4.s);
+    const bob = Math.sin((t + i * 0.7) * 3.2) * 2.5; g.translate(0, bob);
+    shadowed(g, () => circle(g, 0, 0, s / 2, '#fff'), { col: 'rgba(43,35,80,0.3)', blur: 12, y: 5 });
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, s / 2); gr.addColorStop(0, '#fff'); gr.addColorStop(1, lerpC(col, '#ffffff', 0.72));
+    circle(g, 0, 0, s / 2, gr);
+    g.strokeStyle = col; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, s / 2 - 3, 0, 7); g.stroke();
+    emoji(g, em, 0, 0, s * 0.78);
+    g.restore();
+    g.font = B(32, 800); const nw = g.measureText(names[i]).width + 36;
+    shadowed(g, () => { g.fillStyle = '#fff'; rrect(g, x - nw / 2, L.name - 24, nw, 48, 24); g.fill(); }, { blur: 8, y: 4 });
+    g.fillStyle = K.ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(names[i], x, L.name + 3);
+  });
+  g.restore();
+  const nmax = 140;
+  boxes.push({ what: 'teachers', box: [tx[0] - nmax, L.teach - 72, tx[1] + nmax, L.name + 26], opacity: p4.o, moving: p4.moving });
+  g.restore();
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  return boxes;
 }

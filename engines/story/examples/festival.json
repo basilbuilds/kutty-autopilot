@@ -1,0 +1,121 @@
+{
+ "kind": "story",
+ "id": "festival-c",
+ "lang": "ml",
+ "format": "festival",
+ "note": "The Christmas format (15 December to 5 January, the app's Christmas season): the porch at night with the star lantern up; cake and candle are app words with c. Amma gives the sound, Ammu says the greeting.",
+ "hook": {
+  "lines": [
+   "ക്രിസ്മസ്"
+  ],
+  "gold": "കേക്കോ?!"
+ },
+ "lines": [
+  {
+   "who": "ammu",
+   "say": "[excited] അമ്മേ! ഒരു കേക്ക്!",
+   "show": "അമ്മേ! ഒരു cake!"
+  },
+  {
+   "who": "amma",
+   "say": "[warmly] ക്... ക്... കേൾക്കൂ.",
+   "show": "ക്... ക്... കേൾക്കൂ."
+  },
+  {
+   "who": "narr",
+   "say": "കേക്കും കാൻഡിലും, രണ്ടും ക്.",
+   "show": "cake-ഉം candle-ഉം, രണ്ടും ക്."
+  },
+  {
+   "who": "ammu",
+   "say": "[giggles] ക്രിസ്മസ് ആശംസകൾ!",
+   "show": "ക്രിസ്മസ് ആശംസകൾ!"
+  },
+  {
+   "who": "narr",
+   "say": "[warmly] കുട്ടി ഫോണിക്സിൽ ഈ ക് പഠിക്കാം.",
+   "show": "Kutty Phonics-ൽ ഈ c പഠിക്കാം.",
+   "cards": [
+    "Kutty Phonics-ൽ",
+    "ഈ c പഠിക്കാം."
+   ]
+  },
+  {
+   "who": "ammu",
+   "say": "[proudly] ക്... കേക്ക്!",
+   "show": "ക്... cake!"
+  },
+  {
+   "who": "narr",
+   "say": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, ആപ്പ് എന്ന് കമന്റ് ചെയ്യൂ.",
+   "show": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+  }
+ ],
+ "shots": [
+  {
+   "template": "prop_in_world",
+   "params": {
+    "set": "porch",
+    "festive": true,
+    "prop": "card:cake:c",
+    "camera": "hero"
+   }
+  },
+  {
+   "at": "L1",
+   "template": "face_react",
+   "params": {
+    "who": "amma",
+    "mood": "happy",
+    "set": "porch"
+   }
+  },
+  {
+   "at": "L2",
+   "template": "compare_props",
+   "params": {
+    "set": "porch",
+    "festive": true,
+    "left": {
+     "prop": "card:cake",
+     "word": "cake",
+     "mark": "c"
+    },
+    "right": {
+     "prop": "card:candle",
+     "word": "candle",
+     "mark": "c"
+    },
+    "left_card_at": "L2@cake-ഉം",
+    "right_card_at": "L2@candle-ഉം,"
+   }
+  },
+  {
+   "at": "L3",
+   "template": "face_react",
+   "params": {
+    "who": "ammu",
+    "mood": "happy",
+    "set": "porch"
+   }
+  },
+  {
+   "at": "L4",
+   "template": "app_lesson",
+   "params": {
+    "sound": "c",
+    "word": "cake"
+   }
+  },
+  {
+   "at": "L5",
+   "template": "end_card",
+   "params": {
+    "set": "porch",
+    "festive": true,
+    "prop": "card:cake:c"
+   }
+  }
+ ],
+ "end_at": "L6"
+}

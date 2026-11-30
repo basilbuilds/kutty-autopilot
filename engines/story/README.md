@@ -1,9 +1,10 @@
 # engines/story: 3D stories for parents
 
-A 25 to 35 s, 9:16 story with a curious hook: Ammu, Amma and Papa in a Kerala home, toy-like props on the sea or in the
-garden, a "why does it sound like that?" fact from the app, the Kutty Phonics lesson on the phone, and the end card.
-The daily run writes only a spec (JSON): lines, a hook and a list of shots built from the templates below. No code per
-story.
+A 15 to 35 s, 9:16 story about one sound with a curious hook, in a different format every day (a riddle, a treasure
+hunt, a race, a mix-up, a mystery, a magic letter, a bedtime story; see "Story formats"): toy-like props and picture
+cards on the sea, in a Kerala courtyard by day or night, on the porch or at home with Ammu, Amma and Papa, the Kutty
+Phonics lesson as an app screen, and the end card. The daily run writes only a spec (JSON): lines, a hook and a list
+of shots built from the templates below. No code per story.
 
 ```
 python3 engines/story/make.py --spec spec.json --out DIR             everything: video.mp4, cover.jpg, report.json, stills/
@@ -12,13 +13,13 @@ python3 engines/story/make.py --spec spec.json --out DIR --from 0 --to 6 --part 
 python3 engines/story/make.py --join DIR                             joins DIR/part_*.mp4, adds the sound, cover, stills, report
 ```
 
-Options: `--fps 30` (default), `--draft` (15 fps, lite rendering), `--silent` (no voice calls: word times guessed from
+Options: `--fps 30` (default), `--draft` (15 fps, lite rendering), `--no-hold` (render even when the layout check fails), `--silent` (no voice calls: word times guessed from
 the text, no speech; for layout checks at 0 credits), `--stills-only` (stills and cover, no video), `--keep-timeline`
 (re-render DIR from its own timeline.json, e.g. a GitHub run's out dir after an engine change: the takes' timing is
 kept, no voice calls, a silent sound track when DIR has no vo.wav; the spec must have the same lines).
 
 Exit codes (engines/README.md): 0 ok, 2 bad spec or a cue that does not land on a spoken word, 3 no voice (out of
-credits on both ElevenLabs and Gemini), 4 render or check failed.
+credits on both ElevenLabs and Gemini), 4 render failed or the layout check held the video (before the render).
 
 Outputs in DIR: `video.mp4` (1080x1920, 30 fps, H.264 High, 12 Mb/s, AAC 192k 48 kHz stereo, -14 LUFS within 1 dB,
 true peak under -1 dB), `cover.jpg` (the hook frame without a caption, 1080x1920), `stills/shot_NN_<template>.png` (the middle
@@ -68,26 +69,32 @@ or Papa says one short line and the narrator carries the rest. There is no male 
 ### Captions
 
 Each line's caption is its `show` text, shown as short cards timed to the spoken words: by default whole phrases (up to
-3 words or 24 letters a card, a new card after ! ? : or a full stop and after the sound said on its own, never between
-Naina Teacher, Arun Sir or Kutty Phonics), or exactly the split in `cards` (the cards together must be the `show`
+3 words or 24 letters a card, a new card after ! ? : or a full stop, after a comma that ends two words or more and after
+the sound said on its own, never between Naina Teacher, Arun Sir or Kutty Phonics, and a lone last word joins the card
+before it), or exactly the split in `cards` (the cards together must be the `show`
 words). Give `cards` only to keep a longer phrase together; never cut a phrase in half ("രണ്ടിന്റെയും ആദ്യ" | "ശബ്ദം
-ഒന്ന്: a!" read as two broken pieces). `show` should have the
-same number of words as `say` (without `[tags]`); when it does not, the words are spread by position and the report
-warns. Ammu's lines are in the quote style (italic, pale gold). Every caption sits on the same soft dark pill (`"back":
-false` on a shot removes it), at y 1260 of 1920, or at y 1500 under the phone or the card (app_lesson, show_card,
-two_shot `show`), so it never covers the thing the shot is about. The pill always fits x 114 to 850 of 1080: long cards get smaller words (46 down to 34 px),
-then two rows.
+ഒന്ന്" read as two broken pieces). `show` should have the same number of words as `say` (without `[tags]`); when it
+does not, the words are spread by position and the report warns.
+
+Since 2026-11-30 every caption sits in ONE band for the whole story: a white card with ink letters (the game's look),
+its top always at y 1368 of 1920, inside y 1360 to 1560 (one or two rows, never three: long cards get smaller words,
+46 down to 38 px on the 720 page, 69 to 57 px of 1080, then two rows down to 32 px). Ammu's lines are on a mango card.
+Every template frames what it is about above the band, so a caption never covers a face, a card or a prop (the layout
+check below holds a video where one does).
 
 ### Hook, cover and end card
 
-- `hook`: up to two white rows (`lines`) and one big gold row (`gold`), on screen from the start until just before line
-  1 (or `hook.until`). The gold row shrinks to stay one row inside the safe area, but a short one (about 12 letters)
-  reads best: "ആടോ?!", "വള്ളത്തിലോ?!".
+- `hook`: up to two white rows (`lines`) and one big mango row (`gold`) on a solid ink plate (a soft dark band over a
+  busy set read as muddy: Bazi 2026-11-30), its top at y 290 of 1920, from the start until just before line 1 (or
+  `hook.until`). The gold row shrinks to stay one row inside the plate, but a short one (about 12 letters) reads best:
+  "ആടോ?!", "വള്ളത്തിലോ?!". The first shot frames its prop below the plate.
 - `cover_at`: the cover frame (default: a little before the hook goes). The cover is that frame with the hook and no
   caption. The hook starts at y 290 of 1920, so the cover reads in the 4:5 crop of its middle.
-- `end_at`: when the end card comes in (default: the last line). It shows the app icon, "Kutty Phonics", the ask
-  "APP എന്ന് കമന്റ് ചെയ്യൂ" and the Google Play and App Store badges (assets/badges, never redrawn); captions step aside
-  while it shows, so the last line should be the ask itself.
+- `end_at`: when the end card comes in (default: the last line). As large as the game's end card: the story blurs and
+  dims behind a cream panel (x 96 to 882, y 354 to about 1400) with the app icon, "Kutty Phonics" and "കുട്ടി
+  ഫോണിക്സ്", "free to download" and the Premium line, the App Store and Google Play badges (assets/badges, never
+  redrawn), the ask "APP എന്ന് കമന്റ് ചെയ്യൂ" and the trademark lines. Captions step aside while it shows, so the last
+  line should be the ask itself.
 
 ## Cues
 
@@ -109,9 +116,10 @@ Every parameter that is a cue (wave, left_card_at, morph_at...) is resolved the 
 
 ## Templates
 
-`set` values: `home` (the Kerala home at dusk: the cot, the window, the door, the lamp), `sea` (the sunny sea with
-waves, a beach and palms), `garden` (a sunny Kerala courtyard: grass, a red-earth path, a laterite wall, the corner of a
-white tiled-roof house, coconut palms, a hibiscus bush), `porch` (the Kerala porch at night, the kit's set).
+`set` values: `home` (the Kerala home in a warm evening light: the cot, the window, the door, the lamp), `sea` (the
+sunny sea with waves, a beach and palms), `garden` (a sunny Kerala courtyard: grass, a red-earth path, a laterite wall,
+the corner of a white tiled-roof house, coconut palms, a hibiscus bush), `night` (the same courtyard under the moon),
+`porch` (the Kerala porch at night, the kit's set; `festive: true` hangs the Christmas star lantern).
 
 ### prop_in_world
 
@@ -136,7 +144,7 @@ it stands its prop below the hook headline's last row (measured once the fonts a
 
 A close face with a mood; the mouth moves when that person speaks. At home: Amma (or Papa) in the doorway with Ammu
 on the cot looking at them, or Ammu on the cot, optionally with the phone showing the lesson. In the garden or on the
-porch: the person stands facing us.
+porch: the person stands facing us, head and shoulders, the head framed by measure (`HEAD_REGION`).
 
 | param | values | default |
 |---|---|---|
@@ -176,18 +184,21 @@ letters on its card, so both props and both cards stay in the frame.
 
 ### app_lesson
 
-Ammu's phone, its screen in the app's own colours (the screens undo the frame's tone mapping): the Kutty Phonics lesson
-for any sound in data/sounds.json (48 sounds, from `s` to `u_e`): the letter card in the vowel or consonant colour, "In
-Malayalam" with the sound in Malayalam (the sound bridge), the keyword's picture and word with the sound's letters
-coloured, the teacher's intro bubble (`intro_ml`) and the teacher talking. By default the camera is close: the letter
-card, the sound bridge and the keyword card fill the frame, big enough to read on a phone (the whole phone made them
-small and showed the hands at its sides), and the caption sits at y 1260 between the keyword card and the bubble. The
-line over this shot should point at one of those three ("ഈ ആ", the letter, the keyword).
+The Kutty Phonics lesson for any sound in data/sounds.json (48 sounds, from `s` to `u_e`) as a flat app screen
+(src/kutty.js `appLesson`), not a 3D phone: world 1's scenery, the lesson's game bar, the letter card in the vowel or
+consonant colour, "In Malayalam" with the sound bridge, a word card (the app's picture, the word with the sound's
+letters coloured by the app's own breakdown, its Malayalam meaning) and both teachers with their names. One fixed
+layout above the caption band (bar y 340, letter y 572, pill y 800, word card y 884 to 1094, teachers y 1110 to 1320);
+every piece pops in within 0.5 s of the shot's start and stays whole. (The old close-up of Ammu's phone was a stretched
+screen with empty space, the pill still faded at the start, the captions on the word card, the teacher cut off and a
+keyword the story never said: Bazi 2026-11-30.) The line over this shot points at the letter, the sound or the word
+card ("ഈ ആ", the letter, the word).
 
 | param | values | default |
 |---|---|---|
 | `sound` | an id in data/sounds.json (required), e.g. `ee`, `sh`, `c`, `a_e` | |
-| `view` | `close` (the letter, the bridge and the keyword, big) or `phone` (the whole phone; the caption goes under it) | `close` |
+| `word` | the word card: an app word with the sound that the story SAYS (pipeline/kinds.py fills it in: the lesson's own keyword when the story names one, else the story's first word with the sound) | the lesson's first keyword |
+| `view` | kept for old specs (`close`, `phone`): both draw the same screen | |
 
 ### two_shot
 
@@ -225,6 +236,74 @@ prop in a set seen wide. (Any template can sit under the end card: `end_at` deci
 | `set` | `home`, `sea`, `garden`, `porch` | `home` |
 | `prop` | outdoors: the prop | `sheep` |
 | `ring` | outdoors on the sea: the swim ring | as prop_in_world |
+
+### The story formats' own shots (src/formats.js)
+
+Each frames what it is about by measure above the caption band, and can be the first shot (it stands below the hook).
+
+**riddle**: a thing as a dark silhouette with a question mark; the mark bounces on each clue; on the reveal its colours
+come back with a puff, a tick takes the mark's place and its word card pops up.
+
+| param | values | default |
+|---|---|---|
+| `prop` | the answer: a 3D prop, or `card:<word>` (required) | |
+| `word`, `mark` | its card's word and the letters to colour (required: `word`) | |
+| `set` | `garden`, `sea`, `porch`, `night` | `garden` |
+| `clue_at` | cues: the question mark bounces | none |
+| `reveal_at` | cue: the reveal (required) | |
+
+**hunt**: three bushes in a triangle; each thing jumps out of its bush on its cue (the bush steps aside with a puff) and
+its card pops up; a counter at the top (the sound's letter and three slots that fill with the things' pictures, no
+words) shows from the shot's start, or once the hook has gone.
+
+| param | values | default |
+|---|---|---|
+| `sound` | the story's sound (required: the counter's letter) | |
+| `items` | three `{prop, word, mark, at}` (required): back left, back right, front | |
+| `set` | `garden`, `night` | `garden` |
+| `hud` | false: no counter | true |
+
+**magic**: a word card over a thing; a mango letter tile with the new letter waits beside it with a magic wand, then on
+`swap_at` flies into the card: the card shows the new word (its new letters stretch once) and the thing puffs into the
+new one.
+
+| param | values | default |
+|---|---|---|
+| `from` | `{prop, word}`: the word before (required) | |
+| `to` | `{prop, word, mark}`: the word after, with the sound (required) | |
+| `swap_at` | cue: the letter flies in (required) | |
+| `letter` | the new letter(s) | the marked letters of `to.word` |
+| `set` | `garden`, `sea`, `porch`, `night` | `garden` |
+
+**race**: two things race toward us down the garden path (or across the sea), from far (small, high in the frame) to a
+finish tape between two chequered flags in front; the winner gets there on `win_at`, the other a little later; their
+cards pop up at the finish and a trophy over the winner.
+
+| param | values | default |
+|---|---|---|
+| `racers` | two `{prop, word, mark}` (required): left lane, right lane | |
+| `winner` | 0 or 1 | 0 |
+| `go_at`, `win_at` | cues: the start, the winner at the finish (required: `win_at`) | 0.6 s into the shot |
+| `set` | `garden` (land things), `sea` (ships, boats, fish, things that float) | `garden` |
+
+**mystery**: the app's paw prints appear one by one across the garden toward a big bush, a magnifying glass over them;
+who left them peeks over the bush, then hops out in front and its card pops up.
+
+| param | values | default |
+|---|---|---|
+| `prop` | an animal that walks (required): sheep, cat, dog, cow, duck, hen, elephant, ant, pig, parrot, rabbit, zebra | |
+| `word`, `mark` | its card (required: `word`) | |
+| `prints_at`, `peek_at`, `reveal_at` | cues (required: `reveal_at`) | |
+| `set` | `garden`, `night` | `garden` |
+
+### Night, sleep and the Christmas porch
+
+- `set: "night"` (prop_in_world, compare_props, face_react outdoors, riddle, hunt, magic, mystery, end_card): the
+  courtyard on a moonlit night: a deep blue sky, a big soft moon, stars, cool moonlight, a warm glow from the house.
+- `sleep: true` (prop_in_world, compare_props, end_card outdoors): the props' eyes shut, a little zzz rises over the
+  head (bedtime stories).
+- `festive: true` (any outdoor shot on the porch): a Christmas star lantern and a string of coloured lights hang by the
+  door, in the frame (the app's Christmas season runs 15 December to 5 January).
 
 ## Props
 
@@ -284,19 +363,34 @@ parents hear "a..." as the cat's sound. pipeline/kinds.py offers the writer the 
 
 ## Framing and the safe area
 
-Everything the video is about stays inside the safe area in brand/brand.json (y 290 to 1600, x 60 to 918 of 1080x1920):
-the hook starts at y 290, the captions sit at y 1260, the end card at y 1140 to 1440. The templates frame faces and
-props in the middle band above the captions (faces at about 42% from the top) and size the camera by the prop's height
-and width, so long things (the boat, the bus, the fish) fit across. The safe area's middle is left of the frame's
-middle (x 489 of 1080), so the two-person shots and the close faces sit a little left. Check the stills after any
-template change.
+Everything the video is about stays inside the safe area in brand/brand.json (y 290 to 1600, x 60 to 918 of 1080x1920)
+in three zones: the hook plate at the top (from y 290), the picture in the middle, the caption band at y 1360 to 1560.
+The safe area's middle is left of the frame's middle (x 489 of 1080), so every composition is centred there.
 
-Faces are measured, not just looked at: `render.mjs dump` poses every shot at 15%, 50% and 85% of its length and
-projects each person's head (the face, the ears and the hair cap) through the shot's camera (edit.json `PROBES`, boxes in
-1080x1920 px; the 3D scene, so the same on a GPU and on SwiftShader). Two checks in report.json hold the video:
-`faces_in_frame` (no face on screen is cut by the frame's edge) and `faces_in_safe_area` (every face is inside the safe
-area, give or take 24 px for a tilt or a nod). Heads under 110 px tall (far in the background) are not judged. `make.py` prints the failures right after the
-prepare step, before the long render.
+Framing is measured, not guessed (templates.js `fitView`): a template hands over what the shot is about (the props, the
+cards, the vehicle at both ends of its run, a person's head) and the camera is placed so their real outline (mesh
+vertices, not boxes) fills a region of the frame: `REGION` x 96 to 882, y 330 to 1330 (from the hook plate's bottom
+under the hook), `HEAD_REGION` for a close face (head and shoulders: a waist-up shot showed the stiff arms). So a long
+boat, a tall tree and two props with their cards all stay whole and clear of the captions. The people wear full sleeves
+and soft matte skin and the home is lit warmer (2026-11-30: bare capsule arms read as a wooden mannequin, the faces
+were dim); they work best as head-and-shoulders close-ups and as a small part of a wider shot, so the story formats
+let props, cards and sets carry the story.
+
+Checks (report.json; any false holds the video):
+
+- `layout_ok`: `render.mjs dump` poses the story every 0.2 s and just inside every shot's start and end (about 150
+  moments for 30 s, no rendering) and records every text box (the caption, the hook plate, the end card's panel, each
+  piece of the app screen) with its opacity, every face and every prop, card and vehicle a shot is about (templates
+  tag them `userData.subject`). `make.py layout_check` fails when a text box leaves the safe area, a caption leaves its
+  band, two text boxes overlap, text covers more than 1% of a face or 3% of a prop or card, a prop or card is cut by
+  the frame's edge or runs more than 36 px past the safe area, or anything is half faded after its own fade is over.
+  The end card's panel and blur cover the frame on purpose and are exempt. This runs right after the prepare step:
+  a failure holds the video there (exit 4, report.json lists every problem with its first time) before the long
+  render; `--no-hold` renders anyway for looking at it.
+- `faces_in_frame`, `faces_in_safe_area`: every person's head (the face, the ears and the hair cap) at three times per
+  shot, through the shot's camera; heads under 110 px tall are not judged.
+- `hook_clear`: the hook plate covers no face and at most 12% of a prop (the probes during the hook and the cover).
+- `stills_shots_ok`, `stills_match_video`: see "How a story is made".
 
 ## Speed on GitHub (no GPU)
 
@@ -328,6 +422,10 @@ GitHub's 4-core runner was 3.5 to 4 times slower than this Mac on the same story
 minutes), so about 45 to 50 minutes is to be expected there now. The render also no longer opens two more pages for the
 stills and the cover: the video page saves them as it goes (every shot built and its shaders compiled again).
 
+Since 2026-11-30 the app_lesson shot is a flat screen (no 3D frame is drawn under it), the formats' shots are props,
+cards and sets with no people, and the layout check's 150 or so probes pose the scene without drawing it (a few seconds
+on SwiftShader), so a story renders no slower than before.
+
 Splitting into parts on separate runners is the big win: `make.py --out DIR --parts 6` prints six ranges cut at shot
 starts (each part builds and compiles only its own shots):
 
@@ -351,29 +449,52 @@ without them it renders the stills on a page of its own.
 - The app's `tap` (a card pops in) and `drop` (a morph) from assets/sfx, at the compare_props cues and at `spec.sfx`
   (`[cue, "tap" | "drop", gain]`).
 
+## Story formats (a different kind of story every day)
+
+Bazi 2026-11-30: "every day the same type of story: an animal, a kid, its sound. Bring different types of stories
+every day." pipeline/kinds.py `story_format` picks the day's format from the slot's day: a fixed daily rotation from
+1 December 2026 (`FORMAT_ORDER`: riddle, hunt, race, mixup, mystery, magic, bedtime), skipping a format the day's sound
+cannot carry (`format_fits`) and any format a story used in the 4 days before, never yesterday's. From 15 December to
+5 January the Christmas story comes first whenever the sound has a Christmas word. The format is recorded in the
+topic (history shows `topic.format`), the writer gets its shape and shot list (`FORMAT_SHAPES`) and its own example
+(examples/<format>.json), and `check_format` holds a spec that does not follow it.
+
+| format | what the viewer sees | who acts | first shot | needs |
+|---|---|---|---|---|
+| `riddle` | a dark silhouette with a question mark, two clues (the sound, a picture clue), the reveal in colour | the narrator asks, Ammu guesses | riddle | a story word |
+| `hunt` | three bushes; each thing jumps out on its word, a counter at the top fills | Ammu | hunt | three pictured words |
+| `race` | two things run at us down the path (or across the sea); the one with the sound wins a trophy | the narrator, Papa cheers | race | a 3D prop |
+| `mixup` | the wrong sound turns the thing into another (ship into sheep) and back | Ammu, Papa, Amma | prop_in_world | any |
+| `mystery` | paw prints to a bush; who left them peeks over it, then hops out | Ammu the detective | mystery | an animal that walks |
+| `magic` | a letter flies into the word card: hat becomes cat, and the thing changes | the magic letter | magic | a one-letter word pair |
+| `bedtime` | a moonlit garden, the things asleep (shut eyes, a zzz), soft and slow | Amma tells it | prop_in_world (night) | any |
+| `festival` | the porch with the Christmas star lantern, a Christmas word | Ammu, Amma or Papa | prop_in_world (porch) | 15 Dec to 5 Jan, a Christmas word |
+
 ## Writing a good story spec
 
-prompts/write_story.md has the rules, and pipeline/kinds.py `check_story` checks them in code before anything is
-rendered (a broken spec goes back to Claude twice, then the slot fails):
+prompts/write_story.md has the rules, and pipeline/kinds.py `check_story` and `check_format` check them in code
+before anything is rendered (a broken spec goes back to Claude twice, then the slot fails):
 
 - One sound, one idea: every word shown or named has the sound (the app's breakdown; c, k and ck count as one sound,
-  they share the bridge ക്), one mix-up word at most. Only claims from the lesson lines (data/sounds.json intro, tip,
-  the Malayalam sound bridge) and brand/facts.md: nothing about Malayalam lacking a sound, classrooms, how Malayalis
-  speak, or phonics in general. The sounds' teacher notes are background for the writer, never said.
-- The first shot is prop_in_world (the hook headline covers the top third, where the home shots have faces and
-  compare_props has its cards; under the hook prop_in_world stands its prop below the headline's last row), and it
-  shows what the hook headline names. `hook_clear` in report.json holds a video whose hook covers a face or more than
-  12% of a prop the shot is about (measured on the probes during the hook and on the cover frame).
+  they share the bridge ക്), one mix-up word at most (the mix-up, the other racer, the word before the magic letter).
+  Only claims from the lesson lines (data/sounds.json intro, tip, the Malayalam sound bridge) and brand/facts.md:
+  nothing about Malayalam lacking a sound, classrooms, how Malayalis speak, or phonics in general. The sounds' teacher
+  notes are background for the writer, never said.
+- The first shot is prop_in_world or the format's own shot (riddle, hunt, magic, race, mystery): they frame their
+  picture below the hook's plate, and the formats' shots push in once the hook has gone. It shows what the hook
+  names (a hook may ask without naming: "ഇത് ആരാ?!"). `hook_clear` and `layout_ok` hold a video whose hook covers
+  a face or a prop.
 - The sound itself, on its own, in line 0 or 1 (the bridge in `say`, "ആ... ആ...", the English letters in `show`).
 - Every app word a line names is on screen while it is said; every prop and card on screen belongs to its line (or is
-  the hook's subject); the app_lesson line points at the sound, the letter or the keyword.
-- A curious picture for the hook ("a sheep at sea?!", "a cat flying a kite?!"), the words side by side, the app lesson,
-  Ammu getting it right, the hook's picture back for the payoff, the ask.
-- The narration names both teachers together: "Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും", on one caption
-  card (kinds.py merges the cards when a writer splits them).
+  the hook's subject); the app_lesson line points at the sound, the letter or the word card, and the word card shows
+  a word the story says.
+- The app line names both teachers together ("Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും", on one caption card;
+  kinds.py merges the cards when a writer splits them) or neither ("Kutty Phonics-ൽ ഈ p പഠിക്കാം."): the app screen
+  shows both teachers either way.
 - Latin words are written in `say` as they are said in Malayalam (ഷിപ്പ്) and in `show` in English (ship), so the
   caption cards and cues can use the English word.
 - Cue on words that are in the line; `make.py` stops with the line's words if one is missing.
+- Props never talk: a riddle is told about the thing, not by it.
 - No em dashes anywhere (the check refuses them).
 
 ## Files
@@ -383,15 +504,17 @@ rendered (a broken spec goes back to Claude twice, then the slot fails):
 | make.py | the engine: spec check, voices, timeline, mix, render calls, join, report |
 | render.mjs | Playwright renderer: `dump` (the edit and the face probes), `stills`, `video` (frames to ffmpeg, the stills and the cover on the way) |
 | index.html | the page every story renders on: fonts, hook, captions, end card |
-| src/main.js | renderer, lights, post effects (lite mode), overlays, `renderAt(t)`, `probe(t)` (faces on screen) |
+| src/main.js | renderer, lights, post effects (lite mode), overlays, `renderAt(t)`, `probe(t)` (faces on screen), `layout(t)` (every text box, face and prop for the layout check) |
 | src/story.js | the director: cues, shots, caption cards, hook, end card, sound cues |
-| src/templates.js | the eight shot templates |
+| src/templates.js | the eight shot templates, `fitView` (framing by measure), `REGION` and `HEAD_REGION` |
+| src/formats.js | the story formats' own shots: riddle, hunt, magic, race, mystery |
+| src/badge.js | an app picture as a billboard (the question mark, the tick, the trophy, zzz) |
 | src/library.js | the props |
-| src/world.js | the garden set |
+| src/world.js | the garden set and the night garden (moon and stars) |
 | src/sea.js | the sea set, the sheep and the ship, word cards, ripples, the poof |
-| src/kutty.js | the Kutty Phonics app screens (lesson, worlds map) drawn on the phone and tablet |
+| src/kutty.js | the Kutty Phonics app screens: `appLesson` (the flat lesson screen of app_lesson), the lesson and worlds map on the phone and tablet |
 | src/human.js, anim.js, props*.js, sets.js, textures.js, rtt.js | the 3D kit (LICENSE-kit.md): people, poses, props, the home and porch |
 | spec.schema.json | the spec's JSON Schema, per template |
-| examples/ | cat_kite.json (the writer's example: it keeps every story rule in pipeline/kinds.py), sheep_sea.json (the sample, with its own takes), dog_boat.json |
+| examples/ | one per format (riddle, hunt, race, mixup, mystery, magic, bedtime: the writer's example for that format; each keeps every rule in pipeline/kinds.py), cat_kite.json (the fallback example), sheep_sea.json (the sample, with its own takes), dog_boat.json |
 
 The 3D kit is MIT (Artem Novitckii, claude-animation-skills); see LICENSE-kit.md.

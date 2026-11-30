@@ -1,0 +1,90 @@
+{
+ "kind": "story",
+ "id": "mystery-r",
+ "lang": "ml",
+ "format": "mystery",
+ "note": "The mystery format: paw prints across the garden to a bush, the sound as the clue, the rabbit peeks over the bush and hops out. Ammu is the detective; Papa says one word.",
+ "hook": {
+  "lines": [
+   "ആരുടെ"
+  ],
+  "gold": "കാൽപ്പാടുകൾ?!"
+ },
+ "lines": [
+  {
+   "who": "ammu",
+   "say": "[curious] ഈ കാൽപ്പാടുകൾ ആരുടേതാ?",
+   "show": "ഈ കാൽപ്പാടുകൾ ആരുടേതാ?"
+  },
+  {
+   "who": "narr",
+   "say": "സൂചന: ർ... ർ...",
+   "show": "സൂചന: ർ... ർ..."
+  },
+  {
+   "who": "ammu",
+   "say": "[excited] റാബിറ്റ്! ർ... റാബിറ്റ്!",
+   "show": "rabbit! ർ... rabbit!"
+  },
+  {
+   "who": "papa",
+   "say": "[laughs] മിടുക്കി!",
+   "show": "മിടുക്കി!"
+  },
+  {
+   "who": "narr",
+   "say": "[warmly] കുട്ടി ഫോണിക്സിൽ ഈ ർ പഠിക്കാം.",
+   "show": "Kutty Phonics-ൽ ഈ r പഠിക്കാം.",
+   "cards": [
+    "Kutty Phonics-ൽ",
+    "ഈ r പഠിക്കാം."
+   ]
+  },
+  {
+   "who": "narr",
+   "say": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, ആപ്പ് എന്ന് കമന്റ് ചെയ്യൂ.",
+   "show": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+  }
+ ],
+ "shots": [
+  {
+   "template": "mystery",
+   "params": {
+    "set": "garden",
+    "prop": "rabbit",
+    "word": "rabbit",
+    "mark": "r",
+    "prints_at": "L0~0.2",
+    "peek_at": "L1@സൂചന:",
+    "reveal_at": "L2@rabbit!"
+   }
+  },
+  {
+   "at": "L3",
+   "template": "face_react",
+   "params": {
+    "who": "papa",
+    "mood": "proud",
+    "set": "garden"
+   }
+  },
+  {
+   "at": "L4",
+   "template": "app_lesson",
+   "params": {
+    "sound": "r",
+    "word": "rabbit"
+   }
+  },
+  {
+   "at": "L5",
+   "template": "prop_in_world",
+   "params": {
+    "set": "garden",
+    "prop": "rabbit",
+    "camera": "hero"
+   }
+  }
+ ],
+ "end_at": "L5"
+}

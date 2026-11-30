@@ -493,10 +493,26 @@ def _shown(shot, sound, prop_word):
     lesson = t == 'app_lesson' or (t == 'two_shot' and p.get('screen') == 'lesson' and p.get('mode') == 'show')
     if lesson:
         kw = [k for k in SOUNDS.get(p.get('sound') or sound, SOUNDS[sound])['kw'] if k in STORY_WORDS]
-        out |= set(kw[:1])
+        out |= {p['word']} if t == 'app_lesson' and p.get('word') else set(kw[:1])
     if t == 'end_card' and p.get('set') not in (None, 'home'):
         out.add(prop_word.get(p.get('prop', 'sheep')))
+    # the formats' own shots (engines/story/src/formats.js)
+    if t in ('riddle', 'mystery'):
+        out.add(p.get('word'))
+    for key in ('items', 'racers'):
+        for it in p.get(key) or []:
+            if isinstance(it, dict):
+                out |= {_prop_word(it.get('prop'), prop_word), it.get('word')}
+    for key in ('from', 'to'):
+        if isinstance(p.get(key), dict):
+            out |= {_prop_word(p[key].get('prop'), prop_word), p[key].get('word')}
     return {w for w in out if w}
+
+
+# the shots that can carry the hook headline (they frame what they are about below it): the first shot is one of these
+HOOK_SHOTS = {'prop_in_world', 'riddle', 'hunt', 'magic', 'race', 'mystery'}
+# first shots that show more than the hook's one subject (the three hidden things, two racers, the word before and after)
+MULTI_SHOTS = {'hunt', 'magic', 'race'}
 
 
 def _bridge_tok(tok, sound):
@@ -516,17 +532,75 @@ def _says_sound(say, sound):
     return False
 
 
+def _lesson_word(spec):
+    """the app screen's word card shows a word the story says (Bazi 2026-11-30: the screen showed "insect" in a story
+    about fish and ship): the lesson's own keyword when the story names one, else the first story word with the sound
+    that a line names. A writer's own choice stays when the story says it."""
+    lines = spec.get('lines') or []
+    said = ' '.join(l.get('show', '') for l in lines)
+    named = [t.lower() for t in re.findall(r'[A-Za-z]+', said)]
+    for sh in spec.get('shots') or []:
+        if sh.get('template') != 'app_lesson':
+            continue
+        p = sh.setdefault('params', {})
+        snd = p.get('sound')
+        if snd not in SOUNDS:
+            continue
+        if p.get('word') in named and p.get('word') in STORY_WORDS:
+            continue
+        kw = [k for k in SOUNDS[snd]['kw'] if k in STORY_WORDS and k in named]
+        own = [w for w in named if w in STORY_WORDS and _has_sound(STORY_WORDS[w], snd)]
+        pick = (kw or own or [None])[0]
+        if pick:
+            p['word'] = pick
+        else:
+            p.pop('word', None)
+
+
+CARD_MAX = 50   # letters a caption card may have: two rows of the caption band (index.html); longer ones took three
+
+
+def _chunks(words):
+    """the engine's own card split (story.js): up to 3 words or 24 letters a card, a new card after ! ? : or a full stop"""
+    out, cur = [], []
+    for w in words:
+        t = ' '.join(cur + [w])
+        if cur and (len(cur) >= 3 or len(t) > 24):
+            out.append(' '.join(cur)); cur = []
+        cur.append(w)
+        if re.search(r'[!?:]$|[^.]\.$', w) or (w.endswith(',') and len(cur) >= 2):
+            out.append(' '.join(cur)); cur = []
+    out += [' '.join(cur)] if cur else []
+    for j in range(1, len(out)):   # a lone word never stands on a card of its own after a full card
+        a, b = out[j - 1].split(), out[j].split()
+        if len(b) == 1 and len(a) >= 3 and not re.search(r'[!?:.,…]$', a[-1]):
+            out[j - 1], out[j] = ' '.join(a[:-1]), a[-1] + ' ' + out[j]
+    return out
+
+
 def fix_story(spec):
     """what code can fix by itself: em dashes; both teachers on one caption card (split, a still shows one alone)"""
     for l in spec.get('lines', []):
         for k in ('say', 'show'):
             if isinstance(l.get(k), str):
                 l[k] = re.sub(r'\s*\u2014\s*', ', ', l[k])
+        # a line naming both teachers gets its cards here: the teachers on one card, the rest split as the engine does
+        # (left to the engine, "Naina | Teacher-ഉം" could be cut apart, or the whole line made one three-row card)
+        ws = (l.get('show') or '').split()
+        hit = [i for i, w in enumerate(ws) if re.search(r'Naina|Arun|നൈന|അരുൺ', w)]
+        if len(hit) >= 2 and (not l.get('cards') or any(len(c) > CARD_MAX for c in l['cards'])):
+            i0, i1 = hit[0], hit[-1]
+            while i1 + 1 < len(ws) and re.match(r'^(Teacher|Sir|ടീച്ചർ|സാർ)', ws[i1 + 1]):
+                i1 += 1
+            if i1 + 1 < len(ws) and re.match(r'^(മലയാളത്തിലും|ഇംഗ്ലീഷിലും|in|and)$', ws[i1 + 1]):
+                i1 += 1
+            l['cards'] = _chunks(ws[:i0]) + [' '.join(ws[i0:i1 + 1])] + _chunks(ws[i1 + 1:])
         cards = l.get('cards')
         if cards:
             hit = [i for i, c in enumerate(cards) if re.search(r'Naina|Arun|നൈന|അരുൺ', c)]
             if len(hit) >= 2 and hit[-1] > hit[0]:
                 l['cards'] = cards[:hit[0]] + [' '.join(cards[hit[0]:hit[-1] + 1])] + cards[hit[-1] + 1:]
+    _lesson_word(spec)
     if isinstance(spec.get('hook'), dict):
         h = spec['hook']
         h['lines'] = [re.sub(r'\s*\u2014\s*', ', ', x) for x in h.get('lines', [])]
@@ -542,6 +616,11 @@ def check_story(spec, sound):
     hook = spec.get('hook') or {}
     hook_text = ' '.join((hook.get('lines') or []) + [hook.get('gold') or ''])
     err = []
+    # every caption card fits two rows of the caption band
+    for i, l in enumerate(lines):
+        for c in l.get('cards') or []:
+            if len(c) > CARD_MAX:
+                err.append(f'line {i}: the caption card "{c}" is too long for two rows ({len(c)} letters, {CARD_MAX} at most): shorten the line or split it into cards (both teachers stay on one card)')
     # claims and teachers
     for i, l in enumerate(lines):
         text = f"{l.get('show', '')} {l.get('say', '')}"
@@ -568,18 +647,24 @@ def check_story(spec, sound):
     hook_named = _named(hook_text, sound, cands)
     # the first shot: a prop in a set (the hook headline covers the top third of the frame: the faces in the home shots
     # and the word cards of compare_props sit there; prop_in_world stands its prop below the hook), showing the hook's subject
-    if shots and shots[0].get('template') != 'prop_in_world':
-        err.append(f'the first shot is {shots[0].get("template")}: make it prop_in_world (the hook headline covers the top of the frame, where the faces of the home shots and the cards of compare_props are)')
+    t0 = shots[0].get('template') if shots else None
+    if shots and t0 not in HOOK_SHOTS:
+        err.append(f'the first shot is {t0}: make it prop_in_world or the format\'s own shot (the hook headline covers the top of the frame, where the faces of the home shots and the cards of compare_props are)')
+    # the lines the first shot plays over (the formats' first shots run over several lines)
+    first_said = set().union(*(named[i] for i in (cover[0] or range(1)) if i < len(named))) if named and cover else set()
     if shots:
         miss = hook_named - shown[0]
         if miss:
             err.append(f'the hook names {", ".join(sorted(miss))} but the first shot does not show it: the first shot must show what the hook is about (shot 0 shows {", ".join(sorted(shown[0])) or "no prop or card"})')
-        elif not (hook_named | (named[0] if named else set())) & shown[0] and shown[0]:
-            err.append(f'the first shot shows {", ".join(sorted(shown[0]))}, which neither the hook nor line 0 names: the hook and the first picture must be about the same thing')
+        elif not (hook_named | first_said) & shown[0] and shown[0]:
+            err.append(f'the first shot shows {", ".join(sorted(shown[0]))}, which neither the hook nor its lines name: the hook and the first picture must be about the same thing')
     # the hook's picture is one of the story's own words: for a, the cat (a inside, k first) was the hook, and a parent
-    # heard "a... a..." over it as the cat's sound (test-20261127-2236, both attempts)
+    # heard "a... a..." over it as the cat's sound (test-20261127-2236, both attempts). A race or a magic letter shows the
+    # story's one other word beside it (the other racer, the word before the change): one of its words must fit.
     if shots and shown[0]:
         off = sorted(w for w in shown[0] if w in STORY_WORDS and not _fits(STORY_WORDS[w], sound))
+        if off and t0 in MULTI_SHOTS and [w for w in shown[0] if w in STORY_WORDS and _fits(STORY_WORDS[w], sound)]:
+            off = []
         if off:
             fit = [w for w in sorted(set(prop_word.values())) if w in STORY_WORDS and _fits(STORY_WORDS[w], sound)]
             alt = (f'the prop {" or ".join(fit)}' if fit else 'a picture card standee')
@@ -658,6 +743,9 @@ def check_story(spec, sound):
         if t == 'app_lesson':
             # the app screen: the line over it points at what is big on it (the sound, its Malayalam bridge, the keyword)
             kw = set(_shown(s, sound, prop_word))
+            unsaid = kw - set().union(*named) if named else kw
+            if unsaid:
+                err.append(f'shot {j} (app_lesson) shows the word {", ".join(sorted(unsaid))} on its word card, but no line says it: give params.word a word the story says')
             pts = any(_says_sound(lines[i].get('say', ''), p.get('sound') or sound) or (named[i] & kw)
                       or re.search(rf'(?<![A-Za-z]){re.escape(SOUNDS.get(p.get("sound"), snd)["g"])}(?![A-Za-z])', lines[i].get('show', ''))
                       for i in cover[j] if i < len(lines))
@@ -694,27 +782,238 @@ def _story_topic(snd):
     ])
 
 
+# ---------------------------------------------------------------- story formats (Bazi 2026-11-30: "every day the same
+# type of story: an animal, a kid, its sound. Bring different types of stories every day"). Each format is a different
+# shape: what the viewer sees and does, who acts, where and when. plan_story picks the day's format from the slot's day
+# (a fixed daily rotation from FORMAT_DAY0), skipping a format the day's sound cannot carry and any format used in the
+# 4 days before, and records it in the topic (topic["format"]). The writer gets the format's own shape and shot list
+# (FORMAT_SHAPES) and its own example spec (engines/story/examples/<format>.json).
+FORMAT_DAY0 = dt.date(2026, 12, 1)
+FORMAT_ORDER = ['riddle', 'hunt', 'race', 'mixup', 'mystery', 'magic', 'bedtime']
+FORMAT_NAMES = {'riddle': 'Riddle: what is it?', 'hunt': 'Treasure hunt', 'race': 'Race', 'mixup': 'Mix-up comedy',
+                'mystery': 'Mystery: who left these prints?', 'magic': 'Magic letter', 'bedtime': 'Bedtime under the moon',
+                'festival': 'Christmas season'}
+FESTIVE_WORDS = ['star', 'bell', 'cake', 'candle', 'gift', 'tree']   # the app's Christmas season words
+WALKERS = {'sheep', 'cat', 'dog', 'cow', 'duck', 'hen', 'elephant', 'ant', 'pig', 'parrot', 'rabbit', 'zebra'}   # leave paw prints
+
+
+def _festive_season(day):
+    """the app's Christmas season, 15 December to 5 January"""
+    return (day.month == 12 and day.day >= 15) or (day.month == 1 and day.day <= 5)
+
+
+def _pictured(snd):
+    """the story words with the sound whose picture a child names at a glance (the quiz's list, or a 3D prop)"""
+    props = set(_engine('story').PROP_WORD.values())
+    return [w for w in STORY_WORDS if _fits(STORY_WORDS[w], snd) and (w in QUIZ_OK or w in props)]
+
+
+def _props_for(snd):
+    """the 3D props whose word is one of the story's words"""
+    pw = _engine('story').PROP_WORD
+    return sorted(p for p, w in pw.items() if w in STORY_WORDS and _fits(STORY_WORDS[w], snd))
+
+
+def _one_letter(a, b):
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) == 1
+    if len(a) > len(b):
+        a, b = b, a
+    return any(b[:i] + b[i + 1:] == a for i in range(len(b)))
+
+
+def _magic_pairs(snd):
+    """(from, to): one letter changes a pictured word without the sound into a pictured story word (hat -> cat)"""
+    props = set(_engine('story').PROP_WORD.values())
+    pic = {w for w in STORY_WORDS if w in QUIZ_OK or w in props}
+    to = _pictured(snd)
+    return sorted((a, b) for b in to for a in pic if len(a) >= 3 and not _has_sound(STORY_WORDS[a], snd) and _one_letter(a, b))
+
+
+def format_fits(fmt, snd, day=None):
+    """None when the day's sound can carry the format, else why not"""
+    if fmt == 'hunt' and len(_pictured(snd)) < 3:
+        return 'fewer than three pictured words with the sound'
+    if fmt == 'magic' and not _magic_pairs(snd):
+        return 'no one-letter word pair'
+    if fmt == 'mystery' and not (set(_props_for(snd)) & WALKERS):
+        return 'no animal prop with the sound that walks'
+    if fmt == 'race' and not [p for p in _props_for(snd) if p != 'coconut_tree']:
+        return 'no 3D prop with the sound'
+    if fmt == 'festival' and not (day and _festive_season(day) and [w for w in FESTIVE_WORDS if w in STORY_WORDS and _fits(STORY_WORDS[w], snd)]):
+        return 'not the Christmas season, or no Christmas word with the sound'
+    if not _pictured(snd) and not _props_for(snd):
+        return 'no pictured word with the sound'
+    return None
+
+
+def story_format(sid, hist, snd):
+    """the day's format: the rotation's format for the slot's day, or the next one in the rotation that the sound can
+    carry and that no story in the 4 days before used (so two days in a row never share one, and none comes back
+    within 4 days). In the Christmas season the festival story comes first whenever it can."""
+    day = _day(sid)
+    recent, last = set(), {}
+    for h in hist:
+        if h.get('kind') != 'story' or h.get('id') == sid or not isinstance(h.get('topic'), dict) or not h['topic'].get('format'):
+            continue
+        d = (day - _day(h['id'])).days
+        if d >= 1:
+            last[h['topic']['format']] = min(d, last.get(h['topic']['format'], 999))
+            if d <= 4:
+                recent.add(h['topic']['format'])
+    i = (day - FORMAT_DAY0).days % len(FORMAT_ORDER)
+    order = FORMAT_ORDER[i:] + FORMAT_ORDER[:i]
+    if _festive_season(day):
+        order = ['festival'] + order
+    for f in order:
+        if f not in recent and not format_fits(f, snd, day):
+            return f
+    # every format the sound can carry was used in the last 4 days (a sound with few pictured words): the one used
+    # longest ago, never yesterday's when another fits
+    fits = [f for f in order if not format_fits(f, snd, day)]
+    if fits:
+        return max(fits, key=lambda f: (last.get(f, 999) > 1, last.get(f, 999)))
+    return 'mixup'
+
+
+FORMAT_SHAPES = {
+    'riddle': """RIDDLE: WHAT IS IT? The narrator asks a riddle about a thing shown as a dark silhouette with a question mark;
+two clues, the first is the sound itself; Ammu guesses; the thing lights up in its own colours and its word card pops up.
+Lines (6 or 7): L0 the narrator asks "ഇത് ആരാണ്?" or "ഇത് എന്താണ്?" (the hook headline asks the same: "ഇത് ആരാ?!").
+L1 the first clue is the sound on its own ("ഇതിന്റെ ശബ്ദം: ഓ... ഓ..."). L2 a picture clue in a few words, true to the
+app's picture (what it looks like: colour, shape, legs, where it lives). L3 Ammu guesses the word, happy ("octopus!").
+L4 the app line. L5 Ammu or the narrator says the sound and the word again ("ഓ... octopus!"). L6 the ask.
+Shots: riddle (first shot, the hook over it; params prop = the answer's 3D prop (or "card:<word>" when it has none), word, mark, clue_at = [the cue of L1, the
+cue of L2], reveal_at = the answer word in L3) covering L0 to L3; face_react who ammu, mood happy or proud, set garden or
+porch, at L3 after the reveal word or at L4's start if you prefer; app_lesson at L4; prop_in_world (the same prop, its
+own set, camera hero) at L5, under the end card. The riddle is told about the thing (third person): the thing never speaks.""",
+    'hunt': """TREASURE HUNT. Ammu finds three things that have the sound, hidden in bushes in the garden, one by one: each
+jumps out on its word and a counter at the top fills.
+Lines (6 or 7): L0 Ammu starts the hunt ("നിധി വേട്ട! ഈ ശബ്ദമുള്ള മൂന്ന് സാധനങ്ങൾ എവിടെ?") and the hook asks
+"മൂന്നെണ്ണം എവിടെ?!" (it names none of the three). L1 the sound on its own ("ഓ... ഓ..."). L2 "ഒന്ന്: <word 1>!" L3
+"രണ്ട്: <word 2>!" L4 "മൂന്ന്: <word 3>!" (each line names its thing in English in show). L5 the app line. L6 the ask.
+Shots: hunt (first shot; params sound, set garden or night, items: three {prop, word, mark, at}, each "at" the
+cue of its word in L2, L3, L4) covering L0 to L4; app_lesson at L5; under the end card at L6 a prop_in_world of one of the
+three (camera wide). Use 3D props where the topic lists them, picture cards ("card:<word>") for the rest.""",
+    'race': """RACE. Two things race toward us down the garden path (or across the sea); the one whose word has the sound
+wins a trophy. Exactly one racer's word has the sound; the other is the story's one other word.
+Lines (5 or 6): L0 the narrator or Papa announces the race ("bus-ഉം van-ഉം തമ്മിൽ ഓട്ടമത്സരം!"), the hook asks
+"ആര് ജയിക്കും?!". L1 the sound on its own and the rule ("ബ്... ബ്... ഈ ശബ്ദമുള്ളത് ജയിക്കും!"). L2 the winner: "<word>
+ജയിച്ചു! ബ്... <word>!" L3 Ammu cheers or Amma laughs (a short line). L4 the app line. L5 the ask.
+Shots: race (first shot; params set garden, or sea for things that float, racers: [{prop, word, mark}, {prop, word}],
+winner = the index of the racer with the sound, go_at = L0 a little after its start ("L0~0.3"), win_at = the cue of
+"ജയിച്ചു!" in L2) covering L0 to L2; face_react (who ammu or amma, mood happy, set garden) at L3; app_lesson at L4;
+prop_in_world of the winner (camera hero) at L5 under the end card. Racers are 3D props (vehicles race on the path, ships
+and boats and fish on the sea).""",
+    'mixup': """MIX-UP COMEDY. One wrong sound changes the word and something funny happens: Ammu asks for one thing with the
+wrong sound (or sees the wrong thing) and the other turns up; the right sound fixes it.
+Lines (6 or 7): L0 Ammu says the mixed-up word over the funny picture (the hook names that picture). L1 the sound on its
+own, clearly (Amma or the narrator). L2 the two words side by side: the wrong one turns into the right one on its word
+(compare_props morph). L3 Amma or Papa laughs, or Ammu says "അയ്യോ!" (one short line). L4 the app line. L5 Ammu says it
+right ("ഷ്... ship!"). L6 the ask.
+Shots: prop_in_world (the hook picture) at L0; compare_props (left = the wrong thing, right = the right one, morph_at on
+the right word, the cards on their words) at L1 or L2; face_react (amma or papa, mood happy, at home, in the garden or on
+the porch) at L3; app_lesson at L4; payoff or prop_in_world with the right thing at L5. One mix-up word only.""",
+    'mystery': """MYSTERY: WHO LEFT THESE PRINTS? Paw prints cross the garden to a bush; Ammu is the detective; the sound is
+the clue; who left them peeks over the bush, then hops out and its card pops up.
+Lines (5 or 6): L0 Ammu: "അമ്മേ! ഈ കാൽപ്പാടുകൾ ആരുടേതാ?" and the hook asks "ആരുടെ കാൽപ്പാടുകൾ?!" (it names no
+animal). L1 a sound from behind the bush, the sound on its own ("ഡ്... ഡ്...") as the clue. L2 the reveal: Ammu names it
+("dog! ഡ്... dog!"). L3 Amma or Papa, one short happy line (or skip it). L4 the app line. L5 the ask.
+Shots: mystery (first shot; params prop = an animal prop that walks, word, mark, set garden or night, prints_at = "L0~0.2",
+peek_at = the cue of L1, reveal_at = the animal's word in L2) covering L0 to L2; face_react (who ammu, mood proud, set
+garden) at L3; app_lesson at L4; prop_in_world (the same animal, camera hero) at L5.""",
+    'magic': """MAGIC LETTER. A magic letter flies into a word card: one letter changes, so the word and the thing change too
+(hat becomes cat). The new letter is today's sound. The first word is the story's one other word.
+Lines (6 or 7): L0 Ammu or the narrator names the first thing ("ഒരു hat!"), the hook asks "ഒരക്ഷരം മാറിയാൽ?!". L1 the
+magic letter comes: the sound on its own ("ക്... ക്... ഒരു മാജിക് അക്ഷരം!"). L2 the change: "h പോയി, c വന്നു: cat!"
+L3 Ammu laughs ("hat ഇപ്പോൾ cat!"). L4 the app line. L5 Ammu says the sound and the new word ("ക്... cat!"). L6 the ask.
+Shots: magic (first shot; params from = {prop, word}, to = {prop, word, mark}, swap_at = the cue of the new word in L2,
+letter = the new letter) covering L0 to L2; face_react (ammu, mood happy, set garden or porch) at L3; app_lesson at L4;
+prop_in_world of the new thing at L5. Use a pair from the list below exactly.""",
+    'bedtime': """BEDTIME UNDER THE MOON. A calm night story: Amma tells it at bedtime; the things with the sound are asleep in
+the moonlit garden (eyes shut, a little zzz). Slow, soft and warm; no jokes.
+Lines (6 or 7): L0 Amma or the narrator, softly: who is asleep in the garden (the hook names that sleeping thing:
+"<thing> ഉറങ്ങിയോ?!"). L1 the sound on its own, softly ("ഷ്... ഷ്..."). L2 the two sleeping words side by side. L3 Ammu,
+sleepy and happy (one short line). L4 the app line. L5 a good-night line with the sound and a word ("ശുഭരാത്രി, sheep!").
+L6 the ask.
+Shots: prop_in_world (set night, sleep true, the hook picture) at L0; face_react (who amma or ammu, mood happy or
+listening, at home) at L1 or L3; compare_props (set night, sleep true) at L2; app_lesson at L4; end_card (set night, the
+prop, sleep true) at L5 under the end card.""",
+    'festival': """CHRISTMAS SEASON (the app has a Christmas season, 15 December to 5 January). A warm Christmas evening on
+the porch with the star lantern up; one of the app's Christmas words that has the sound is the star of the story.
+Lines (6 or 7): L0 Ammu sees the Christmas thing (the hook names it). L1 the sound on its own. L2 two words with the sound
+side by side (the Christmas word and one more). L3 Amma or Papa, one short happy line. L4 the app line. L5 Ammu says the
+sound and the Christmas word. L6 the ask.
+Shots: prop_in_world (set porch, festive true, the Christmas word as "card:<word>") at L0; face_react (ammu, mood happy,
+set porch) at L1; compare_props (set porch, festive true) at L2; app_lesson at L4; end_card (set porch, festive true) at L5.
+Say nothing about Christmas in the app beyond "Kutty Phonics-ൽ ഒരു Christmas season ഉണ്ട്" if you mention it at all.""",
+}
+
+
+def _format_brief(fmt, snd):
+    """the day's format for the writer: its shape and shot list, and the words it can use"""
+    out = [f"Today's format: {FORMAT_NAMES[fmt]}.", FORMAT_SHAPES[fmt]]
+    pics, props = _pictured(snd), _props_for(snd)
+    out.append(f"Pictured words with the sound: {', '.join(pics) or 'none'}. 3D props for them: {', '.join(props) or 'none (use card:<word>)'}.")
+    if fmt == 'magic':
+        out.append('One-letter pairs for today (from -> to; use one exactly): ' + '; '.join(f'{a} -> {b}' for a, b in _magic_pairs(snd)[:8])
+                   + '. A word without a 3D prop stands as its picture card: "prop": "card:<word>".')
+    if fmt == 'mystery':
+        out.append(f"Animals that can leave the prints: {', '.join(sorted(set(props) & WALKERS))}.")
+    if fmt == 'festival':
+        out.append(f"Christmas words with the sound: {', '.join(w for w in FESTIVE_WORDS if w in STORY_WORDS and _fits(STORY_WORDS[w], snd))}.")
+    return '\n'.join(out)
+
+
+# what each format's spec must hold (check_story adds these): the format's own shot, its set
+FORMAT_SHOT = {'riddle': 'riddle', 'hunt': 'hunt', 'race': 'race', 'mystery': 'mystery', 'magic': 'magic'}
+
+
+def check_format(spec, fmt):
+    shots = spec.get('shots') or []
+    ts = [s.get('template') for s in shots]
+    err = []
+    if fmt in FORMAT_SHOT and FORMAT_SHOT[fmt] not in ts:
+        err.append(f'today\'s format is {FORMAT_NAMES[fmt]}: the story needs a {FORMAT_SHOT[fmt]} shot (see the format above)')
+    if fmt in FORMAT_SHOT and ts and ts[0] != FORMAT_SHOT[fmt]:
+        err.append(f'today\'s format is {FORMAT_NAMES[fmt]}: the first shot is the {FORMAT_SHOT[fmt]} shot (the hook goes over it)')
+    if fmt == 'mixup' and not any(s.get('template') == 'compare_props' and (s.get('params') or {}).get('morph_at') for s in shots):
+        err.append('a mix-up story turns the wrong thing into the right one: a compare_props shot with morph_at')
+    if fmt == 'bedtime' and not any((s.get('params') or {}).get('set') == 'night' for s in shots):
+        err.append('a bedtime story happens at night: use set "night" for the outdoor shots (sleep true)')
+    if fmt == 'festival' and not any((s.get('params') or {}).get('festive') for s in shots):
+        err.append('the Christmas story is on the porch with the star lantern: set "porch" and festive true')
+    if 'app_lesson' not in ts:
+        err.append('every story has one app_lesson shot (the app line)')
+    return err
+
+
 def plan_story(sid, hist, feedback=None):
     sounds = [s['id'] for s in SOUNDS.values() if s.get('note_en')]   # the same rotation as before
-    k = len(_past(hist, 'story', 1000))
+    k = len([h for h in _past(hist, 'story', 1000) if h.get('id') != sid])   # a remade slot never counts itself
     sound = sounds[k % len(sounds)]   # the next sound each day, so the English and the Malayalam days never tell the same story
     lang = story_lang(sid)
+    fmt = story_format(sid, hist, sound)
     topic = _story_topic(sound)
-    exs = sorted(glob.glob(os.path.join(ROOT, 'engines', 'story', 'examples', '*.json')))
-    ex = json.load(open(exs[0])) if exs else {}
+    ex_path = os.path.join(ROOT, 'engines', 'story', 'examples', f'{fmt}.json')
+    if not os.path.exists(ex_path):
+        ex_path = os.path.join(ROOT, 'engines', 'story', 'examples', 'cat_kite.json')
+    ex = json.load(open(ex_path))
     schema = open(os.path.join(ROOT, 'engines', 'story', 'spec.schema.json')).read()
     readme = claude.read('engines/story/README.md')
-    readme = readme[:readme.find('## Framing')] if '## Framing' in readme else readme[:16000]   # templates, props and sets
+    readme = readme[:readme.find('## Framing')] if '## Framing' in readme else readme[:24000]   # templates, props and sets
     prompt = _fill(claude.read('prompts/write_story_en.md' if lang == 'en' else 'prompts/write_story.md'), {
-        'topic': topic, 'engine': readme, 'schema': schema[:12000],
-        'example': json.dumps(ex, ensure_ascii=False)[:10000],
+        'topic': topic, 'format': _format_brief(fmt, sound), 'engine': readme, 'schema': schema[:16000],
+        'example': json.dumps(ex, ensure_ascii=False)[:12000],
         'words': json.dumps([{'w': w['w'], 'emoji': w['emoji'], 'ml': w['ml']} for w in STORY_WORDS.values()], ensure_ascii=False),
         'facts': claude.read('brand/facts.md'), 'rules': claude.read('brand/rules.md'), 'recent': _recent(hist, 'story'),
         'feedback': feedback or ''})
     spec = fix_story(claude.ask_json(prompt)); spec['lang'] = lang
     # the rules code can check: two chances to fix them, then the slot fails here instead of after an hour of rendering
     for attempt in range(3):
-        errs = check_story(spec, sound)
+        errs = check_story(spec, sound) + check_format(spec, fmt)
         if not errs:
             break
         if attempt == 2:
@@ -726,7 +1025,7 @@ def plan_story(sid, hist, feedback=None):
     hook = spec.get('hook') or spec.get('hook_headline') or ''
     lines = ' / '.join(l.get('show', '') for l in spec.get('lines', []))
     lname = 'English' if lang == 'en' else 'Malayalam'
-    return spec, f"3D story for parents ({lname}) about the sound {SOUNDS[sound]['g']}. Hook: {hook}. Lines: {lines}", {'fact': sound, 'lang': lang}
+    return spec, f"3D story for parents ({lname}, {FORMAT_NAMES[fmt]}) about the sound {SOUNDS[sound]['g']}. Hook: {hook}. Lines: {lines}", {'fact': sound, 'lang': lang, 'format': fmt}
 
 
 def plan(kind, sid, hist, feedback=None):

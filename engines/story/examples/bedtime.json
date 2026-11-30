@@ -1,0 +1,112 @@
+{
+ "kind": "story",
+ "id": "bedtime-ee",
+ "lang": "ml",
+ "format": "bedtime",
+ "note": "The bedtime format: a calm moonlit night; the sheep and the bee asleep in the garden (eyes shut, a little zzz); Amma tells it, Ammu says good night.",
+ "hook": {
+  "lines": [
+   "എല്ലാവരും"
+  ],
+  "gold": "ഉറങ്ങിയോ?!"
+ },
+ "lines": [
+  {
+   "who": "amma",
+   "say": "[softly] നിലാവുള്ള രാത്രി. ഷീപ്പ് ഉറങ്ങി.",
+   "show": "നിലാവുള്ള രാത്രി. sheep ഉറങ്ങി."
+  },
+  {
+   "who": "narr",
+   "say": "[softly] ഈ... ഈ... നീട്ടി പറയണം.",
+   "show": "ee... ee... നീട്ടി പറയണം."
+  },
+  {
+   "who": "narr",
+   "say": "[softly] ഷീപ്പിലും ബീയിലും ഒരേ ഈ.",
+   "show": "sheep-ലും bee-ലും ഒരേ ee."
+  },
+  {
+   "who": "ammu",
+   "say": "[whispers] ശുഭരാത്രി, ബീ!",
+   "show": "ശുഭരാത്രി, bee!"
+  },
+  {
+   "who": "narr",
+   "say": "[warmly] കുട്ടി ഫോണിക്സിൽ ഈ ഈ പഠിക്കാം.",
+   "show": "Kutty Phonics-ൽ ഈ ee പഠിക്കാം.",
+   "cards": [
+    "Kutty Phonics-ൽ",
+    "ഈ ee പഠിക്കാം."
+   ]
+  },
+  {
+   "who": "amma",
+   "say": "[softly] ഈ... ഷീപ്പ്. ശുഭരാത്രി!",
+   "show": "ee... sheep. ശുഭരാത്രി!"
+  },
+  {
+   "who": "narr",
+   "say": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, ആപ്പ് എന്ന് കമന്റ് ചെയ്യൂ.",
+   "show": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+  }
+ ],
+ "shots": [
+  {
+   "template": "prop_in_world",
+   "params": {
+    "set": "night",
+    "prop": "sheep",
+    "sleep": true,
+    "camera": "hero"
+   }
+  },
+  {
+   "at": "L1",
+   "template": "face_react",
+   "params": {
+    "who": "ammu",
+    "mood": "listening"
+   }
+  },
+  {
+   "at": "L2",
+   "template": "compare_props",
+   "params": {
+    "set": "night",
+    "sleep": true,
+    "left": {
+     "prop": "sheep",
+     "word": "sheep",
+     "mark": "ee"
+    },
+    "right": {
+     "prop": "bee",
+     "word": "bee",
+     "mark": "ee"
+    },
+    "left_card_at": "L2@sheep-ലും",
+    "right_card_at": "L2@bee-ലും"
+   }
+  },
+  {
+   "at": "L4",
+   "template": "app_lesson",
+   "params": {
+    "sound": "ee",
+    "word": "bee"
+   }
+  },
+  {
+   "at": "L5",
+   "template": "prop_in_world",
+   "params": {
+    "set": "night",
+    "prop": "sheep",
+    "sleep": true,
+    "camera": "hero"
+   }
+  }
+ ],
+ "end_at": "L6"
+}

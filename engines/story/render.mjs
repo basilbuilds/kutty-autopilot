@@ -65,8 +65,16 @@ if (mode === 'dump') {
     const r = await page.evaluate(t => window.probe(t), t);
     story.PROBES.push({ t, shot: r.shot, template: story.SHOTS[r.shot].template, faces: r.faces, subjects: r.subjects, ...(t === story.COVER_T ? { cover: true } : {}) });
   }
+  // the layout at many moments (every 0.2 s, and just inside every shot's start and end): every text box and app
+  // element with its opacity, the faces and the props on screen, for make.py's layout check (text never on a face, a
+  // card or a prop; nothing the story is about cut by the frame; nothing left half faded)
+  const lt = new Set();
+  for (let t = 0.05; t < story.DURATION; t += 0.2) lt.add(Math.round(t * 1000) / 1000);
+  for (const s of story.SHOTS) { lt.add(Math.round((s.start + 0.03) * 1000) / 1000); lt.add(Math.round((Math.min(s.end, story.DURATION) - 0.03) * 1000) / 1000); }
+  story.LAYOUT = [];
+  for (const t of [...lt].filter(t => t >= 0 && t < story.DURATION).sort((a, b) => a - b)) story.LAYOUT.push(await page.evaluate(t => window.layout(t), t));
   fs.writeFileSync(path.join(OUT, 'edit.json'), JSON.stringify(story));
-  console.log('edit.json:', story.SHOTS.length, 'shots,', story.SFX.length, 'sound cues,', story.PROBES.reduce((a, p) => a + p.faces.length, 0), 'face probes');
+  console.log('edit.json:', story.SHOTS.length, 'shots,', story.SFX.length, 'sound cues,', story.PROBES.reduce((a, p) => a + p.faces.length, 0), 'face probes,', story.LAYOUT.length, 'layout probes');
 } else if (mode === 'stills') {
   // each still: render the frame, let the page composite it (two animation frames), then capture; stills.json lists
   // every still in order with the shot the page drew, so make.py can check it got the shot it asked for

@@ -68,3 +68,26 @@ export function gardenSet() {
   ground.castShadow = false;
   return { group, anchors: { spot: new THREE.Vector3(0, 0, 0) }, update(t) { palms.forEach(p => p.set({ t })); } };
 }
+
+// a moonlit night in the same courtyard (the bedtime stories): a deep blue sky, a big soft moon, stars, cool moonlight
+// from the left and a warm glow from the house's window
+export const GARDEN_NIGHT = {
+  shadowSize: 4, sunDir: [-3, 6, 3], sun: 0.62, sunColor: 0xa8bcff, hemi: [0x4a5c98, 0x141e1a, 0.6], rim: 0.6, rimColor: 0x9fb4ff,
+  sky: [0x0a1238, 0x16245a, 0x2b3f7a, 0x10180f], env: 'studio', envIntensity: 0.35, ground: false,
+};
+export function nightSet() {
+  const S = gardenSet();
+  const moonM = new THREE.MeshBasicMaterial({ color: 0xfff3cf, toneMapped: false });
+  const moon = new THREE.Mesh(new THREE.CircleGeometry(1.9, 48), moonM); moon.position.set(8, 6.5, -40); moon.lookAt(0, 1, 0); S.group.add(moon);
+  const halo = new THREE.Mesh(new THREE.CircleGeometry(3.4, 48), new THREE.MeshBasicMaterial({ color: 0xfff3cf, transparent: true, opacity: 0.16, toneMapped: false, depthWrite: false }));
+  halo.position.copy(moon.position).add(new THREE.Vector3(0, 0, -0.1)); halo.lookAt(0, 1, 0); S.group.add(halo);
+  const r = rng(17), pts = [];
+  for (let i = 0; i < 260; i++) { const a = (r() - 0.5) * 2.4, e = 0.08 + r() * 0.9; pts.push(Math.sin(a) * 60 * Math.cos(e), 60 * Math.sin(e), -Math.cos(a) * 60 * Math.cos(e)); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false, toneMapped: false })); S.group.add(stars);
+  // the clouds read as grey lumps at night: dim them
+  S.group.traverse(o => { if (o.isMesh && o.material && o.material.emissive && o.material.emissiveIntensity === 0.35) { o.material = o.material.clone(); o.material.color.set(0x3a4a7a); o.material.emissiveIntensity = 0.05; } });
+  // the house's windows glow warm
+  const glow = new THREE.PointLight(0xffb468, 2.2, 6, 1.6); glow.position.set(-4.2, 1.5, -2.6); S.group.add(glow);
+  return S;
+}

@@ -5,15 +5,16 @@
 // Built from the sheep-sea sample's hand-written shots (the "A Story for Papa" / phone-problem kit).
 import * as THREE from 'three';
 import { makePerson, POSES, withPose, reach, breathe, blinkAt, lerpPose } from './human.js';
-import { phone, blanket } from './props.js';
+import { phone, blanket, starLantern } from './props.js';
 import { pointingHand } from './props2.js';
 import { tablet } from './props3.js';
 import { checks } from './textures.js';
 import { keralaRoom, keralaPorch, KERALA_NIGHT, PORCH_NIGHT, GRADE } from './sets.js';
-import { lessonUI, worldsMapUI, emoji, K as KC } from './kutty.js';
+import { lessonUI, worldsMapUI, emoji, appLesson, K as KC } from './kutty.js';
 import { SEA_DAY, seaSet, waveAt, ripples, wordCard, poof } from './sea.js';
-import { GARDEN_DAY, gardenSet } from './world.js';
+import { GARDEN_DAY, GARDEN_NIGHT, gardenSet, nightSet } from './world.js';
 import { makeProp, PROP_WORD } from './library.js';
+import { badge } from './badge.js';
 import { lerp, smooth, easeOut, easeInOut, range, clamp, V, cam, place } from './anim.js';
 
 // ---------------------------------------------------------------- helpers (from the kit)
@@ -54,7 +55,7 @@ const lite = (X, o) => (X.lite ? { ...o, dof: { focus: 3, aperture: 0, maxblur: 
 // faces: a mood is a set of face values (human.js setFace)
 const MOODS = {
   puzzled: { smile: 0.25, brow: 0.85, tilt: 0.55, pout: 0.25, worry: 0.1 },
-  surprised: { smile: 0.2, brow: 1.0, open: 0.32, tilt: 0.1 },
+  surprised: { smile: 0.45, brow: 0.95, open: 0.14, tilt: 0.1 },
   happy: { smile: 0.9, brow: 0.45, tilt: 0.25 },
   proud: { smile: 0.85, brow: 0.6, squint: 0.12, nod: -0.14 },
   thinking: { smile: 0.12, brow: 0.35, pout: 0.25, look: [-0.4, 0.35], tilt: -0.2 },
@@ -95,8 +96,12 @@ export function splitMark(word, mark) {
 }
 
 // ===================================================================== sets with people: the Kerala home at dusk
+// the home in a warm evening light (2026-11-30, Bazi: the faces "in dim light", "uncanny"): the kit's night with a
+// brighter, warmer sky fill and a soft warm key from the lamp's side
+const HOME_WARM = { ...KERALA_NIGHT, hemi: [0xffe2c4, 0x6a4a34, 0.95], envIntensity: 0.6, sun: 0.5, sunColor: 0xffd2a8, rim: 0.4, rimColor: 0xffd9b0 };
 function home(makeStage, { amma = true, papa = false } = {}) {
-  const scene = makeStage(KERALA_NIGHT);
+  const scene = makeStage(HOME_WARM);
+  const warmKey = new THREE.DirectionalLight(0xffd6ac, 0.9); warmKey.position.set(-0.6, 2.4, 2.2); warmKey.target.position.set(0.6, 0.8, -0.6); scene.add(warmKey, warmKey.target);
   const set = keralaRoom({ door: true, rain: false }); scene.add(set.group);
   set.glass.visible = false;
   const ammu = makePerson('ammu', { outfit: 'nightFrock' }); scene.add(ammu.root);
@@ -235,9 +240,22 @@ function frameTwo(c, fa, fb, { dist = 1.2, yTop = 0.3, up = 0.06, dx = 0, sx = 0
 }
 
 // ===================================================================== outdoor sets: the sea, the garden, the porch
-function outdoor(makeStage, which) {
+function outdoor(makeStage, which, { festive = false } = {}) {
+  if (which === 'night') { const scene = makeStage(GARDEN_NIGHT); const S = nightSet(); scene.add(S.group); return { scene, set: S, sea: false, night: true, look: { exposure: 1.05, grade: { tint: [0.9, 0.95, 1.1], lift: [0.008, 0.012, 0.035], sat: 0.95, vig: 0.34, grain: 0.014 } } }; }
   if (which === 'sea') { const scene = makeStage(SEA_DAY); const S = seaSet(); scene.add(S.group); return { scene, set: S, sea: true, look: SEA_LOOK }; }
-  if (which === 'porch') { const scene = makeStage(PORCH_NIGHT); const S = keralaPorch({ star: false }); scene.add(S.group); return { scene, set: S, sea: false, porch: true, look: { exposure: 1.3, grade: GRADE.kerala }, ground: 0.35 }; }
+  if (which === 'porch') { const scene = makeStage(PORCH_NIGHT); const S = keralaPorch({ star: false }); scene.add(S.group);   // the eave's big lantern stood cut at the frame's edge: the festive one hangs by the door
+    // Christmas: a star lantern and a string of coloured lights where the shots look (the eave's lantern is above
+    // the frame in every close shot)
+    let deco = null;
+    if (festive) {
+      deco = new THREE.Group();
+      const lan = starLantern({ size: 0.13 }); lan.position.set(-0.42, 0.88, -0.3); deco.add(lan);
+      const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.002, 0.002, 0.22, 4), new THREE.MeshStandardMaterial({ color: 0x222222 })); wire.position.set(-0.42, 1.08, -0.3); deco.add(wire);
+      const cols = [0xff4f70, 0xffc23c, 0x22b573, 0x48b6ff, 0x7b4bff];
+      for (let i = 0; i < 11; i++) { const x = -0.5 + i * 0.1, y = 1.15 - 0.06 * Math.sin(i / 10 * Math.PI); const b = new THREE.Mesh(new THREE.SphereGeometry(0.016, 10, 8), new THREE.MeshStandardMaterial({ color: cols[i % 5], emissive: cols[i % 5], emissiveIntensity: 1.6 })); b.position.set(x, y + 0.35, -0.3); deco.add(b); }
+      lan.position.y += 0.35; wire.position.y += 0.35;   // on the raised porch floor
+      scene.add(deco); deco.userData.subject = 'Christmas lights';
+    } return { scene, set: S, sea: false, porch: true, deco, look: { exposure: 1.3, grade: GRADE.kerala }, ground: 0.35 }; }
   const scene = makeStage(GARDEN_DAY); const S = gardenSet(); scene.add(S.group); return { scene, set: S, sea: false, look: DAY_LOOK };
 }
 // sit an object on the swell at (x, z): its height and a gentle tilt follow the waves
@@ -268,16 +286,99 @@ function frameObj(c, center, h, { fill = 0.4, fillW = 0.74, side = 0.15, up = 0.
   return dist;
 }
 
+// ===================================================================== framing by measurement
+// The region of the 1080x1920 frame where what a shot is about may stand: inside the safe area with a margin, above the
+// caption band (y 1360) and below the hook when it shows. fitView puts a camera (looking along dir) so that the given
+// world boxes, seen from it, fill the region as much as they can and sit in its middle: measured, so a long boat, a
+// tall tree and two props side by side all stay whole and clear of the captions (Bazi 2026-11-30: the ship cut by the
+// frame's left edge, the fish cut in compare_props).
+export const REGION = { x0: 96, x1: 882, y0: 330, y1: 1330 };
+// a head in a close shot: about 40% of the frame's height, its middle at y 700, the shoulders below it above the captions
+export const HEAD_REGION = { x0: 214, x1: 764, y0: 390, y1: 1040 };
+const _p = new THREE.Vector3();
+// the world points that stand for what is to be framed: a Box3's 8 corners, or up to ~300 vertices of every visible
+// mesh of an object (its real outline: the box of a long boat turned toward us is much bigger than the boat)
+function pointsOf(items) {
+  const pts = [];
+  for (const it of items) {
+    if (it && it.isBox3) { for (let i = 0; i < 8; i++) pts.push(new THREE.Vector3(i & 1 ? it.max.x : it.min.x, i & 2 ? it.max.y : it.min.y, i & 4 ? it.max.z : it.min.z)); continue; }
+    it.updateMatrixWorld(true);
+    const walk = (x) => {
+      if (!x.visible) return;
+      if (x.isMesh && x.geometry && x.geometry.attributes.position) {
+        const pos = x.geometry.attributes.position, step = Math.max(1, Math.floor(pos.count / 300));
+        for (let i = 0; i < pos.count; i += step) pts.push(new THREE.Vector3().fromBufferAttribute(pos, i).applyMatrix4(x.matrixWorld));
+      }
+      for (const ch of x.children) walk(ch);
+    };
+    walk(it);
+  }
+  return pts;
+}
+function projectPts(c, pts) {
+  c.updateMatrixWorld(true); c.updateProjectionMatrix();
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const q of pts) {
+    _p.copy(q).project(c);
+    const x = (_p.x + 1) / 2 * 1080, y = (1 - _p.y) / 2 * 1920;
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  return [x0, y0, x1, y1];
+}
+// boxes: THREE.Box3 list (world); region: {x0, x1, y0, y1} px of 1080x1920; dir: from the target to the camera;
+// fill: how much of the region the boxes may take (1 = edge to edge); anchor: 'center' or 'bottom' (stand on the
+// region's lower edge, more sky above). Returns {pos, tgt, dist} (the camera is placed).
+export function fitView(c, boxes, region = REGION, { dir = [0.15, 0.28, 1], fov = 30, fill = 0.92, anchor = 'center' } = {}) {
+  c.fov = fov; c.aspect = 9 / 16; c.updateProjectionMatrix();
+  const pts = pointsOf(boxes);
+  const u = new THREE.Box3().setFromPoints(pts);
+  const ctr = u.getCenter(new THREE.Vector3()), size = u.getSize(new THREE.Vector3());
+  const d = V(...dir).normalize();
+  let dist = Math.max(size.x, size.y, size.z, 0.3) * 2.2, tgt = ctr.clone();
+  const rw = (region.x1 - region.x0) * fill, rh = (region.y1 - region.y0) * fill;
+  const half = (dd) => dd * Math.tan(THREE.MathUtils.degToRad(fov / 2));   // world half-height at distance dd
+  for (let it = 0; it < 7; it++) {
+    c.position.copy(tgt).addScaledVector(d, dist); c.up.set(0, 1, 0); c.lookAt(tgt);
+    const [x0, y0, x1, y1] = projectPts(c, pts);
+    const k = Math.max((x1 - x0) / rw, (y1 - y0) / rh);
+    dist *= k > 0 ? Math.max(0.5, Math.min(2, k)) : 1;
+    c.position.copy(tgt).addScaledVector(d, dist); c.lookAt(tgt);
+    const [a0, b0, a1, b1] = projectPts(c, pts);
+    // pan so the boxes sit where they should (px to world at the target's depth)
+    const wx = ((region.x0 + region.x1) / 2 - (a0 + a1) / 2), wy = anchor === 'bottom' ? (region.y1 - (region.y1 - region.y0) * (1 - fill) / 2 - b1) : ((region.y0 + region.y1) / 2 - (b0 + b1) / 2);
+    const hh = half(dist), perPx = hh * 2 / 1920;
+    // the camera's right is up x dir, its up is dir x right; content moves right on screen when the camera moves left
+    const right = new THREE.Vector3().crossVectors(V(0, 1, 0), d).normalize();
+    const up = new THREE.Vector3().crossVectors(d, right).normalize();
+    tgt.addScaledVector(right, -wx * perPx).addScaledVector(up, wy * perPx);
+  }
+  c.position.copy(tgt).addScaledVector(d, dist); c.lookAt(tgt);
+  return { pos: c.position.clone(), tgt, dist };
+}
+// the world box of what shows of an object: visible meshes only (a prop's swim ring is hidden on the ground)
+export function boxOf(o) {
+  o.updateMatrixWorld(true);
+  const b = new THREE.Box3(), mb = new THREE.Box3();
+  const walk = (x) => {
+    if (!x.visible) return;
+    if (x.isMesh && x.geometry) { if (!x.geometry.boundingBox) x.geometry.computeBoundingBox(); mb.copy(x.geometry.boundingBox).applyMatrix4(x.matrixWorld); b.union(mb); }
+    for (const c of x.children) walk(c);
+  };
+  walk(o);
+  return b.isEmpty() ? new THREE.Box3().setFromObject(o) : b;
+}
+
 // ===================================================================== the templates
 export const TEMPLATES = {
   // a prop in a set, bobbing on the sea in a swim ring or standing on the ground; blinks, looks, can wave
   prop_in_world({ makeStage, p, X }) {
-    const O = outdoor(makeStage, p.set || 'sea');
+    const O = outdoor(makeStage, p.set || 'sea', { festive: p.festive });
+    // sleep: eyes shut and a little zzz over the head (the bedtime stories)
+    const zz = p.sleep ? badge('zzz', 0.2) : null; if (zz) { O.scene.add(zz); zz.userData.subject = 'zzz'; }
     const P = propOf(p.prop || 'sheep', X); O.scene.add(P.root); P.root.userData.subject = p.prop || 'sheep';
     const rip = O.sea ? ripples() : null; if (rip) O.scene.add(rip);
     const c = cam(30);
     // a swim ring may run a little past the frame's sides in hero and close shots (as the sheep-sea hook does)
-    const view = { hero: { fill: 0.4, fillW: P.ringMesh && (p.ring ?? !P.floats) ? 0.98 : 0.8, side: 0.15, up: 0.22, yFrac: 0.42 }, close: { fill: 0.55, fillW: 1.3, side: 0.08, up: 0.18, yFrac: 0.4 }, wide: { fill: 0.24, fillW: 0.5, side: 0.12, up: 0.3, yFrac: 0.4 } }[p.camera || 'hero'];
     if (O.porch) { const fillL = new THREE.PointLight(0xffe2c0, 0.9, 5, 1.4); fillL.position.set(0.6, 1.4, 1.6); O.scene.add(fillL); }
     const sideK = p.side === -1 ? -1 : 1;
     // an optional second prop beside it (p.with: {prop, offset: [x, y, z], scale, string}), e.g. a kite on a string
@@ -285,6 +386,7 @@ export const TEMPLATES = {
     // the string and the raised paw only for a kite (or string: true): an apple beside the ant got a kite string, a
     // white line the review took for a glitch (test-20261128-0005)
     const tethered = !!(W2 && (p.with.string ?? p.with.prop === 'kite'));
+    let fit = null;
     const off = W2 ? (p.with.offset || [0.42 * sideK, P.h * 0.3, -0.25]) : null;
     let str = null;
     if (W2) {
@@ -298,7 +400,9 @@ export const TEMPLATES = {
         const ring = placeProp(P, O, 0, 0, Tg, { ring: p.ring });
         P.root.rotation.y = (p.turn ?? P.turn ?? 0.28) * sideK + Math.sin(Tg * 0.6) * 0.08;
         const wave = p.wave != null ? smooth(range(Tg, p.wave, p.wave + 0.35)) : tethered ? 0.55 : 0;
-        P.set({ t: Tg, blink: blinkAt(t, [1.2, 2.6, 4.4]), look: p.look || (W2 ? [0.3 * sideK, 0.5] : [-0.3 * sideK, -0.05]), ear: 1, wave, ring });
+        P.set({ t: Tg, blink: p.sleep ? 1 : blinkAt(t, [1.2, 2.6, 4.4]), look: p.look || (W2 ? [0.3 * sideK, 0.5] : [-0.3 * sideK, -0.05]), ear: 1, wave: p.sleep ? 0 : wave, ring });
+        if (p.sleep) { P.root.rotation.y = (p.turn ?? P.turn ?? 0.28) * sideK; }
+        if (zz) { const top = visH(P, O, ring) + (O.ground || 0); const k2 = (Tg * 0.5) % 1; zz.position.set(P.w * 0.3, top + 0.08 + 0.12 * k2, 0.05); zz.material.opacity = Math.sin(k2 * Math.PI); zz.scale.setScalar(0.16 + 0.08 * k2); }
         if (p.tilt) P.root.children[0] && (P.head ? (P.head.rotation.z += 0.25 * smooth(range(t, 0.2, 0.8))) : 0);
         if (rip) { rip.visible = ring || P.floats; rip.position.set(0, waveAt(0, 0, Tg) + 0.012, 0); rip.update(Tg, Math.max(0.3, P.w * 0.6)); }
         let extraH = 0;
@@ -315,17 +419,18 @@ export const TEMPLATES = {
           extraH = Math.max(0, off[1] + W2.h * (p.with.scale ?? 1) - P.h);
         }
         const k = easeInOut(range(t, 0, 3.2));
-        // under the hook headline (the first shot), the prop stands below its last row and above the caption: in the
-        // hero framing its top was at y 280 of 1280, behind the hook's gold row (a long hook covered the cat's eyes)
-        let v = view;
-        const hb = X.hookBottom ? X.hookBottom() : 0;
-        if (hb) {
-          const top = (hb + 30) / 1280, bot = 790 / 1280;
-          if (v.yFrac - v.fill / 2 < top) { const fill = Math.min(v.fill, bot - top); v = { ...v, fill, yFrac: top + fill / 2 }; }
+        // measured once: the prop (with its ring) and the one beside it fill the region above the captions; under the
+        // hook (the first shot) the region starts below the hook's plate, so the headline never covers the prop
+        if (!fit) {
+          const hb = X.hookBottom ? X.hookBottom() : 0;
+          const region = { ...REGION, y0: hb ? Math.max(REGION.y0, hb * 1.5 + 34) : REGION.y0 };
+          const fill = { hero: 0.84, close: 0.9, wide: 0.5 }[p.camera || 'hero'] || 0.84;
+          const bx = [P.root]; if (W2) bx.push(W2.root); if (O.deco) bx.push(O.deco);
+          if (zz) { const top = visH(P, O, placeProp(P, O, 0, 0, Tg, { ring: p.ring })) + (O.ground || 0); bx.push(new THREE.Box3().setFromCenterAndSize(V(P.w * 0.3, top + 0.2, 0.05), V(0.26, 0.3, 0.1))); }
+          fit = fitView(c, bx, region, { dir: [0.15 * sideK, 0.24, 1], fill });
         }
-        const center = V(W2 ? off[0] * 0.4 : 0, visMid(P, O, ring) + extraH * 0.5, 0);
-        const wv = ring ? Math.max(P.ringW || 0, P.w) : P.w * Math.max(0.35, Math.abs(Math.cos(P.root.rotation.y))) + (P.d || P.w * 0.4) * Math.abs(Math.sin(P.root.rotation.y));
-        frameObj(c, center, (visH(P, O, ring) + extraH) * lerp(1, 0.94, k), { ...v, side: v.side * sideK, fov: 30, w: (wv + (W2 ? Math.abs(off[0]) : 0)) * lerp(1, 0.94, k) });
+        c.position.copy(fit.tgt).addScaledVector(fit.pos.clone().sub(fit.tgt), lerp(1.02, 0.985, k)); c.lookAt(fit.tgt);
+        const center = fit.tgt;
         return lite(X, { dof: { focus: c.position.distanceTo(center), aperture: 0.0012, maxblur: 0.006 }, bloom: 0.2, bloomThreshold: 0.92, ...O.look });
       },
     };
@@ -382,7 +487,10 @@ export const TEMPLATES = {
     const O = outdoor(makeStage, set);
     const person = makePerson(who === 'ammu' ? 'ammu' : who === 'papa' ? 'papa' : 'amma', who === 'ammu' ? { outfit: 'nightFrock' } : {});
     O.scene.add(person.root); person.root.position.set(0, O.ground || 0, 0); person.root.rotation.y = -0.25;
-    const key = new THREE.PointLight(0xfff0dc, set === 'porch' ? 0.6 : 0.25, 3, 1.5); O.scene.add(key);
+    // a warm key from the front and a soft fill: a bright, friendly face (in the sun alone it read flat and dim)
+    const key = new THREE.PointLight(0xffe6c8, set === 'porch' ? 1.1 : 0.75, 3, 1.4); O.scene.add(key);
+    let fit = null;
+    const fillF = new THREE.PointLight(0xfff4e8, set === 'porch' ? 0.5 : 0.35, 3, 1.6); O.scene.add(fillF);
     return {
       scene: O.scene, camera: c,
       update(t, Tg) {
@@ -395,9 +503,14 @@ export const TEMPLATES = {
         if (person.hangHair) person.hangHair();
         O.scene.updateMatrixWorld(true);
         const face = person.headPoint([0, 0.1, 0.06]);
-        key.position.copy(face).add(V(0.5, 0.3, 0.9));
+        key.position.copy(face).add(V(0.45, 0.35, 0.8)); fillF.position.copy(face).add(V(-0.6, 0.05, 0.7));
         const k = easeInOut(range(t, 0, 2.4));
-        frameFace(c, face, [0.35, 0.05, 1], lerp(1.15, 1.02, k), { yFrac: 0.4, xOff: -0.14 });   // in the middle of the safe area
+        // head and shoulders, measured: the head (hair and ears too) fills a fixed box in the middle of the safe area,
+        // the same size for Ammu, Amma and Papa (a waist-up shot showed the stiff arms)
+        if (!fit) {
+          fit = fitView(c, person.face.parts.headBox, HEAD_REGION, { dir: [0.3, 0.05, 1], fov: 32, fill: 1 });
+        }
+        c.position.copy(fit.tgt).addScaledVector(fit.pos.clone().sub(fit.tgt), lerp(1.04, 1.0, k)); c.lookAt(fit.tgt);
         return lite(X, { dof: { focus: focusOn(c, face), aperture: 0.005, maxblur: 0.012 }, bloom: 0.3, bloomThreshold: 0.85, ...O.look });
       },
     };
@@ -407,6 +520,7 @@ export const TEMPLATES = {
   // Ammu, who points at it; both smile at us
   show_card({ makeStage, p, X }) {
     const R = together(makeStage, X.lite);
+    R.tab.userData.subject = `${p.word} card`;
     const c = cam(32);
     const draw = cardDraw(X, p.word, p.mark);
     return {
@@ -428,23 +542,28 @@ export const TEMPLATES = {
   // two props side by side under word cards; the marked letters pulse or stretch on their cues; the left prop can turn
   // into the right one (and back) on cue words, its card changing with it
   compare_props({ makeStage, p, X }) {
-    const O = outdoor(makeStage, p.set || 'sea');
+    const O = outdoor(makeStage, p.set || 'sea', { festive: p.festive });
     const L = propOf(p.left.prop, X), Rr = propOf(p.right.prop, X), L2 = propOf(p.right.prop, X);
     O.scene.add(L.root, Rr.root, L2.root);
+    L.root.userData.subject = p.left.prop; Rr.root.userData.subject = p.right.prop; L2.root.userData.subject = p.right.prop;
     const rip = O.sea ? ripples() : null; if (rip) O.scene.add(rip);
-    const cardL = wordCard(0.56), cardR = wordCard(0.56); O.scene.add(cardL, cardR);
+    const cardL = wordCard(0.5), cardR = wordCard(0.5); O.scene.add(cardL, cardR);
+    cardL.userData.subject = `${p.left.word} card`; cardR.userData.subject = `${p.right.word} card`;
     const pf = poof(); O.scene.add(pf);
     const ink = '#2B2350';
     const colOf = (m) => (/^[aeiou_]+$/.test(m || '') ? '#FF3D5F' : '#2F6BFF');
     const parts = (word, mark, { stretch = 1, pulse = 0 } = {}) => splitMark(word, mark).map(([s, m]) => (m ? { text: s, color: colOf(mark), mark: true, stretch: stretch * (1 + 0.25 * pulse), gap: 30 } : { text: s, color: ink }));
     // sizes: each prop scaled so its visible height is about 0.5 m (the sample's sheep), vehicles a little bigger
     // (and no wider than that: a wide, low thing like the watermelon slice ran out of the frame at its height's size)
-    const fit = (P) => (P.kind === 'vehicle' ? 0.7 / P.w : P.kind === 'tree' ? 0.75 / P.h : 0.62 / Math.max(0.45, P.h, P.w));
-    const sL = fit(L), sR = fit(Rr);
-    const LX = -0.4, RX = 0.36, LZ = -0.35, RZ = 0.05;
+    const fit_ = (P) => (P.kind === 'vehicle' ? 0.7 / P.w : P.kind === 'tree' ? 0.75 / P.h : 0.62 / Math.max(0.45, P.h, P.w));
+    const sL = fit_(L), sR = fit_(Rr);
+    // a diagonal: the left one further back, the right one in front, so the pair uses the tall frame's height (side by side
+    // they were small, with the lower half of the frame empty)
+    const LX = -0.27, RX = 0.27, LZ = O.porch ? -0.2 : -0.62, RZ = O.porch ? 0.6 : 0.3;   // the porch's front wall is at z -0.6
     const c = cam(30);
     const t0 = X.start;
     const cardLAt = p.left_card_at ?? t0 + 0.3, cardRAt = p.right_card_at ?? t0 + 1.2;
+    let fit = null; const fit2 = fit_(L2);
     return {
       scene: O.scene, camera: c,
       update(t, Tg) {
@@ -457,14 +576,14 @@ export const TEMPLATES = {
         L.root.visible = lScale > 0.01;
         const ringL = placeProp(L, O, LX, LZ, Tg, { scale: sL * Math.max(0.001, lScale), rock: 0.6 });
         L.root.rotation.y = L.kind === 'vehicle' ? 0.95 : 0.25;
-        L.set({ t: Tg + 0.7, blink: blinkAt(Tg % 3.3, [1.0]), look: [0.15, 0], ear: 1, ring: ringL });
+        L.set({ t: Tg + 0.7, blink: p.sleep ? 1 : blinkAt(Tg % 3.3, [1.0]), look: [0.15, 0], ear: 1, ring: ringL });
         L2.root.visible = morphed;
-        const ringL2 = placeProp(L2, O, LX, LZ, Tg, { scale: fit(L2) * Math.max(0.001, Tg < back ? in1 : 1 - out2), rock: 0.6 });
+        const ringL2 = placeProp(L2, O, LX, LZ, Tg, { scale: fit2 * Math.max(0.001, Tg < back ? in1 : 1 - out2), rock: 0.6 });
         L2.root.rotation.y = 0.2;
         L2.set({ t: Tg + 1.3, blink: blinkAt(Tg % 3, [1.1]), look: [0.1, 0], ear: 1, ring: ringL2 });
         const ringR = placeProp(Rr, O, RX, RZ, Tg, { scale: sR, rock: 0.6 });
         Rr.root.rotation.y = Rr.kind === 'vehicle' ? -0.95 : -0.3;
-        Rr.set({ t: Tg, blink: blinkAt(t, [1.6, 4.2, 7.1]), look: [-0.2, 0.05], ear: 1, ring: ringR });
+        Rr.set({ t: Tg, blink: p.sleep ? 1 : blinkAt(t, [1.6, 4.2, 7.1]), look: [-0.2, 0.05], ear: 1, ring: ringR });
         if (rip) { rip.position.set(RX, waveAt(RX, RZ, Tg) + 0.012, RZ); rip.update(Tg, 0.38); rip.visible = ringR || Rr.floats; }
         const pk = swap == null ? -1 : Tg < back ? range(Tg, swap, swap + 0.55) : range(Tg, back, back + 0.55);
         const gy = O.ground || 0;   // the porch floor is raised
@@ -477,51 +596,43 @@ export const TEMPLATES = {
         const s1 = popK(Tg, cardLAt), s2 = popK(Tg, cardRAt);
         const bump = swap == null ? 1 : 1 + 0.12 * Math.sin(range(Tg, swap + 0.1, swap + 0.4) * Math.PI) + 0.12 * Math.sin(range(Tg, back + 0.1, back + 0.4) * Math.PI);
         cardL.scale.setScalar(Math.max(0.001, s1 * bump)); cardR.scale.setScalar(Math.max(0.001, s2));
-        const topL = Math.max(visH(L, O, ringL, sL), 0.4) + (O.sea ? 0.25 : 0.2), topR = Math.max(visH(Rr, O, ringR, sR), 0.4) + (O.sea ? 0.25 : 0.2);
-        const cy = Math.max(topL, topR, 0.86);
-        cardL.position.set(LX + 0.03, cy + gy, LZ); cardR.position.set(RX - 0.05, cy + gy, RZ);
+        const topL = Math.max(visH(L, O, ringL, sL), 0.3) + (O.sea ? 0.2 : 0.18), topR = Math.max(visH(Rr, O, ringR, sR), 0.3) + (O.sea ? 0.2 : 0.18);
+        const topL2 = p.morph_at != null ? Math.max(visH(L2, O, ringL2, fit2), 0.3) + (O.sea ? 0.2 : 0.18) : 0;
+        const cy = Math.max(topL, topR, topL2, 0.6);
+        const topLv = Math.max(topL, topL2), topRv = topR;   // each card just over its own prop
+        cardL.position.set(LX, topLv + gy, LZ); cardR.position.set(RX, topRv + gy, RZ);
         const k = easeInOut(range(t, 0, 9));
-        // on the ground the props stand taller than in their rings: the camera comes a little closer and centres on
-        // the two cards (they span x -0.65 to 0.59), so neither card nor prop touches the frame's sides
-        const cd = O.sea ? 1 : 0.96, cxc = O.sea ? 0.06 : -0.03;
-        place(c, [cxc, (O.sea ? 1.15 : 0.95) + gy, lerp(5.0, 4.75, k) * cd], [cxc, (O.sea ? 0.22 : 0.32) + gy + (cy - 0.86) * 0.5, 0]);
+        // the camera is measured once: both props (and the one the left turns into) and both cards inside the region
+        // above the captions, centred on the safe area; then a slow push-in of 4%
+        if (!fit) {
+          const cardBox = (x, z, y) => new THREE.Box3(V(x - 0.25, y + gy - 0.11, z - 0.05), V(x + 0.25, y + gy + 0.11, z + 0.05));
+          const l2 = L2.root.visible; L2.root.visible = true;
+          const sc2 = L2.root.scale.x; L2.root.scale.setScalar(fit2);
+          fit = fitView(c, [L.root, Rr.root, ...(p.morph_at != null ? [L2.root] : []), cardBox(LX, LZ, topLv), cardBox(RX, RZ, topRv), ...(O.deco ? [O.deco] : [])], REGION, { dir: [0, O.sea ? 1.5 : 1.25, 4.9], fill: 0.94 });
+          L2.root.visible = l2; L2.root.scale.setScalar(sc2);
+        }
+        c.position.copy(fit.tgt).addScaledVector(fit.pos.clone().sub(fit.tgt), lerp(1.03, 0.99, k)); c.lookAt(fit.tgt);
         cardL.lookAt(c.position); cardR.lookAt(c.position);
         return lite(X, { dof: { focus: c.position.distanceTo(V(0, 0.4, 0)), aperture: 0.0008, maxblur: 0.004 }, bloom: 0.2, bloomThreshold: 0.92, ...O.look });
       },
     };
   },
 
-  // the Kutty Phonics lesson for a sound on Ammu's phone, the teacher speaking (a close insert on the screen).
-  // view 'close' (the default): the letter card, the "In Malayalam" sound bridge and the keyword card fill the frame,
-  // big enough to read on a phone; 'phone': the whole phone, as in the kit (its lesson text was too small to read, and
-  // the hands holding it showed at the sides as loose blobs: review of 2026-11-27)
+  // the Kutty Phonics lesson for a sound, as a flat app screen (kutty.js appLesson): the letter card, "In Malayalam"
+  // with the sound bridge, the story's own word on a word card (params.word: a word the voice says; default the
+  // lesson's first keyword), both teachers. One fixed layout above the caption band; no 3D (the old close-up of
+  // Ammu's phone was a stretched screen with empty space, the pill still fading in and the caption on the word card:
+  // Bazi 2026-11-30). view 'phone' is kept for old specs and draws the same screen.
   app_lesson({ makeStage, p, X }) {
-    const close = (p.view || 'close') === 'close';
-    const R = home(makeStage, { amma: false });
-    const finger = pointingHand(R.ammu.mats.skin, { child: true }); R.scene.add(finger); finger.visible = false;
+    const scene = makeStage({ ground: null, sun: 0 });
+    const c = cam(30); place(c, [0, 1, 3], [0, 1, 0]);
     const snd = X.sound(p.sound || 's');
-    const c = cam(30);
+    const wd = (p.word && X.word(p.word)) || (snd.kwWord && X.word(snd.kwWord)) || null;
+    const parts = wd ? X.markWord(wd, p.sound || 's') : null;
     return {
-      scene: R.scene, camera: c,
+      scene, camera: c,
       update(t, Tg) {
-        R.set.update(Tg); R.dusk();
-        R.pose(t, { smile: 0.6, look: [0, -0.5], lean: 0.2 });
-        R.hold('up', { dy: -0.03, dz: 0.02 });
-        // the lesson runs 0.9 s ahead, so the letter, the Malayalam pill and the keyword card are all up by the middle
-        // of even a 2 s shot (the still is taken there)
-        // close: no teacher's bubble (a three-row caption, the line naming both teachers, ran over it, and its text
-        // competed with the caption); the letter, the Malayalam pill and the keyword card carry the shot
-        R.phone.drawUI((g, W, H) => lessonUI(g, W, H, { step: 'intro', lt: t + 0.9, t: Tg, talk: t > 0.6, time: '7:11', sound: snd, bubble: !close }));
-        R.phone.setVideo(null); R.phone.setGlitch({ bright: SCREEN_BRIGHT });
-        hideTorso(R.ammu); R.ammu.hangHair(); R.glow(0.05);
-        // close: the screen from its letter card (40% down) to its keyword card (69% down) fills the frame's middle:
-        // the keyword card ends above the caption (y 840 of 1280) and the teacher's bubble starts under a two-row
-        // caption (y 960); the hands stay outside the frame's sides. phone: the whole phone, big, above y 1000 (its
-        // centre about 40% down), the caption under it (CAP_LOW). No bloom or depth of field on the screen (a haze).
-        const k = easeInOut(range(t, 0.2, 3.0));
-        const tgt = close ? screenCam(c, R.phone, { dist: lerp(0.137, 0.133, k), dy: -0.011, ay: -0.011, fov: 50 })
-          : screenCam(c, R.phone, { dist: lerp(0.246, 0.234, k), dy: -0.021, ay: -0.021, fov: 50 });
-        return lite(X, { dof: { focus: focusOn(c, tgt), aperture: 0, maxblur: 0 }, bloom: 0, bloomThreshold: 1, exposure: INSERT.exposure, grade: { ...INSERT.grade, vig: 0.2 } });
+        return { flat: true, app: (g, W, H) => appLesson(g, W, H, { sound: snd, word: wd, parts, lt: t + 0.1, t: Tg, en: X.lang === 'en' }) };
       },
     };
   },
@@ -532,6 +643,7 @@ export const TEMPLATES = {
     const R = together(makeStage, X.lite);
     const c = cam(32);
     const mode = p.end ? 'end' : (p.mode || 'each');   // end: both smile at us (under the end card)
+    if (mode === 'show') R.tab.userData.subject = p.screen === 'card' ? `${p.word} card` : 'the tablet';
     const snd = p.sound ? X.sound(p.sound) : null;
     const draw = p.screen === 'card' ? cardDraw(X, p.word, p.mark) : p.screen === 'lesson' ? (g, W, H, Tg) => lessonUI(g, W, H, { step: 'intro', lt: 4, t: Tg, talk: true, time: '7:20', sound: snd }) : null;
     return {
@@ -560,12 +672,13 @@ export const TEMPLATES = {
   payoff({ makeStage, p, X }) {
     const set = p.set || (['bus', 'van', 'train'].includes(p.vehicle) ? 'garden' : 'sea');   // the ship and the boat sail, the rest drive
     const O = outdoor(makeStage, set);
-    const Vh = propOf(p.vehicle || 'ship', X); O.scene.add(Vh.root);
+    const Vh = propOf(p.vehicle || 'ship', X); O.scene.add(Vh.root); Vh.root.userData.subject = p.vehicle || 'ship';
     const rider = p.rider ? propOf(p.rider, X) : null;
     const vScale = Vh.kind === 'vehicle' ? 1.25 / Vh.w : 0.6;
-    if (rider) { Vh.root.add(rider.root); rider.root.position.copy(Vh.seat); rider.root.scale.setScalar(Math.min(0.8, 0.62 / rider.h) / vScale * 0.55 * (Vh.id === 'ship' ? 1.45 : 1)); rider.root.rotation.y = -0.35; }
+    if (rider) { Vh.root.add(rider.root); rider.root.position.copy(Vh.seat); rider.root.scale.setScalar(Math.min(0.8, 0.62 / rider.h) / vScale * 0.78 * (Vh.id === 'ship' ? 1.45 : 1)); rider.root.rotation.y = -0.35; rider.root.userData.subject = p.rider; }   // big enough to see who rides (a tiny fish on the ship's deck did not read: review 2026-11-30)
     const c = cam(30);
     const dir = p.direction === -1 ? -1 : 1;
+    let fit = null;
     return {
       scene: O.scene, camera: c,
       update(t, Tg) {
@@ -579,10 +692,20 @@ export const TEMPLATES = {
         Vh.set({ t: Tg, moving: 1 });
         if (rider) rider.set({ t: Tg, ring: false, wave: p.wave === false ? 0 : smooth(range(t, 0.25, 0.6)), blink: blinkAt(t, [1.8, 3.9]), look: [0.1, 0.05], ear: 1 });
         const k = easeInOut(range(t, 0, 5));
-        const cx = O.sea ? 0 : x - 0.4 * dir;
-        // on the ground the bus stands tall and the end card sits under it: a wider camera that keeps it in the upper half
-        if (O.sea) place(c, [cx + 0.05, 1.05, lerp(4.4, 4.1, k)], [cx, lerp(-0.2, -0.16, k), -0.2]);
-        else place(c, [cx + 0.05, 1.0 + gy, lerp(5.3, 5.0, k)], [cx, 0.12 + gy, -0.2]);
+        // measured once: the vehicle (and its rider) at the start and at the end of its run, whole and inside the
+        // region above the captions (the ship ran off the frame's left edge: Bazi 2026-11-30); on the ground the camera
+        // follows it, so only its own size counts there
+        if (!fit) {
+          const at = (xx) => { if (O.sea) floatAt(Vh.root, xx, -0.2, Tg, { lift: 0.02, rock: 0 }); else Vh.root.position.set(xx - 0.4 * dir, gy, -0.2); return new THREE.Box3().setFromPoints(pointsOf([Vh.root])).expandByVector(V(0, 0.05, 0)); };
+          const xs = O.sea ? [lerp(-0.12 * dir, 0.12 * dir, 0), lerp(-0.12 * dir, 0.12 * dir, 1)] : [x];
+          const bx = xs.map(at);
+          fit = fitView(c, bx, REGION, { dir: [0.05, O.sea ? 1.25 : 0.88, 4.3], fill: 0.88 });
+          if (O.sea) floatAt(Vh.root, x, -0.2, Tg, { lift: 0.02, rock: 0.5 }); else Vh.root.position.set(x - 0.4 * dir, gy, -0.2);
+          fit.x0 = x - 0.4 * dir;
+        }
+        const follow = O.sea ? 0 : (x - 0.4 * dir) - fit.x0;
+        const tg = fit.tgt.clone().add(V(follow, 0, 0));
+        c.position.copy(tg).addScaledVector(fit.pos.clone().sub(fit.tgt), lerp(1.03, 0.99, k)); c.lookAt(tg);
         return lite(X, { dof: { focus: c.position.distanceTo(V(x, 0.4, -0.2)), aperture: 0.0008, maxblur: 0.004 }, bloom: 0.2, bloomThreshold: 0.92, ...O.look });
       },
     };
@@ -591,14 +714,10 @@ export const TEMPLATES = {
   // the shot under the end card: the two of them smiling at each other, a little wider (home), or a calm prop in a set
   end_card({ makeStage, p, X }) {
     if (!p.set || p.set === 'home') return TEMPLATES.two_shot({ makeStage, p: { end: true }, X });
-    return TEMPLATES.prop_in_world({ makeStage, p: { set: p.set, prop: p.prop || 'sheep', camera: 'wide', ring: p.ring }, X });
+    return TEMPLATES.prop_in_world({ makeStage, p: { set: p.set, prop: p.prop || 'sheep', camera: 'wide', ring: p.ring, sleep: p.sleep, festive: p.festive }, X });
   },
 };
 export const TEMPLATE_IDS = Object.keys(TEMPLATES);
-// which shots put the caption low (y 1000 of 1280, 1500 of 1920) instead of y 840, so it never covers the screen or the
-// card the shot is about: the whole-phone app shot (under the phone) and the card held up to us (under the card)
-export const CAP_LOW = { app_lesson: (p) => p.view === 'phone', show_card: () => true, two_shot: (p) => p.mode === 'show' && !p.end };
-// which templates give the captions the soft dark pill: all of them, so the caption looks the same in every shot and
-// reads on any background (a shot can still turn it off with "back": false)
-export const BRIGHT = { prop_in_world: true, show_card: true, compare_props: true, app_lesson: true, payoff: true, end_card: true, face_react: true, two_shot: true };
+// for the story formats' templates (formats.js)
+export { outdoor, placeProp, floatAt, visH, visMid, lite, popK, propOf, pointsOf, projectPts, mood, MOODS };
 export { PROP_WORD };
