@@ -12,8 +12,9 @@ import { checks } from './textures.js';
 import { keralaRoom, keralaPorch, KERALA_NIGHT, PORCH_NIGHT, GRADE } from './sets.js';
 import { lessonUI, worldsMapUI, emoji, appLesson, K as KC } from './kutty.js';
 import { SEA_DAY, seaSet, waveAt, ripples, wordCard, poof } from './sea.js';
-import { GARDEN_DAY, gardenSet } from './world.js';
+import { GARDEN_DAY, GARDEN_NIGHT, gardenSet, nightSet } from './world.js';
 import { makeProp, PROP_WORD } from './library.js';
+import { badge } from './badge.js';
 import { lerp, smooth, easeOut, easeInOut, range, clamp, V, cam, place } from './anim.js';
 
 // ---------------------------------------------------------------- helpers (from the kit)
@@ -239,9 +240,10 @@ function frameTwo(c, fa, fb, { dist = 1.2, yTop = 0.3, up = 0.06, dx = 0, sx = 0
 }
 
 // ===================================================================== outdoor sets: the sea, the garden, the porch
-function outdoor(makeStage, which) {
+function outdoor(makeStage, which, { festive = false } = {}) {
+  if (which === 'night') { const scene = makeStage(GARDEN_NIGHT); const S = nightSet(); scene.add(S.group); return { scene, set: S, sea: false, night: true, look: { exposure: 1.05, grade: { tint: [0.9, 0.95, 1.1], lift: [0.008, 0.012, 0.035], sat: 0.95, vig: 0.34, grain: 0.014 } } }; }
   if (which === 'sea') { const scene = makeStage(SEA_DAY); const S = seaSet(); scene.add(S.group); return { scene, set: S, sea: true, look: SEA_LOOK }; }
-  if (which === 'porch') { const scene = makeStage(PORCH_NIGHT); const S = keralaPorch({ star: false }); scene.add(S.group); return { scene, set: S, sea: false, porch: true, look: { exposure: 1.3, grade: GRADE.kerala }, ground: 0.35 }; }
+  if (which === 'porch') { const scene = makeStage(PORCH_NIGHT); const S = keralaPorch({ star: festive }); scene.add(S.group); return { scene, set: S, sea: false, porch: true, look: { exposure: 1.3, grade: GRADE.kerala }, ground: 0.35 }; }
   const scene = makeStage(GARDEN_DAY); const S = gardenSet(); scene.add(S.group); return { scene, set: S, sea: false, look: DAY_LOOK };
 }
 // sit an object on the swell at (x, z): its height and a gentle tilt follow the waves
@@ -358,7 +360,9 @@ export function boxOf(o) {
 export const TEMPLATES = {
   // a prop in a set, bobbing on the sea in a swim ring or standing on the ground; blinks, looks, can wave
   prop_in_world({ makeStage, p, X }) {
-    const O = outdoor(makeStage, p.set || 'sea');
+    const O = outdoor(makeStage, p.set || 'sea', { festive: p.festive });
+    // sleep: eyes shut and a little zzz over the head (the bedtime stories)
+    const zz = p.sleep ? badge('zzz', 0.2) : null; if (zz) { O.scene.add(zz); zz.userData.subject = 'zzz'; }
     const P = propOf(p.prop || 'sheep', X); O.scene.add(P.root); P.root.userData.subject = p.prop || 'sheep';
     const rip = O.sea ? ripples() : null; if (rip) O.scene.add(rip);
     const c = cam(30);
@@ -384,7 +388,9 @@ export const TEMPLATES = {
         const ring = placeProp(P, O, 0, 0, Tg, { ring: p.ring });
         P.root.rotation.y = (p.turn ?? P.turn ?? 0.28) * sideK + Math.sin(Tg * 0.6) * 0.08;
         const wave = p.wave != null ? smooth(range(Tg, p.wave, p.wave + 0.35)) : tethered ? 0.55 : 0;
-        P.set({ t: Tg, blink: blinkAt(t, [1.2, 2.6, 4.4]), look: p.look || (W2 ? [0.3 * sideK, 0.5] : [-0.3 * sideK, -0.05]), ear: 1, wave, ring });
+        P.set({ t: Tg, blink: p.sleep ? 1 : blinkAt(t, [1.2, 2.6, 4.4]), look: p.look || (W2 ? [0.3 * sideK, 0.5] : [-0.3 * sideK, -0.05]), ear: 1, wave: p.sleep ? 0 : wave, ring });
+        if (p.sleep) { P.root.rotation.y = (p.turn ?? P.turn ?? 0.28) * sideK; }
+        if (zz) { const top = visH(P, O, ring) + (O.ground || 0); const k2 = (Tg * 0.5) % 1; zz.position.set(P.w * 0.3, top + 0.08 + 0.12 * k2, 0.05); zz.material.opacity = Math.sin(k2 * Math.PI); zz.scale.setScalar(0.16 + 0.08 * k2); }
         if (p.tilt) P.root.children[0] && (P.head ? (P.head.rotation.z += 0.25 * smooth(range(t, 0.2, 0.8))) : 0);
         if (rip) { rip.visible = ring || P.floats; rip.position.set(0, waveAt(0, 0, Tg) + 0.012, 0); rip.update(Tg, Math.max(0.3, P.w * 0.6)); }
         let extraH = 0;
@@ -408,6 +414,7 @@ export const TEMPLATES = {
           const region = { ...REGION, y0: hb ? Math.max(REGION.y0, hb * 1.5 + 34) : REGION.y0 };
           const fill = { hero: 0.84, close: 0.9, wide: 0.5 }[p.camera || 'hero'] || 0.84;
           const bx = [P.root]; if (W2) bx.push(W2.root);
+          if (zz) { const top = visH(P, O, placeProp(P, O, 0, 0, Tg, { ring: p.ring })) + (O.ground || 0); bx.push(new THREE.Box3().setFromCenterAndSize(V(P.w * 0.3, top + 0.2, 0.05), V(0.26, 0.3, 0.1))); }
           fit = fitView(c, bx, region, { dir: [0.15 * sideK, 0.24, 1], fill });
         }
         c.position.copy(fit.tgt).addScaledVector(fit.pos.clone().sub(fit.tgt), lerp(1.02, 0.985, k)); c.lookAt(fit.tgt);
@@ -523,7 +530,7 @@ export const TEMPLATES = {
   // two props side by side under word cards; the marked letters pulse or stretch on their cues; the left prop can turn
   // into the right one (and back) on cue words, its card changing with it
   compare_props({ makeStage, p, X }) {
-    const O = outdoor(makeStage, p.set || 'sea');
+    const O = outdoor(makeStage, p.set || 'sea', { festive: p.festive });
     const L = propOf(p.left.prop, X), Rr = propOf(p.right.prop, X), L2 = propOf(p.right.prop, X);
     O.scene.add(L.root, Rr.root, L2.root);
     L.root.userData.subject = p.left.prop; Rr.root.userData.subject = p.right.prop; L2.root.userData.subject = p.right.prop;
@@ -538,7 +545,9 @@ export const TEMPLATES = {
     // (and no wider than that: a wide, low thing like the watermelon slice ran out of the frame at its height's size)
     const fit_ = (P) => (P.kind === 'vehicle' ? 0.7 / P.w : P.kind === 'tree' ? 0.75 / P.h : 0.62 / Math.max(0.45, P.h, P.w));
     const sL = fit_(L), sR = fit_(Rr);
-    const LX = -0.3, RX = 0.3, LZ = -0.25, RZ = 0.05;
+    // a diagonal: the left one further back, the right one in front, so the pair uses the tall frame's height (side by side
+    // they were small, with the lower half of the frame empty)
+    const LX = -0.27, RX = 0.27, LZ = -0.62, RZ = 0.3;
     const c = cam(30);
     const t0 = X.start;
     const cardLAt = p.left_card_at ?? t0 + 0.3, cardRAt = p.right_card_at ?? t0 + 1.2;
@@ -555,14 +564,14 @@ export const TEMPLATES = {
         L.root.visible = lScale > 0.01;
         const ringL = placeProp(L, O, LX, LZ, Tg, { scale: sL * Math.max(0.001, lScale), rock: 0.6 });
         L.root.rotation.y = L.kind === 'vehicle' ? 0.95 : 0.25;
-        L.set({ t: Tg + 0.7, blink: blinkAt(Tg % 3.3, [1.0]), look: [0.15, 0], ear: 1, ring: ringL });
+        L.set({ t: Tg + 0.7, blink: p.sleep ? 1 : blinkAt(Tg % 3.3, [1.0]), look: [0.15, 0], ear: 1, ring: ringL });
         L2.root.visible = morphed;
         const ringL2 = placeProp(L2, O, LX, LZ, Tg, { scale: fit2 * Math.max(0.001, Tg < back ? in1 : 1 - out2), rock: 0.6 });
         L2.root.rotation.y = 0.2;
         L2.set({ t: Tg + 1.3, blink: blinkAt(Tg % 3, [1.1]), look: [0.1, 0], ear: 1, ring: ringL2 });
         const ringR = placeProp(Rr, O, RX, RZ, Tg, { scale: sR, rock: 0.6 });
         Rr.root.rotation.y = Rr.kind === 'vehicle' ? -0.95 : -0.3;
-        Rr.set({ t: Tg, blink: blinkAt(t, [1.6, 4.2, 7.1]), look: [-0.2, 0.05], ear: 1, ring: ringR });
+        Rr.set({ t: Tg, blink: p.sleep ? 1 : blinkAt(t, [1.6, 4.2, 7.1]), look: [-0.2, 0.05], ear: 1, ring: ringR });
         if (rip) { rip.position.set(RX, waveAt(RX, RZ, Tg) + 0.012, RZ); rip.update(Tg, 0.38); rip.visible = ringR || Rr.floats; }
         const pk = swap == null ? -1 : Tg < back ? range(Tg, swap, swap + 0.55) : range(Tg, back, back + 0.55);
         const gy = O.ground || 0;   // the porch floor is raised
@@ -578,15 +587,16 @@ export const TEMPLATES = {
         const topL = Math.max(visH(L, O, ringL, sL), 0.3) + (O.sea ? 0.2 : 0.18), topR = Math.max(visH(Rr, O, ringR, sR), 0.3) + (O.sea ? 0.2 : 0.18);
         const topL2 = p.morph_at != null ? Math.max(visH(L2, O, ringL2, fit2), 0.3) + (O.sea ? 0.2 : 0.18) : 0;
         const cy = Math.max(topL, topR, topL2, 0.6);
-        cardL.position.set(LX - 0.0, cy + gy, LZ); cardR.position.set(RX + 0.0, cy + gy, RZ);
+        const topLv = Math.max(topL, topL2), topRv = topR;   // each card just over its own prop
+        cardL.position.set(LX, topLv + gy, LZ); cardR.position.set(RX, topRv + gy, RZ);
         const k = easeInOut(range(t, 0, 9));
         // the camera is measured once: both props (and the one the left turns into) and both cards inside the region
         // above the captions, centred on the safe area; then a slow push-in of 4%
         if (!fit) {
-          const cardBox = (x, z) => new THREE.Box3(V(x - 0.25, cy + gy - 0.11, z - 0.05), V(x + 0.25, cy + gy + 0.11, z + 0.05));
+          const cardBox = (x, z, y) => new THREE.Box3(V(x - 0.25, y + gy - 0.11, z - 0.05), V(x + 0.25, y + gy + 0.11, z + 0.05));
           const l2 = L2.root.visible; L2.root.visible = true;
           const sc2 = L2.root.scale.x; L2.root.scale.setScalar(fit2);
-          fit = fitView(c, [L.root, Rr.root, ...(p.morph_at != null ? [L2.root] : []), cardBox(LX, LZ), cardBox(RX, RZ)], REGION, { dir: [0, O.sea ? 0.93 : 0.63, 4.9], fill: 0.94 });
+          fit = fitView(c, [L.root, Rr.root, ...(p.morph_at != null ? [L2.root] : []), cardBox(LX, LZ, topLv), cardBox(RX, RZ, topRv)], REGION, { dir: [0, O.sea ? 1.5 : 1.25, 4.9], fill: 0.94 });
           L2.root.visible = l2; L2.root.scale.setScalar(sc2);
         }
         c.position.copy(fit.tgt).addScaledVector(fit.pos.clone().sub(fit.tgt), lerp(1.03, 0.99, k)); c.lookAt(fit.tgt);
@@ -692,8 +702,10 @@ export const TEMPLATES = {
   // the shot under the end card: the two of them smiling at each other, a little wider (home), or a calm prop in a set
   end_card({ makeStage, p, X }) {
     if (!p.set || p.set === 'home') return TEMPLATES.two_shot({ makeStage, p: { end: true }, X });
-    return TEMPLATES.prop_in_world({ makeStage, p: { set: p.set, prop: p.prop || 'sheep', camera: 'wide', ring: p.ring }, X });
+    return TEMPLATES.prop_in_world({ makeStage, p: { set: p.set, prop: p.prop || 'sheep', camera: 'wide', ring: p.ring, sleep: p.sleep, festive: p.festive }, X });
   },
 };
 export const TEMPLATE_IDS = Object.keys(TEMPLATES);
+// for the story formats' templates (formats.js)
+export { outdoor, placeProp, floatAt, visH, visMid, lite, popK, propOf, pointsOf, projectPts, mood, MOODS };
 export { PROP_WORD };

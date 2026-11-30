@@ -100,7 +100,7 @@ export function makeSheep() {
     const ball = new THREE.Mesh(new THREE.SphereGeometry(0.034, 20, 16), eyeW); eg.add(ball);
     const pu = new THREE.Mesh(new THREE.SphereGeometry(0.019, 16, 12), pupilM); pu.position.set(0, -0.002, 0.024); eg.add(pu);
     const gl = new THREE.Mesh(new THREE.SphereGeometry(0.006, 8, 6), glintM); gl.position.set(0.008 * s, 0.01, 0.04); eg.add(gl);
-    const lid = new THREE.Mesh(new THREE.SphereGeometry(0.036, 20, 16, 0, Math.PI * 2, 0, Math.PI / 2), face); lid.rotation.x = -Math.PI / 2 + 0.3; eg.add(lid); lids.push(lid);
+    const lid = new THREE.Mesh(new THREE.SphereGeometry(0.036, 20, 16, 0, Math.PI * 2, 0, Math.PI / 2), face); lid.rotation.x = -Math.PI / 2 + 0.3; eg.add(lid); lids.push(lid); lid.userData.dots = [pu, gl];
   }
   // a small smile and pink nostrils
   const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.025, 0.006, 8, 20, Math.PI), std(0x1a1310, 0.5)); mouth.position.set(0, -0.085, 0.145); mouth.rotation.z = Math.PI; head.add(mouth);
@@ -128,7 +128,7 @@ export function makeSheep() {
     ring.visible = ringOn;
     head.rotation.set(-look[1] * 0.4, look[0] * 0.6, Math.sin(t * 1.7) * 0.06);
     ears.forEach((e, i) => { e.rotation.z = (i ? 1 : -1) * (0.35 + 0.25 * Math.sin(t * 5 + i) * ear); });
-    lids.forEach(l => { l.scale.y = 0.05 + 0.95 * blink; l.visible = blink > 0.05; });
+    lids.forEach(l => { l.scale.y = 0.05 + 0.95 * blink; l.visible = blink > 0.05; for (const d of l.userData.dots || []) d.visible = blink < 0.85; });   // shut (asleep): the pupil would poke through
     const fr = legs[1];
     fr.rotation.set(-wave * 2.2, 0, wave * (0.3 + 0.35 * Math.sin(t * 11)));
     for (const [i, l] of legs.entries()) if (i !== 1) l.rotation.set(Math.sin(t * 2 + i) * 0.08, 0, 0);

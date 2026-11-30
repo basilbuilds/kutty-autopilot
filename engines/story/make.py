@@ -21,7 +21,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 SR = 48000
 ROLE = {'ammu': 'ammu', 'narr': 'narr_ml', 'amma': 'narr_ml', 'papa': 'narr_ml'}
 ROLE_EN = {'ammu': 'ammu_en', 'narr': 'narr_en', 'amma': 'narr_en', 'papa': 'narr_en'}   # "lang": "en": the same voices in English
-TEMPLATES = {'prop_in_world', 'face_react', 'show_card', 'compare_props', 'app_lesson', 'two_shot', 'payoff', 'end_card'}
+TEMPLATES = {'prop_in_world', 'face_react', 'show_card', 'compare_props', 'app_lesson', 'two_shot', 'payoff', 'end_card',
+             'riddle', 'hunt', 'magic', 'race', 'mystery'}   # the last five: the story formats' own shots (src/formats.js)
 # the app words that have a picture: a picture-card standee "card:<word>[:<mark>]" can show any of them
 CARD_WORDS = {w['w'] for w in json.load(open(os.path.join(ROOT, 'data', 'words.json')))['words'] if w.get('emoji')}
 
@@ -55,10 +56,16 @@ PROPS = PROP_WORD   # "p in PROPS": a 3D prop or a card standee
 VEHICLES = {'ship', 'boat', 'bus', 'van', 'train'}   # payoff vehicles (a rider at their seat); only FLOATERS go on the sea
 FLOATERS = {'ship', 'boat'}
 NEED = {'prop_in_world': ['prop'], 'face_react': ['who'], 'show_card': ['word'], 'compare_props': ['left', 'right'], 'app_lesson': ['sound'],
-        'two_shot': [], 'payoff': ['vehicle'], 'end_card': []}
+        'two_shot': [], 'payoff': ['vehicle'], 'end_card': [],
+        'riddle': ['prop', 'word', 'reveal_at'], 'hunt': ['items', 'sound'], 'magic': ['from', 'to', 'swap_at'], 'race': ['racers', 'win_at'],
+        'mystery': ['prop', 'word', 'reveal_at']}
 # the sets each template can use (home = the Kerala home at dusk; show_card, app_lesson and two_shot are always at home)
-SETS = {'prop_in_world': {'sea', 'garden', 'porch'}, 'face_react': {'home', 'garden', 'porch'}, 'compare_props': {'sea', 'garden', 'porch'},
-        'payoff': {'sea', 'garden', 'porch'}, 'end_card': {'home', 'sea', 'garden', 'porch'}}
+SETS = {'prop_in_world': {'sea', 'garden', 'porch', 'night'}, 'face_react': {'home', 'garden', 'porch', 'night'}, 'compare_props': {'sea', 'garden', 'porch', 'night'},
+        'payoff': {'sea', 'garden', 'porch'}, 'end_card': {'home', 'sea', 'garden', 'porch', 'night'},
+        'riddle': {'sea', 'garden', 'porch', 'night'}, 'hunt': {'garden', 'porch', 'night'}, 'magic': {'sea', 'garden', 'porch', 'night'},
+        'race': {'sea', 'garden'}, 'mystery': {'garden', 'night', 'porch'}}
+# props that walk on feet (paw prints in a mystery)
+WALKERS = {'sheep', 'cat', 'dog', 'cow', 'duck', 'hen', 'elephant', 'ant', 'pig', 'parrot', 'rabbit', 'zebra'}
 MOODS = {'puzzled', 'surprised', 'happy', 'proud', 'thinking', 'listening', 'worried'}
 CUE_RE = re.compile(r'^L(\d+)(?:@(.+?))?(?:#(\d+))?(!end)?(?:~([+-]?\d*\.?\d+))?$')
 
@@ -119,6 +126,23 @@ def check_spec(spec):
         if (t == 'show_card' or p.get('screen') == 'card') and p.get('word') not in words: err.append(f'shot {j}: card word {p.get("word")!r} is not an app word (data/words.json)')
         if t == 'two_shot' and p.get('mode', 'each') not in ('down', 'show', 'each'): err.append(f'shot {j}: mode must be down, show or each')
         if t == 'app_lesson' and p.get('view', 'close') not in ('close', 'phone'): err.append(f'shot {j}: view must be close or phone')
+        if t == 'hunt':
+            its = p.get('items') or []
+            if len(its) != 3: err.append(f'shot {j} (hunt): needs exactly 3 items')
+            for it in its:
+                if not isinstance(it, dict) or it.get('prop') not in PROPS or it.get('word') not in words: err.append(f'shot {j} (hunt): each item needs a prop and an app word ({it})')
+                elif 'at' not in it: err.append(f'shot {j} (hunt): each item needs "at" (the cue it is found on)')
+        if t == 'race':
+            rs = p.get('racers') or []
+            if len(rs) != 2 or any(not isinstance(r, dict) or r.get('prop') not in PROPS or r.get('word') not in words for r in rs): err.append(f'shot {j} (race): needs two racers, each with a prop and an app word')
+            if p.get('set', 'garden') == 'sea' and any(isinstance(r, dict) and r.get('prop') in VEHICLES - FLOATERS for r in rs): err.append(f'shot {j} (race): a land vehicle cannot race on the sea')
+            if p.get('set', 'garden') != 'sea' and any(isinstance(r, dict) and r.get('prop') in FLOATERS | {'fish', 'whale', 'octopus'} for r in rs): err.append(f'shot {j} (race): ships, boats and sea animals race on the sea')
+        if t == 'magic':
+            for k in ('from', 'to'):
+                v = p.get(k)
+                if not isinstance(v, dict) or v.get('prop') not in PROPS or v.get('word') not in words: err.append(f'shot {j} (magic): {k} needs a prop and an app word')
+        if t in ('riddle', 'mystery') and p.get('word') not in words: err.append(f'shot {j} ({t}): word must be an app word')
+        if t == 'mystery' and p.get('prop') not in WALKERS: err.append(f'shot {j} (mystery): the one who left the prints walks on feet: one of {sorted(WALKERS)}')
         if j and 'at' not in s: err.append(f'shot {j}: no "at" cue')
     if spec.get('hook') and '\u2014' in ' '.join(spec['hook'].get('lines', []) + [spec['hook'].get('gold', '')]): err.append('hook: em dash')
     try:   # the JSON Schema, when jsonschema is installed

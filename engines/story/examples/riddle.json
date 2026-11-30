@@ -1,0 +1,90 @@
+{
+ "kind": "story",
+ "id": "riddle-o-octopus",
+ "lang": "ml",
+ "format": "riddle",
+ "note": "The riddle format (2026-11-30): a dark silhouette with a question mark on the sea, two clues (the sound itself, then a picture clue true to the app's picture), Ammu guesses, the octopus lights up and its card pops up. No people on screen: the things carry the story.",
+ "hook": {
+  "lines": [
+   "ഇത്"
+  ],
+  "gold": "ആരാ?!"
+ },
+ "lines": [
+  {
+   "who": "narr",
+   "say": "[curious] കടലിൽ ഒരു നിഴൽ! ഇത് ആരാണ്?",
+   "show": "കടലിൽ ഒരു നിഴൽ! ഇത് ആരാണ്?"
+  },
+  {
+   "who": "narr",
+   "say": "ആദ്യത്തെ സൂചന: ഒ... ഒ...",
+   "show": "ആദ്യത്തെ സൂചന: o... o..."
+  },
+  {
+   "who": "narr",
+   "say": "രണ്ടാമത്തെ സൂചന: ഇതിന് എട്ട് കൈകൾ!",
+   "show": "രണ്ടാമത്തെ സൂചന: ഇതിന് എട്ട് കൈകൾ!"
+  },
+  {
+   "who": "ammu",
+   "say": "[excited] ഒക്ടോപസ്! നീരാളി!",
+   "show": "octopus! നീരാളി!"
+  },
+  {
+   "who": "narr",
+   "say": "[warmly] കുട്ടി ഫോണിക്സിൽ നൈന ടീച്ചർ മലയാളത്തിലും അരുൺ സാർ ഇംഗ്ലീഷിലും ഈ ഒ പറഞ്ഞുതരും.",
+   "show": "Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ o പറഞ്ഞുതരും.",
+   "cards": [
+    "Kutty Phonics-ൽ",
+    "Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും",
+    "ഈ o പറഞ്ഞുതരും."
+   ]
+  },
+  {
+   "who": "ammu",
+   "say": "[proudly] ഒ... ഒക്ടോപസ്!",
+   "show": "o... octopus!"
+  },
+  {
+   "who": "narr",
+   "say": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, ആപ്പ് എന്ന് കമന്റ് ചെയ്യൂ.",
+   "show": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+  }
+ ],
+ "shots": [
+  {
+   "template": "riddle",
+   "params": {
+    "set": "sea",
+    "prop": "octopus",
+    "word": "octopus",
+    "mark": "o",
+    "clue_at": [
+     "L1@o...",
+     "L2@എട്ട്"
+    ],
+    "reveal_at": "L3@octopus!"
+   }
+  },
+  {
+   "at": "L4",
+   "template": "app_lesson",
+   "params": {
+    "sound": "o",
+    "word": "octopus"
+   }
+  },
+  {
+   "at": "L5",
+   "template": "prop_in_world",
+   "params": {
+    "set": "sea",
+    "prop": "octopus",
+    "camera": "hero",
+    "wave": "L5@octopus!"
+   }
+  }
+ ],
+ "end_at": "L6"
+}

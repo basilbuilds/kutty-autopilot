@@ -1,0 +1,115 @@
+{
+ "kind": "story",
+ "id": "mixup-i",
+ "lang": "ml",
+ "format": "mixup",
+ "note": "The mix-up format: a ship in the garden; Ammu says sheep instead of ship and the ship turns into a sheep, then back when she says it right. Papa gives the sound, Amma laughs.",
+ "hook": {
+  "lines": [
+   "തോട്ടത്തിൽ"
+  ],
+  "gold": "കപ്പലോ?!"
+ },
+ "lines": [
+  {
+   "who": "ammu",
+   "say": "[excited] അമ്മേ! തോട്ടത്തിൽ കപ്പൽ!",
+   "show": "അമ്മേ! തോട്ടത്തിൽ കപ്പൽ!"
+  },
+  {
+   "who": "papa",
+   "say": "ഇ... ഇ... ഇംഗ്ലീഷിൽ പറയൂ.",
+   "show": "i... i... ഇംഗ്ലീഷിൽ പറയൂ."
+  },
+  {
+   "who": "ammu",
+   "say": "[giggles] ഷീപ്പ്! അയ്യോ, ഷിപ്പ്!",
+   "show": "sheep! അയ്യോ, ship!"
+  },
+  {
+   "who": "amma",
+   "say": "[laughs] ചെറിയ ഇ, വലിയ മാറ്റം!",
+   "show": "ചെറിയ i, വലിയ മാറ്റം!"
+  },
+  {
+   "who": "narr",
+   "say": "[warmly] കുട്ടി ഫോണിക്സിൽ ഈ ഇ പഠിക്കാം.",
+   "show": "Kutty Phonics-ൽ ഈ i പഠിക്കാം."
+  },
+  {
+   "who": "ammu",
+   "say": "[proudly] ഇ... ഷിപ്പ്!",
+   "show": "i... ship!"
+  },
+  {
+   "who": "narr",
+   "say": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, ആപ്പ് എന്ന് കമന്റ് ചെയ്യൂ.",
+   "show": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+  }
+ ],
+ "shots": [
+  {
+   "template": "prop_in_world",
+   "params": {
+    "set": "garden",
+    "prop": "ship",
+    "camera": "hero"
+   }
+  },
+  {
+   "at": "L1",
+   "template": "face_react",
+   "params": {
+    "who": "papa",
+    "mood": "happy",
+    "set": "garden"
+   }
+  },
+  {
+   "at": "L2",
+   "template": "compare_props",
+   "params": {
+    "set": "garden",
+    "left": {
+     "prop": "ship",
+     "word": "ship",
+     "mark": "i"
+    },
+    "right": {
+     "prop": "sheep",
+     "word": "sheep"
+    },
+    "left_card_at": "L2~0.05",
+    "right_card_at": "L2@sheep!",
+    "morph_at": "L2@sheep!",
+    "morph_back": "L2@ship!"
+   }
+  },
+  {
+   "at": "L3",
+   "template": "face_react",
+   "params": {
+    "who": "amma",
+    "mood": "happy",
+    "set": "garden"
+   }
+  },
+  {
+   "at": "L4",
+   "template": "app_lesson",
+   "params": {
+    "sound": "i",
+    "word": "ship"
+   }
+  },
+  {
+   "at": "L5",
+   "template": "payoff",
+   "params": {
+    "vehicle": "ship",
+    "set": "sea"
+   }
+  }
+ ],
+ "end_at": "L6"
+}

@@ -114,9 +114,10 @@ Every parameter that is a cue (wave, left_card_at, morph_at...) is resolved the 
 
 ## Templates
 
-`set` values: `home` (the Kerala home at dusk: the cot, the window, the door, the lamp), `sea` (the sunny sea with
-waves, a beach and palms), `garden` (a sunny Kerala courtyard: grass, a red-earth path, a laterite wall, the corner of a
-white tiled-roof house, coconut palms, a hibiscus bush), `porch` (the Kerala porch at night, the kit's set).
+`set` values: `home` (the Kerala home in a warm evening light: the cot, the window, the door, the lamp), `sea` (the
+sunny sea with waves, a beach and palms), `garden` (a sunny Kerala courtyard: grass, a red-earth path, a laterite wall,
+the corner of a white tiled-roof house, coconut palms, a hibiscus bush), `night` (the same courtyard under the moon),
+`porch` (the Kerala porch at night, the kit's set; `festive: true` hangs the Christmas star lantern).
 
 ### prop_in_world
 
@@ -233,6 +234,74 @@ prop in a set seen wide. (Any template can sit under the end card: `end_at` deci
 | `set` | `home`, `sea`, `garden`, `porch` | `home` |
 | `prop` | outdoors: the prop | `sheep` |
 | `ring` | outdoors on the sea: the swim ring | as prop_in_world |
+
+### The story formats' own shots (src/formats.js)
+
+Each frames what it is about by measure above the caption band, and can be the first shot (it stands below the hook).
+
+**riddle**: a thing as a dark silhouette with a question mark; the mark bounces on each clue; on the reveal its colours
+come back with a puff, a tick takes the mark's place and its word card pops up.
+
+| param | values | default |
+|---|---|---|
+| `prop` | the answer: a 3D prop, or `card:<word>` (required) | |
+| `word`, `mark` | its card's word and the letters to colour (required: `word`) | |
+| `set` | `garden`, `sea`, `porch`, `night` | `garden` |
+| `clue_at` | cues: the question mark bounces | none |
+| `reveal_at` | cue: the reveal (required) | |
+
+**hunt**: three bushes in a triangle; each thing jumps out of its bush on its cue (the bush steps aside with a puff) and
+its card pops up; a counter at the top (the sound's letter and three slots that fill with the things' pictures, no
+words) shows from the shot's start, or once the hook has gone.
+
+| param | values | default |
+|---|---|---|
+| `sound` | the story's sound (required: the counter's letter) | |
+| `items` | three `{prop, word, mark, at}` (required): back left, back right, front | |
+| `set` | `garden`, `porch`, `night` | `garden` |
+| `hud` | false: no counter | true |
+
+**magic**: a word card over a thing; a mango letter tile with the new letter waits beside it with a magic wand, then on
+`swap_at` flies into the card: the card shows the new word (its new letters stretch once) and the thing puffs into the
+new one.
+
+| param | values | default |
+|---|---|---|
+| `from` | `{prop, word}`: the word before (required) | |
+| `to` | `{prop, word, mark}`: the word after, with the sound (required) | |
+| `swap_at` | cue: the letter flies in (required) | |
+| `letter` | the new letter(s) | the marked letters of `to.word` |
+| `set` | `garden`, `sea`, `porch`, `night` | `garden` |
+
+**race**: two things race toward us down the garden path (or across the sea), from far (small, high in the frame) to a
+finish tape between two chequered flags in front; the winner gets there on `win_at`, the other a little later; their
+cards pop up at the finish and a trophy over the winner.
+
+| param | values | default |
+|---|---|---|
+| `racers` | two `{prop, word, mark}` (required): left lane, right lane | |
+| `winner` | 0 or 1 | 0 |
+| `go_at`, `win_at` | cues: the start, the winner at the finish (required: `win_at`) | 0.6 s into the shot |
+| `set` | `garden` (land things), `sea` (ships, boats, fish, things that float) | `garden` |
+
+**mystery**: the app's paw prints appear one by one across the garden toward a big bush, a magnifying glass over them;
+who left them peeks over the bush, then hops out in front and its card pops up.
+
+| param | values | default |
+|---|---|---|
+| `prop` | an animal that walks (required): sheep, cat, dog, cow, duck, hen, elephant, ant, pig, parrot, rabbit, zebra | |
+| `word`, `mark` | its card (required: `word`) | |
+| `prints_at`, `peek_at`, `reveal_at` | cues (required: `reveal_at`) | |
+| `set` | `garden`, `night`, `porch` | `garden` |
+
+### Night, sleep and the Christmas porch
+
+- `set: "night"` (prop_in_world, compare_props, face_react outdoors, riddle, hunt, magic, mystery, end_card): the
+  courtyard on a moonlit night: a deep blue sky, a big soft moon, stars, cool moonlight, a warm glow from the house.
+- `sleep: true` (prop_in_world, compare_props, end_card outdoors): the props' eyes shut, a little zzz rises over the
+  head (bedtime stories).
+- `festive: true` (any outdoor shot on the porch): the Christmas star lantern hangs on the porch (the app's Christmas
+  season runs 15 December to 5 January).
 
 ## Props
 

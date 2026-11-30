@@ -1,0 +1,94 @@
+{
+ "kind": "story",
+ "id": "race-v",
+ "lang": "ml",
+ "format": "race",
+ "note": "The race format: a van and a bus race toward us down the garden path; the one with the sound v wins the trophy. Papa says one word.",
+ "hook": {
+  "lines": [
+   "ആര്"
+  ],
+  "gold": "ജയിക്കും?!"
+ },
+ "lines": [
+  {
+   "who": "narr",
+   "say": "[excited] വാനും ബസ്സും തമ്മിൽ ഓട്ടം!",
+   "show": "van-ഉം bus-ഉം തമ്മിൽ ഓട്ടം!"
+  },
+  {
+   "who": "narr",
+   "say": "വ്... വ്... ഈ ശബ്ദം ജയിക്കും!",
+   "show": "വ്... വ്... ഈ ശബ്ദം ജയിക്കും!"
+  },
+  {
+   "who": "ammu",
+   "say": "[excited] വാൻ ജയിച്ചു! വ്... വാൻ!",
+   "show": "van ജയിച്ചു! വ്... van!"
+  },
+  {
+   "who": "papa",
+   "say": "[proudly] കൊള്ളാം!",
+   "show": "കൊള്ളാം!"
+  },
+  {
+   "who": "narr",
+   "say": "[warmly] കുട്ടി ഫോണിക്സിൽ ഈ വ് പഠിക്കാം.",
+   "show": "Kutty Phonics-ൽ ഈ v പഠിക്കാം."
+  },
+  {
+   "who": "narr",
+   "say": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, ആപ്പ് എന്ന് കമന്റ് ചെയ്യൂ.",
+   "show": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+  }
+ ],
+ "shots": [
+  {
+   "template": "race",
+   "params": {
+    "set": "garden",
+    "racers": [
+     {
+      "prop": "van",
+      "word": "van",
+      "mark": "v"
+     },
+     {
+      "prop": "bus",
+      "word": "bus"
+     }
+    ],
+    "winner": 0,
+    "go_at": "L0~0.4",
+    "win_at": "L2@ജയിച്ചു!"
+   }
+  },
+  {
+   "at": "L3",
+   "template": "face_react",
+   "params": {
+    "who": "papa",
+    "mood": "proud",
+    "set": "garden"
+   }
+  },
+  {
+   "at": "L4",
+   "template": "app_lesson",
+   "params": {
+    "sound": "v",
+    "word": "van"
+   }
+  },
+  {
+   "at": "L5",
+   "template": "prop_in_world",
+   "params": {
+    "set": "garden",
+    "prop": "van",
+    "camera": "hero"
+   }
+  }
+ ],
+ "end_at": "L5"
+}

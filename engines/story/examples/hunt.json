@@ -1,0 +1,97 @@
+{
+ "kind": "story",
+ "id": "hunt-p",
+ "lang": "ml",
+ "format": "hunt",
+ "note": "The treasure hunt format: three things with p hidden in bushes; each jumps out on its word and the counter at the top fills. Ammu leads the hunt.",
+ "hook": {
+  "lines": [
+   "മൂന്നെണ്ണം"
+  ],
+  "gold": "എവിടെ?!"
+ },
+ "lines": [
+  {
+   "who": "ammu",
+   "say": "[excited] നിധി വേട്ട! മൂന്നെണ്ണം എവിടെ?",
+   "show": "നിധി വേട്ട! മൂന്നെണ്ണം എവിടെ?"
+  },
+  {
+   "who": "narr",
+   "say": "പ്... പ്... ഈ ശബ്ദം.",
+   "show": "പ്... പ്... ഈ ശബ്ദം."
+  },
+  {
+   "who": "ammu",
+   "say": "ഒന്ന്: പിഗ്!",
+   "show": "ഒന്ന്: pig!"
+  },
+  {
+   "who": "ammu",
+   "say": "രണ്ട്: പാരറ്റ്!",
+   "show": "രണ്ട്: parrot!"
+  },
+  {
+   "who": "ammu",
+   "say": "മൂന്ന്: പെൻ!",
+   "show": "മൂന്ന്: pen!"
+  },
+  {
+   "who": "narr",
+   "say": "[warmly] കുട്ടി ഫോണിക്സിൽ ഈ പ് പഠിക്കാം.",
+   "show": "Kutty Phonics-ൽ ഈ p പഠിക്കാം."
+  },
+  {
+   "who": "narr",
+   "say": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, ആപ്പ് എന്ന് കമന്റ് ചെയ്യൂ.",
+   "show": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+  }
+ ],
+ "shots": [
+  {
+   "template": "hunt",
+   "params": {
+    "set": "garden",
+    "sound": "p",
+    "items": [
+     {
+      "prop": "pig",
+      "word": "pig",
+      "mark": "p",
+      "at": "L2@pig!"
+     },
+     {
+      "prop": "parrot",
+      "word": "parrot",
+      "mark": "p",
+      "at": "L3@parrot!"
+     },
+     {
+      "prop": "card:pen:p",
+      "word": "pen",
+      "mark": "p",
+      "at": "L4@pen!"
+     }
+    ]
+   }
+  },
+  {
+   "at": "L5",
+   "template": "app_lesson",
+   "params": {
+    "sound": "p",
+    "word": "pig"
+   }
+  },
+  {
+   "at": "L6",
+   "template": "prop_in_world",
+   "params": {
+    "set": "garden",
+    "prop": "pig",
+    "camera": "wide"
+   }
+  }
+ ],
+ "end_at": "L6"
+}

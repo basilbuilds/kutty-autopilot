@@ -26,15 +26,17 @@ function eyes(head, { r = 0.03, spread = 0.05, y = 0.02, z = 0.09, lid = 0x33333
     head.add(eg);
     eg.add(sph(r, eyeW, [0, 0, 0], [1, 1, 1], 18));
     const pu = sph(r * 0.58, pupilM, [0, -r * 0.05, r * 0.7], [1, 1, 1], 14); eg.add(pu);
-    eg.add(sph(r * 0.18, glintM, [r * 0.25 * s, r * 0.3, r * 1.18], [1, 1, 1], 8));
+    const gl = sph(r * 0.18, glintM, [r * 0.25 * s, r * 0.3, r * 1.18], [1, 1, 1], 8); eg.add(gl);
     const l = new THREE.Mesh(new THREE.SphereGeometry(r * 1.06, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), lidM);
     l.rotation.x = -Math.PI / 2 + 0.3; eg.add(l);
-    out.push({ eg, pu, l });
+    out.push({ eg, pu, l, gl });
   }
   return {
     set(blink = 0, look = [0, 0]) {
       for (const e of out) {
         e.l.scale.y = 0.05 + 0.95 * blink; e.l.visible = blink > 0.05;
+        // the pupil and the glint stand proud of the eye: shut eyes (asleep) hide them, or they poke through the lid
+        e.pu.visible = e.gl.visible = blink < 0.85;
         e.pu.position.x = look[0] * r * 0.35; e.pu.position.y = -r * 0.05 + look[1] * r * 0.3;
       }
     },

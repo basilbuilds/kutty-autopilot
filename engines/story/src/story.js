@@ -4,7 +4,9 @@
 //   "L3@word"        that word starts         "L3@word#2!end"   the 2nd "word" in line 3 ends
 //   "L3@word~0.2"    0.2 s after it           a number          seconds from the start
 // (or the object form {"line": 3, "word": "...", "n": 0, "edge": "end", "offset": 0.2}).
-import { TEMPLATES, PROP_WORD } from './templates.js';
+import { TEMPLATES as BASE, PROP_WORD } from './templates.js';
+import { FORMAT_TEMPLATES, setWordPics } from './formats.js';
+const TEMPLATES = { ...BASE, ...FORMAT_TEMPLATES };
 import { loadEmoji } from './kutty.js';
 
 const qs = new URLSearchParams(location.search);
@@ -95,6 +97,7 @@ const lipOf = (who, t, k = 1) => {
 const LITE = qs.has('lite');
 
 // ---------------------------------------------------------------- shots
+const HOOK_END = spec.hook && spec.hook.until != null ? cue(spec.hook.until) : (lines[1] ? lines[1].start - 0.1 : 3);
 const defs = spec.shots.map((s, i) => ({ ...s, idx: i, t: i === 0 ? 0 : Math.max(0, cue(s.at) - (s.lead ?? 0.1)) }));
 export const SHOTS = defs.map((d, i) => {
   const start = d.t, end = i + 1 < defs.length ? defs[i + 1].t : DURATION + 1;
@@ -103,7 +106,7 @@ export const SHOTS = defs.map((d, i) => {
   if (!tpl) throw new Error(`no template "${d.template}"`);
   // hookBottom(): where the hook headline's last row ends (px of 1280, main.js measures it once the fonts are in), for
   // the shots under it; 0 when there is no hook
-  const X = { start, end, lite: LITE, lip: lipOf, word: (w) => wordIndex[w], sound: soundOf, markWord, lang: spec.lang || 'ml', hookBottom: () => (HOOK && start < hookEnd ? window.HOOK_BOTTOM || 0 : 0) };
+  const X = { start, end, lite: LITE, lip: lipOf, word: (w) => wordIndex[w], sound: soundOf, markWord, lang: spec.lang || 'ml', hookEnd: HOOK_END, hookBottom: () => (HOOK && start < hookEnd ? window.HOOK_BOTTOM || 0 : 0) };
   return { start, end, template: d.template, build: ({ makeStage }) => tpl({ makeStage, p, X }) };
 });
 
@@ -162,7 +165,9 @@ export const COVER_T = spec.cover_at != null ? cue(spec.cover_at) : Math.min(hoo
 const pics = [];
 for (const d of defs) {
   const p = d.params || {};
-  for (const w of [p.word, p.left && p.left.word, p.right && p.right.word]) if (w && wordIndex[w]) pics.push(wordIndex[w].emoji);
+  const more = [...(p.items || []), ...(p.racers || []), p.from, p.to].filter(Boolean);
+  for (const w of [p.word, p.left && p.left.word, p.right && p.right.word, ...more.map(x => x.word)]) if (w && wordIndex[w]) pics.push(wordIndex[w].emoji);
+  for (const x of more) if (typeof x.prop === 'string' && x.prop.startsWith('card:')) { const w = x.prop.split(':')[1]; if (wordIndex[w]) pics.push(wordIndex[w].emoji); }
   // picture-card standees ("card:thumb") and the props' own app words
   for (const id of [p.prop, p.rider, p.vehicle, p.with && p.with.prop, p.left && p.left.prop, p.right && p.right.prop]) {
     const w = typeof id === 'string' && id.startsWith('card:') ? id.split(':')[1] : null;
@@ -171,4 +176,5 @@ for (const d of defs) {
   if (p.sound) { const s = soundOf(p.sound); if (s.kwPic) pics.push(s.kwPic); }
 }
 await loadEmoji(pics);
+setWordPics(Object.fromEntries(WORDS.filter(w => w.emoji).map(w => [w.w, w.emoji])));
 export { PROP_WORD };

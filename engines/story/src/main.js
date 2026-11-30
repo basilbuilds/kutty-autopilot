@@ -220,6 +220,16 @@ function subjectBoxes(scene, cam) {
     let vis = o.visible; o.traverseAncestors(a => { vis = vis && a.visible; });
     if (!vis) return;
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, n = 0;
+    if (o.isSprite) {   // a billboard (a badge): its square, facing the camera
+      o.updateMatrixWorld(true);
+      const c0 = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld), sc = new THREE.Vector3().setFromMatrixScale(o.matrixWorld);
+      const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+      for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+        _v.copy(c0).addScaledVector(right, a * sc.x / 2).addScaledVector(up, b * sc.y / 2).project(cam);
+        const x = (_v.x + 1) / 2 * 1080, y = (1 - _v.y) / 2 * 1920;
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); n++;
+      }
+    }
     o.traverse(m => {
       if (!m.isMesh || !m.visible || !m.geometry.attributes.position) return;
       const pos = m.geometry.attributes.position, step = Math.max(1, Math.floor(pos.count / 200));

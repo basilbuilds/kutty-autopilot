@@ -1,0 +1,97 @@
+{
+ "kind": "story",
+ "id": "magic-c",
+ "lang": "ml",
+ "format": "magic",
+ "note": "The magic letter format: the letter c flies into the card: hat becomes cat, and the hat puffs into a cat. The narrator brings the magic; Ammu laughs.",
+ "hook": {
+  "lines": [
+   "ഒരക്ഷരം"
+  ],
+  "gold": "മാറിയാൽ?!"
+ },
+ "lines": [
+  {
+   "who": "ammu",
+   "say": "[curious] ഇതാ ഒരു ഹാറ്റ്.",
+   "show": "ഇതാ ഒരു hat."
+  },
+  {
+   "who": "narr",
+   "say": "[excited] ക്... ക്... മാജിക് അക്ഷരം!",
+   "show": "ക്... ക്... മാജിക് അക്ഷരം!"
+  },
+  {
+   "who": "narr",
+   "say": "എച്ച് പോയി, സി വന്നു: ക്യാറ്റ്!",
+   "show": "h പോയി, c വന്നു: cat!"
+  },
+  {
+   "who": "ammu",
+   "say": "[giggles] ഹായ്! മാജിക്!",
+   "show": "ഹായ്! മാജിക്!"
+  },
+  {
+   "who": "narr",
+   "say": "[warmly] കുട്ടി ഫോണിക്സിൽ ഈ ക് പഠിക്കാം.",
+   "show": "Kutty Phonics-ൽ ഈ c പഠിക്കാം."
+  },
+  {
+   "who": "ammu",
+   "say": "[proudly] ക്... ക്യാറ്റ്!",
+   "show": "ക്... cat!"
+  },
+  {
+   "who": "narr",
+   "say": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, ആപ്പ് എന്ന് കമന്റ് ചെയ്യൂ.",
+   "show": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+  }
+ ],
+ "shots": [
+  {
+   "template": "magic",
+   "params": {
+    "set": "garden",
+    "from": {
+     "prop": "card:hat",
+     "word": "hat"
+    },
+    "to": {
+     "prop": "cat",
+     "word": "cat",
+     "mark": "c"
+    },
+    "swap_at": "L2@c",
+    "letter": "c"
+   }
+  },
+  {
+   "at": "L3",
+   "template": "face_react",
+   "params": {
+    "who": "ammu",
+    "mood": "happy",
+    "set": "garden"
+   }
+  },
+  {
+   "at": "L4",
+   "template": "app_lesson",
+   "params": {
+    "sound": "c",
+    "word": "cat"
+   }
+  },
+  {
+   "at": "L5",
+   "template": "prop_in_world",
+   "params": {
+    "set": "garden",
+    "prop": "cat",
+    "camera": "hero",
+    "wave": "L5@cat!"
+   }
+  }
+ ],
+ "end_at": "L6"
+}
