@@ -80,7 +80,7 @@ def test_planning():
         sid = day.strftime('%Y-%m-%d') + '-0800'
         spec, summary, topic = kinds.plan_game(sid, hist)
         M.check_spec(spec)
-        ok(topic.get('format') == spec['format'] and '—' not in summary, f'{sid}: {spec["format"]}, {topic["sounds"]}, {topic["words"]}')
+        ok(topic.get('format') == spec['format'] and '\u2014' not in summary, f'{sid}: {spec["format"]}, {topic["sounds"]}, {topic["words"]}')
         recent = [h for h in seen[-4:]]
         ok(all(h['topic']['format'] != topic['format'] for h in recent), f'{sid}: {topic["format"]} not in the last 4 days')
         back = set(w for h in seen[-12:] for w in h['topic']['words'])
