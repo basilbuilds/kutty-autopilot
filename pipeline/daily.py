@@ -56,8 +56,9 @@ def review(kind, summary, odir):
         prompt = prompt.replace('{{' + k + '}}', str(v))
     v = claude.ask_json(prompt, read=True)
     s = v.get('scores', {})
+    # Bazi 2026-11-30 ("feels very unprofessional and AI mess"): visuals 8, hook and clarity 7 (they were 6)
     ok = bool(v.get('pass')) and s.get('kid_safe', 0) >= 9 and s.get('phonics', 0) >= 8 and s.get('brand', 0) >= 8 and \
-        all(s.get(k, 0) >= 6 for k in ('hook', 'clarity', 'visuals'))
+        s.get('visuals', 0) >= 8 and all(s.get(k, 0) >= 7 for k in ('hook', 'clarity'))
     # code checks the engine already ran count too
     # only a real failure: False, 'fail' or {"ok": false}. Counts and seconds are information, and 0 is good there
     # (`val in (False, 'fail')` matched 0 == False and held a passing song for cues_guessed 0 and song_lead_cut_s 0.0)
