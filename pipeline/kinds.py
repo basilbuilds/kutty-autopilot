@@ -1,7 +1,8 @@
 """Plans each kind of video. plan(kind, slot_id, history, feedback) -> (spec, summary, topic)
 
-game   planned in code from the app's own data: a rotation of sounds (the held sounds first: they play best), two
-       rounds, the right word starts with the sound by the app's sound breakdown, the others share no letters with it
+game   planned in code from the app's own data: one of five formats a day (first sound, odd one out, blend, which
+       letter, ending sound; never the same two days running), two rounds, every answer true by the app's own sound
+       breakdown (data/words.json parts), checked by the engine's check_spec
 song   Claude writes it from a gag example of the day's sound (prompts/write_song.md)
 story  Claude writes it from the engine's shot templates and props (prompts/write_story.md, write_story_en.md)
 
@@ -76,41 +77,227 @@ def _past(hist, kind, n):
     return [h for h in hist if h.get('kind') == kind][-n:]
 
 
-def plan_game(sid, hist, feedback=None):
-    games = [h for h in _past(hist, 'game', 1000) if h['id'] != sid]   # a remade slot never counts itself
-    k = len(games)
-    lang = game_lang(sid)   # by day, not by count: a held game counted twice and repeated a language (2026-11-29)
-    rng = _rng(sid)
-    used = set()
-    for h in games[-12:]:
-        used.update((h.get('topic') or {}).get('words', []))
-    pics = [w for w in WORDS if w.get('emoji') and w['w'] in QUIZ_OK]
-    rounds, words_used = [], []
-    # the sounds go on from the last game's (counting games repeated v and z after a held game was remade, 2026-11-29)
-    last = next((h['topic']['sounds'] for h in reversed(games) if (h.get('topic') or {}).get('sounds')), None)
-    start = GAME_SOUNDS.index(last[-1]) + 1 if last and last[-1] in GAME_SOUNDS else 2 * k
+# ---------------------------------------------------------------- the game
+# Five formats, one a day in this order (Bazi 2026-11-30: "every day different types of games"). The day picks it, so
+# two days running never share a format and a format comes back after five days; a format used within GAME_GAP days
+# (a remade or moved slot) is skipped for the next one in the order. 2026-11-30 was a first-sound game.
+GAME_FORMATS = ['first_sound', 'odd_one_out', 'blend', 'which_letter', 'end_sound']
+GAME_DAY0 = dt.date(2026, 11, 30)
+GAME_GAP = 4
+# the scenery of each format (engines/game make.py LOOKS has the same defaults), so the feed changes colour day by day
+GAME_WORLD = {'first_sound': 'backwaters', 'odd_one_out': 'kovalam', 'blend': 'munnar', 'which_letter': 'onam',
+              'end_sound': 'kathakali'}
+# sounds per format, in rotation (each format goes on from its own last game): held sounds first, they play best
+ODD_SOUNDS = ['s', 'f', 'b', 'sh', 'c', 'p', 'h', 't']
+END_SOUNDS = ['n', 's', 'l', 'm', 'g', 't', 'sh', 'd', 'p']
+# the plosives and others that the odd one out and the ending sound also use
+CONFUSE.update({'b': {'p', 'd', 'v'}, 'p': {'b', 'f'}, 'c': {'g', 'k', 'ck', 'qu'}, 'h': set(), 't': {'d', 'th', 'ch'},
+                'd': {'t', 'b', 'thv'}, 'g': {'c', 'k', 'ck'}})
+# what a word may NOT end with next to an ending-sound answer (s and z both hiss; m and n hum...)
+CONFUSE_END = {'n': {'m', 'ng'}, 'm': {'n', 'ng'}, 's': {'z', 'x', 'sh', 'ce'}, 'l': {'r', 'le'}, 'g': {'k', 'ck', 'c', 'ng'},
+               't': {'d', 'ck', 'k'}, 'sh': {'s', 'ch'}, 'd': {'t'}, 'p': {'b'}}
+# letter tiles for "which letter": single consonants and the pairs the app teaches. Never two that look alike side by
+# side (b d p, m n h, f t), and never a tile that is a right answer too (c and k)
+LETTER_TILES = ['s', 'm', 't', 'p', 'n', 'f', 'b', 'd', 'g', 'h', 'l', 'r', 'c', 'j', 'w', 'sh', 'ch']
+LOOKALIKE = [{'b', 'd', 'p'}, {'m', 'n', 'h'}, {'f', 't'}, {'s', 'sh'}, {'c', 'ch'}, {'h', 'sh', 'ch'}]
+# sounds a blend bead may hold (said on its own from the app's spelling of it)
+BLEND_SOUNDS = set('s t p n m d g c k ck r h b f l j w y x z ch sh th a e i o u oo oo2 ee oa ai igh ar'.split())
+
+
+def _gfmt(h):
+    return (h.get('topic') or {}).get('format') or 'first_sound'
+
+
+def game_formats(sid, games):
+    """the formats to try for this slot, the day's own first"""
+    day = _day(sid)
+    last = {}
+    for h in games:
+        d = _day(h['id'])
+        if d < day:
+            last[_gfmt(h)] = max(last.get(_gfmt(h), d), d)
+    i = (day - GAME_DAY0).days % len(GAME_FORMATS)
+    order = GAME_FORMATS[i:] + GAME_FORMATS[:i]
+    fresh = [f for f in order if f not in last or (day - last[f]).days > GAME_GAP]
+    return fresh + [f for f in order if f not in fresh]
+
+
+def _rotation(games, fmt, sounds):
+    """where this format's sound rotation goes on from: after the last sound its own last game used"""
+    mine = [h for h in games if _gfmt(h) == fmt]
+    last = next((h['topic']['sounds'] for h in reversed(mine) if (h.get('topic') or {}).get('sounds')), None)
+    if last and last[-1] in sounds:
+        return sounds.index(last[-1]) + 1
+    return 2 * len(mine)
+
+
+def _fresh(ws, used):
+    """the words not shown in the last 12 games first (the same word two days running looks lazy)"""
+    return [w for w in ws if w['w'] not in used] or ws
+
+
+def _plan_first_sound(rng, games, used, pics, eng):
+    rounds, shown = [], []
+    start = _rotation(games, 'first_sound', GAME_SOUNDS)
     for r in range(2):
         snd = GAME_SOUNDS[(start + r) % len(GAME_SOUNDS)]
         g = SOUNDS[snd]['g']
         # the app's own keywords for the sound first (sun, snake, sock...), then its other picture words
-        right = [w for w in pics if w['w'] in SOUNDS[snd]['kw'] and _first(w) == snd and w['w'] not in used and w['w'] not in words_used]
-        right = right or [w for w in pics if _first(w) == snd and w['w'] not in used and w['w'] not in words_used]
-        if not right:
-            right = [w for w in pics if _first(w) == snd]
-        wrong = [w for w in pics if _first(w) not in (None, snd) and _first(w) not in CONFUSE.get(snd, ()) and g not in w['w'] and w['w'][0] != g[0]
-                 and w['w'] not in used and w['w'] not in words_used and len(w['w']) <= 7]
+        right = [w for w in pics if w['w'] in SOUNDS[snd]['kw'] and _first(w) == snd and w['w'] not in used and w['w'] not in shown]
+        right = right or [w for w in pics if _first(w) == snd and w['w'] not in used and w['w'] not in shown]
+        right = right or [w for w in pics if _first(w) == snd and w['w'] not in shown]
+        wrong = [w for w in pics if _first(w) not in (None, snd) and _first(w) not in CONFUSE.get(snd, ()) and g not in w['w']
+                 and w['w'][0] != g[0] and w['w'] not in shown and len(w['w']) <= 7]
+        wrong = _fresh(wrong, used)
         a = rng.choice(right)
         b, c = rng.sample(wrong, 2)
         choices = [a, b, c]
         rng.shuffle(choices)
         rounds.append({'sound': snd, 'choices': [w['w'] for w in choices], 'answer': choices.index(a)})
-        words_used += [w['w'] for w in choices]
-    spec = {'kind': 'game', 'lang': lang, 'world': WORLDS[k % len(WORLDS)], 'rounds': rounds}
-    _engine('game').check_spec(spec)   # the engine's own rules (right word starts with the sound, the others do not)
-    teacher = "Arun Sir's English voice" if lang == 'en' else "Naina Teacher's Malayalam voice"
-    summary = f'Sound game ({teacher}): ' + '; '.join(
-        f"which one starts with {SOUNDS[r['sound']]['g']}? {', '.join(r['choices'])}: the answer is {r['choices'][r['answer']]}" for r in rounds)
-    return spec, summary, {'sounds': [r['sound'] for r in rounds], 'words': words_used, 'lang': lang}
+        shown += [w['w'] for w in choices]
+    say = '; '.join(f"which one starts with {SOUNDS[r['sound']]['g']}? {', '.join(r['choices'])}: the answer is "
+                    f"{r['choices'][r['answer']]}" for r in rounds)
+    return rounds, shown, [r['sound'] for r in rounds], 'first sound: ' + say
+
+
+def _plan_odd_one_out(rng, games, used, pics, eng):
+    rounds, shown = [], []
+    start = _rotation(games, 'odd_one_out', ODD_SOUNDS)
+    sounds = []
+    for k in range(len(ODD_SOUNDS)):
+        if len(rounds) == 2:
+            break
+        snd = ODD_SOUNDS[(start + k) % len(ODD_SOUNDS)]
+        g = SOUNDS[snd]['g']
+        # three that start with the sound AND its letters (the reveal labels them all "s"), one that starts with
+        # neither its sound, a look-alike sound, nor its first letter
+        avoid = {snd} | CONFUSE.get(snd, set())
+        if avoid & {'c', 'k', 'ck'}:
+            avoid |= {'c', 'k', 'ck'}
+        same = [w for w in pics if w.get('parts') and eng.parts(w['w'])[0] == (snd, g) and w['w'] not in shown]
+        odd = [w for w in pics if w.get('parts') and _first(w) not in avoid and not w['w'].startswith(g[0])
+               and w['w'] not in shown and len(w['w']) <= 7]
+        same, odd = _fresh(same, used), _fresh(odd, used)
+        if len(same) < 3 or not odd:
+            continue
+        kw = [w for w in same if w['w'] in SOUNDS[snd]['kw']]
+        three = (kw + rng.sample([w for w in same if w not in kw], max(0, 3 - len(kw))))[:3] if len(kw) < 3 else rng.sample(kw, 3)
+        one = rng.choice(odd)
+        choices = three + [one]
+        rng.shuffle(choices)
+        rounds.append({'sound': snd, 'choices': [w['w'] for w in choices], 'answer': choices.index(one)})
+        shown += [w['w'] for w in choices]
+        sounds.append(snd)
+    if len(rounds) < 2:
+        raise ValueError('odd one out: not enough words for two rounds')
+    say = '; '.join(f"three pictures start with {SOUNDS[r['sound']]['g']}, one does not: {', '.join(r['choices'])}: the odd one is "
+                    f"{r['choices'][r['answer']]} (it starts with {_first(next(w for w in pics if w['w'] == r['choices'][r['answer']]))})"
+                    for r in rounds)
+    return rounds, shown, sounds, 'odd one out: ' + say
+
+
+def _plan_blend(rng, games, used, pics, eng):
+    def ok(w):
+        ps = eng.parts(w['w'])
+        return eng.spelled(w['w']) and 2 <= len(ps) <= 4 and all(s in BLEND_SOUNDS and s in eng.SAY for s, _ in ps)
+    cand = [w for w in pics if w.get('parts') and ok(w)]
+    # three-sound words with a short vowel blend best (s-u-n, p-i-g), then the others
+    cvc = [w for w in cand if len(eng.parts(w['w'])) == 3 and eng.parts(w['w'])[1][0] in ('a', 'e', 'i', 'o', 'u')]
+    pool = _fresh(cvc, used)
+    if len(pool) < 2:
+        pool = _fresh(cand, used)
+    a = rng.choice(pool)
+    b = rng.choice([w for w in pool if w is not a and _first(w) != _first(a)] or [w for w in cand if w is not a])
+    rounds = [{'word': a['w']}, {'word': b['w']}]
+    say = '; '.join(f"the teacher says {'... '.join(g for _, g in eng.parts(r['word']))}... sound by sound (beads), then faster; "
+                    f"the child says the word; the answer is {r['word']} (the mystery card turns over)" for r in rounds)
+    return rounds, [a['w'], b['w']], [_first(a), _first(b)], 'blend it: ' + say
+
+
+def _plan_which_letter(rng, games, used, pics, eng):
+    def ok(w):
+        ps = eng.parts(w['w'])
+        if not ps:
+            return False
+        s, g = ps[0]
+        return (w['w'].startswith(g) and g in LETTER_TILES and eng.letter_sound(g) and eng.same(eng.letter_sound(g), s)
+                and not SOUNDS[s]['vowel'] and s in eng.SAY)
+    cand = _fresh([w for w in pics if ok(w) and len(w['w']) <= 6], used)
+    rounds, shown = [], []
+    for _ in range(2):
+        w = rng.choice([x for x in cand if x['w'] not in shown and _first(x) not in [_first(y) for y in pics if y['w'] in shown]] or cand)
+        s, g = eng.parts(w['w'])[0]
+        bad = {g} | {x for x in LETTER_TILES if eng.same(eng.letter_sound(x), s) or eng.letter_sound(x) in CONFUSE.get(s, ())}
+        bad |= {x for grp in LOOKALIKE if g in grp for x in grp}
+        bad |= {x for x in LETTER_TILES if x in w['w']}            # no tile that is in the word at all
+        other = [x for x in LETTER_TILES if x not in bad]
+        b = rng.choice(other)
+        c = rng.choice([x for x in other if x != b and not any(x in grp and b in grp for grp in LOOKALIKE)])
+        letters = [g, b, c]
+        rng.shuffle(letters)
+        rounds.append({'word': w['w'], 'letters': letters, 'answer': letters.index(g)})
+        shown.append(w['w'])
+    say = '; '.join(f"a picture of {r['word']} and the letter tiles {', '.join(r['letters'])}: {r['word']} starts with "
+                    f"{r['letters'][r['answer']]}" for r in rounds)
+    return rounds, shown, [eng.parts(r['word'])[0][0] for r in rounds], 'which letter: ' + say
+
+
+def _plan_end_sound(rng, games, used, pics, eng):
+    rounds, shown, sounds = [], [], []
+    start = _rotation(games, 'end_sound', END_SOUNDS)
+    for k in range(len(END_SOUNDS)):
+        if len(rounds) == 2:
+            break
+        snd = END_SOUNDS[(start + k) % len(END_SOUNDS)]
+        avoid = {snd} | CONFUSE_END.get(snd, set())
+        right = [w for w in pics if w.get('parts') and eng.last_sound(w['w']) == snd and eng.spelled(w['w'])
+                 and len(eng.parts(w['w'])) <= 5 and _first(w) != snd and w['w'] not in shown]
+        wrong = [w for w in pics if w.get('parts') and eng.last_sound(w['w']) not in avoid and _first(w) not in avoid
+                 and not w['w'].endswith(SOUNDS[snd]['g']) and w['w'] not in shown and len(w['w']) <= 7]
+        right, wrong = _fresh(right, used), _fresh(wrong, used)
+        if not right or len(wrong) < 2:
+            continue
+        a = rng.choice(right)
+        b, c = rng.sample(wrong, 2)
+        choices = [a, b, c]
+        rng.shuffle(choices)
+        rounds.append({'sound': snd, 'choices': [w['w'] for w in choices], 'answer': choices.index(a)})
+        shown += [w['w'] for w in choices]
+        sounds.append(snd)
+    if len(rounds) < 2:
+        raise ValueError('ending sound: not enough words for two rounds')
+    say = '; '.join(f"which one ends with {SOUNDS[r['sound']]['g']}? {', '.join(r['choices'])}: the answer is "
+                    f"{r['choices'][r['answer']]} ({'-'.join(g for _, g in eng.parts(r['choices'][r['answer']]))})" for r in rounds)
+    return rounds, shown, sounds, 'ending sound: ' + say
+
+
+GAME_PLANS = {'first_sound': _plan_first_sound, 'odd_one_out': _plan_odd_one_out, 'blend': _plan_blend,
+              'which_letter': _plan_which_letter, 'end_sound': _plan_end_sound}
+
+
+def plan_game(sid, hist, feedback=None):
+    games = [h for h in _past(hist, 'game', 1000) if h['id'] != sid]   # a remade slot never counts itself
+    lang = game_lang(sid)   # by day, not by count: a held game counted twice and repeated a language (2026-11-29)
+    used = set()
+    for h in games[-12:]:
+        used.update((h.get('topic') or {}).get('words', []))
+    pics = [w for w in WORDS if w.get('emoji') and w['w'] in QUIZ_OK]
+    eng = _engine('game')
+    errors = []
+    for fmt in game_formats(sid, games):
+        rng = _rng(sid, fmt)
+        try:
+            rounds, shown, sounds, say = GAME_PLANS[fmt](rng, games, used, pics, eng)
+            spec = {'kind': 'game', 'format': fmt, 'lang': lang, 'world': GAME_WORLD[fmt], 'rounds': rounds}
+            eng.check_spec(spec)   # the engine's own rules (the right word starts with the sound, the others do not...)
+        except (ValueError, IndexError, eng.SpecError) as e:
+            errors.append(f'{fmt}: {e}')
+            continue
+        teacher = "Arun Sir's English voice" if lang == 'en' else "Naina Teacher's Malayalam voice"
+        summary = f'Sound game ({teacher}), {say}'
+        return spec, summary, {'format': fmt, 'sounds': sounds, 'words': shown, 'lang': lang}
+    raise RuntimeError('no game format could be planned: ' + '; '.join(errors))
+
 
 def _engine(kind):
     s = importlib.util.spec_from_file_location(f'engine_{kind}', os.path.join(ROOT, 'engines', kind, 'make.py'))

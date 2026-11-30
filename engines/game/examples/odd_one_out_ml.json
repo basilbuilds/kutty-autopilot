@@ -1,0 +1,10 @@
+{
+  "kind": "game",
+  "format": "odd_one_out",
+  "lang": "ml",
+  "world": "kovalam",
+  "rounds": [
+    {"sound": "s", "choices": ["sun", "sock", "fish", "snake"], "answer": 2},
+    {"sound": "b", "choices": ["bus", "hat", "bell", "bag"], "answer": 1}
+  ]
+}

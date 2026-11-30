@@ -1,0 +1,10 @@
+{
+  "kind": "game",
+  "format": "first_sound",
+  "lang": "ml",
+  "world": "backwaters",
+  "rounds": [
+    {"sound": "s", "choices": ["fish", "sun", "drum"], "answer": 1},
+    {"sound": "m", "choices": ["bed", "fox", "moon"], "answer": 2}
+  ]
+}

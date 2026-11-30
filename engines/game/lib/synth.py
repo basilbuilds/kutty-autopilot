@@ -1,6 +1,7 @@
 """Music and sound effects for the game, made from sine waves (pure Python, no samples, no licence to worry about).
 
-    music_loop(path)      four bars of a bright kalimba arpeggio over a soft bass, 112 bpm, loops seamlessly
+    music_loop(path, bpm, key)   four bars of a bright kalimba arpeggio over a soft bass, loops seamlessly; each game
+                                 format has its own tempo and key (make.py LOOKS), so the days do not sound the same
     tick(path)            a woodblock tick for the countdown
     pop(path)             a soft rising blip when a card appears
     chime(path)           the "right answer" bell arpeggio
@@ -54,11 +55,12 @@ def hz(semis_from_a4):
 NOTE = {'C': -9, 'D': -7, 'E': -5, 'F': -4, 'G': -2, 'A': 0, 'B': 2}
 
 
-def n(name, octave):
-    return hz(NOTE[name] + 12 * (octave - 4))
+def n(name, octave, key=0):
+    return hz(NOTE[name] + 12 * (octave - 4) + key)
 
 
-def music_loop(path, bpm=112):
+def music_loop(path, bpm=112, key=0):
+    """key: semitones above C major (2 = D major, 5 = F major...)"""
     beat = 60.0 / bpm
     bars = [('C', 'E', 'G'), ('G', 'B', 'D'), ('A', 'C', 'E'), ('F', 'A', 'C')]
     length = beat * 4 * len(bars)
@@ -70,9 +72,9 @@ def music_loop(path, bpm=112):
         seq = [(r, 5), (th, 5 if NOTE[th] > NOTE[r] else 6), (fi, 5 if NOTE[fi] > NOTE[r] else 6), (r, 6),
                (fi, 5 if NOTE[fi] > NOTE[r] else 6), (th, 5 if NOTE[th] > NOTE[r] else 6), (r, 6), (th, 6 if NOTE[th] > NOTE[r] else 7)]
         for k, (nm, o) in enumerate(seq):
-            _note(buf, t0 + k * beat / 2, n(nm, o), 0.16 if k % 2 == 0 else 0.11, 0.32)
-        _note(buf, t0, n(r, 3), 0.30, 0.7, partials=((1, 1.0), (2, 0.25)))
-        _note(buf, t0 + 2 * beat, n(fi, 3) if NOTE[fi] < NOTE[r] else n(fi, 2), 0.22, 0.6, partials=((1, 1.0), (2, 0.2)))
+            _note(buf, t0 + k * beat / 2, n(nm, o, key), 0.16 if k % 2 == 0 else 0.11, 0.32)
+        _note(buf, t0, n(r, 3, key), 0.30, 0.7, partials=((1, 1.0), (2, 0.25)))
+        _note(buf, t0 + 2 * beat, n(fi, 3, key) if NOTE[fi] < NOTE[r] else n(fi, 2, key), 0.22, 0.6, partials=((1, 1.0), (2, 0.2)))
         for k in range(4):
             _noise(buf, t0 + (k + 0.5) * beat, 0.035, 0.025, seed=b * 7 + k + 1, length=0.08)
     # fold the ring-out past the loop point back to the start, so the loop is seamless

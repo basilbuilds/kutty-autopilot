@@ -1,0 +1,10 @@
+{
+  "kind": "game",
+  "format": "blend",
+  "lang": "ml",
+  "world": "munnar",
+  "rounds": [
+    {"word": "sun"},
+    {"word": "pig"}
+  ]
+}

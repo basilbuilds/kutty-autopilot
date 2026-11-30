@@ -1,0 +1,10 @@
+{
+  "kind": "game",
+  "format": "which_letter",
+  "lang": "ml",
+  "world": "onam",
+  "rounds": [
+    {"word": "fish", "letters": ["m", "f", "t"], "answer": 1},
+    {"word": "hen", "letters": ["h", "l", "b"], "answer": 0}
+  ]
+}
