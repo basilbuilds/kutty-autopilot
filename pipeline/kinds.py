@@ -1,8 +1,7 @@
 """Plans each kind of video. plan(kind, slot_id, history, feedback) -> (spec, summary, topic)
 
-game   planned in code from the app's own data: one of five formats a day (first sound, odd one out, blend, which
-       letter, ending sound; never the same two days running), two rounds, every answer true by the app's own sound
-       breakdown (data/words.json parts), checked by the engine's check_spec
+game   planned in code from the app's own data: a rotation of sounds (the held sounds first: they play best), two
+       rounds, the right word starts with the sound by the app's sound breakdown, the others share no letters with it
 song   Claude writes it from a gag example of the day's sound (prompts/write_song.md)
 story  Claude writes it from the engine's shot templates and props (prompts/write_story.md, write_story_en.md)
 
