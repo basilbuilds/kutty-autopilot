@@ -39,7 +39,10 @@ export function templeBell(ctx, img, x, y, swing = 0, opts = {}) {
   rrect(ctx, x + half - 14, y - 6, 28, postH, 10); ctx.fill();
   ctx.fillStyle = '#C0392B'; rrect(ctx, x - half - 40, y - 34, 2 * half + 80, 38, 14); ctx.fill();
   ctx.fillStyle = '#E8A33D'; rrect(ctx, x - half - 40, y - 34, 2 * half + 80, 10, 5); ctx.fill();
-  probeBox(ctx, 'bell-arch', x - half - 40, y - 34, x + half + 40, y + postH, { group: opts.group });
+  // the beam and the two posts (the space under the beam is open: a burst may sit beside a post)
+  probeBox(ctx, 'bell-arch', x - half - 40, y - 34, x + half + 40, y + 4, { group: opts.group });
+  probeBox(ctx, 'bell-arch', x - half - 14, y - 6, x - half + 14, y + postH - 6, { group: opts.group });
+  probeBox(ctx, 'bell-arch', x + half - 14, y - 6, x + half + 14, y + postH - 6, { group: opts.group });
   ctx.translate(x, y + 4); ctx.rotate(swing);
   ctx.strokeStyle = '#5A3A1A'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 40); ctx.stroke();
   drawImg(ctx, img.bell, 0, 40 + 95, 190);
@@ -152,7 +155,13 @@ export function palmTree(ctx, x, y, h, t = 0, opts = {}) {
   fronds.forEach((a, k) => { if (!(k % 2)) drawFrond(a, front, k); });
   ctx.restore();
   const box = [Math.min(x - w0, cx - len * 0.95), cy - len * 0.5, Math.max(x + w0, cx + len * 0.95), y];
-  probeBox(ctx, opts.name || 'palm', ...box, { group: opts.group });
+  // for the checks: the crown, and the trunk in four pieces along its curve (one box round a leaning palm is mostly
+  // empty sky, and text beside the trunk is not over the palm)
+  probeBox(ctx, opts.name || 'palm', cx - len * 0.95, cy - len * 0.5, cx + len * 0.95, cy + len * 0.62, { group: opts.group });
+  for (let k = 0; k < 4; k++) {
+    const a = side(k / 4), b = side((k + 1) / 4);
+    probeBox(ctx, opts.name || 'palm', Math.min(a[0], b[0]) - w0 / 2, Math.min(a[1], b[1]), Math.max(a[0], b[0]) + w0 / 2, Math.max(a[1], b[1]), { group: opts.group });
+  }
   return { crown: { x: cx, y: cy }, box };
 }
 
@@ -195,7 +204,8 @@ export function leafyTree(ctx, x, y, h, w, t = 0, opts = {}) {
   }
   ctx.restore();
   const box = [ccx - w * 0.5, ccy - ch * 0.56, ccx + w * 0.5, y];
-  probeBox(ctx, opts.name || 'tree', ...box, { group: opts.group });
+  probeBox(ctx, opts.name || 'tree', ccx - w * 0.5, ccy - ch * 0.56, ccx + w * 0.5, ccy + ch * 0.55, { group: opts.group });   // the canopy
+  probeBox(ctx, opts.name || 'tree', x - Math.max(18, w * 0.07), ccy + ch * 0.4, x + Math.max(18, w * 0.07), y, { group: opts.group });   // the trunk
   return { canopy: { x: ccx, y: ccy, w, h: ch }, box };
 }
 
@@ -255,8 +265,9 @@ export function bee(ctx, img, t, cx, cy, rx = 160, ry = 70, a = 1, size = 150) {
 export function stretched(ctx, x, y, text, color, k, a = 1) {
   if (a <= 0 || k <= 0) return;
   const n = Math.max(1, Math.round(k * 6)), step = 52;
-  probeMark('fx:' + text, a);
   const dir = x + 5 * step + 40 > 918 ? -1 : 1;
+  const xe = x + dir * (n - 1) * step;
+  probeMark('fx:' + text, a, { kind: 'puff', box: [Math.min(x, xe) - 32, y - (n - 1) * 10 - 56, Math.max(x, xe) + 32, y + 16].map(Math.round) });
   ctx.save(); ctx.globalAlpha *= a; ctx.font = '700 70px Andika'; ctx.textAlign = 'center';
   for (let i = 0; i < n; i++) {
     const xx = x + dir * i * step, yy = y - i * 10;

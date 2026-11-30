@@ -1,0 +1,174 @@
+{
+ "kind": "song",
+ "name": "ch-chant",
+ "sound": "ch",
+ "soundId": "ch",
+ "sing": "ch",
+ "soundColor": "#2F6BFF",
+ "letters": [
+  {
+   "g": "c",
+   "color": "#7B4BFF"
+  },
+  {
+   "g": "h",
+   "color": "#FFC23C"
+  }
+ ],
+ "gag": "train",
+ "worlds": {
+  "intro": "munnar",
+  "walk": "pooram"
+ },
+ "returnToIntro": true,
+ "words": [
+  {
+   "w": "chair",
+   "ml": "കസേര",
+   "emoji": "chair",
+   "place": "ground"
+  },
+  {
+   "w": "cheese",
+   "ml": "ചീസ്",
+   "emoji": "cheese_wedge",
+   "place": "ground"
+  },
+  {
+   "w": "cherry",
+   "ml": "ചെറി",
+   "emoji": "cherries",
+   "place": "sky"
+  },
+  {
+   "w": "chick",
+   "ml": "കോഴിക്കുഞ്ഞ്",
+   "emoji": "baby_chick",
+   "place": "ground"
+  },
+  {
+   "w": "chocolate",
+   "ml": "ചോക്ലേറ്റ്",
+   "emoji": "chocolate_bar",
+   "place": "ground"
+  }
+ ],
+ "cues": [
+  [
+   "title",
+   "C and H"
+  ],
+  [
+   "answer",
+   "<S>"
+  ],
+  [
+   "gagA",
+   "C sees"
+  ],
+  [
+   "gagB",
+   "H is"
+  ],
+  [
+   "gagBSound",
+   "<S>"
+  ],
+  [
+   "together",
+   "C and H together"
+  ],
+  [
+   "merge",
+   "say"
+  ],
+  [
+   "mergeSound",
+   "<S>"
+  ],
+  [
+   "word:chair",
+   "chair"
+  ],
+  [
+   "word:cheese",
+   "cheese"
+  ],
+  [
+   "word:cherry",
+   "cherry"
+  ],
+  [
+   "word:chick",
+   "chick"
+  ],
+  [
+   "word:chocolate",
+   "chocolate"
+  ],
+  [
+   "recap",
+   "C and H say"
+  ],
+  [
+   "outro",
+   "<S>"
+  ]
+ ],
+ "cueOverrides": {},
+ "song": {
+  "model_id": "music_v2_5",
+  "chunks": [
+   {
+    "text": "[Verse]\nC and H, what do they say? Ch!\nC sees a train come down the way!\nH is the driver: ch, ch, ch!\nC and H together say ch!",
+    "duration_ms": 10000,
+    "positive_styles": [
+     "kids call and response chant",
+     "a female teacher calls and a group of children answers",
+     "steady hip hop beat for kids",
+     "boom bap drums",
+     "finger snaps",
+     "96 bpm",
+     "spoken-sung, clear and slow",
+     "every word easy to hear",
+     "fun and confident",
+     "great production quality",
+     "the teacher starts on the first beat"
+    ],
+    "negative_styles": [
+     "fast rap",
+     "mumbled lyrics",
+     "autotune",
+     "distorted",
+     "long instrumental intro",
+     "male vocal"
+    ]
+   },
+   {
+    "text": "[Chorus]\nWho says ch? Ch, ch, chair!\nWho says ch? Ch, ch, cheese!\nWho says ch? Ch, ch, cherry!\nWho says ch? Ch, ch, chick!\nWho says ch? Ch, ch, chocolate!",
+    "duration_ms": 13600,
+    "positive_styles": [
+     "same teacher",
+     "the children answer loudly",
+     "steady beat",
+     "clear diction"
+    ],
+    "negative_styles": [
+     "fast rap",
+     "mumbled lyrics"
+    ]
+   },
+   {
+    "text": "[Outro]\nC and H say ch!",
+    "duration_ms": 4500,
+    "positive_styles": [
+     "same singer",
+     "soft ending",
+     "music fades gently"
+    ],
+    "negative_styles": []
+   }
+  ]
+ },
+ "style": "chant"
+}

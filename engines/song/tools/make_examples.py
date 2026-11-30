@@ -94,4 +94,23 @@ for gag, g in G.items():
         print(f'{gag}: BAD EXAMPLE: ' + '; '.join(errs))
     json.dump(spec, open(out, 'w'), ensure_ascii=False, indent=1)
     print(gag, g['sound'], len(ws), 'words')
+# one example per song style (engines/song/styles.py), each on a different gag, so every style has a spec that renders:
+# examples/style-<style>.json (the daily plan restyles the day's gag example; these are for tests and the README)
+sys.path.insert(0, os.path.join(HERE, '..'))
+import styles  # noqa: E402
+STYLE_GAG = {'clap': 'shush', 'lullaby': 'moon', 'boat': 'boat', 'chant': 'train', 'parade': 'coconut', 'beach': 'bee',
+             'count': 'rain', 'carol': 'bell'}
+assert set(STYLE_GAG) == set(styles.STYLES), 'every style needs an example'
+for style, gag in STYLE_GAG.items():
+    ex = json.load(open(os.path.join(HERE, '..', 'examples', f'{gag}.json')))
+    spec = styles.restyle(ex, style)
+    errs = MAKE.check_spec(spec)
+    lo, hi = styles.STYLES[style]['words']
+    if not lo <= len(spec['words']) <= hi:
+        errs.append(f'{len(spec["words"])} words, the style sings {lo} to {hi}')
+    if errs:
+        bad += 1
+        print(f'style {style}: BAD EXAMPLE: ' + '; '.join(errs))
+    json.dump(spec, open(os.path.join(HERE, '..', 'examples', f'style-{style}.json'), 'w'), ensure_ascii=False, indent=1)
+    print('style', style, gag, spec['sound'], len(spec['words']), 'words')
 sys.exit(1 if bad else 0)

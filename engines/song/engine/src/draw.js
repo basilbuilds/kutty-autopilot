@@ -59,8 +59,8 @@ export const EMOJI_MAX = 256;
 //   letter  the two letter characters
 //   mark    something new on screen that is not a picture (a card's text, a burst, a world, a pose)
 // `group` joins things drawn as one (Unni in her cradle, the bee in its tree): they may overlap each other.
-export const probe = { on: false, items: [], role: 'prop', group: null, alphaMul: 1 };
-export function probeReset() { probe.items = []; probe.role = 'prop'; probe.group = null; probe.alphaMul = 1; }
+export const probe = { on: false, items: [], role: 'prop', group: null, alphaMul: 1, layer: null };
+export function probeReset() { probe.items = []; probe.role = 'prop'; probe.group = null; probe.alphaMul = 1; probe.layer = null; }
 // run fn with a role and group for everything it draws
 export function asRole(role, group, fn) {
   const r = probe.role, g = probe.group;
@@ -73,7 +73,7 @@ export function probeBox(ctx, name, x0, y0, x1, y1, o = {}) {
   const m = ctx.getTransform();
   const pts = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-  probe.items.push({ name, role: o.role ?? probe.role, group: o.group ?? probe.group ?? null,
+  probe.items.push({ name, role: o.role ?? probe.role, group: o.group ?? probe.group ?? null, layer: probe.layer,
     alpha: +(ctx.globalAlpha * probe.alphaMul * (o.alpha ?? 1)).toFixed(3),
     box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)].map(v => Math.round(v)), ...(o.extra || {}) });
 }
@@ -116,7 +116,8 @@ export function drawImg(ctx, img, x, y, size, rot = 0, alpha = 1) {
     // how many screen pixels each of the picture's own pixels covers (over 1: drawn bigger than it is)
     const nat = Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height);
     const up = Math.max(Math.hypot(m.a, m.b), Math.hypot(m.c, m.d)) * size / nat;
-    probeBox(ctx, imgName(img), -w / 2 + v[0] * w, -h / 2 + v[1] * h, -w / 2 + v[2] * w, -h / 2 + v[3] * h, { extra: { up: +up.toFixed(3), img: 1 } });
+    const k = Math.max(Math.hypot(m.a, m.b), Math.hypot(m.c, m.d));
+    probeBox(ctx, imgName(img), -w / 2 + v[0] * w, -h / 2 + v[1] * h, -w / 2 + v[2] * w, -h / 2 + v[3] * h, { extra: { up: +up.toFixed(3), img: 1, drawn: Math.round(size * k) } });
   }
   ctx.restore();
 }

@@ -1,0 +1,175 @@
+{
+ "kind": "song",
+ "name": "ng-carol",
+ "sound": "ng",
+ "soundId": "ng",
+ "sing": "ng",
+ "soundColor": "#2F6BFF",
+ "letters": [
+  {
+   "g": "n",
+   "color": "#FF4F70"
+  },
+  {
+   "g": "g",
+   "color": "#0FB5AE"
+  }
+ ],
+ "gag": "bell",
+ "worlds": {
+  "intro": "pooram",
+  "walk": "night"
+ },
+ "returnToIntro": true,
+ "words": [
+  {
+   "w": "ring",
+   "ml": "മോതിരം",
+   "emoji": "ring",
+   "place": "ground"
+  },
+  {
+   "w": "wing",
+   "ml": "ചിറക്",
+   "emoji": "wing",
+   "place": "sky"
+  },
+  {
+   "w": "mango",
+   "ml": "മാങ്ങ",
+   "emoji": "mango",
+   "place": "ground"
+  },
+  {
+   "w": "kangaroo",
+   "ml": "കംഗാരു",
+   "emoji": "kangaroo",
+   "place": "ground"
+  },
+  {
+   "w": "flamingo",
+   "ml": "ഫ്ലമിംഗോ",
+   "emoji": "flamingo",
+   "place": "ground"
+  }
+ ],
+ "cues": [
+  [
+   "title",
+   "N and G"
+  ],
+  [
+   "answer",
+   "<S>"
+  ],
+  [
+   "gagA",
+   "N rings"
+  ],
+  [
+   "gagB",
+   "The bell"
+  ],
+  [
+   "gagBSound",
+   "<S>"
+  ],
+  [
+   "together",
+   "N and G together"
+  ],
+  [
+   "merge",
+   "say"
+  ],
+  [
+   "mergeSound",
+   "<S>"
+  ],
+  [
+   "word:ring",
+   "ring"
+  ],
+  [
+   "word:wing",
+   "wing"
+  ],
+  [
+   "word:mango",
+   "mango"
+  ],
+  [
+   "word:kangaroo",
+   "kangaroo"
+  ],
+  [
+   "word:flamingo",
+   "flamingo"
+  ],
+  [
+   "recap",
+   "N and G say"
+  ],
+  [
+   "outro",
+   "<S>"
+  ]
+ ],
+ "cueOverrides": {},
+ "song": {
+  "model_id": "music_v2_5",
+  "chunks": [
+   {
+    "text": "[Verse]\nN and G, what do they say? Ng!\nN rings the temple bell today!\nThe bell goes ding, G hums ng, ng!\nN and G together say ng!",
+    "duration_ms": 11000,
+    "positive_styles": [
+     "Christmas carol for children",
+     "sleigh bells",
+     "celesta",
+     "warm strings",
+     "a soft children's choir on the chorus",
+     "96 bpm",
+     "joyful and cosy",
+     "Indian English female singer",
+     "clear vocal",
+     "every word easy to hear",
+     "great production quality",
+     "the singer starts on the first beat"
+    ],
+    "negative_styles": [
+     "rap",
+     "autotune",
+     "rock",
+     "mumbled lyrics",
+     "long instrumental intro",
+     "male vocal"
+    ]
+   },
+   {
+    "text": "[Chorus]\nNg, ng, ring! Ng, ng, wing!\nNg, ng, mango! Ng, ng, kangaroo!\nNg, ng, flamingo!\nRing the bells and sing with me!",
+    "duration_ms": 10200,
+    "positive_styles": [
+     "same singer",
+     "sleigh bells",
+     "children's choir",
+     "clear diction"
+    ],
+    "negative_styles": [
+     "rap",
+     "mumbled lyrics"
+    ]
+   },
+   {
+    "text": "[Outro]\nMerry Christmas! N and G say ng!",
+    "duration_ms": 5000,
+    "positive_styles": [
+     "same singer",
+     "soft ending",
+     "music fades gently"
+    ],
+    "negative_styles": []
+   }
+  ]
+ },
+ "style": "carol"
+}

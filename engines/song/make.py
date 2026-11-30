@@ -18,6 +18,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 ENGINE = os.path.join(HERE, 'engine')
 sys.path.insert(0, HERE)
 import cues as cuesmod  # noqa: E402
+import styles as stylesmod  # noqa: E402
 
 GAGS = ['shush', 'train', 'shy', 'bell', 'friends', 'hands', 'bee', 'boat', 'rain', 'moon', 'coconut']
 # Pictures that name their word at a glance (a 3 year old says this word for it): the only words a song may use
@@ -72,6 +73,8 @@ def check_spec(spec):
         return errs
     if spec['gag'] not in GAGS:
         errs.append(f'gag must be one of {GAGS}')
+    if spec.get('style', 'clap') not in stylesmod.STYLES:
+        errs.append(f'style must be one of {list(stylesmod.STYLES)}')
     if len(spec['letters']) != 2:
         errs.append('two letters')
     w = spec.get('worlds') or {}
@@ -172,19 +175,37 @@ def answer_at(C):
     return min(3.0, max(0.9, a if a is not None else 3.0))
 
 
-def stills(work, out, tl):
-    C, spec = tl['cues'], json.load(open(os.path.join(work, 'spec.json')))
+def still_moments(tl, spec):
+    """the moments the reviewer sees (stills/), each when its picture has settled"""
+    C = tl['cues']
     ms = C.get('mergeSound', C.get('mergeSh'))
     ws = [C['word:' + w['w']] for w in spec['words']]
+    settle = stylesmod.STYLES[spec.get('style', 'clap')].get('settle', 0.4)
     moments = [('0-hook', min(answer_at(C) + 0.45, 3.0)), ('1-intro', (C['gagA'] + C['gagB']) / 2), ('2-gag', C.get('gagBSound', C.get('gagBSh', C['gagB'] + 0.6)) + 0.35),
-               ('3-merge', ms + 0.25)]
-    # one still per word, so the reviewer sees every word's card (with two, it reported the others as missing)
-    moments += [(f'4-word{k + 1}-{w["w"]}', t + 0.35) for k, (w, t) in enumerate(zip(spec['words'], ws))]
-    # the recap tiles pop one after another (recapStep apart): take the still once the last one is in, before they fade
-    # (at recap + 0.7 the fourth tile was not up yet, and the reviewer reported that word as missing)
-    last_in = C['recap'] + (len(spec['words']) - 1) * (tl.get('recapStep') or 0.1) + 0.35
+               ('3-merge', merge_moment(C, ws))]
+    # one still per word, so the reviewer sees every word's card (with two, it reported the others as missing); taken
+    # when its card and picture have settled, before the next word's call or card
+    nxt = [ws[i + 1] if i + 1 < len(ws) else C['recap'] for i in range(len(ws))]
+    moments += [(f'4-word{k + 1}-{w["w"]}', max(t + 0.3, min(t + settle, nxt[k] - 0.4))) for k, (w, t) in enumerate(zip(spec['words'], ws))]
+    # the recap cards come in 0.08 s apart: the still once the last one is in, before they go
+    last_in = C['recap'] + (len(spec['words']) - 1) * 0.08 + 0.4
     fade = min(C['logo'] - 0.25, C.get('outroScene') or 1e9)
-    moments += [('6-recap', max(C['recap'] + 0.7, min(last_in, fade - 0.05))), ('7-end', min(tl['duration'] - 0.2, C['logo'] + 0.9))]
+    moments += [('6-recap', min(last_in, fade - 0.1)), ('7-end', min(tl['duration'] - 0.2, C['logo'] + 0.9))]
+    return moments
+
+
+def merge_moment(C, ws):
+    """just after the sound is said together, and before the world starts changing for the first word (a take with a
+    short break left the cover half way between two worlds)"""
+    ms = C.get('mergeSound', C.get('mergeSh'))
+    return max(answer_at(C) + 0.45, min(ms + 0.25, min(ws) - 0.8))
+
+
+def stills(work, out, tl):
+    spec = json.load(open(os.path.join(work, 'spec.json')))
+    C = tl['cues']
+    ms = C.get('mergeSound', C.get('mergeSh'))
+    moments = still_moments(tl, spec)
     sd = os.path.join(out, 'stills')
     os.makedirs(sd, exist_ok=True)
     tmp = os.path.join(work, 'stills_raw')
@@ -192,7 +213,7 @@ def stills(work, out, tl):
     for name, t in moments:
         shutil.move(os.path.join(tmp, f't_{t:.2f}.png'), os.path.join(sd, f'{name}.png'))
     shutil.rmtree(tmp, ignore_errors=True)
-    cover_t = spec.get('coverAt', ms + 0.2)
+    cover_t = spec.get('coverAt', merge_moment(C, [C['word:' + w['w']] for w in spec['words']]) - 0.05)
     run(['node', os.path.join(ENGINE, 'render.mjs'), work, 'stills', f'{cover_t:.2f}', tmp], stdout=subprocess.DEVNULL)
     run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(tmp, f't_{cover_t:.2f}.png'), '-q:v', '2', os.path.join(out, 'cover.jpg')])
     shutil.rmtree(tmp, ignore_errors=True)
@@ -227,28 +248,53 @@ def _overlap(a, b):
     return w * h / max(1, min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1])))
 
 
-def probe_checks(work):
-    """What every frame drew (render.mjs probe, 10 a second), checked in code. Each check is {"ok": bool, ...};
-    the daily review holds a video with a failed one."""
+def _hit(a, b, m=6):
+    """two boxes overlap by more than m px both ways"""
+    return min(a[2], b[2]) - max(a[0], b[0]) > m and min(a[3], b[3]) - max(a[1], b[1]) > m
+
+
+def _pic_px(i):
+    """how big a picture reads: its visible pixels (the emoji's alpha box), or 180 when it is drawn 200 px or more
+    (some emoji, like the wing, leave a wide empty margin: drawn at 220 they show 167 px)"""
+    vis = max(i['box'][2] - i['box'][0], i['box'][3] - i['box'][1])
+    return max(vis, 180) if i.get('drawn', 0) >= 200 else vis
+
+
+def _label(i):
+    return (i.get('text') or i['name'])[:40]
+
+
+def probe_checks(work, spec=None):
+    """What every frame drew (render.mjs probe, 10 a second, plus the stills' moments), checked in code. Each check is
+    {"ok": bool, ...}; a failed one holds the video (make.py exits 4 after writing the report)."""
     pr = json.load(open(os.path.join(work, 'probe.json')))
-    T, frames = pr['times'], pr['frames']
+    spec = spec or json.load(open(os.path.join(work, 'spec.json')))
+    T = pr['times']
+    frames = [f for f in pr['frames'] if not f.get('still')]
+    still_frames = [f for f in pr['frames'] if f.get('still')]
     walk, logo = T['walk'], T['logo']
     back = T['outroScene'] + 0.5 if T.get('outroScene') is not None else 1e9
     up, out_props, out_text, overlaps, out_letters, covered = (0.0, ''), [], [], [], [], []
+    text_hits, decor_hits, pic_letter = [], [], []
     off_max, off_at, centred_frames = 0.0, '', 0
     seen, events, gag_at, word_px = {}, [0.0], None, {}
+    emoji_word = {w.get('emoji'): w['w'] for w in spec.get('words', [])}
     for f in frames:
         t, items = f['t'], f['items']
         vis = [i for i in items if i.get('alpha', 1) >= 0.5]
+        shown = [i for i in items if i.get('alpha', 1) >= 0.15]
         for i in items:
             if i.get('img') and i.get('alpha', 1) > 0.05 and i['up'] > up[0]:
                 up = (i['up'], f"{i['name']} at {t:.1f} s")
+            # a word's picture big in a card counts for the word too
+            if i.get('img') and i['role'] == 'card' and i['name'] in emoji_word and i.get('alpha', 1) >= 0.5:
+                g = emoji_word[i['name']]; word_px[g] = max(word_px.get(g, 0), _pic_px(i))
         props = [i for i in vis if i['role'] == 'prop']
         for i in props:
             if not _inside(i['box']):
                 out_props.append(f"{i['name']} at {t:.1f} s {i['box']}")
             if i.get('img') and (i.get('group') or '').startswith('word:'):
-                g = i['group'][5:]; word_px[g] = max(word_px.get(g, 0), max(i['box'][2] - i['box'][0], i['box'][3] - i['box'][1]))
+                g = i['group'][5:]; word_px[g] = max(word_px.get(g, 0), _pic_px(i))
         for i in vis:
             if (i['role'] == 'cardbox' or (i['role'] == 'mark' and i.get('box'))) and not _inside(i.get('box')):
                 out_text.append(f"{i['name']}{' ' + i['text'] if i.get('text') else ''} at {t:.1f} s {i['box']}")
@@ -262,6 +308,33 @@ def probe_checks(work):
                 o = _overlap(x['box'], y['box'])
                 if o > 0.08:
                     overlaps.append(f"{x['name']} and {y['name']} at {t:.1f} s ({o:.0%})")
+        # text (cards, bursts, puffs) never over other text, a picture or a face, at any moment it can be seen
+        texts = [i for i in shown if i.get('box') and (i['role'] == 'cardbox' or (i['role'] == 'mark' and (i['name'].startswith('burst:') or i.get('kind') == 'puff')))]
+        pics = [i for i in shown if i['role'] == 'prop' and i.get('box')]
+        faces = [i for i in shown if i['role'] == 'letter' and i.get('face')]
+        for k, a in enumerate(texts):
+            for b in texts[k + 1:]:
+                if _hit(a['box'], b['box']):
+                    text_hits.append(f"{_label(a)} and {_label(b)} at {t:.1f} s")
+            for b in pics:
+                if _hit(a['box'], b['box']):
+                    text_hits.append(f"{_label(a)} over the picture {b['name']} at {t:.1f} s")
+            for L in faces:
+                if _hit(a['box'], L['face']):
+                    text_hits.append(f"{_label(a)} over the face of {L['name']} at {t:.1f} s")
+        # a word's picture never behind or over a letter (a head, a raised hand)
+        for b in pics:
+            if (b.get('group') or '').startswith('word:'):
+                for L in [i for i in shown if i['role'] == 'letter']:
+                    if any(_hit(b['box'], part) for part in (L.get('parts') or [L['box']])):
+                        pic_letter.append(f"{b['name']} and {L['name']} at {t:.1f} s")
+        # scenery never behind or over a picture or a card
+        for d in [i for i in shown if i['role'] == 'decor' and i.get('box')]:
+            for b in pics + [i for i in shown if i['role'] == 'cardbox']:
+                if d.get('layer') and b.get('layer') and d['layer'] != b['layer']:
+                    continue   # two worlds crossfading
+                if _hit(d['box'], b['box'], 4):
+                    decor_hits.append(f"{d['name']} and {_label(b)} at {t:.1f} s")
         # bursts never cover a card or the gag's subject (its pictures, the cradle, the sign, the umbrella, the clouds)
         subjects = [i for i in props if i.get('group') == 'gag' and (i.get('img') or i['name'] in SUBJECT_BOXES)]
         for b in vis:
@@ -291,10 +364,20 @@ def probe_checks(work):
             seen[k] = t
         if gag_at is None and t < walk and (props or any(i['name'].startswith('gag:') for i in vis if i['role'] == 'mark')):
             gag_at = t
+    # the stills: every card and word picture in them fully shown (not fading, not mid-pop)
+    unsettled = []
+    for f in still_frames:
+        for i in f['items']:
+            if not i.get('box') or not (i['role'] == 'cardbox' or (i['role'] == 'prop' and (i.get('group') or '').startswith('word:'))):
+                continue
+            a = i.get('alpha', 1)
+            if 0.06 < a < 0.9 or (i['role'] == 'cardbox' and a >= 0.9 and not 0.97 <= i.get('scale', 1) <= 1.13):
+                unsettled.append(f"{_label(i)} at {f['t']:.2f} s (alpha {a}, scale {i.get('scale', 1)})")
     ev = sorted(e for e in set(events) if e <= logo) + [logo]
     gaps = [(b - a, a, b) for a, b in zip(ev, ev[1:])]
     worst = max(gaps) if gaps else (0, 0, 0)
-    few = lambda xs: xs[:4] + ([f'... {len(xs) - 4} more'] if len(xs) > 4 else [])
+    n = int(os.environ.get('SONG_CHECK_LIST', '4'))   # how many findings a check lists (more for a person debugging)
+    few = lambda xs: xs[:n] + ([f'... {len(xs) - n} more'] if len(xs) > n else [])
     small = {w: px for w, px in word_px.items() if px < 180}
     return {
         'hook_by_3s': {'ok': answer_ok(T['answer']) and gag_at is not None and gag_at <= HOOK_BY,
@@ -306,8 +389,12 @@ def probe_checks(work):
         'cards_in_safe_area': {'ok': not out_text, 'outside': few(out_text)},
         'letters_in_safe_area': {'ok': not out_letters, 'outside': few(out_letters)},
         'letters_centred': {'ok': centred_frames > 0 and off_max <= 30, 'max_off_px': round(off_max), 'at': off_at, 'frames': centred_frames},
-        'word_pictures_big': {'ok': bool(word_px) and not small, 'min_px': min(word_px.values()) if word_px else 0, 'small': small},
+        'word_pictures_big': {'ok': bool(word_px) and not small and len(word_px) >= len(spec.get('words', [])), 'min_px': min(word_px.values()) if word_px else 0, 'small': small},
         'bursts_clear': {'ok': not covered, 'covering': few(covered)},
+        'text_clear': {'ok': not text_hits, 'overlaps': few(text_hits)},
+        'scenery_clear': {'ok': not decor_hits, 'overlaps': few(decor_hits)},
+        'pictures_clear_of_letters': {'ok': not pic_letter, 'overlaps': few(pic_letter)},
+        'stills_settled': {'ok': bool(still_frames) and not unsettled, 'unsettled': few(unsettled), 'stills': len(still_frames)},
     }
 
 
@@ -349,21 +436,26 @@ def finish(out, work, tl, spec, silent, t0):
     if not checks['loudness_ok']:
         warnings.append(f'loudness {lufs} LUFS, peak {peak}')
     # the picture checks: every frame drawn again without pictures, 10 a second, and what it drew checked in code
-    r = subprocess.run(['node', os.path.join(ENGINE, 'render.mjs'), work, 'probe', os.path.join(work, 'probe.json'), '0.1'], capture_output=True, text=True)
+    moments = ','.join(f'{t:.2f}' for _, t in still_moments(tl, spec))
+    r = subprocess.run(['node', os.path.join(ENGINE, 'render.mjs'), work, 'probe', os.path.join(work, 'probe.json'), '0.1', moments], capture_output=True, text=True)
     if r.returncode:
         checks['picture_checks'] = {'ok': False, 'error': (r.stderr or r.stdout)[-300:]}
     else:
-        checks.update(probe_checks(work))
+        checks.update(probe_checks(work, spec))
     for k, v in checks.items():
         if isinstance(v, dict) and v.get('ok') is False:
             warnings.append(f'check {k} failed: ' + json.dumps({a: b for a, b in v.items() if a != 'ok'}, ensure_ascii=False))
     voices = ['elevenlabs-music'] if not (spec.get('fake_song') or spec.get('song_file')) else (['test-song'])
-    report = {'kind': 'song', 'sound': spec['sound'], 'gag': spec['gag'], 'duration': round(dur, 2), 'voices': voices,
+    report = {'kind': 'song', 'sound': spec['sound'], 'gag': spec['gag'], 'style': spec.get('style', 'clap'), 'duration': round(dur, 2), 'voices': voices,
               'checks': checks, 'warnings': warnings, 'transcript': transcript(tl), 'cues': tl['cues'],
               'render_seconds': round(time.time() - t0, 1)}
     json.dump(report, open(os.path.join(out, 'report.json'), 'w'), ensure_ascii=False, indent=1)
     if bad:
         fail(4, f'heard as {", ".join(bad)}: not posting')
+    # a failed picture check holds the video (the report and the video stay for a person to look at)
+    failed = [k for k, v in checks.items() if isinstance(v, dict) and v.get('ok') is False]
+    if failed:
+        fail(4, f'{video}: checks failed: ' + '; '.join(f'{k} {json.dumps({a: b for a, b in checks[k].items() if a != "ok"}, ensure_ascii=False)}' for k in failed))
     print(f'{video} {dur:.1f}s {lufs} LUFS, {len(warnings)} warning(s)')
 
 

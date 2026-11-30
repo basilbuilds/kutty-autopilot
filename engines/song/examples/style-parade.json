@@ -1,0 +1,166 @@
+{
+ "kind": "song",
+ "name": "ow-parade",
+ "sound": "ow",
+ "soundId": "ow",
+ "sing": "ow",
+ "soundColor": "#FF3D5F",
+ "letters": [
+  {
+   "g": "o",
+   "color": "#FF3D5F"
+  },
+  {
+   "g": "w",
+   "color": "#0FB5AE"
+  }
+ ],
+ "gag": "coconut",
+ "worlds": {
+  "intro": "kovalam",
+  "walk": "onam"
+ },
+ "returnToIntro": true,
+ "words": [
+  {
+   "w": "cow",
+   "ml": "പശു",
+   "emoji": "cow_face",
+   "place": "ground"
+  },
+  {
+   "w": "owl",
+   "ml": "മൂങ്ങ",
+   "emoji": "owl",
+   "place": "sky"
+  },
+  {
+   "w": "crown",
+   "ml": "കിരീടം",
+   "emoji": "crown",
+   "place": "ground"
+  },
+  {
+   "w": "flower",
+   "ml": "പൂവ്",
+   "emoji": "hibiscus",
+   "place": "ground"
+  }
+ ],
+ "cues": [
+  [
+   "title",
+   "O and W"
+  ],
+  [
+   "answer",
+   "<S>"
+  ],
+  [
+   "gagA",
+   "Under"
+  ],
+  [
+   "gagB",
+   "Bonk"
+  ],
+  [
+   "gagBSound",
+   "<S>"
+  ],
+  [
+   "together",
+   "O and W together"
+  ],
+  [
+   "merge",
+   "say"
+  ],
+  [
+   "mergeSound",
+   "<S>"
+  ],
+  [
+   "word:cow",
+   "cow"
+  ],
+  [
+   "word:owl",
+   "owl"
+  ],
+  [
+   "word:crown",
+   "crown"
+  ],
+  [
+   "word:flower",
+   "flower"
+  ],
+  [
+   "recap",
+   "O and W say"
+  ],
+  [
+   "outro",
+   "<S>"
+  ]
+ ],
+ "cueOverrides": {},
+ "song": {
+  "model_id": "music_v2_5",
+  "chunks": [
+   {
+    "text": "[Verse]\nO and W, what do they say? Ow!\nUnder the palm they like to play.\nBonk! A coconut! W says ow!\nO and W together say ow!",
+    "duration_ms": 10000,
+    "positive_styles": [
+     "children's marching band song",
+     "snare drum",
+     "bass drum",
+     "brass band",
+     "trumpets",
+     "glockenspiel",
+     "116 bpm march",
+     "proud and happy",
+     "Indian English female singer",
+     "clear vocal",
+     "a group of children sings along on the chorus",
+     "great production quality",
+     "the singer starts on the first beat"
+    ],
+    "negative_styles": [
+     "rap",
+     "autotune",
+     "electronic",
+     "mumbled lyrics",
+     "long instrumental intro",
+     "male vocal"
+    ]
+   },
+   {
+    "text": "[Chorus]\nLeft, right, ow, ow, cow!\nLeft, right, ow, ow, owl!\nLeft, right, ow, ow, crown!\nLeft, right, ow, ow, flower!",
+    "duration_ms": 10200,
+    "positive_styles": [
+     "same singer",
+     "marching drums",
+     "children sing along",
+     "clear diction"
+    ],
+    "negative_styles": [
+     "rap",
+     "mumbled lyrics"
+    ]
+   },
+   {
+    "text": "[Outro]\nMarch along! O and W say ow!",
+    "duration_ms": 4500,
+    "positive_styles": [
+     "same singer",
+     "soft ending",
+     "music fades gently"
+    ],
+    "negative_styles": []
+   }
+  ]
+ },
+ "style": "parade"
+}

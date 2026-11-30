@@ -13,6 +13,7 @@
     "soundPattern": {"type": "string", "description": "optional regex for how speech-to-text spells the sung sound; engines/song/cues.py has one for every gag's sound"},
     "soundColor": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "the app's colours: consonant sounds #2F6BFF, vowel sounds #FF3D5F"},
     "letters": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "object", "required": ["g", "color"], "properties": {"g": {"type": "string", "pattern": "^[a-z]$"}, "color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}}}, "description": "the two letter characters, left first; give them different colours"},
+    "style": {"enum": ["clap", "lullaby", "boat", "chant", "parade", "beach", "count", "carol"], "default": "clap", "description": "the day's song style (engines/song/styles.py: the music, the chorus pattern, the outro; engine/src/look.js: the look). The plan picks it; keep the example's music styles and chorus pattern"},
     "gag": {"enum": ["shush", "train", "shy", "bell", "friends", "hands", "bee", "boat", "rain", "moon", "coconut"], "description": "the little story (engines/song/README.md lists what each one shows)"},
     "worlds": {"type": "object", "properties": {"intro": {"$ref": "#/definitions/world"}, "walk": {"$ref": "#/definitions/world"}}, "description": "the app's world for the gag and for the word walk; the gag's own world is the default intro"},
     "returnToIntro": {"type": "boolean", "default": true, "description": "end back in the intro world with the gag's last pose"},

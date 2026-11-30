@@ -2,7 +2,8 @@
 // /assets/, the project (spec.json, timeline.json, song.mp3) at /p/.
 //   node render.mjs <project> stills 0.5,3,7.2 <out-dir>                 PNG stills (t_<s>.png)
 //   node render.mjs <project> video <out.mp4> [fps] [from] [to]          frames piped to ffmpeg (no audio)
-//   node render.mjs <project> probe <out.json> [step]                    what every frame drew (for make.py's checks)
+//   node render.mjs <project> probe <out.json> [step] [t1,t2,...]        what every frame drew (for make.py's checks),
+//                                                                         plus the stills' moments (marked still)
 import { chromium } from 'playwright';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -39,11 +40,13 @@ const shot = () => page.screenshot({ clip: { x: 0, y: 0, width: 1080, height: 19
 if (mode === 'probe') {
   // no pictures: draws every step seconds and records what each frame drew (boxes, roles, cards, poses)
   const step = Number(b || 0.1), dur = await page.evaluate(() => window.DURATION);
-  const frames = await page.evaluate(({ step, dur }) => {
+  const extra = (c || '').split(',').filter(Boolean).map(Number);
+  const frames = await page.evaluate(({ step, dur, extra }) => {
     const out = [];
     for (let i = 0; i * step <= dur + 1e-6; i++) { const t = +(i * step).toFixed(3); out.push({ t, items: window.probeAt(t) }); }
+    for (const t of extra) out.push({ t, still: true, items: window.probeAt(t) });
     return out;
-  }, { step, dur });
+  }, { step, dur, extra });
   const times = await page.evaluate(() => window.TIMES);
   fs.writeFileSync(a, JSON.stringify({ step, duration: dur, times, frames }));
   console.log(`probe: ${frames.length} frames -> ${a}`);
