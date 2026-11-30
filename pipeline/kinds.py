@@ -370,12 +370,39 @@ def _lesson_word(spec):
             p.pop('word', None)
 
 
+CARD_MAX = 50   # letters a caption card may have: two rows of the caption band (index.html); longer ones took three
+
+
+def _chunks(words):
+    """the engine's own card split (story.js): up to 3 words or 24 letters a card, a new card after ! ? : or a full stop"""
+    out, cur = [], []
+    for w in words:
+        t = ' '.join(cur + [w])
+        if cur and (len(cur) >= 3 or len(t) > 24):
+            out.append(' '.join(cur)); cur = []
+        cur.append(w)
+        if re.search(r'[!?:]$|[^.]\.$', w):
+            out.append(' '.join(cur)); cur = []
+    return out + ([' '.join(cur)] if cur else [])
+
+
 def fix_story(spec):
     """what code can fix by itself: em dashes; both teachers on one caption card (split, a still shows one alone)"""
     for l in spec.get('lines', []):
         for k in ('say', 'show'):
             if isinstance(l.get(k), str):
                 l[k] = re.sub(r'\s*\u2014\s*', ', ', l[k])
+        # a line naming both teachers gets its cards here: the teachers on one card, the rest split as the engine does
+        # (left to the engine, "Naina | Teacher-ഉം" could be cut apart, or the whole line made one three-row card)
+        ws = (l.get('show') or '').split()
+        hit = [i for i, w in enumerate(ws) if re.search(r'Naina|Arun|നൈന|അരുൺ', w)]
+        if len(hit) >= 2 and (not l.get('cards') or any(len(c) > CARD_MAX for c in l['cards'])):
+            i0, i1 = hit[0], hit[-1]
+            while i1 + 1 < len(ws) and re.match(r'^(Teacher|Sir|ടീച്ചർ|സാർ)', ws[i1 + 1]):
+                i1 += 1
+            if i1 + 1 < len(ws) and re.match(r'^(മലയാളത്തിലും|ഇംഗ്ലീഷിലും|in|and)$', ws[i1 + 1]):
+                i1 += 1
+            l['cards'] = _chunks(ws[:i0]) + [' '.join(ws[i0:i1 + 1])] + _chunks(ws[i1 + 1:])
         cards = l.get('cards')
         if cards:
             hit = [i for i, c in enumerate(cards) if re.search(r'Naina|Arun|നൈന|അരുൺ', c)]
@@ -397,6 +424,11 @@ def check_story(spec, sound):
     hook = spec.get('hook') or {}
     hook_text = ' '.join((hook.get('lines') or []) + [hook.get('gold') or ''])
     err = []
+    # every caption card fits two rows of the caption band
+    for i, l in enumerate(lines):
+        for c in l.get('cards') or []:
+            if len(c) > CARD_MAX:
+                err.append(f'line {i}: the caption card "{c}" is too long for two rows ({len(c)} letters, {CARD_MAX} at most): shorten the line or split it into cards (both teachers stay on one card)')
     # claims and teachers
     for i, l in enumerate(lines):
         text = f"{l.get('show', '')} {l.get('say', '')}"
@@ -670,7 +702,7 @@ jumps out on its word and a counter at the top fills.
 Lines (6 or 7): L0 Ammu starts the hunt ("നിധി വേട്ട! ഈ ശബ്ദമുള്ള മൂന്ന് സാധനങ്ങൾ എവിടെ?") and the hook asks
 "മൂന്നെണ്ണം എവിടെ?!" (it names none of the three). L1 the sound on its own ("ഓ... ഓ..."). L2 "ഒന്ന്: <word 1>!" L3
 "രണ്ട്: <word 2>!" L4 "മൂന്ന്: <word 3>!" (each line names its thing in English in show). L5 the app line. L6 the ask.
-Shots: hunt (first shot; params sound, set garden or night or porch, items: three {prop, word, mark, at}, each "at" the
+Shots: hunt (first shot; params sound, set garden or night, items: three {prop, word, mark, at}, each "at" the
 cue of its word in L2, L3, L4) covering L0 to L4; app_lesson at L5; under the end card at L6 a prop_in_world of one of the
 three (camera wide). Use 3D props where the topic lists them, picture cards ("card:<word>") for the rest.""",
     'race': """RACE. Two things race toward us down the garden path (or across the sea); the one whose word has the sound

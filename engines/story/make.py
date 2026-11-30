@@ -62,8 +62,8 @@ NEED = {'prop_in_world': ['prop'], 'face_react': ['who'], 'show_card': ['word'],
 # the sets each template can use (home = the Kerala home at dusk; show_card, app_lesson and two_shot are always at home)
 SETS = {'prop_in_world': {'sea', 'garden', 'porch', 'night'}, 'face_react': {'home', 'garden', 'porch', 'night'}, 'compare_props': {'sea', 'garden', 'porch', 'night'},
         'payoff': {'sea', 'garden', 'porch'}, 'end_card': {'home', 'sea', 'garden', 'porch', 'night'},
-        'riddle': {'sea', 'garden', 'porch', 'night'}, 'hunt': {'garden', 'porch', 'night'}, 'magic': {'sea', 'garden', 'porch', 'night'},
-        'race': {'sea', 'garden'}, 'mystery': {'garden', 'night', 'porch'}}
+        'riddle': {'sea', 'garden', 'porch', 'night'}, 'hunt': {'garden', 'night'}, 'magic': {'sea', 'garden', 'porch', 'night'},
+        'race': {'sea', 'garden'}, 'mystery': {'garden', 'night'}}   # bushes and paw prints belong outdoors
 # props that walk on feet (paw prints in a mystery)
 WALKERS = {'sheep', 'cat', 'dog', 'cow', 'duck', 'hen', 'elephant', 'ant', 'pig', 'parrot', 'rabbit', 'zebra'}
 MOODS = {'puzzled', 'surprised', 'happy', 'proud', 'thinking', 'listening', 'worried'}
@@ -440,6 +440,8 @@ def layout_check(edit):
             b = x['box']
             if b[0] < S['left'] - LAYOUT_SLACK or b[2] > S['right'] + LAYOUT_SLACK or b[1] < S['top'] - LAYOUT_SLACK or b[3] > S['bottom'] + LAYOUT_SLACK:
                 bad(('safe', pr['shot'], x['what']), f'{where}: the {x["what"]} {b} runs outside the safe area (x {S["left"]}-{S["right"]}, y {S["top"]}-{S["bottom"]})')
+            if x['what'] == 'caption' and (x.get('rows') or 1) > 2:
+                bad(('rows', pr['shot']), f'{where}: the caption "{x.get("text")}" takes {x["rows"]} rows (two at most): split the line into shorter cards')
             if x['what'] == 'caption' and (b[1] < CAP_BAND[0] - LAYOUT_SLACK or b[3] > CAP_BAND[1] + LAYOUT_SLACK):
                 bad(('band', pr['shot']), f'{where}: the caption {b} leaves its band (y {CAP_BAND[0]}-{CAP_BAND[1]}): "{x.get("text")}"')
             if 0.05 < x['opacity'] < 0.95 and not x.get('moving'):

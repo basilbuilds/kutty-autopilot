@@ -230,8 +230,10 @@ function subjectBoxes(scene, cam) {
         x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); n++;
       }
     }
+    // only what shows: a hidden group (a prop's swim ring on the ground) hides the meshes in it
+    const shown = (m) => { for (let a = m; a && a !== o; a = a.parent) if (!a.visible) return false; return true; };
     o.traverse(m => {
-      if (!m.isMesh || !m.visible || !m.geometry.attributes.position) return;
+      if (!m.isMesh || !m.visible || !m.geometry.attributes.position || !shown(m)) return;
       const pos = m.geometry.attributes.position, step = Math.max(1, Math.floor(pos.count / 200));
       for (let i = 0; i < pos.count; i += step) {
         _v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
@@ -289,7 +291,10 @@ window.layout = (t) => {
   const o = overlays(t, r);
   const texts = [];
   const span = capEl.querySelector('span');
-  if (span && capEl.style.display !== 'none') texts.push({ what: 'caption', text: capText, box: boxOf(span), opacity: 1, moving: false });
+  if (span && capEl.style.display !== 'none') {
+    const fs = parseFloat(capEl.style.fontSize) || CAP_FONT, h = span.getBoundingClientRect().height;
+    texts.push({ what: 'caption', text: capText, box: boxOf(span), opacity: 1, moving: false, rows: capEl.classList.contains('wrap') ? Math.round((h - 13) / (fs * 1.24)) : 1 });
+  }
   const ho = parseFloat(hookEl.style.opacity || '0');
   if (HOOK && ho > 0.01) texts.push({ what: 'hook', box: boxOf(hookEl.querySelector('.plate')), opacity: ho, moving: t > OVERLAYS.hook[1] - HOOK_OUT - 0.02 });
   if (o.eo > 0.01) texts.push({ what: 'end card', box: boxOf(endEl.querySelector('.panel')), opacity: o.eo, moving: t < OVERLAYS.end[0] + END_IN + 0.02 });

@@ -5,7 +5,7 @@
 // Built from the sheep-sea sample's hand-written shots (the "A Story for Papa" / phone-problem kit).
 import * as THREE from 'three';
 import { makePerson, POSES, withPose, reach, breathe, blinkAt, lerpPose } from './human.js';
-import { phone, blanket } from './props.js';
+import { phone, blanket, starLantern } from './props.js';
 import { pointingHand } from './props2.js';
 import { tablet } from './props3.js';
 import { checks } from './textures.js';
@@ -243,7 +243,19 @@ function frameTwo(c, fa, fb, { dist = 1.2, yTop = 0.3, up = 0.06, dx = 0, sx = 0
 function outdoor(makeStage, which, { festive = false } = {}) {
   if (which === 'night') { const scene = makeStage(GARDEN_NIGHT); const S = nightSet(); scene.add(S.group); return { scene, set: S, sea: false, night: true, look: { exposure: 1.05, grade: { tint: [0.9, 0.95, 1.1], lift: [0.008, 0.012, 0.035], sat: 0.95, vig: 0.34, grain: 0.014 } } }; }
   if (which === 'sea') { const scene = makeStage(SEA_DAY); const S = seaSet(); scene.add(S.group); return { scene, set: S, sea: true, look: SEA_LOOK }; }
-  if (which === 'porch') { const scene = makeStage(PORCH_NIGHT); const S = keralaPorch({ star: festive }); scene.add(S.group); return { scene, set: S, sea: false, porch: true, look: { exposure: 1.3, grade: GRADE.kerala }, ground: 0.35 }; }
+  if (which === 'porch') { const scene = makeStage(PORCH_NIGHT); const S = keralaPorch({ star: false }); scene.add(S.group);   // the eave's big lantern stood cut at the frame's edge: the festive one hangs by the door
+    // Christmas: a star lantern and a string of coloured lights where the shots look (the eave's lantern is above
+    // the frame in every close shot)
+    let deco = null;
+    if (festive) {
+      deco = new THREE.Group();
+      const lan = starLantern({ size: 0.13 }); lan.position.set(-0.42, 0.88, -0.3); deco.add(lan);
+      const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.002, 0.002, 0.22, 4), new THREE.MeshStandardMaterial({ color: 0x222222 })); wire.position.set(-0.42, 1.08, -0.3); deco.add(wire);
+      const cols = [0xff4f70, 0xffc23c, 0x22b573, 0x48b6ff, 0x7b4bff];
+      for (let i = 0; i < 11; i++) { const x = -0.5 + i * 0.1, y = 1.15 - 0.06 * Math.sin(i / 10 * Math.PI); const b = new THREE.Mesh(new THREE.SphereGeometry(0.016, 10, 8), new THREE.MeshStandardMaterial({ color: cols[i % 5], emissive: cols[i % 5], emissiveIntensity: 1.6 })); b.position.set(x, y + 0.35, -0.3); deco.add(b); }
+      lan.position.y += 0.35; wire.position.y += 0.35;   // on the raised porch floor
+      scene.add(deco); deco.userData.subject = 'Christmas lights';
+    } return { scene, set: S, sea: false, porch: true, deco, look: { exposure: 1.3, grade: GRADE.kerala }, ground: 0.35 }; }
   const scene = makeStage(GARDEN_DAY); const S = gardenSet(); scene.add(S.group); return { scene, set: S, sea: false, look: DAY_LOOK };
 }
 // sit an object on the swell at (x, z): its height and a gentle tilt follow the waves
@@ -413,7 +425,7 @@ export const TEMPLATES = {
           const hb = X.hookBottom ? X.hookBottom() : 0;
           const region = { ...REGION, y0: hb ? Math.max(REGION.y0, hb * 1.5 + 34) : REGION.y0 };
           const fill = { hero: 0.84, close: 0.9, wide: 0.5 }[p.camera || 'hero'] || 0.84;
-          const bx = [P.root]; if (W2) bx.push(W2.root);
+          const bx = [P.root]; if (W2) bx.push(W2.root); if (O.deco) bx.push(O.deco);
           if (zz) { const top = visH(P, O, placeProp(P, O, 0, 0, Tg, { ring: p.ring })) + (O.ground || 0); bx.push(new THREE.Box3().setFromCenterAndSize(V(P.w * 0.3, top + 0.2, 0.05), V(0.26, 0.3, 0.1))); }
           fit = fitView(c, bx, region, { dir: [0.15 * sideK, 0.24, 1], fill });
         }
@@ -547,7 +559,7 @@ export const TEMPLATES = {
     const sL = fit_(L), sR = fit_(Rr);
     // a diagonal: the left one further back, the right one in front, so the pair uses the tall frame's height (side by side
     // they were small, with the lower half of the frame empty)
-    const LX = -0.27, RX = 0.27, LZ = -0.62, RZ = 0.3;
+    const LX = -0.27, RX = 0.27, LZ = O.porch ? -0.2 : -0.62, RZ = O.porch ? 0.6 : 0.3;   // the porch's front wall is at z -0.6
     const c = cam(30);
     const t0 = X.start;
     const cardLAt = p.left_card_at ?? t0 + 0.3, cardRAt = p.right_card_at ?? t0 + 1.2;
@@ -596,7 +608,7 @@ export const TEMPLATES = {
           const cardBox = (x, z, y) => new THREE.Box3(V(x - 0.25, y + gy - 0.11, z - 0.05), V(x + 0.25, y + gy + 0.11, z + 0.05));
           const l2 = L2.root.visible; L2.root.visible = true;
           const sc2 = L2.root.scale.x; L2.root.scale.setScalar(fit2);
-          fit = fitView(c, [L.root, Rr.root, ...(p.morph_at != null ? [L2.root] : []), cardBox(LX, LZ, topLv), cardBox(RX, RZ, topRv)], REGION, { dir: [0, O.sea ? 1.5 : 1.25, 4.9], fill: 0.94 });
+          fit = fitView(c, [L.root, Rr.root, ...(p.morph_at != null ? [L2.root] : []), cardBox(LX, LZ, topLv), cardBox(RX, RZ, topRv), ...(O.deco ? [O.deco] : [])], REGION, { dir: [0, O.sea ? 1.5 : 1.25, 4.9], fill: 0.94 });
           L2.root.visible = l2; L2.root.scale.setScalar(sc2);
         }
         c.position.copy(fit.tgt).addScaledVector(fit.pos.clone().sub(fit.tgt), lerp(1.03, 0.99, k)); c.lookAt(fit.tgt);

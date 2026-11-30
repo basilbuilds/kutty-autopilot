@@ -141,7 +141,7 @@ function hunt({ makeStage, p, X }) {
   const O = outdoor(makeStage, p.set || 'garden', { festive: p.festive });
   const items = (p.items || []).slice(0, 3);
   // a triangle seen from above: two at the back, the last one in front (a row of three was too small in a tall frame)
-  const XS = [-0.4, 0.4, 0.0], ZS = [-0.45, -0.45, 0.28];
+  const XS = [-0.56, 0.56, 0.0], ZS = [-0.5, -0.5, 0.42];   // spread so the front one never covers the back two
   const parts = items.map((it, i) => {
     const P = propOf(it.prop, X); O.scene.add(P.root); P.root.userData.subject = it.prop;
     const s = sizeOf(P, 1.2);
@@ -187,7 +187,7 @@ function hunt({ makeStage, p, X }) {
           q.P.root.visible = vis; q.P.root.scale.setScalar(sc); q.P.root.position.y = y;
           pts.push(new THREE.Box3().setFromObject(q.B));
         }
-        fit = twoFits(c, X, [new THREE.Box3().setFromPoints(pts.filter(x => x.isVector3)), ...pts.filter(x => x.isBox3)], { dir: [0, 0.62, 1.25], fill: 0.97 }, hudOn ? 150 : 0);
+        fit = twoFits(c, X, [new THREE.Box3().setFromPoints(pts.filter(x => x.isVector3)), ...pts.filter(x => x.isBox3)], { dir: [0, 0.8, 1.25], fill: 0.97 }, hudOn ? 150 : 0);
       }
       const kk = easeInOut(range(t, 0, 6));
       placeCam(c, fit, Tg, lerp(1.02, 0.985, kk));
@@ -296,16 +296,16 @@ function race({ makeStage, p, X }) {
   const PX = O.sea ? 0 : 0.9;   // the garden path's middle
   const R = (p.racers || []).slice(0, 2).map((r, i) => {
     const P = propOf(r.prop, X); O.scene.add(P.root); P.root.userData.subject = r.prop;
-    const card = wordCard(0.46); card.draw(cardParts(r.word, r.mark)); O.scene.add(card); card.userData.subject = `${r.word} card`;
-    return { r, P, s: sizeOf(P, 0.8), card };
+    const card = wordCard(0.52); card.draw(cardParts(r.word, r.mark)); O.scene.add(card); card.userData.subject = `${r.word} card`;
+    return { r, P, s: sizeOf(P, 1.0), card };
   });
   const win = p.winner === 1 ? 1 : 0;
-  const trophy = badge('trophy', 0.26); O.scene.add(trophy); trophy.userData.subject = 'trophy';
+  const trophy = badge('trophy', 0.34); O.scene.add(trophy); trophy.userData.subject = 'trophy';
   const flags = [badge('chequered_flag', 0.24), badge('chequered_flag', 0.24)]; O.scene.add(...flags);
   flags.forEach(f => { f.userData.subject = 'finish flag'; });
   const tapeM = new THREE.MeshStandardMaterial({ color: 0xff4f70, roughness: 0.6 });
   const tape = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.025, 0.012), tapeM); O.scene.add(tape);
-  const ZF = 0.15, ZS0 = -2.7, lane = [-0.3, 0.3];
+  const ZF = 0.15, ZS0 = -3.3, lane = [-0.36, 0.36];
   const go = p.go_at ?? X.start + 0.6, wt = p.win_at ?? go + 2.5;
   const c = cam(30); let fit = null;
   const posOf = (i, k) => V(PX + lane[i], 0, lerp(ZS0, ZF, k));
@@ -323,17 +323,17 @@ function race({ makeStage, p, X }) {
     update(t, Tg) {
       O.set.update(Tg);
       const gy = O.sea ? 0.16 : (O.ground || 0) + 0.16;
-      flags[0].position.set(PX - 0.62, gy + 0.12, ZF + 0.25); flags[1].position.set(PX + 0.62, gy + 0.12, ZF + 0.25);
+      flags[0].position.set(PX - 0.74, gy + 0.12, ZF + 0.25); flags[1].position.set(PX + 0.74, gy + 0.12, ZF + 0.25);
       if (!fit) {
         // framed with both at the finish (their cards up) and at the start, the flags and the trophy
         const items = [];
         for (const [i, q] of R.entries()) for (const k of [0, 1]) {
           const pos = place1(q, i, k, Tg);
           items.push(new THREE.Box3().setFromPoints(pointsOf([q.P.root])));
-          if (k === 1) items.push(cardBox(V(pos.x, visH(q.P, O, O.sea && !q.P.floats, q.s) + (O.ground || 0) + 0.2, pos.z), 0.46));
+          if (k === 1) { const tp = visH(q.P, O, O.sea && !q.P.floats, q.s) + (O.ground || 0); items.push(cardBox(V(pos.x, tp + 0.2, pos.z), 0.52)); if (i === win) items.push(new THREE.Box3().setFromCenterAndSize(V(pos.x, tp + 0.52, pos.z), V(0.36, 0.36, 0.1))); }
         }
         for (const f of flags) items.push(new THREE.Box3().setFromCenterAndSize(f.position, V(0.24, 0.26, 0.05)));
-        fit = twoFits(c, X, items, { dir: [0, 0.3, 1], fill: 0.95 });
+        fit = twoFits(c, X, items, { dir: [0, 0.22, 1], fill: 0.95, anchor: 'bottom' });
       }
       let topW = 0, posW = null;
       for (const [i, q] of R.entries()) {
@@ -348,9 +348,9 @@ function race({ makeStage, p, X }) {
         q.card.visible = q.card.scale.x > 0.01;
         if (i === win) { topW = top; posW = pos; }
       }
-      if (posW) { trophy.position.set(posW.x + (win ? 0.32 : -0.32), topW + 0.02, posW.z + 0.05); }
+      if (posW) { trophy.position.set(posW.x, topW + 0.52, posW.z + 0.05); }   // over the winner's card
       trophy.scale.setScalar(trophy.userData.size * popK(Tg, wt + 0.35) + 0.0001); trophy.visible = Tg >= wt + 0.35;
-      tape.position.set(PX, gy, ZF + 0.25); tape.scale.x = 1.22; tape.visible = Tg < wt;
+      tape.position.set(PX, gy, ZF + 0.25); tape.scale.x = 1.46; tape.visible = Tg < wt;
       placeCam(c, fit, Tg);
       for (const q of R) q.card.lookAt(c.position);
       return lite(X, { dof: { focus: c.position.distanceTo(fit.tgt), aperture: 0.0008, maxblur: 0.004 }, bloom: 0.2, bloomThreshold: 0.92, ...O.look });

@@ -118,7 +118,7 @@ for (const L of lines) {
   if (!cards) {   // whole phrases: up to 3 words or 24 letters a card, a new card after ! ? : or a full stop and after the
     // sound said on its own ("a... a..." | "ഈ ശബ്ദം കേൾക്കൂ."), never between Naina Teacher, Arun Sir or Kutty Phonics
     // (two words a card cut Malayalam phrases in half: "രണ്ടിന്റെയും ആദ്യ" | "ശബ്ദം ഒന്ന്", review of 2026-11-28)
-    const glue = (a, b) => /^(Naina|Arun|Kutty)$/.test(a) && /^(Teacher|Sir|Phonics\S*)$/.test(b);
+    const glue = (a, b) => /^(Naina|Arun|Kutty)$/.test(a) && /^(Teacher|Sir|Phonics)\S*$/.test(b);   // Teacher-ഉം too
     const ends = (w) => /[!?:]$/.test(w) || /[^.]\.$/.test(w);
     const dots = (w) => /(\.\.\.|…)$/.test(w);
     cards = []; let cur = [];
