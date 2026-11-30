@@ -1,0 +1,129 @@
+{
+ "id": "2026-11-30-1700",
+ "kind": "song",
+ "started": "2026-11-30T09:34:24Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "ng",
+    "gag": "bell"
+   },
+   "review": {
+    "scores": {
+     "hook": 5,
+     "clarity": 7,
+     "phonics": 8,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 7
+    },
+    "pass": false,
+    "problems": [
+     "Hook: the cover still (0-hook.png) is only the plain equation 'n + g = ng' over the two letters. It has no question, no headline and no reason to keep watching. It gives away the answer (ng) in the first frame, so nothing is left to find out.",
+     "Hook: the first line, 'N and G, what do they say?', is a fair question. The cover shows the answer instead of the mystery, so the picture and the line pull against each other. The engine also had to guess where the sung 'answer' cue falls (2.2 s).",
+     "Phonics: the lyric asks 'what do they say?' using the letter names 'N and G'. The answer is the sound, so this is acceptable. The 'ding' line, 'G hums and ng', is slightly muddy because 'ding' is itself an ng word. A child could also hear 'G hums' as a separate g sound.",
+     "Visuals: the kangaroo emoji reads more like a camel or a deer than a kangaroo, so the picture is weak. The palm tree and fronds sit partly behind the word-picture circles on the ring, mango and kangaroo stills, which looks cluttered.",
+     "Visuals: the 'wing' word still was not supplied, so it could not be checked. In the recap still, a cloud sits behind the 'wing' card edge.",
+     "Clarity: there is a long gap (2.3 s dead gap, 14.8 s to 17.1 s) near the end of the song. The recap shows all five words at once, so the child has nothing new to follow while it plays."
+    ],
+    "fixes": [
+     "Change the cover and the first 2 seconds. Put the bell and the two letters in frame with a headline such as 'Hear the bell? N + G = ?' or 'What sound is this bell?', and keep the 'ng' answer off the first frame. Reveal 'ng' at about 2.2 s, when the singer answers.",
+     "Rewrite the ding line to 'The bell goes ding. Hear the ng at the end? Ng!' so the child hears ng as one sound and not a hummed g.",
+     "Replace the kangaroo picture with a clearer one from the app's own emoji, or make the circle a little larger. Move the palm tree away from the circles on the word stills, or lower its opacity.",
+     "Fill the 14.8 to 17.1 s gap by lengthening the final word or by repeating 'ng, ng' over the recap. Make the 'wing' card pop in on its sung word in the recap, so the recap is not a static list."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "ng",
+    "gag": "bell"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 7,
+     "phonics": 8,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 7
+    },
+    "pass": true,
+    "problems": [
+     "Hook: the cover is the n + g = ng equation over a quiet bell scene. It has no headline or question, and the gag object (the bell) is small and still. A parent has no reason to stop. The first line, 'N and G, what do they say?', works as a question but is not strong.",
+     "Phonics: the closing line 'Ring, wing, G at the end' only fits ring and wing. In mango, kangaroo and flamingo the ng is in the middle, so 'G at the end' can confuse a child. The song also uses the letter names 'N and G' as the question. The sound is taught correctly afterwards, so this is not a failure.",
+     "Phonics: 'G hums and ng' says the G does the humming. The N is the one that rings the bell. This is a minor muddle in the story.",
+     "Visuals: the kangaroo emoji looks more like a camel with a tail than a kangaroo at this size. A child may not recognise it.",
+     "Visuals: the palm tree and fronds sit behind or against the picture circles on the mango and kangaroo cards. The kangaroo trunk looks like it is stuck to the circle, which is slightly messy.",
+     "Visuals: the 'ng!' burst in the merge still touches the top of the g's head.",
+     "Visuals: the 'nnng' label in the gag still sits at the right edge of the safe area (x about 918).",
+     "Clarity: the middle of the song has a 2.3 s gap (14.8 to 17.1 s) with only a static recap card on screen. Attention may drop there."
+    ],
+    "fixes": [
+     "Put a hook headline on the first frame, for example 'Which two letters ring the bell?' or 'N + G = a new sound!'. Make the bell swing at full size in the first 2 seconds.",
+     "Change the last line to 'Ring, wing, mango: N and G together say ng', or drop 'G at the end'. Do not add anything that suggests ng only comes at the end of a word.",
+     "Change 'G hums and ng' to 'N and G hum together: ng'.",
+     "Move the palm tree away from behind the word-picture circles on the mango and kangaroo cards.",
+     "Move the 'ng!' burst and the 'nnng' label a little further from the letters and the right edge.",
+     "Fill the 14.8 to 17.1 s gap by showing the bell ringing, or by letting the ng sound ring out over the recap."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nN ഉം G ഉം ചേർന്ന് പറയുന്ന sound ആണ് ng, ബെല്ലിന്റെ ding പോലെ.\nring, wing, mango, kangaroo, flamingo എന്നീ words ഈ phonics പാട്ടിൽ കേൾക്കാം.\nകുട്ടിയോടൊപ്പം പാടി \"ng, ng\" എന്ന് പറഞ്ഞു നോക്കൂ.\n#phonics #malayaliparents #kidssongs",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nN ഉം G ഉം ചേർന്ന് പറയുന്ന sound ആണ് ng, ബെല്ലിന്റെ ding പോലെ.\nring, wing, mango, kangaroo, flamingo എന്നീ words ഈ phonics പാട്ടിൽ കേൾക്കാം.\nകുട്ടിയോടൊപ്പം പാടി \"ng, ng\" എന്ന് പറഞ്ഞു നോക്കൂ.\n#phonics #malayaliparents #kidssongs",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nN ഉം G ഉം ചേർന്ന് പറയുന്ന sound ആണ് ng, ബെല്ലിന്റെ ding പോലെ.\nring, wing, mango, kangaroo, flamingo എന്നീ words ഈ phonics പാട്ടിൽ കേൾക്കാം.\n#phonics #malayaliparents #kidssongs",
+  "youtube_title": "ng Sound Song for Kids: ring, wing, mango, kangaroo | Kutty Phonics",
+  "youtube_description": "N and G sing their sound together: ng, like a bell going ding. Learn the ng sound with ring, wing, mango, kangaroo and flamingo.\nSing along and say \"ng, ng\" with your child each time a word comes up.\nN ഉം G ഉം ചേർന്ന് പറയുന്ന ng sound, കുട്ടിയോടൊപ്പം പാടി നോക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "sound": "ng",
+  "gag": "bell"
+ },
+ "summary": "Sound song for ng (gag bell): two letters sing their sound, then ring, wing, mango, kangaroo, flamingo.",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1780,
+   "cost_equiv_usd": 0.0641765,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 32739,
+   "out": 2782,
+   "cost_equiv_usd": 0.17971389999999998,
+   "turns": 11
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1859,
+   "cost_equiv_usd": 0.0617234,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34570,
+   "out": 2718,
+   "cost_equiv_usd": 0.17224899999999999,
+   "turns": 11
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1625,
+   "cost_equiv_usd": 0.040915400000000005,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-11-30T09:39:23Z"
+}
