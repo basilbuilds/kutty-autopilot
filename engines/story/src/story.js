@@ -121,14 +121,20 @@ for (const L of lines) {
     const glue = (a, b) => /^(Naina|Arun|Kutty)$/.test(a) && /^(Teacher|Sir|Phonics)\S*$/.test(b);   // Teacher-ഉം too
     const ends = (w) => /[!?:]$/.test(w) || /[^.]\.$/.test(w);
     const dots = (w) => /(\.\.\.|…)$/.test(w);
+    // a comma ends a card of two words or more ("h പോയി," | "c വന്നു:" | "cat!"), and a lone last word joins the one
+    // before ("sheep-ലും bee-ലും" | "ഒരേ ee.", not "sheep-ലും bee-ലും ഒരേ" | "ee."; review 2026-11-30)
     cards = []; let cur = [];
     for (const { w } of ws) {
       const t = [...cur, w].join(' '), last = cur[cur.length - 1];
       const full = cur.length >= 3 || t.length > 24 || (last && dots(last) && !dots(w));
       if (cur.length && full && !glue(last, w)) { cards.push(cur.join(' ')); cur = [w]; } else cur.push(w);
-      if (ends(w)) { cards.push(cur.join(' ')); cur = []; }
+      if (ends(w) || (/,$/.test(w) && cur.length >= 2)) { cards.push(cur.join(' ')); cur = []; }
     }
     if (cur.length) cards.push(cur.join(' '));
+    for (let j = 1; j < cards.length; j++) {
+      const a = cards[j - 1].split(' '), b = cards[j].split(' '), w = a[a.length - 1];
+      if (b.length === 1 && a.length >= 3 && !/[!?:.,]$/.test(w) && !dots(w)) { cards[j - 1] = a.slice(0, -1).join(' '); cards[j] = w + ' ' + cards[j]; }
+    }
   }
   const counts = cards.map(c => c.split(' ').length);
   if (counts.reduce((a, b) => a + b, 0) !== ws.length) throw new Error(`cards of line ${L.i} do not match its ${ws.length} words`);

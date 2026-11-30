@@ -381,9 +381,14 @@ def _chunks(words):
         if cur and (len(cur) >= 3 or len(t) > 24):
             out.append(' '.join(cur)); cur = []
         cur.append(w)
-        if re.search(r'[!?:]$|[^.]\.$', w):
+        if re.search(r'[!?:]$|[^.]\.$', w) or (w.endswith(',') and len(cur) >= 2):
             out.append(' '.join(cur)); cur = []
-    return out + ([' '.join(cur)] if cur else [])
+    out += [' '.join(cur)] if cur else []
+    for j in range(1, len(out)):   # a lone word never stands on a card of its own after a full card
+        a, b = out[j - 1].split(), out[j].split()
+        if len(b) == 1 and len(a) >= 3 and not re.search(r'[!?:.,…]$', a[-1]):
+            out[j - 1], out[j] = ' '.join(a[:-1]), a[-1] + ' ' + out[j]
+    return out
 
 
 def fix_story(spec):

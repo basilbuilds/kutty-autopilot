@@ -69,8 +69,9 @@ or Papa says one short line and the narrator carries the rest. There is no male 
 ### Captions
 
 Each line's caption is its `show` text, shown as short cards timed to the spoken words: by default whole phrases (up to
-3 words or 24 letters a card, a new card after ! ? : or a full stop and after the sound said on its own, never between
-Naina Teacher, Arun Sir or Kutty Phonics), or exactly the split in `cards` (the cards together must be the `show`
+3 words or 24 letters a card, a new card after ! ? : or a full stop, after a comma that ends two words or more and after
+the sound said on its own, never between Naina Teacher, Arun Sir or Kutty Phonics, and a lone last word joins the card
+before it), or exactly the split in `cards` (the cards together must be the `show`
 words). Give `cards` only to keep a longer phrase together; never cut a phrase in half ("രണ്ടിന്റെയും ആദ്യ" | "ശബ്ദം
 ഒന്ന്" read as two broken pieces). `show` should have the same number of words as `say` (without `[tags]`); when it
 does not, the words are spread by position and the report warns.
@@ -420,6 +421,10 @@ Steady ms per frame under SwiftShader at 720x1280, lite, the GitHub story's own 
 GitHub's 4-core runner was 3.5 to 4 times slower than this Mac on the same story (3.4 to 4 s a frame, 60 to 70
 minutes), so about 45 to 50 minutes is to be expected there now. The render also no longer opens two more pages for the
 stills and the cover: the video page saves them as it goes (every shot built and its shaders compiled again).
+
+Since 2026-11-30 the app_lesson shot is a flat screen (no 3D frame is drawn under it), the formats' shots are props,
+cards and sets with no people, and the layout check's 150 or so probes pose the scene without drawing it (a few seconds
+on SwiftShader), so a story renders no slower than before.
 
 Splitting into parts on separate runners is the big win: `make.py --out DIR --parts 6` prints six ranges cut at shot
 starts (each part builds and compiles only its own shots):

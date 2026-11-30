@@ -34,7 +34,11 @@
   {
    "who": "narr",
    "say": "[warmly] കുട്ടി ഫോണിക്സിൽ ഈ ക് പഠിക്കാം.",
-   "show": "Kutty Phonics-ൽ ഈ c പഠിക്കാം."
+   "show": "Kutty Phonics-ൽ ഈ c പഠിക്കാം.",
+   "cards": [
+    "Kutty Phonics-ൽ",
+    "ഈ c പഠിക്കാം."
+   ]
   },
   {
    "who": "ammu",
