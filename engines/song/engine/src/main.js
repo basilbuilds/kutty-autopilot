@@ -201,7 +201,7 @@ function leaveAt(i) {
   if (SINGLE) return i + 1 < spec.words.length ? (LOOK.present === 'gift' ? giftIn(i + 1) : wordAt(i + 1)) - 0.05 : C.recap - 0.05;
   const row = spotOf(spec.words[i], i).row;
   for (let j = i + 1; j < spec.words.length; j++) if (spotOf(spec.words[j], j).row === row) return wordAt(j);
-  return C.recap + 0.2;
+  return C.recap + 0.05;   // gone as they cheer (a raised hand reached the last water picture)
 }
 // the gift box comes 0.55 s before its word (after the word before it has gone)
 function giftIn(i) { return wordAt(i) - 0.04; }
