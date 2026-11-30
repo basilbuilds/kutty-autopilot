@@ -179,11 +179,10 @@ const SPOT = {
   sand: { x: 768, y: 808, size: 220, par: 0.6, row: 'band' }, ground: { x: 768, y: 808, size: 220, par: 0.6, row: 'band' },
 };
 const BAND = { x: 768, y: 808, size: 220, par: 0.6, row: 'band' };
-{ // the water's pictures left of the pair: never behind the left letter, never past the safe area's edge (a jumping
-  // fish turns, so its box is wider than the picture)
-  const room = pair.ax - A.bodyW / 2 - F * 0.1 - (SAFE.x0 + 4);   // (and clear of its swinging hand)
-  for (const sp of [SPOT.sea, SPOT.jump]) { sp.size = Math.min(sp.size, room / 1.16); sp.x = SAFE.x0 + 4 + room / 2; }
-}
+// the water's pictures left of the pair: never behind the left letter, never past the safe area's edge, and big; when
+// the pair leaves less than 212 px there, those words come in the circle right of the pair instead
+const WATER_ROOM = pair.ax - A.bodyW / 2 - 10 - (SAFE.x0 + 4);
+for (const sp of [SPOT.sea, SPOT.jump]) { sp.size = Math.min(sp.size, WATER_ROOM / (sp === SPOT.jump ? 1.06 : 1)); sp.x = SAFE.x0 + 4 + WATER_ROOM / 2; sp.y = Math.min(sp.y, 1070); }
 for (const sp of [SPOT.sky, SPOT.sand, SPOT.ground, BAND]) {
   // the circle (and its pop) fits between the cards and the head: a smaller circle, never a higher one
   const room = ZONE.bottom - (ZONE.top + 18);
@@ -193,7 +192,7 @@ function spotOf(w, i) {
   if (LOOK.present === 'rosette') return { ...BAND, par: 1 };
   if (LOOK.present === 'sides') return { x: i % 2 ? CX + 228 : CX - 228, y: BAND.y, size: BAND.size, par: 0, row: i % 2 ? 'right' : 'left' };
   const s = SPOT[w.place] || SPOT.ground;
-  return s.row === 'water' && !hasWater(worlds.walk) ? SPOT.ground : s;
+  return s.row === 'water' && (!hasWater(worlds.walk) || WATER_ROOM < 212) ? SPOT.ground : s;
 }
 const SINGLE = ['glow', 'spot', 'gift'].includes(LOOK.present);
 // when word i leaves: the next word in its row (one picture per row at a time), or before the recap
@@ -253,7 +252,7 @@ function present(t) {
       // fades before the next one comes, and before it would touch the safe area's left edge
       const a = range(t, tw, tw + 0.12) * (1 - range(t, tOut - 0.22, tOut)) * (spot.par ? range(x - spot.size * 0.5, SAFE.x0, SAFE.x0 + 50) : 1);
       let y = spot.y, rot = 0;
-      if (w.place === 'jump' && spot.row === 'water') { const u = range(t, tw, tw + 0.9); y = spot.y - Math.sin(u * Math.PI) * 220; rot = lerp(-0.6, 0.6, u) * (1 - easeOut(range(t, tw + 0.9, tw + 1.3))); }
+      if (w.place === 'jump' && spot.row === 'water') { const u = range(t, tw, tw + 0.9); y = spot.y - Math.sin(u * Math.PI) * 220; rot = lerp(-0.25, 0.25, u) * (1 - easeOut(range(t, tw + 0.9, tw + 1.3))); }
       if (w.place === 'sea' && spot.row === 'water') y += Math.sin(t * 2.4 + x * 0.01) * 6;
       out.push({ i, w, kind: spot.row === 'water' ? 'water' : (p === 'rosette' ? 'rosette' : 'disc'), x, y, size: spot.size * s, R: spot.size * 0.56 * s, a, rot, jump: w.place === 'jump' });
     }

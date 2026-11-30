@@ -27,9 +27,9 @@ is the same in every style: the hook line, the gag's two lines, "<L1> and <L2> t
 | `clap` Clap-along pop | upbeat kids pop, 120 bpm, handclaps, ukulele, children join the chorus | "Sh, sh, ship! Sh, sh, shell!" then "Clap your hands and sing with me!" | the letters walk and hop through a sunny world; each picture in a white circle; clapping hands pop on every word; confetti on the recap |
 | `lullaby` Moonlight lullaby | gentle lullaby, 88 bpm, music box, soft piano, celesta | "Sh, sh, ship, sleep tight." one word a line | moonlit night (the gag's world tinted), stars, a moon; the letters sway slowly; each picture rises in a glowing bubble in the middle; sleepy eyes at the end |
 | `boat` Vallam kali boat song | Kerala boat-race song, vanchipattu rhythm, chenda, claps, children answer the lead | "Sh, sh, ship! Paddle, paddle!" | a wide river; the letters ride a snake boat (chundan vallam) and paddle on the beat; pictures in white circles left and right in turn |
-| `chant` Call and response | kids chant over a steady hip hop beat, 96 bpm, the teacher calls, the children answer | "Who says sh? Sh, sh, ship!" | a festival stage: the "Who says sh?" card before each word, the picture slams into a spotlight in the middle with rays turning on the beat; the letters bounce on the beat |
+| `chant` Call and response | kids chant over a steady hip hop beat, 96 bpm, the teacher calls, the children answer | "Who says sh? Sh, sh, ship!" | a festival stage at dusk, spotlight and coloured beams: the "Who says sh?" card opens the chorus, each picture slams into a spotlight in the middle with rays turning on the beat; the letters bounce on the beat |
 | `parade` Marching band | marching band, 116 bpm, snare, bass drum, brass, glockenspiel | "Left, right, sh, sh, ship!" | bunting over the street; the letters march with their knees up; each picture passes on a parade rosette with ribbons |
-| `beach` Kovalam calypso | calypso, 100 bpm, steel drums, ukulele, shaker | "Sh, sh, ship, by the sea!" | Kovalam beach; sunglasses slide onto both letters and they sway; pictures ride on the water or pop up on the sand |
+| `beach` Kovalam calypso | calypso, 100 bpm, steel drums, ukulele, shaker | "Sh, sh, ship, by the sea!" | Kovalam beach; sunglasses slide onto both letters and they sway; pictures bob on the water left of the pair (when there is room) or pop up in a circle on the right |
 | `count` Counting song | nursery counting song, 104 bpm, piano, xylophone | "Sh, sh, ship! That is one!" | each word fills a numbered tile (1, 2, 3...) in a centred grid above the letters; the letters hop on every number |
 | `carol` Christmas carol (15 Dec to 5 Jan only, the app's Christmas season) | carol, 96 bpm, sleigh bells, celesta, children's choir | "Sh, sh, ship! Sh, sh, shell!" then "Ring the bells and sing with me!" | night, fairy lights and a paper star lantern; each picture pops out of a gift box in the middle |
 
@@ -162,6 +162,8 @@ posts: one box round a leaning palm is mostly sky. `SONG_CHECK_LIST=100` lists m
   heard loosely: single letters match their spoken names ("E" for "ee"), `<S>` matches the ways the sound is heard
   ("chuh"), a word one letter off counts, two words heard as one ("smiley" for "smile, eee") count, and tags like
   "[buzzing]" are ignored. A cue that was not heard is placed that way and listed in `report.json` warnings.
+- A take sometimes sings a line twice ("Oh, road, paddle, paddle" twice on 2026-11-30): a word's card comes the first
+  time it is heard, not the second.
 - `cues.py` also finds the song's beat (`beats` in the timeline: the tempo from the onsets' autocorrelation, lined up
   with the strongest onsets; 107.7 bpm found in a 108 bpm take). The chant bounces, the boat paddles and the beach
   sways on it.
