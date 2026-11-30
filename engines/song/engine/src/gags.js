@@ -133,7 +133,8 @@ export const GAGS = {
       const C = G.C;
       const hiss = window01(t, C.gagA + 0.3, C.gagB, 0.2);
       gagProps(() => {
-        const p = palmTree(ctx, 140, 1300, 560, t, { lean: 190, frondLen: 0.4, coconuts: false });
+        // the crown under y 665: under the title card and under a word card that comes in while this world fades
+        const p = palmTree(ctx, 140, 1340, 560, t, { lean: 190, frondLen: 0.4, coconuts: false });
         const c = cradle(ctx, t, p.crown.x + 40, p.crown.y + 15, G.img, { len: 150, jolt: hiss * Math.sin(t * 22) * 0.06, smile: t > C.outro });
         zzz(ctx, t, c.x + 20, c.y - 60, G.img, 1 - hiss * 0.7);
         G._cradle = c;

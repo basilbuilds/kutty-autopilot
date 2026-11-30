@@ -361,6 +361,17 @@ def build(work):
         else:
             after = f' after "{lyr[a]["after"]}"' if lyr[a].get('after') else ''
             warnings.append(f'cue {name!r}: "{phrase}" not heard; placed at {cues[name]:.2f} s{after} (from the words around it)')
+    # a word the singer sang twice (a take that repeats a line): its card comes the first time it is heard, not the
+    # second (2026-11-30: "road" sung at 14.2 s and again at 16.4 s; the goat card stayed up through the first one)
+    order0 = [n for n, _ in plan]
+    for k, name in enumerate(order0):
+        if not name.startswith('word:') or name not in cues:
+            continue
+        prev = max([cues[n] for n in order0[:k] if n in cues] or [0.0])
+        w = norm(name[5:])
+        early = [h['start'] for h in heard if h['n'] == w and prev + 0.05 < h['start'] < cues[name] - 0.3]
+        if early:
+            cues[name] = round(min(early), 3)
     for name, v in over.items():
         cues[name] = float(v)
         if name not in found:
@@ -397,7 +408,8 @@ def build(work):
     duration = round(min(length, max(cues['logo'] + 1.8, min(sound_end + 0.3, cues['logo'] + END_HOLD))), 2)
     # echo beats: something new at least every GAP_MAX seconds from the answer to the end card
     # (the outro line shows nothing new while the walk's world is still up: the gag's pose comes back with its world)
-    quiet = {'outro'} if 'outroScene' in cues and cues.get('outro', 0) < cues['outroScene'] + 0.25 else set()
+    # ("merge", the sung "say" before the sound, shows nothing either: the card pulses on the sound itself)
+    quiet = {'merge'} | ({'outro'} if 'outroScene' in cues and cues.get('outro', 0) < cues['outroScene'] + 0.25 else set())
     beats = {0.0, cues['logo']} | {v for k, v in cues.items() if v <= cues['logo'] and k not in quiet}
     if cues['walk'] + 1.0 < first_word - 0.3:
         beats.add(cues['walk'] + 1.0)        # the sound card

@@ -1,6 +1,6 @@
 // The app's world scenery (app/lib/ui/widgets/scene.dart ScenePainter), ported to canvas, with a scroll
 // offset so the ground can move under characters walking on the spot. Palettes from theme.dart WorldTheme.
-import { lighten, rgba, rrect, drawImg, rnd, asRole, probeMark } from './draw.js';
+import { lighten, rgba, rrect, drawImg, rnd, asRole, probeMark, probeBox } from './draw.js';
 import { palmTree, leafyTree } from './props2.js';
 
 export const WORLDS = {
@@ -82,7 +82,8 @@ export function paintWorld(ctx, world, t, scroll, seed = 3, opts = {}) {
   if (opts.sky) opts.sky(ctx);
   // far and near hills
   ctx.fillStyle = w.far; hills(ctx, HORIZON, unit * 0.11, 2.2, 0.7, seed, scroll * 0.15); ctx.fill();
-  if (w.decor === 'kovalam') lighthouse(ctx, 250 - scroll * 0.05, HORIZON + 10, 200);   // short: its lamp stays under the cards
+  // short (its lamp stays under the cards) and far left (clear of the bursts and claps left of the pair)
+  if (w.decor === 'kovalam') asRole('decor', null, () => lighthouse(ctx, 150 - scroll * 0.05, HORIZON + 10, 200));
   ctx.fillStyle = w.near; hills(ctx, HORIZON + unit * 0.05, unit * 0.07, 3.1, 0.2, seed * 2, scroll * 0.3); ctx.fill();
 
   if (opts.river) {
@@ -149,6 +150,7 @@ export function lighthouse(ctx, x, base, h) {
   ctx.fillStyle = '#FFE680'; ctx.fillRect(x - wt / 2 + 4, base - h - 46, wt - 8, 38);
   ctx.fillStyle = '#E8473D';
   ctx.beginPath(); ctx.moveTo(x - wt / 2 - 4, base - h - 46); ctx.lineTo(x, base - h - 76); ctx.lineTo(x + wt / 2 + 4, base - h - 46); ctx.closePath(); ctx.fill();
+  probeBox(ctx, 'lighthouse', x - wb / 2, base - h - 76, x + wb / 2, base);
 }
 
 // Scenery that sits in the walk's world and scrolls with the ground: boats (small emoji) and palms or trees drawn as

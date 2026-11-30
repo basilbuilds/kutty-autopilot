@@ -79,7 +79,7 @@ const spanA = A.bodyW + sep + B.bodyW;
 const apart = { ax: CX - spanA / 2 + A.bodyW / 2, bx: CX + spanA / 2 - B.bodyW / 2 };
 // the middle zone, between the cards and the taller letter's head (with room for a hop): the words' pictures go here
 // and are made to fit it (tall letters like h, k, t leave less room)
-const ZONE = { top: 664, bottom: Math.min(985, FEET - Math.max(A.height, B.height) - 32) };
+const ZONE = { top: 664, bottom: Math.min(1040, FEET - Math.max(A.height, B.height) - 40) };
 const MIDP = { x: CX, y: (ZONE.top + ZONE.bottom) / 2 };
 const MAXR = (ZONE.bottom - ZONE.top) / 2;
 
@@ -127,6 +127,9 @@ const wordAt = (i) => C['word:' + spec.words[i].w];
 // picture stay until the next word, so they are up long enough to read)
 const firstTop = Math.min(...spec.words.map((w, i) => wordAt(i)));
 const recapOut = Math.min(C.logo, C.outroScene ?? 1e9) - 0.04;
+// the change to the style's world: 0.45 s after the walk starts, and always done before the first word's card comes
+// (when a take has a short break the gag's things would still be up under the card)
+const FADE_IN = { a: Math.min(C.walk + 0.45, firstTop - 0.66), b: Math.min(C.walk + 1.05, firstTop - 0.06) };
 const TOP = [];
 TOP.push({ kind: 'title', a: -1, b: Math.min(C.walk + 0.85, firstTop - 0.04) });
 if (firstTop - (C.walk + 0.95) > 0.55) TOP.push({ kind: LOOK.call ? 'call' : 'sound', a: C.walk + 0.95, b: firstTop - 0.04 });
@@ -175,6 +178,10 @@ const SPOT = {
   sand: { x: 768, y: 808, size: 220, par: 0.6, row: 'band' }, ground: { x: 768, y: 808, size: 220, par: 0.6, row: 'band' },
 };
 const BAND = { x: 768, y: 808, size: 220, par: 0.6, row: 'band' };
+{ // the water's pictures left of the pair: never behind the left letter, never past the safe area's edge
+  const size = Math.min(220, pair.ax - A.bodyW / 2 - 16 - (SAFE.x0 + 2));
+  for (const sp of [SPOT.sea, SPOT.jump]) { sp.size = Math.min(sp.size, size); sp.x = SAFE.x0 + 2 + sp.size / 2; }
+}
 for (const sp of [SPOT.sky, SPOT.sand, SPOT.ground, BAND]) {
   // the circle (and its pop) fits between the cards and the head: a smaller circle, never a higher one
   const room = ZONE.bottom - (ZONE.top + 18);
@@ -198,7 +205,7 @@ function leaveAt(i) {
 // the gift box comes 0.55 s before its word (after the word before it has gone)
 function giftIn(i) { return wordAt(i) - 0.04; }
 // the count's grid: rows of up to three tiles, centred over the letters
-const TILE = 150, TGAP = 22;
+const TGAP = 22, TILE = Math.min(176, Math.floor((ZONE.bottom - ZONE.top - 16 - TGAP) / 2));
 const tilePos = (() => {
   const n = spec.words.length, rows = Math.ceil(n / 3), per = Math.ceil(n / rows), out = [];
   const top = MIDP.y + 8 - (rows * TILE + (rows - 1) * TGAP) / 2;
@@ -236,7 +243,7 @@ function present(t) {
       out.push({ i, w, kind: 'spot', x: MIDP.x, y: MIDP.y, size: R * 1.72 * Math.min(1, s), R, a: range(t, tw, tw + 0.08) * (1 - range(t, tOut - 0.15, tOut)), squash: s });
     } else if (p === 'tiles') {
       const pos = tilePos[i], s = lerp(0.8, 1, backOut(range(t, tw, tw + 0.35), 1.4));
-      out.push({ i, w, kind: 'tile', x: pos.x, y: pos.y, size: 118 * s, R: TILE / 2 * s, a: range(t, tw, tw + 0.12) * (1 - range(t, tOut - 0.2, tOut)), num: i + 1 });
+      out.push({ i, w, kind: 'tile', x: pos.x, y: pos.y, size: TILE * 0.79 * s, R: TILE / 2 * s, a: range(t, tw, tw + 0.12) * (1 - range(t, tOut - 0.2, tOut)), num: i + 1 });
     } else {
       const spot = spotOf(w, i);
       const x = spot.x - (sNow - scrollAt(tw)) * spot.par;
@@ -346,7 +353,7 @@ function ambientBack(c, name, t, intro) {
   const night = LOOK.night || WORLDS[name].night;
   if (LOOK.night && !WORLDS[name].night) nightTint(c, W, H, HORIZON);
   if (night && LOOK.ambient.includes('stars')) stars(c, t, W, HORIZON);
-  if (LOOK.ambient.includes('moon')) moon(c, img, t);
+  if (LOOK.ambient.includes('moon') && !(intro && gag.sky)) moon(c, img, t);   // one moon (the moon gag has its own)
   if (LOOK.ambient.includes('lights')) fairyLights(c, t, W);
   if (LOOK.ambient.includes('lantern')) starLantern(c, t, 128, 190, 56);
   if (LOOK.ambient.includes('bunting')) bunting(c, t, W);
@@ -486,7 +493,7 @@ function styleMotion(t, sA, sB) {
   } else if (m === 'bounce') {
     const b = beatAt(t);
     if (b.k >= 0 && t < C.recap) {
-      const j = Math.max(0, Math.sin(clamp(b.u * 1.6) * Math.PI)) * 22; sA.hop = (sA.hop || 0) + j; sB.hop = (sB.hop || 0) + j;
+      const j = Math.max(0, Math.sin(clamp(b.u * 1.6) * Math.PI)) * 14; sA.hop = (sA.hop || 0) + j; sB.hop = (sB.hop || 0) + j;
       if (b.k % 2) sA.armL = 'up'; else sB.armR = 'up';
     }
   } else if (m === 'hop') {
@@ -514,13 +521,13 @@ function echoSpot(e) {
   return (ECHO_SPOT[e] = pick);
 }
 const boatBob = (t) => Math.sin(t * 2.2) * 6;
-const boatOn = (t) => LOOK.river && t >= C.walk + 0.45 && (C.outroScene == null || t < C.outroScene + 0.5);
+const boatOn = (t) => LOOK.river && t >= FADE_IN.a && (C.outroScene == null || t < C.outroScene + 0.5);
 
 // ---------- a frame
 function renderAt(t) {
   const scroll = scrollAt(t);
   // which world, and the crossfades: intro -> walk at the walk, walk -> intro at outroScene (if the gag returns)
-  const toWalk = easeInOut(range(t, C.walk + 0.45, C.walk + 1.05));
+  const toWalk = easeInOut(range(t, FADE_IN.a, FADE_IN.b));
   const back = C.outroScene != null ? easeInOut(range(t, C.outroScene, C.outroScene + 0.5)) : 0;
   ctx.globalAlpha = 1;
   // (probe.layer: things in two worlds crossfading are never checked against each other)
@@ -546,7 +553,7 @@ function renderAt(t) {
     sA = { t, x: pair.ax, y: FEET, walk: walking ? ph : null, look: 0.6, mouth: 'smile', armL: 'down', armR: hold('A') };
     sB = { t, x: pair.bx, y: FEET, walk: walking ? ph + Math.PI : null, look: -0.4, mouth: 'smile', armL: hold('B'), armR: 'down' };
     styleMotion(t, sA, sB);
-    if (inBoat) { const k = range(t, C.walk + 0.45, C.walk + 1.05); sA.y += boatBob(t) * k; sB.y += boatBob(t) * k; sA.shadow = sB.shadow = false; }
+    if (inBoat) { const k = range(t, FADE_IN.a, FADE_IN.b); sA.y += boatBob(t) * k; sB.y += boatBob(t) * k; sA.shadow = sB.shadow = false; }
     const s = sing(t);
     if (s > 0) for (const st of [sA, sB]) { st.mouth = 'open'; st.mouthAmt = s; }
     // cheer at the recap
@@ -557,7 +564,8 @@ function renderAt(t) {
     }
   }
   // echo beats (made by cues.py in long music breaks): a hop with the sound
-  for (const e of ECHOES) if (t >= e && t < e + 0.5) { const j = Math.sin(range(t, e, e + 0.45) * Math.PI) * 34; sA.hop = (sA.hop || 0) + j; sB.hop = (sB.hop || 0) + j; sA.eyes = sB.eyes = 'happy'; }
+  // (a small hop where a picture is up over their heads)
+  for (const e of ECHOES) if (t >= e && t < e + 0.5) { const j = Math.sin(range(t, e, e + 0.45) * Math.PI) * (STILL && t >= C.walk && t < C.recap ? 24 : 34); sA.hop = (sA.hop || 0) + j; sB.hop = (sB.hop || 0) + j; sA.eyes = sB.eyes = 'happy'; }
   A.draw(ctx, sA); B.draw(ctx, sB);
   probeMark('pose:A:' + poseOf(sA)); probeMark('pose:B:' + poseOf(sB));
 
