@@ -16,7 +16,7 @@ Writes the audio and, with --align, the words with their start and end in second
 ElevenLabs gives real word times; Gemini gives none, so they are spread over the line by word length.
 Exit code 0 ok, 2 bad input, 4 both engines failed.
 """
-import argparse, base64, json, os, struct, subprocess, sys, urllib.error, urllib.request
+import argparse, base64, json, os, struct, subprocess, sys, time, urllib.error, urllib.request
 
 ROLES = {
     'narr_ml': {'el': 'QddF6FE7j4ZjMcrHQ2BK', 'lang': 'ml', 'stab': 0.45, 'g': 'Kore'},
@@ -46,15 +46,21 @@ def _http(url, body, headers, timeout=240):
 
 
 def el_credits_left():
+    """credits left on the ElevenLabs plan, or None when the balance cannot be read. A network hiccup used to return 0,
+    which looked like "credits low" and held a slot with exit 3 (2026-11-30, twice in one evening): it now retries, and
+    an unknown balance lets the line be tried (a real out-of-credits answer from the speech call still falls back)."""
     key = os.environ.get('ELEVENLABS_API_KEY')
     if not key:
         return 0
     req = urllib.request.Request(EL + '/v1/user/subscription', headers={'xi-api-key': key})
-    try:
-        d = json.loads(urllib.request.urlopen(req, timeout=30).read())
-        return d['character_limit'] - d['character_count']
-    except Exception:
-        return 0
+    for wait in (0, 3, 10):
+        time.sleep(wait)
+        try:
+            d = json.loads(urllib.request.urlopen(req, timeout=30).read())
+            return d['character_limit'] - d['character_count']
+        except Exception:
+            continue
+    return None
 
 
 def words_from_alignment(al):
@@ -87,7 +93,7 @@ def elevenlabs(role, text, out, tag):
     r = ROLES[role]
     need = int(len(text) * 1.2) + 50
     left = el_credits_left()
-    if left < need:
+    if left is not None and left < need:
         raise Fail(f'ElevenLabs credits low ({left} left, about {need} needed)')
     say = f'[{tag}] {text}' if tag else text
     d = _http(f'{EL}/v1/text-to-speech/{r["el"]}/with-timestamps?output_format=mp3_44100_128',
