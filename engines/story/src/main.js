@@ -18,8 +18,6 @@ const DBGCAM = qs.get('dbgcam') ? qs.get('dbgcam').split(',').map(Number) : null
 const LITE = qs.has('lite');
 const EDIT = await import('./story.js');
 const { SHOTS, CAPTIONS, DURATION, FADES, OVERLAYS, SFX, HOOK, COVER_T } = EDIT;
-const CAP_BACK = EDIT.CAP_BACK || [];   // [start, end] ranges where captions get a soft dark backing
-const CAP_LOWS = EDIT.CAP_LOWS || [];   // ranges where captions sit low, under the phone (app shots)
 
 const W = 720, H = 1280;
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
@@ -129,18 +127,26 @@ if (!LITE) { composer.addPass(bokeh); composer.addPass(bloom); }
 composer.addPass(new OutputPass());
 composer.addPass(grade);
 
-// ---------- overlays: captions, hook headline, end card ----------
+// ---------- overlays: captions, hook headline, end card, the app screen ----------
 const capEl = document.getElementById('cap');
 const fadeEl = document.getElementById('fade');
 const hookEl = document.getElementById('hook');
 const endEl = document.getElementById('end');
+const appEl = document.getElementById('app');
+const appG = appEl.getContext('2d');
 const hud = document.getElementById('hud');
-// an English story (spec lang "en"): the end card's ask in English (the page's default is the Malayalam one)
-if (EDIT.LANG === 'en') endEl.querySelector('.ask').innerHTML = 'Comment <b style="margin:0 4px">APP</b> for the link';
-if (HOOK) hookEl.innerHTML = `<div class="head">${(HOOK.lines || []).map(l => l.replace(/[<>&]/g, '')).join('<br>')}${HOOK.gold ? `<br><b>${HOOK.gold.replace(/[<>&]/g, '')}</b>` : ''}</div>`;
+// an English story (spec lang "en"): the end card in English (the page's default is Malayalam)
+if (EDIT.LANG === 'en') {
+  endEl.querySelector('.ask').innerHTML = 'Comment <b style="margin:0 6px">APP</b> for the link';
+  endEl.querySelector('.free').textContent = 'Free to download';
+  endEl.querySelector('.premium').textContent = 'Worlds 1 and 2 free, Premium unlocks the rest';
+}
+const esc = (x) => x.replace(/[<>&]/g, '');
+if (HOOK) hookEl.innerHTML = `<div class="plate"><div class="head">${(HOOK.lines || []).map(esc).join('<br>')}${HOOK.gold ? `<b>${esc(HOOK.gold)}</b>` : ''}</div></div>`;
 else hookEl.style.display = 'none';
 window.STORY = { DURATION, SFX, COVER_T, SHOTS: SHOTS.map(s => ({ start: s.start, end: s.end, template: s.template })), CAPTIONS };
-const CAP_FONT = 46, CAP_MIN = 34;   // the box runs from x 76 to 567 (114 to 850 of 1080) for the long Malayalam words
+// the caption card: 46 px words (69 of 1080), smaller only for a long card (down to 38 px, 57 of 1080), then two rows
+const CAP_FONT = 46, CAP_MIN = 38;
 const QUOTE_SET = new Set(CAPTIONS.filter(c => c[3] === 'q').map(c => c[1]));
 let capText = null;
 function setCaption(text) {
@@ -150,12 +156,16 @@ function setCaption(text) {
   capEl.classList.remove('wrap');
   capEl.textContent = '';
   const s = text ? capEl.appendChild(Object.assign(document.createElement('span'), { textContent: text })) : null;
-  // the pill (its padding too) must fit the box: smaller words first, then two rows
+  // the card (its padding too) must fit the band's width: smaller words first, then two rows
   const over = () => s && s.scrollWidth > s.clientWidth + 1;
   let fs = CAP_FONT;
   capEl.style.fontSize = fs + 'px';
   while (fs > CAP_MIN && over()) { fs -= 1; capEl.style.fontSize = fs + 'px'; }
-  if (over()) capEl.classList.add('wrap');
+  if (over()) {   // two rows at most: the band (y 1360 to 1560 of 1920) holds two
+    capEl.classList.add('wrap');
+    fs = Math.min(fs, 42); capEl.style.fontSize = fs + 'px';
+    while (fs > 32 && s.getBoundingClientRect().height > fs * 1.24 * 2 + 16) { fs -= 1; capEl.style.fontSize = fs + 'px'; }
+  }
 }
 
 const built = new Map();
@@ -221,7 +231,8 @@ function subjectBoxes(scene, cam) {
         x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); n++;
       }
     });
-    if (n) out.push({ what: o.userData.subject, box: [x0, y0, x1, y1].map(Math.round) });
+    // not yet popped in (a card at scale 0 before its cue): not on screen
+    if (n && x1 - x0 > 10 && y1 - y0 > 10) out.push({ what: o.userData.subject, box: [x0, y0, x1, y1].map(Math.round) });
   });
   return out;
 }
@@ -239,6 +250,42 @@ function poseAt(t) {
   return { idx, shot, cam, r };
 }
 window.probe = (t) => { const { idx, shot, cam } = poseAt(t); return { shot: idx, faces: faceBoxes(shot.scene, cam), subjects: subjectBoxes(shot.scene, cam) }; };
+const ease3 = (k) => 1 - (1 - Math.min(1, Math.max(0, k))) ** 3;
+const END_IN = 0.45, HOOK_OUT = 0.35;
+// the overlays at time t (captions, hook, end card, the app screen, the fade); r: what the shot's update returned
+function overlays(t, r) {
+  const c = CAPTIONS.filter(c => t >= c[0]).pop();
+  const endOn = !FORCE_HOOK && t >= OVERLAYS.end[0];   // the end card carries the last words: captions step aside
+  setCaption(c && (c[2] == null || t < c[2]) && !endOn ? c[1] : '');
+  hookEl.style.opacity = FORCE_HOOK ? 1 : opacityIn(t, OVERLAYS.hook, 0, HOOK_OUT);
+  const eo = FORCE_HOOK ? 0 : opacityIn(t, OVERLAYS.end, END_IN, 0);
+  endEl.style.opacity = eo;
+  endEl.querySelector('.panel').style.transform = `translateY(${(1 - ease3(eo)) * 26}px) scale(${0.94 + 0.06 * ease3(eo)})`;
+  // the app screen: a flat layer drawn by the shot (app_lesson), its element boxes kept for the layout check
+  let appBoxes = null;
+  if (r.app) { appEl.style.display = 'block'; appBoxes = r.app(appG, 720, 1280); } else appEl.style.display = 'none';
+  let f = 0;
+  for (const [a, b, c2, d] of FADES) if (t >= a && t < d) f = Math.max(f, t < b ? (t - a) / (b - a) : t < c2 ? 1 : (d - t) / (d - c2));
+  fadeEl.style.opacity = f;
+  return { endOn, eo, appBoxes };
+}
+// what make.py's layout check reads (render.mjs dump, many moments in every shot): every text box and app element on
+// screen with its opacity and whether it is still moving in or out by design, the faces and the props the shot is
+// about, all in 1080x1920 px
+const K15 = 1080 / W;
+const boxOf = (el) => { const b = el.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom].map(v => Math.round(v * K15)); };
+window.layout = (t) => {
+  const { idx, shot, cam, r } = poseAt(t);
+  const o = overlays(t, r);
+  const texts = [];
+  const span = capEl.querySelector('span');
+  if (span && capEl.style.display !== 'none') texts.push({ what: 'caption', text: capText, box: boxOf(span), opacity: 1, moving: false });
+  const ho = parseFloat(hookEl.style.opacity || '0');
+  if (HOOK && ho > 0.01) texts.push({ what: 'hook', box: boxOf(hookEl.querySelector('.plate')), opacity: ho, moving: t > OVERLAYS.hook[1] - HOOK_OUT - 0.02 });
+  if (o.eo > 0.01) texts.push({ what: 'end card', box: boxOf(endEl.querySelector('.panel')), opacity: o.eo, moving: t < OVERLAYS.end[0] + END_IN + 0.02 });
+  for (const a of o.appBoxes || []) texts.push({ what: 'app ' + a.what, box: a.box.map(Math.round), opacity: a.opacity, moving: !!a.moving, card: true });
+  return { t, shot: idx, template: SHOTS[idx].template, texts, faces: faceBoxes(shot.scene, cam), subjects: subjectBoxes(shot.scene, cam) };
+};
 window.renderAt = (t) => {
   const { idx, shot, cam, r } = poseAt(t);
   shot.scene.userData.sky.position.copy(cam.position);
@@ -261,21 +308,8 @@ window.renderAt = (t) => {
   grade.uniforms.uSat.value = g.sat ?? 1;
   grade.uniforms.uGrain.value = g.grain ?? 0.022;
   grade.uniforms.uTime.value = t;
-  composer.render();
-  // captions + overlays + fades
-  const c = CAPTIONS.filter(c => t >= c[0]).pop();
-  capEl.classList.toggle('back', CAP_BACK.some(([a, b]) => t >= a && t < b));
-  capEl.classList.toggle('low', CAP_LOWS.some(([a, b]) => t >= a && t < b));
-  const endOn = !FORCE_HOOK && t >= OVERLAYS.end[0];   // the end card carries the last words: captions step aside
-  setCaption(c && (c[2] == null || t < c[2]) && !endOn ? c[1] : '');
-  hookEl.style.opacity = FORCE_HOOK ? 1 : opacityIn(t, OVERLAYS.hook, 0, 0.35);
-  hookEl.style.transform = `translateY(${(1 - Math.min(1, t / 0.6)) * 6}px)`;
-  const eo = opacityIn(t, OVERLAYS.end, 0.5, 0);
-  endEl.style.opacity = FORCE_HOOK ? 0 : eo;
-  endEl.style.transform = `translateY(${(1 - Math.min(1, Math.max(0, (t - OVERLAYS.end[0]) / 0.7))) * 14}px)`;
-  let f = 0;
-  for (const [a, b, c2, d] of FADES) if (t >= a && t < d) f = Math.max(f, t < b ? (t - a) / (b - a) : t < c2 ? 1 : (d - t) / (d - c2));
-  fadeEl.style.opacity = f;
+  if (!r.flat) composer.render();   // a flat shot (the app screen covers the frame) skips the 3D render
+  overlays(t, r);
   hud.textContent = `t=${t.toFixed(2)} shot ${idx}`;
   return idx;
 };
@@ -293,16 +327,20 @@ window.ready = Promise.all([document.fonts.ready, document.fonts.load('700 40px 
 // the hook's rows as they stand (after fitHook): HOOK_BOTTOM (px of 1280) for the shots under it, and the box in 1080x1920
 // px with the hook's time for make.py's hook_clear check (edit.json)
 function measureHook() {
-  const h = hookEl.querySelector('.head');
+  const h = hookEl.querySelector('.plate');
   if (!HOOK || !h) return;
   const r = h.getBoundingClientRect(), k = 1080 / W;
   window.HOOK_BOTTOM = r.bottom;
   Object.assign(window.STORY, { HOOK_BOX: [r.left, r.top, r.right, r.bottom].map(v => Math.round(v * k)), HOOK_T: OVERLAYS.hook });
 }
+// the gold row stays one row inside the plate: it shrinks until it fits (a long row ran past the safe area)
 function fitHook() {
-  const b = hookEl.querySelector('b'), maxW = hookEl.clientWidth - 8;
-  const over = () => b.getClientRects().length > 1 || b.getBoundingClientRect().width > maxW;
-  for (let s = 88; b && s >= 48 && over(); s -= 4) b.style.fontSize = s + 'px';
+  const b = hookEl.querySelector('b'), plate = hookEl.querySelector('.plate');
+  if (!b) return;
+  const maxW = 572 - 60;
+  for (let s = 84; s >= 44 && b.scrollWidth > maxW; s -= 4) b.style.fontSize = s + 'px';
+  const head = hookEl.querySelector('.head');
+  for (let s = 50; s >= 36 && head.scrollWidth > maxW + 1; s -= 2) head.style.fontSize = s + 'px';
 }
 if (qs.has('t')) window.ready.then(() => window.renderAt(parseFloat(qs.get('t'))));
 else if (!qs.has('render')) {

@@ -12,13 +12,13 @@ python3 engines/story/make.py --spec spec.json --out DIR --from 0 --to 6 --part 
 python3 engines/story/make.py --join DIR                             joins DIR/part_*.mp4, adds the sound, cover, stills, report
 ```
 
-Options: `--fps 30` (default), `--draft` (15 fps, lite rendering), `--silent` (no voice calls: word times guessed from
+Options: `--fps 30` (default), `--draft` (15 fps, lite rendering), `--no-hold` (render even when the layout check fails), `--silent` (no voice calls: word times guessed from
 the text, no speech; for layout checks at 0 credits), `--stills-only` (stills and cover, no video), `--keep-timeline`
 (re-render DIR from its own timeline.json, e.g. a GitHub run's out dir after an engine change: the takes' timing is
 kept, no voice calls, a silent sound track when DIR has no vo.wav; the spec must have the same lines).
 
 Exit codes (engines/README.md): 0 ok, 2 bad spec or a cue that does not land on a spoken word, 3 no voice (out of
-credits on both ElevenLabs and Gemini), 4 render or check failed.
+credits on both ElevenLabs and Gemini), 4 render failed or the layout check held the video (before the render).
 
 Outputs in DIR: `video.mp4` (1080x1920, 30 fps, H.264 High, 12 Mb/s, AAC 192k 48 kHz stereo, -14 LUFS within 1 dB,
 true peak under -1 dB), `cover.jpg` (the hook frame without a caption, 1080x1920), `stills/shot_NN_<template>.png` (the middle
@@ -71,23 +71,28 @@ Each line's caption is its `show` text, shown as short cards timed to the spoken
 3 words or 24 letters a card, a new card after ! ? : or a full stop and after the sound said on its own, never between
 Naina Teacher, Arun Sir or Kutty Phonics), or exactly the split in `cards` (the cards together must be the `show`
 words). Give `cards` only to keep a longer phrase together; never cut a phrase in half ("രണ്ടിന്റെയും ആദ്യ" | "ശബ്ദം
-ഒന്ന്: a!" read as two broken pieces). `show` should have the
-same number of words as `say` (without `[tags]`); when it does not, the words are spread by position and the report
-warns. Ammu's lines are in the quote style (italic, pale gold). Every caption sits on the same soft dark pill (`"back":
-false` on a shot removes it), at y 1260 of 1920, or at y 1500 under the phone or the card (app_lesson, show_card,
-two_shot `show`), so it never covers the thing the shot is about. The pill always fits x 114 to 850 of 1080: long cards get smaller words (46 down to 34 px),
-then two rows.
+ഒന്ന്" read as two broken pieces). `show` should have the same number of words as `say` (without `[tags]`); when it
+does not, the words are spread by position and the report warns.
+
+Since 2026-11-30 every caption sits in ONE band for the whole story: a white card with ink letters (the game's look),
+its top always at y 1368 of 1920, inside y 1360 to 1560 (one or two rows, never three: long cards get smaller words,
+46 down to 38 px on the 720 page, 69 to 57 px of 1080, then two rows down to 32 px). Ammu's lines are on a mango card.
+Every template frames what it is about above the band, so a caption never covers a face, a card or a prop (the layout
+check below holds a video where one does).
 
 ### Hook, cover and end card
 
-- `hook`: up to two white rows (`lines`) and one big gold row (`gold`), on screen from the start until just before line
-  1 (or `hook.until`). The gold row shrinks to stay one row inside the safe area, but a short one (about 12 letters)
-  reads best: "ആടോ?!", "വള്ളത്തിലോ?!".
+- `hook`: up to two white rows (`lines`) and one big mango row (`gold`) on a solid ink plate (a soft dark band over a
+  busy set read as muddy: Bazi 2026-11-30), its top at y 290 of 1920, from the start until just before line 1 (or
+  `hook.until`). The gold row shrinks to stay one row inside the plate, but a short one (about 12 letters) reads best:
+  "ആടോ?!", "വള്ളത്തിലോ?!". The first shot frames its prop below the plate.
 - `cover_at`: the cover frame (default: a little before the hook goes). The cover is that frame with the hook and no
   caption. The hook starts at y 290 of 1920, so the cover reads in the 4:5 crop of its middle.
-- `end_at`: when the end card comes in (default: the last line). It shows the app icon, "Kutty Phonics", the ask
-  "APP എന്ന് കമന്റ് ചെയ്യൂ" and the Google Play and App Store badges (assets/badges, never redrawn); captions step aside
-  while it shows, so the last line should be the ask itself.
+- `end_at`: when the end card comes in (default: the last line). As large as the game's end card: the story blurs and
+  dims behind a cream panel (x 96 to 882, y 354 to about 1400) with the app icon, "Kutty Phonics" and "കുട്ടി
+  ഫോണിക്സ്", "free to download" and the Premium line, the App Store and Google Play badges (assets/badges, never
+  redrawn), the ask "APP എന്ന് കമന്റ് ചെയ്യൂ" and the trademark lines. Captions step aside while it shows, so the last
+  line should be the ask itself.
 
 ## Cues
 
@@ -136,7 +141,7 @@ it stands its prop below the hook headline's last row (measured once the fonts a
 
 A close face with a mood; the mouth moves when that person speaks. At home: Amma (or Papa) in the doorway with Ammu
 on the cot looking at them, or Ammu on the cot, optionally with the phone showing the lesson. In the garden or on the
-porch: the person stands facing us.
+porch: the person stands facing us, head and shoulders, the head framed by measure (`HEAD_REGION`).
 
 | param | values | default |
 |---|---|---|
@@ -176,18 +181,21 @@ letters on its card, so both props and both cards stay in the frame.
 
 ### app_lesson
 
-Ammu's phone, its screen in the app's own colours (the screens undo the frame's tone mapping): the Kutty Phonics lesson
-for any sound in data/sounds.json (48 sounds, from `s` to `u_e`): the letter card in the vowel or consonant colour, "In
-Malayalam" with the sound in Malayalam (the sound bridge), the keyword's picture and word with the sound's letters
-coloured, the teacher's intro bubble (`intro_ml`) and the teacher talking. By default the camera is close: the letter
-card, the sound bridge and the keyword card fill the frame, big enough to read on a phone (the whole phone made them
-small and showed the hands at its sides), and the caption sits at y 1260 between the keyword card and the bubble. The
-line over this shot should point at one of those three ("ഈ ആ", the letter, the keyword).
+The Kutty Phonics lesson for any sound in data/sounds.json (48 sounds, from `s` to `u_e`) as a flat app screen
+(src/kutty.js `appLesson`), not a 3D phone: world 1's scenery, the lesson's game bar, the letter card in the vowel or
+consonant colour, "In Malayalam" with the sound bridge, a word card (the app's picture, the word with the sound's
+letters coloured by the app's own breakdown, its Malayalam meaning) and both teachers with their names. One fixed
+layout above the caption band (bar y 340, letter y 572, pill y 800, word card y 884 to 1094, teachers y 1110 to 1320);
+every piece pops in within 0.5 s of the shot's start and stays whole. (The old close-up of Ammu's phone was a stretched
+screen with empty space, the pill still faded at the start, the captions on the word card, the teacher cut off and a
+keyword the story never said: Bazi 2026-11-30.) The line over this shot points at the letter, the sound or the word
+card ("ഈ ആ", the letter, the word).
 
 | param | values | default |
 |---|---|---|
 | `sound` | an id in data/sounds.json (required), e.g. `ee`, `sh`, `c`, `a_e` | |
-| `view` | `close` (the letter, the bridge and the keyword, big) or `phone` (the whole phone; the caption goes under it) | `close` |
+| `word` | the word card: an app word with the sound that the story SAYS (pipeline/kinds.py fills it in: the lesson's own keyword when the story names one, else the story's first word with the sound) | the lesson's first keyword |
+| `view` | kept for old specs (`close`, `phone`): both draw the same screen | |
 
 ### two_shot
 
@@ -284,19 +292,34 @@ parents hear "a..." as the cat's sound. pipeline/kinds.py offers the writer the 
 
 ## Framing and the safe area
 
-Everything the video is about stays inside the safe area in brand/brand.json (y 290 to 1600, x 60 to 918 of 1080x1920):
-the hook starts at y 290, the captions sit at y 1260, the end card at y 1140 to 1440. The templates frame faces and
-props in the middle band above the captions (faces at about 42% from the top) and size the camera by the prop's height
-and width, so long things (the boat, the bus, the fish) fit across. The safe area's middle is left of the frame's
-middle (x 489 of 1080), so the two-person shots and the close faces sit a little left. Check the stills after any
-template change.
+Everything the video is about stays inside the safe area in brand/brand.json (y 290 to 1600, x 60 to 918 of 1080x1920)
+in three zones: the hook plate at the top (from y 290), the picture in the middle, the caption band at y 1360 to 1560.
+The safe area's middle is left of the frame's middle (x 489 of 1080), so every composition is centred there.
 
-Faces are measured, not just looked at: `render.mjs dump` poses every shot at 15%, 50% and 85% of its length and
-projects each person's head (the face, the ears and the hair cap) through the shot's camera (edit.json `PROBES`, boxes in
-1080x1920 px; the 3D scene, so the same on a GPU and on SwiftShader). Two checks in report.json hold the video:
-`faces_in_frame` (no face on screen is cut by the frame's edge) and `faces_in_safe_area` (every face is inside the safe
-area, give or take 24 px for a tilt or a nod). Heads under 110 px tall (far in the background) are not judged. `make.py` prints the failures right after the
-prepare step, before the long render.
+Framing is measured, not guessed (templates.js `fitView`): a template hands over what the shot is about (the props, the
+cards, the vehicle at both ends of its run, a person's head) and the camera is placed so their real outline (mesh
+vertices, not boxes) fills a region of the frame: `REGION` x 96 to 882, y 330 to 1330 (from the hook plate's bottom
+under the hook), `HEAD_REGION` for a close face (head and shoulders: a waist-up shot showed the stiff arms). So a long
+boat, a tall tree and two props with their cards all stay whole and clear of the captions. The people wear full sleeves
+and soft matte skin and the home is lit warmer (2026-11-30: bare capsule arms read as a wooden mannequin, the faces
+were dim); they work best as head-and-shoulders close-ups and as a small part of a wider shot, so the story formats
+let props, cards and sets carry the story.
+
+Checks (report.json; any false holds the video):
+
+- `layout_ok`: `render.mjs dump` poses the story every 0.2 s and just inside every shot's start and end (about 150
+  moments for 30 s, no rendering) and records every text box (the caption, the hook plate, the end card's panel, each
+  piece of the app screen) with its opacity, every face and every prop, card and vehicle a shot is about (templates
+  tag them `userData.subject`). `make.py layout_check` fails when a text box leaves the safe area, a caption leaves its
+  band, two text boxes overlap, text covers more than 1% of a face or 3% of a prop or card, a prop or card is cut by
+  the frame's edge or runs more than 36 px past the safe area, or anything is half faded after its own fade is over.
+  The end card's panel and blur cover the frame on purpose and are exempt. This runs right after the prepare step:
+  a failure holds the video there (exit 4, report.json lists every problem with its first time) before the long
+  render; `--no-hold` renders anyway for looking at it.
+- `faces_in_frame`, `faces_in_safe_area`: every person's head (the face, the ears and the hair cap) at three times per
+  shot, through the shot's camera; heads under 110 px tall are not judged.
+- `hook_clear`: the hook plate covers no face and at most 12% of a prop (the probes during the hook and the cover).
+- `stills_shots_ok`, `stills_match_video`: see "How a story is made".
 
 ## Speed on GitHub (no GPU)
 

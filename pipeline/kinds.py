@@ -306,7 +306,7 @@ def _shown(shot, sound, prop_word):
     lesson = t == 'app_lesson' or (t == 'two_shot' and p.get('screen') == 'lesson' and p.get('mode') == 'show')
     if lesson:
         kw = [k for k in SOUNDS.get(p.get('sound') or sound, SOUNDS[sound])['kw'] if k in STORY_WORDS]
-        out |= set(kw[:1])
+        out |= {p['word']} if t == 'app_lesson' and p.get('word') else set(kw[:1])
     if t == 'end_card' and p.get('set') not in (None, 'home'):
         out.add(prop_word.get(p.get('prop', 'sheep')))
     return {w for w in out if w}
@@ -329,6 +329,31 @@ def _says_sound(say, sound):
     return False
 
 
+def _lesson_word(spec):
+    """the app screen's word card shows a word the story says (Bazi 2026-11-30: the screen showed "insect" in a story
+    about fish and ship): the lesson's own keyword when the story names one, else the first story word with the sound
+    that a line names. A writer's own choice stays when the story says it."""
+    lines = spec.get('lines') or []
+    said = ' '.join(l.get('show', '') for l in lines)
+    named = [t.lower() for t in re.findall(r'[A-Za-z]+', said)]
+    for sh in spec.get('shots') or []:
+        if sh.get('template') != 'app_lesson':
+            continue
+        p = sh.setdefault('params', {})
+        snd = p.get('sound')
+        if snd not in SOUNDS:
+            continue
+        if p.get('word') in named and p.get('word') in STORY_WORDS:
+            continue
+        kw = [k for k in SOUNDS[snd]['kw'] if k in STORY_WORDS and k in named]
+        own = [w for w in named if w in STORY_WORDS and _has_sound(STORY_WORDS[w], snd)]
+        pick = (kw or own or [None])[0]
+        if pick:
+            p['word'] = pick
+        else:
+            p.pop('word', None)
+
+
 def fix_story(spec):
     """what code can fix by itself: em dashes; both teachers on one caption card (split, a still shows one alone)"""
     for l in spec.get('lines', []):
@@ -340,6 +365,7 @@ def fix_story(spec):
             hit = [i for i, c in enumerate(cards) if re.search(r'Naina|Arun|നൈന|അരുൺ', c)]
             if len(hit) >= 2 and hit[-1] > hit[0]:
                 l['cards'] = cards[:hit[0]] + [' '.join(cards[hit[0]:hit[-1] + 1])] + cards[hit[-1] + 1:]
+    _lesson_word(spec)
     if isinstance(spec.get('hook'), dict):
         h = spec['hook']
         h['lines'] = [re.sub(r'\s*\u2014\s*', ', ', x) for x in h.get('lines', [])]
@@ -471,6 +497,9 @@ def check_story(spec, sound):
         if t == 'app_lesson':
             # the app screen: the line over it points at what is big on it (the sound, its Malayalam bridge, the keyword)
             kw = set(_shown(s, sound, prop_word))
+            unsaid = kw - set().union(*named) if named else kw
+            if unsaid:
+                err.append(f'shot {j} (app_lesson) shows the word {", ".join(sorted(unsaid))} on its word card, but no line says it: give params.word a word the story says')
             pts = any(_says_sound(lines[i].get('say', ''), p.get('sound') or sound) or (named[i] & kw)
                       or re.search(rf'(?<![A-Za-z]){re.escape(SOUNDS.get(p.get("sound"), snd)["g"])}(?![A-Za-z])', lines[i].get('show', ''))
                       for i in cover[j] if i < len(lines))

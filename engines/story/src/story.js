@@ -4,7 +4,7 @@
 //   "L3@word"        that word starts         "L3@word#2!end"   the 2nd "word" in line 3 ends
 //   "L3@word~0.2"    0.2 s after it           a number          seconds from the start
 // (or the object form {"line": 3, "word": "...", "n": 0, "edge": "end", "offset": 0.2}).
-import { TEMPLATES, BRIGHT, CAP_LOW, PROP_WORD } from './templates.js';
+import { TEMPLATES, PROP_WORD } from './templates.js';
 import { loadEmoji } from './kutty.js';
 
 const qs = new URLSearchParams(location.search);
@@ -53,6 +53,40 @@ const soundOf = (id) => {
   const kw = (s.kw || []).map(k => wordIndex[k]).find(w => w && w.emoji);
   return { ...s, kwPic: kw ? kw.emoji : null, kwWord: kw ? kw.w : '' };
 };
+// the sounds that count as this one (the same Malayalam bridge: c, k and ck are all ക്; v and w never)
+const sameAs = (id) => { const s = SOUNDS.find(x => x.id === id); if (!s) return new Set([id]); const out = new Set(SOUNDS.filter(x => x.ml === s.ml).map(x => x.id)); if (id === 'v') out.delete('w'); if (id === 'w') out.delete('v'); return out; };
+const letters = (id) => { const s = SOUNDS.find(x => x.id === id); return s ? s.g : id; };
+// a word split into [text, marked] pieces, the sound's letters marked, by the app's own breakdown (parts "f i sh"); a
+// split sound (a_e) marks its first letter and the e at the end. Falls back to the letters in the word.
+export function markWord(w, id) {
+  const word = typeof w === 'string' ? wordIndex[w] || { w } : w;
+  const same = sameAs(id), text = word.w;
+  const marks = new Array(text.length).fill(false);
+  let ok = false;
+  if (word.parts) {
+    let i = 0, tailE = [];
+    ok = true;
+    for (const p of word.parts.split(' ')) {
+      const pid = p.split('=')[0], g = letters(pid);
+      const [head, tail] = g.includes('_') ? g.split('_') : [g, null];
+      if (text.slice(i, i + head.length) !== head) { ok = false; break; }
+      if (same.has(pid)) { for (let j = i; j < i + head.length; j++) marks[j] = true; if (tail) tailE.push(tail); }
+      i += head.length;
+      if (tail && !same.has(pid)) i += 0;
+    }
+    if (ok && tailE.length && text.endsWith('e')) marks[text.length - 1] = true;
+    if (ok && !marks.some(Boolean)) ok = false;
+  }
+  if (!ok) {
+    marks.fill(false);
+    const g = letters(id).split('_')[0], i = text.indexOf(g);
+    if (i >= 0) for (let j = i; j < i + g.length; j++) marks[j] = true;
+    if (letters(id).includes('_') && text.endsWith('e')) marks[text.length - 1] = true;
+  }
+  const out = [];
+  for (let j = 0; j < text.length; j++) { if (out.length && out[out.length - 1][1] === marks[j]) out[out.length - 1][0] += text[j]; else out.push([text[j], marks[j]]); }
+  return out;
+}
 const lipOf = (who, t, k = 1) => {
   const a = TL.lips[who]; if (!a) return 0;
   const i = t * TL.lips_fps, i0 = Math.floor(i), f = i - i0;
@@ -69,11 +103,9 @@ export const SHOTS = defs.map((d, i) => {
   if (!tpl) throw new Error(`no template "${d.template}"`);
   // hookBottom(): where the hook headline's last row ends (px of 1280, main.js measures it once the fonts are in), for
   // the shots under it; 0 when there is no hook
-  const X = { start, end, lite: LITE, lip: lipOf, word: (w) => wordIndex[w], sound: soundOf, hookBottom: () => (HOOK && start < hookEnd ? window.HOOK_BOTTOM || 0 : 0) };
-  return { start, end, template: d.template, back: d.back ?? BRIGHT[d.template], low: !!(CAP_LOW[d.template] && CAP_LOW[d.template](p)), build: ({ makeStage }) => tpl({ makeStage, p, X }) };
+  const X = { start, end, lite: LITE, lip: lipOf, word: (w) => wordIndex[w], sound: soundOf, markWord, lang: spec.lang || 'ml', hookBottom: () => (HOOK && start < hookEnd ? window.HOOK_BOTTOM || 0 : 0) };
+  return { start, end, template: d.template, build: ({ makeStage }) => tpl({ makeStage, p, X }) };
 });
-export const CAP_BACK = SHOTS.filter(s => s.back).map(s => [s.start, s.end]);
-export const CAP_LOWS = SHOTS.filter(s => s.low).map(s => [s.start, s.end]);   // captions under the phone or the card
 
 // ---------------------------------------------------------------- captions: short cards, each on its first word
 export const CAPTIONS = [];

@@ -122,7 +122,8 @@
    "at": "L4",
    "template": "app_lesson",
    "params": {
-    "sound": "c"
+    "sound": "c",
+    "word": "cat"
    }
   },
   {

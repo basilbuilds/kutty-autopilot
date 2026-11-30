@@ -463,7 +463,8 @@ function skirtGeo(top, len, flare, { sitSpread = 0.2, segs = 48 } = {}) {
 // ---------------------------------------------------------------- the person
 export function makePerson(kind = 'ammu', over = {}) {
   const P = { ...PEOPLE[kind], ...over };
-  const skin = new THREE.MeshPhysicalMaterial({ color: P.skin, roughness: 0.5, sheen: 0.32, sheenColor: new THREE.Color(0xdcbca4), sheenRoughness: 0.55, bumpMap: skinBump(), bumpScale: 0.5, clearcoat: 0.06 });
+  // soft, matte skin (2026-11-30: the sheen, the clear coat and the pore bump made bare arms read as varnished wood)
+  const skin = new THREE.MeshPhysicalMaterial({ color: P.skin, roughness: 0.66, sheen: 0.12, sheenColor: new THREE.Color(0xe8c8b0), sheenRoughness: 0.7, bumpMap: skinBump(), bumpScale: 0.22, clearcoat: 0 });
   const child = !!P.child;
   const L = P.legLen || 1, A = P.armLen || 1;
   const root = new THREE.Group();
@@ -481,15 +482,15 @@ export function makePerson(kind = 'ammu', over = {}) {
   const skinLeg = skin;
   if (P.outfit === 'nightFrock') {
     topM = cloth(0, { map: printFabric(P.frockBase || '#eeb9c6', P.frockMotif || '#c9506e', { seed: 3, repeat: [3, 3] }), bump: 0.8 }); topM.roughness = 0.95;
-    sleeveM = topM; botM = topM; legM = skinLeg; feetM = skin; sleeveLen = 'puff';
+    sleeveM = topM; botM = topM; legM = skinLeg; feetM = skin; sleeveLen = P.sleeves || 'puffLong';
   } else if (P.outfit === 'pinafore') {
     topM = cloth(0xf7f5ef, { bump: 0.9 }); sleeveM = topM; botM = cloth(P.pinafore || 0x2c3e74, { bump: 1.1 }); legM = skinLeg;
     feetM = std(0x1c1c22, 0.5); sleeveLen = 'short'; mats.socks = std(0xf5f5f0, 0.9);
   } else if (P.outfit === 'churidar') {
-    topM = cloth(P.kurta); sleeveM = topM; botM = cloth(P.kurta); legM = cloth(P.legs, { bump: 1.6 }); feetM = skin; sleeveLen = 'threeq';
+    topM = cloth(P.kurta); sleeveM = topM; botM = cloth(P.kurta); legM = cloth(P.legs, { bump: 1.6 }); feetM = skin; sleeveLen = P.sleeves || 'long';
   } else if (P.outfit === 'shirt') {
     topM = cloth(P.shirt, { bump: 0.9 }); sleeveM = topM; botM = cloth(P.trousers, { bump: 1.4 }); legM = botM;
-    feetM = P.feetKind === 'shoes' ? std(P.feet, 0.5) : skin; sleeveLen = 'rolled';
+    feetM = P.feetKind === 'shoes' ? std(P.feet, 0.5) : skin; sleeveLen = P.sleeves || 'long';
   } else { // vest + lungi (roommates)
     topM = cloth(P.top, { bump: 1.2 }); sleeveM = P.top === 0xe8e6df ? skin : topM; botM = new THREE.MeshStandardMaterial({ map: checks('#' + new THREE.Color(P.lungi).getHexString()), roughness: 0.9, bumpMap: fabricBump(), bumpScale: 1 });
     legM = botM; feetM = skin; sleeveLen = P.top === 0xe8e6df ? 'none' : 'short';
@@ -566,18 +567,20 @@ export function makePerson(kind = 'ammu', over = {}) {
     const upperM = sleeveLen === 'none' ? skin : sleeveM;
     shS.add(sph(0.058 * limbR, sleeveLen === 'none' ? skin : sleeveM, [0, -0.01, 0]));
     if (sleeveLen === 'puff') { shS.add(sph(0.075, sleeveM, [s * 0.008, -0.04, 0], [1, 0.9, 1])); shS.add(cap(0.05 * limbR, 0.24, skin)); }
+    else if (sleeveLen === 'puffLong') { shS.add(sph(0.078, sleeveM, [s * 0.008, -0.04, 0], [1, 0.9, 1])); shS.add(cap(0.056 * limbR, 0.24, sleeveM)); }
     else if (sleeveLen === 'short') { shS.add(cap(0.05 * limbR, 0.24, skin)); const sl = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.066, 0.13, 20), sleeveM); sl.position.y = -0.06; shS.add(sl); }
     else shS.add(cap(0.05 * limbR, 0.24, upperM));
     const el = new THREE.Group(); el.position.y = -0.3 * A; sh.add(el);
     const elS = new THREE.Group(); elS.scale.set(1, A, 1); el.add(elS);
-    const foreM = (sleeveLen === 'long' || sleeveLen === 'threeq') ? sleeveM : skin;
+    const longS = sleeveLen === 'long' || sleeveLen === 'puffLong';
+    const foreM = (longS || sleeveLen === 'threeq') ? sleeveM : skin;
     // the elbow ball as wide as the upper arm, the wrist as wide as the forearm's end: smaller ones left a notch at a
     // bent elbow and a step at the wrist, so the arms looked broken or the hands detached
-    elS.add(sph(0.05 * limbR, sleeveLen === 'rolled' || sleeveLen === 'long' || sleeveLen === 'threeq' ? sleeveM : skin));
-    elS.add(cap(0.042 * limbR, 0.2, sleeveLen === 'threeq' ? skin : foreM));
+    elS.add(sph((longS ? 0.054 : 0.05) * limbR, sleeveLen === 'rolled' || longS || sleeveLen === 'threeq' ? sleeveM : skin));
+    elS.add(cap((longS ? 0.047 : 0.042) * limbR, 0.2, sleeveLen === 'threeq' ? skin : foreM));
     if (sleeveLen === 'threeq') { const c3 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.048, 0.1, 20), sleeveM); c3.position.y = -0.03; elS.add(c3); }
     if (sleeveLen === 'rolled') { const roll = new THREE.Mesh(new THREE.TorusGeometry(0.047, 0.014, 8, 20), sleeveM); roll.rotation.x = Math.PI / 2; roll.position.y = -0.06; elS.add(roll); const sl = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.048, 0.06, 20), sleeveM); sl.position.y = -0.02; elS.add(sl); }
-    if (sleeveLen === 'long') { const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.047, 0.045, 0.05, 20), sleeveM); cuff.position.y = -0.24; elS.add(cuff); }
+    if (longS) { const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.05, 0.05, 20), sleeveM); cuff.position.y = -0.235; elS.add(cuff); }
     const wr = new THREE.Group(); wr.position.y = -0.27 * A; el.add(wr);
     // the wrist: the forearm tapers into a ball the hand turns on, both flattened like the palm. (The kit's flared
     // cylinder ended in a wide flat cap beside the thin palm: on a hand in a lap or at the tablet it read as a gap, the
