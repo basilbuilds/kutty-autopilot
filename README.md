@@ -37,8 +37,8 @@ Every video keeps [brand/rules.md](brand/rules.md): children watch these, so the
 Repository variables: `DAILY=on` makes videos on the schedule, `POSTING=on` posts them. Manual runs (Actions > Daily
 Kutty video > Run workflow) are test runs by default and never post.
 
-The game's voice takes turns, one game Arun Sir in English, the next Naina Teacher in Malayalam (one game a day, so
-one day each). Stories are told in Malayalam with the English sound and words; songs are sung in English with each
+Games and stories are in Malayalam every day for now (Naina Teacher; Bazi 2026-11-30: the Malayalam posts get more
+views). `MIX = True` in pipeline/kinds.py brings back English on alternate days. Stories are told in Malayalam with the English sound and words; songs are sung in English with each
 word's Malayalam meaning on screen.
 
 ## Each video is posted once

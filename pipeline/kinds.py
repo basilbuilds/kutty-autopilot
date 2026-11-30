@@ -5,9 +5,10 @@ game   planned in code from the app's own data: a rotation of sounds (the held s
 song   Claude writes it from a gag example of the day's sound (prompts/write_song.md)
 story  Claude writes it from the engine's shot templates and props (prompts/write_story.md, write_story_en.md)
 
-Languages by day (Bazi 2026-11-29: one game a day, and the game and the story each alternate day by day): the game is
-Malayalam (Naina Teacher) on 2026-11-29 and every second day from it, English (Arun Sir) in between; the story is the
-other way round (English on 2026-11-29), so a day has one of each. Songs stay English, unchanged.
+Languages (Bazi 2026-11-30: "malayalam posts are getting more views than english, so keep malayalam for now, later we
+can mix"): the game (Naina Teacher) and the story are Malayalam every day. On Instagram the Malayalam games had about
+2,600 to 2,850 plays and the English ones 149 and 1,808. MIX = True brings back the 2026-11-29 rule (they alternate by
+day, the game Malayalam on 2026-11-29). Songs are unchanged.
 """
 import datetime as dt, glob, hashlib, importlib.util, json, os, random, re
 
@@ -56,11 +57,18 @@ def _day(sid):
     return (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)).date()
 
 
+MIX = False   # Bazi 2026-11-30: Malayalam only for now; True alternates the languages by day again
+
+
 def game_lang(sid):
+    if not MIX:
+        return 'ml'
     return 'ml' if (_day(sid) - LANG_DAY0).days % 2 == 0 else 'en'
 
 
 def story_lang(sid):
+    if not MIX:
+        return 'ml'
     return 'en' if (_day(sid) - LANG_DAY0).days % 2 == 0 else 'ml'
 
 
