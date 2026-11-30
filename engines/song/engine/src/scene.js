@@ -82,8 +82,9 @@ export function paintWorld(ctx, world, t, scroll, seed = 3, opts = {}) {
   if (opts.sky) opts.sky(ctx);
   // far and near hills
   ctx.fillStyle = w.far; hills(ctx, HORIZON, unit * 0.11, 2.2, 0.7, seed, scroll * 0.15); ctx.fill();
-  // short (its lamp stays under the cards) and far left (clear of the bursts and claps left of the pair)
-  if (w.decor === 'kovalam') asRole('decor', null, () => lighthouse(ctx, 150 - scroll * 0.05, HORIZON + 10, 200));
+  // short (its lamp stays under the cards) and far left (clear of the bursts left of the pair)
+  // (only in a gag's world: after the gag the pictures come left of the pair, where it stands)
+  if (w.decor === 'kovalam' && opts.landmark) asRole('decor', null, () => lighthouse(ctx, 150 - scroll * 0.05, HORIZON + 10, 200));
   ctx.fillStyle = w.near; hills(ctx, HORIZON + unit * 0.05, unit * 0.07, 3.1, 0.2, seed * 2, scroll * 0.3); ctx.fill();
 
   if (opts.river) {

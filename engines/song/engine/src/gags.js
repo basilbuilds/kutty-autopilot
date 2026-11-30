@@ -90,7 +90,9 @@ function mergeHop(t, G, sA, sB) {
 function mergeBurst(ctx, t, G, text) {
   const { A, B, C } = G;
   const m = cueSound(C);
-  const s = pop(t, m, 0.3) * (1 - range(t, Math.min(C.walk + 0.1, m + 1.6), Math.min(C.walk + 0.4, m + 1.9)));
+  // gone before the first word's picture comes (a take with a short break brings it early)
+  const end = Math.min(C.walk + 0.4, m + 1.9, (G.firstWord ?? 1e9) - 0.05);
+  const s = pop(t, m, 0.3) * (1 - range(t, end - 0.3, end));
   const at = burstSpot(G);
   if (A.last && B.last) burst(ctx, at.x, at.y, s * (at.s ?? 1), G.soundParts(text || G.spec.sound + '!'), {});
 }

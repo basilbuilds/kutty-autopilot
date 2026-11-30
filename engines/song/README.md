@@ -115,7 +115,9 @@ props in `engine/src/props2.js`. None copies another creator's gag.
 - **Scenery** (palms, trees) is planned, not scattered: `planDecor` in `main.js` tries spots for each piece and keeps
   only those where, at every moment of the walk, it is clear of every word picture, the clapping hands and the cards
   (the posted 30 Nov song had palms behind the word circles). The sun and the clouds stay above the cards; the
-  Kovalam lighthouse is short enough to stay under them. Scenery may bleed off the frame's edges; nothing the video is
+  Kovalam lighthouse stands only in a gag's world, short and far left (after the gag the water's pictures are there).
+  At night (lullaby, carol) only the world is tinted moonlit blue: the gag's things and the pictures keep their
+  colours. Scenery may bleed off the frame's edges; nothing the video is
   about does.
 - **Bursts** ("sh!", "bonk!") go above the heads, clear of every face (with room for a hop and the pop's overshoot),
   at a gag's own spot or, after the gag, on whichever side has no picture (none when both have one: the hop alone).

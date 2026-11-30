@@ -97,6 +97,7 @@ const ECHOES = tl.echoes || [];
 const G = {
   echoes: ECHOES,
   A, B, C, img, spec, sing, amp, pair, apart, CX, K, F, soundParts, answerAt: ANSWER,
+  firstWord: Math.min(...spec.words.map(w => C['word:' + w.w] ?? 1e9)),
   handMeet: (who) => {   // the meeting point of their inner hands, in each body's own space
     const mid = (pair.ax + pair.bx) / 2;
     return who === 'A' ? mid - pair.ax - F * 0.02 : mid - pair.bx + F * 0.02;
@@ -178,9 +179,10 @@ const SPOT = {
   sand: { x: 768, y: 808, size: 220, par: 0.6, row: 'band' }, ground: { x: 768, y: 808, size: 220, par: 0.6, row: 'band' },
 };
 const BAND = { x: 768, y: 808, size: 220, par: 0.6, row: 'band' };
-{ // the water's pictures left of the pair: never behind the left letter, never past the safe area's edge
-  const size = Math.min(220, pair.ax - A.bodyW / 2 - 16 - (SAFE.x0 + 2));
-  for (const sp of [SPOT.sea, SPOT.jump]) { sp.size = Math.min(sp.size, size); sp.x = SAFE.x0 + 2 + sp.size / 2; }
+{ // the water's pictures left of the pair: never behind the left letter, never past the safe area's edge (a jumping
+  // fish turns, so its box is wider than the picture)
+  const room = pair.ax - A.bodyW / 2 - F * 0.1 - (SAFE.x0 + 4);   // (and clear of its swinging hand)
+  for (const sp of [SPOT.sea, SPOT.jump]) { sp.size = Math.min(sp.size, room / 1.16); sp.x = SAFE.x0 + 4 + room / 2; }
 }
 for (const sp of [SPOT.sky, SPOT.sand, SPOT.ground, BAND]) {
   // the circle (and its pop) fits between the cards and the head: a smaller circle, never a higher one
@@ -229,18 +231,18 @@ function present(t) {
       const a = range(t, tw + 0.08, tw + 0.3) * (1 - lv);
       const R = Math.min(126, MAXR - 10);
       out.push({ i, w, kind: 'gift', x: MIDP.x, y: MIDP.y - lv * 28 + (1 - easeOut(open)) * 50 + Math.sin(t * 1.8) * 4,
-        size: R * 1.81 * k, R: R * k, a, box: { a: ga, s: 1 + 0.12 * range(t, tw, tw + 0.3), x: MIDP.x, y: MIDP.y + 20 } });
+        size: R * 1.62 * k, R: R * k, a, box: { a: ga, s: 1 + 0.12 * range(t, tw, tw + 0.3), x: MIDP.x, y: MIDP.y + 20 } });
       return;
     }
     if (t < tw - 0.02 || t >= tOut) return;
     if (p === 'glow') {
       const e = easeOut(range(t, tw, tw + 0.6)), lv = range(t, tOut - 0.3, tOut), k = 1 - 0.3 * lv;
       const R = Math.min(126, MAXR - 10);
-      out.push({ i, w, kind: 'glow', x: MIDP.x, y: MIDP.y + (1 - e) * 60 - lv * 28 + Math.sin(t * 1.6) * 5, size: R * 1.81 * k, R: R * k, a: range(t, tw, tw + 0.35) * (1 - lv) });
+      out.push({ i, w, kind: 'glow', x: MIDP.x, y: MIDP.y + (1 - e) * 60 - lv * 28 + Math.sin(t * 1.6) * 5, size: R * 1.62 * k, R: R * k, a: range(t, tw, tw + 0.35) * (1 - lv) });
     } else if (p === 'spot') {
       const s = lerp(1.32, 1, backOut(range(t, tw, tw + 0.25), 1.2)) * (1 + 0.04 * beatPulse(t)) * (1 - 0.1 * range(t, tOut - 0.15, tOut));
       const R = Math.min(142, MAXR);
-      out.push({ i, w, kind: 'spot', x: MIDP.x, y: MIDP.y, size: R * 1.72 * Math.min(1, s), R, a: range(t, tw, tw + 0.08) * (1 - range(t, tOut - 0.15, tOut)), squash: s });
+      out.push({ i, w, kind: 'spot', x: MIDP.x, y: MIDP.y, size: R * 1.6 * Math.min(1, s), R, a: range(t, tw, tw + 0.08) * (1 - range(t, tOut - 0.15, tOut)), squash: s });
     } else if (p === 'tiles') {
       const pos = tilePos[i], s = lerp(0.8, 1, backOut(range(t, tw, tw + 0.35), 1.4));
       out.push({ i, w, kind: 'tile', x: pos.x, y: pos.y, size: TILE * 0.79 * s, R: TILE / 2 * s, a: range(t, tw, tw + 0.12) * (1 - range(t, tOut - 0.2, tOut)), num: i + 1 });
@@ -251,7 +253,7 @@ function present(t) {
       // fades before the next one comes, and before it would touch the safe area's left edge
       const a = range(t, tw, tw + 0.12) * (1 - range(t, tOut - 0.22, tOut)) * (spot.par ? range(x - spot.size * 0.5, SAFE.x0, SAFE.x0 + 50) : 1);
       let y = spot.y, rot = 0;
-      if (w.place === 'jump' && spot.row === 'water') { const u = range(t, tw, tw + 0.9); y = spot.y - Math.sin(u * Math.PI) * 220; rot = lerp(-0.6, 0.6, u); }
+      if (w.place === 'jump' && spot.row === 'water') { const u = range(t, tw, tw + 0.9); y = spot.y - Math.sin(u * Math.PI) * 220; rot = lerp(-0.6, 0.6, u) * (1 - easeOut(range(t, tw + 0.9, tw + 1.3))); }
       if (w.place === 'sea' && spot.row === 'water') y += Math.sin(t * 2.4 + x * 0.01) * 6;
       out.push({ i, w, kind: spot.row === 'water' ? 'water' : (p === 'rosette' ? 'rosette' : 'disc'), x, y, size: spot.size * s, R: spot.size * 0.56 * s, a, rot, jump: w.place === 'jump' });
     }
@@ -349,10 +351,13 @@ function planDecor(world) {
 const DECOR_ITEMS = planDecor(worlds.walk);
 
 // ---------- one world layer
-function ambientBack(c, name, t, intro) {
-  const night = LOOK.night || WORLDS[name].night;
+// night: the world's sky, hills and ground by moonlight; the gag's things and the words' pictures are drawn after it,
+// in their own colours (a tinted bell or cradle went muddy, dark on dark)
+function nightSky(c, name, t) {
   if (LOOK.night && !WORLDS[name].night) nightTint(c, W, H, HORIZON);
-  if (night && LOOK.ambient.includes('stars')) stars(c, t, W, HORIZON);
+  if ((LOOK.night || WORLDS[name].night) && LOOK.ambient.includes('stars')) stars(c, t, W, HORIZON);
+}
+function ambientBack(c, name, t, intro) {
   if (LOOK.ambient.includes('moon') && !(intro && gag.sky)) moon(c, img, t);   // one moon (the moon gag has its own)
   if (LOOK.ambient.includes('lights')) fairyLights(c, t, W);
   if (LOOK.ambient.includes('lantern')) starLantern(c, t, 128, 190, 56);
@@ -361,7 +366,8 @@ function ambientBack(c, name, t, intro) {
   if (LOOK.ambient.includes('rays') && !intro) stage(c, t, W, H, beatPulse(t));
 }
 function worldLayer(c, name, t, scroll, intro) {
-  paintWorld(c, name, t, scroll, 3, { sky: intro && gag.sky ? (cc) => gag.sky(cc, t, G) : null, river: !intro && LOOK.river });
+  paintWorld(c, name, t, scroll, 3, { sky: intro && gag.sky ? (cc) => gag.sky(cc, t, G) : null, river: !intro && LOOK.river, landmark: intro });
+  nightSky(c, name, t);
   paintDecor(c, name, t, scroll, img, { none: intro, items: DECOR_ITEMS });
   if (intro) gag.world(c, t, G);
   ambientBack(c, name, t, intro);
