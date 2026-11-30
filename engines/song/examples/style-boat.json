@@ -145,8 +145,8 @@
     ]
    },
    {
-    "text": "[Chorus]\nOh, oh, boat! Thei, thei, thei!\nOh, oh, goat! Thei, thei, thei!\nOh, oh, coat! Thei, thei, thei!\nOh, oh, soap! Thei, thei, thei!\nOh, oh, road! Thei, thei, thei!",
-    "duration_ms": 11000,
+    "text": "[Chorus]\nOh, oh, boat! Paddle, paddle!\nOh, oh, goat! Paddle, paddle!\nOh, oh, coat! Paddle, paddle!\nOh, oh, soap! Paddle, paddle!\nOh, oh, road! Paddle, paddle!",
+    "duration_ms": 13100,
     "positive_styles": [
      "same singer",
      "the children answer every line",
@@ -159,7 +159,7 @@
     ]
    },
    {
-    "text": "[Outro]\nThei, thei! O and A say oh!",
+    "text": "[Outro]\nPaddle home! O and A say oh!",
     "duration_ms": 4500,
     "positive_styles": [
      "same singer",

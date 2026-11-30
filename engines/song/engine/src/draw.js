@@ -116,7 +116,8 @@ export function drawImg(ctx, img, x, y, size, rot = 0, alpha = 1) {
     // how many screen pixels each of the picture's own pixels covers (over 1: drawn bigger than it is)
     const nat = Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height);
     const up = Math.max(Math.hypot(m.a, m.b), Math.hypot(m.c, m.d)) * size / nat;
-    probeBox(ctx, imgName(img), -w / 2 + v[0] * w, -h / 2 + v[1] * h, -w / 2 + v[2] * w, -h / 2 + v[3] * h, { extra: { up: +up.toFixed(3), img: 1 } });
+    const k = Math.max(Math.hypot(m.a, m.b), Math.hypot(m.c, m.d));
+    probeBox(ctx, imgName(img), -w / 2 + v[0] * w, -h / 2 + v[1] * h, -w / 2 + v[2] * w, -h / 2 + v[3] * h, { extra: { up: +up.toFixed(3), img: 1, drawn: Math.round(size * k) } });
   }
   ctx.restore();
 }

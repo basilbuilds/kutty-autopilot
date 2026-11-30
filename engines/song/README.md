@@ -25,8 +25,8 @@ is the same in every style: the hook line, the gag's two lines, "<L1> and <L2> t
 | Style | Music | Each word is sung | The look |
 |---|---|---|---|
 | `clap` Clap-along pop | upbeat kids pop, 120 bpm, handclaps, ukulele, children join the chorus | "Sh, sh, ship! Sh, sh, shell!" then "Clap your hands and sing with me!" | the letters walk and hop through a sunny world; each picture in a white circle; clapping hands pop on every word; confetti on the recap |
-| `lullaby` Moonlight lullaby | gentle lullaby, 72 bpm, music box, soft piano, celesta | "Sh, sh, ship, sleep tight." one word a line | moonlit night (the gag's world tinted), stars, a moon; the letters sway slowly; each picture rises in a glowing bubble in the middle; sleepy eyes at the end |
-| `boat` Vallam kali boat song | Kerala boat-race song, vanchipattu rhythm, chenda, claps, children answer the lead | "Sh, sh, ship! Thei, thei, thei!" | a wide river; the letters ride a snake boat (chundan vallam) and paddle on the beat; pictures in white circles left and right in turn |
+| `lullaby` Moonlight lullaby | gentle lullaby, 88 bpm, music box, soft piano, celesta | "Sh, sh, ship, sleep tight." one word a line | moonlit night (the gag's world tinted), stars, a moon; the letters sway slowly; each picture rises in a glowing bubble in the middle; sleepy eyes at the end |
+| `boat` Vallam kali boat song | Kerala boat-race song, vanchipattu rhythm, chenda, claps, children answer the lead | "Sh, sh, ship! Paddle, paddle!" | a wide river; the letters ride a snake boat (chundan vallam) and paddle on the beat; pictures in white circles left and right in turn |
 | `chant` Call and response | kids chant over a steady hip hop beat, 96 bpm, the teacher calls, the children answer | "Who says sh? Sh, sh, ship!" | a festival stage: the "Who says sh?" card before each word, the picture slams into a spotlight in the middle with rays turning on the beat; the letters bounce on the beat |
 | `parade` Marching band | marching band, 116 bpm, snare, bass drum, brass, glockenspiel | "Left, right, sh, sh, ship!" | bunting over the street; the letters march with their knees up; each picture passes on a parade rosette with ribbons |
 | `beach` Kovalam calypso | calypso, 100 bpm, steel drums, ukulele, shaker | "Sh, sh, ship, by the sea!" | Kovalam beach; sunglasses slide onto both letters and they sway; pictures ride on the water or pop up on the sand |
@@ -42,7 +42,13 @@ unchanged), so the same gag comes back in a new style.
 
 The plan restyles the day's gag example (`styles.restyle`) and gives it to Claude (`prompts/write_song.md`), who writes
 the words and lyrics in the style's pattern; the style's music styles and chunk lengths are set again in code after
-Claude answers. `examples/style-<style>.json` has one complete spec per style (each on a different gag).
+Claude answers (`styles.fit`). `examples/style-<style>.json` has one complete spec per style (each on a different gag).
+
+**Every chorus line gets its time.** ElevenLabs Music drops lyric lines it has no time for: on 2026-11-30 a 72 bpm
+lullaby with a 12 s verse began with its third line (the hook was gone), and five chant lines in 11 s lost the last
+word. Each style sets seconds per chorus line (2.3 to 3.25) and the chorus chunk is that times its lines, plus a breath;
+the lullaby is 88 bpm with a 14 s verse. The boat song's own refrain, "Thei, thei, thei", was heard as "A-A, day" (the
+ai sound, in an oa song) and the take lost three words around it, so it sings "Paddle, paddle!" instead.
 
 **Singing in Malayalam was tested (2026-11-30) and is not used.** Two short takes with Malayalam lines and the
 English sound and words ("S-ഉം H-ഉം ചേർന്നാൽ എന്താ? Sh!"), heard back with speech-to-text in Malayalam: the English
@@ -101,8 +107,9 @@ props in `engine/src/props2.js`. None copies another creator's gag.
   picture as it is sung (big, 200 to 220 px; a word's picture also shows in its card when the middle has room for
   more than one picture). Emoji are never drawn bigger than their own 256 px (`drawImg` caps it); bigger things (palms,
   the bee's tree, the umbrella, the snake boat) are drawn as shapes.
-- **The letters** stand centred on the frame (feet at y 1430; a pair too wide is drawn a little smaller; 430 px letters
-  in the counting song so the grid fits above them).
+- **The letters** stand centred on the frame (feet at y 1430; a pair too wide is drawn a little smaller, and so is a
+  pair with a tall letter (h, k, t...), whose head stays under y 990 so the pictures above it keep their size; 400 px
+  letters in the counting song so the grid fits above them).
 - **The store badges**, y 1480 to 1580, from the recap on; they fade in at full size (the posted 30 Nov song showed
   them as a tiny black bar while they grew).
 - **Scenery** (palms, trees) is planned, not scattered: `planDecor` in `main.js` tries spots for each piece and keeps
@@ -121,7 +128,8 @@ exit 4 after the video and report are written, so the daily run holds it:
 
 - `hook_by_3s` (the answer and the gag's things on screen by 3 s), `max_dead_gap_s` (nothing new for at most 2.6 s: a
   card, a picture, a burst, a puff, a pose), `no_upscaled_emoji`, `letters_centred` (within 30 px whenever both stand
-  on their spots), `word_pictures_big` (each word's picture at least 180 px, in the world or in its card).
+  on their spots), `word_pictures_big` (each word's picture at least 180 px of visible picture, or drawn 200 px or more for
+  an emoji with a wide empty margin like the wing; in the world or in its card).
 - **Inside the safe area and the frame:** `props_in_safe_area`, `cards_in_safe_area` (cards, bursts, puffs and letter
   trails: nothing to read is cut), `letters_in_safe_area` (a letter walking in from the edge is the only exception).
 - **No overlaps, at any moment it can be seen** (alpha 0.15 or more): `text_clear` (a card, a burst, a puff or a letter

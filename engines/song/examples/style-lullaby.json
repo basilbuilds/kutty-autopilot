@@ -111,7 +111,7 @@
   "chunks": [
    {
     "text": "[Verse]\nO and O, what do they say? Oo!\nLook up high, the moon is on its way!\nRound and bright, we say ooo!\nO and O together say oo!",
-    "duration_ms": 12000,
+    "duration_ms": 14000,
     "positive_styles": [
      "gentle lullaby for small children",
      "Indian English female singer",
@@ -119,9 +119,9 @@
      "music box",
      "soft piano",
      "celesta",
-     "slow 72 bpm",
+     "88 bpm",
      "calm and dreamy",
-     "every word sung slowly and clearly",
+     "every lyric line sung, in order, clearly",
      "great production quality",
      "the singer starts on the first beat"
     ],
@@ -138,12 +138,12 @@
    },
    {
     "text": "[Chorus]\nOo, oo, moon, sleep tight.\nOo, oo, spoon, close your eyes.\nOo, oo, boot, stars so bright.\nOo, oo, broom, sweet dreams.",
-    "duration_ms": 11500,
+    "duration_ms": 13600,
     "positive_styles": [
      "same singer",
-     "soft and slow",
+     "soft and gentle",
      "music box",
-     "clear diction"
+     "every word sung clearly"
     ],
     "negative_styles": [
      "drums",
@@ -153,7 +153,7 @@
    },
    {
     "text": "[Outro]\nGoodnight! O and O say oo.",
-    "duration_ms": 5500,
+    "duration_ms": 5000,
     "positive_styles": [
      "same singer",
      "soft ending",

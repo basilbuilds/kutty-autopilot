@@ -182,13 +182,9 @@ def plan_song(sid, hist, feedback=None, style=None, sound=None):
         'words': json.dumps(words, ensure_ascii=False), 'engine': claude.read('engines/song/README.md')[:9000],
         'recent': _recent(hist, 'song'), 'rules': claude.read('brand/rules.md'), 'feedback': feedback or ''})
     def styled(sp):
-        # the music is the style: its chunks' styles and lengths are set here, whatever came back
-        sp['style'] = style
-        ch = (sp.get('song') or {}).get('chunks') or []
-        if len(ch) == len(ex['song']['chunks']):
-            for c, ref in zip(ch, ex['song']['chunks']):
-                c.update({k: ref[k] for k in ('positive_styles', 'negative_styles', 'duration_ms')})
-        return sp
+        # the music is the style: its chunks' styles are set here, whatever came back, and the chorus is given time
+        # for every line Claude wrote (the music model drops lines it has no time for)
+        return styles.fit(sp, style)
     spec = styled(claude.ask_json(prompt))
     # the engine's own rules (words whose picture names them, the hook line, cue phrases in the lyrics): one fix-up
     errs = song.check_spec(spec) + _style_errors(spec, st)

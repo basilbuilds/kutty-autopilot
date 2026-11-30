@@ -11,7 +11,7 @@ import { paintWorld, paintDecor, W, H, FEET, WATER_BOTTOM, GROUND_TOP, HORIZON, 
 import { Letter } from './actor.js';
 import { card, burst, wordParts, badge, storeBadges, sparkles, measureParts } from './props.js';
 import { GAGS, GAG_WORLD, cueSound, burstSpot } from './gags.js';
-import { lookOf, MID, stage, nightTint, stars, moon, bunting, fairyLights, starLantern, snakeBoat, oar, rays, confetti, disc, rosette, glowBubble, tile } from './look.js';
+import { lookOf, stage, nightTint, stars, moon, bunting, fairyLights, starLantern, snakeBoat, oar, rays, confetti, disc, rosette, glowBubble, tile } from './look.js';
 
 const q = new URLSearchParams(location.search);
 const P = q.get('p') || '/p/';
@@ -62,6 +62,12 @@ let B = new Letter(lb.g, lb.color, F, 7, 'B');
     F = Math.floor(F * HALF / need);
     A = new Letter(la.g, la.color, F, 1, 'A'); B = new Letter(lb.g, lb.color, F, 7, 'B');
   }
+  // a tall letter (h, k, t, l, b, d) keeps its head under y 990, so the pictures above it stay big
+  const tall = Math.max(A.height, B.height);
+  if (FEET - tall < 990) {
+    F = Math.floor(F * (FEET - 990) / tall);
+    A = new Letter(la.g, la.color, F, 1, 'A'); B = new Letter(lb.g, lb.color, F, 7, 'B');
+  }
 }
 // together: B's left edge touching A's right edge, the two of them centred
 const gap = F * 0.03;
@@ -71,6 +77,11 @@ const pair = { ax: CX - span / 2 + A.bodyW / 2, bx: CX + span / 2 - B.bodyW / 2 
 const sep = clamp(2 * (HALF - reach(F)) - A.bodyW - B.bodyW, gap, F * 0.24);
 const spanA = A.bodyW + sep + B.bodyW;
 const apart = { ax: CX - spanA / 2 + A.bodyW / 2, bx: CX + spanA / 2 - B.bodyW / 2 };
+// the middle zone, between the cards and the taller letter's head (with room for a hop): the words' pictures go here
+// and are made to fit it (tall letters like h, k, t leave less room)
+const ZONE = { top: 664, bottom: Math.min(985, FEET - Math.max(A.height, B.height) - 32) };
+const MIDP = { x: CX, y: (ZONE.top + ZONE.bottom) / 2 };
+const MAXR = (ZONE.bottom - ZONE.top) / 2;
 
 const words = tl.words || [];
 const env = tl.env || [];
@@ -112,7 +123,6 @@ const beatPulse = (t) => { const b = beatAt(t); return b.k < 0 ? 0 : Math.max(0,
 
 // ---------- the timeline of the top zone: one card at a time
 const wordAt = (i) => C['word:' + spec.words[i].w];
-const callAt = (i) => C['call:' + spec.words[i].w];
 // (the chant's "Who says sh?" is sung before every word, but only the first one gets the card: a word's card and
 // picture stay until the next word, so they are up long enough to read)
 const firstTop = Math.min(...spec.words.map((w, i) => wordAt(i)));
@@ -165,9 +175,14 @@ const SPOT = {
   sand: { x: 768, y: 808, size: 220, par: 0.6, row: 'band' }, ground: { x: 768, y: 808, size: 220, par: 0.6, row: 'band' },
 };
 const BAND = { x: 768, y: 808, size: 220, par: 0.6, row: 'band' };
+for (const sp of [SPOT.sky, SPOT.sand, SPOT.ground, BAND]) {
+  // the circle (and its pop) fits between the cards and the head: a smaller circle, never a higher one
+  const room = ZONE.bottom - (ZONE.top + 18);
+  sp.size = Math.min(sp.size, room / 1.2); sp.y = Math.min(sp.y, ZONE.top + 18 + room / 2);
+}
 function spotOf(w, i) {
   if (LOOK.present === 'rosette') return { ...BAND, par: 1 };
-  if (LOOK.present === 'sides') return { x: i % 2 ? CX + 228 : CX - 228, y: 808, size: 220, par: 0, row: i % 2 ? 'right' : 'left' };
+  if (LOOK.present === 'sides') return { x: i % 2 ? CX + 228 : CX - 228, y: BAND.y, size: BAND.size, par: 0, row: i % 2 ? 'right' : 'left' };
   const s = SPOT[w.place] || SPOT.ground;
   return s.row === 'water' && !hasWater(worlds.walk) ? SPOT.ground : s;
 }
@@ -181,12 +196,12 @@ function leaveAt(i) {
   return C.recap + 0.2;
 }
 // the gift box comes 0.55 s before its word (after the word before it has gone)
-function giftIn(i) { const prev = i ? wordAt(i - 1) + 0.6 : C.walk + 1.0; return Math.max(prev, wordAt(i) - 0.55); }
+function giftIn(i) { return wordAt(i) - 0.04; }
 // the count's grid: rows of up to three tiles, centred over the letters
-const TILE = 160, TGAP = 24;
+const TILE = 150, TGAP = 22;
 const tilePos = (() => {
   const n = spec.words.length, rows = Math.ceil(n / 3), per = Math.ceil(n / rows), out = [];
-  const top = MID.y + 22 - (rows * TILE + (rows - 1) * TGAP) / 2;
+  const top = MIDP.y + 8 - (rows * TILE + (rows - 1) * TGAP) / 2;
   for (let i = 0; i < n; i++) {
     const r = Math.floor(i / per), inRow = Math.min(per, n - r * per), c = i - r * per;
     out.push({ x: CX + (c - (inRow - 1) / 2) * (TILE + TGAP), y: top + r * (TILE + TGAP) + TILE / 2 });
@@ -202,23 +217,26 @@ function present(t) {
     if (p === 'gift') {
       const g0 = giftIn(i);
       if (t < g0 || t >= tOut) return;
-      const ga = range(t, g0, g0 + 0.15) * (1 - range(t, tw, tw + 0.22));
-      const open = range(t, tw, tw + 0.5);
-      const a = range(t, tw, tw + 0.25) * (1 - range(t, tOut - 0.35, tOut));
-      out.push({ i, w, kind: 'gift', x: MID.x, y: MID.y - range(t, tOut - 0.35, tOut) * 50 + (1 - easeOut(open)) * 60 + Math.sin(t * 1.8) * 5,
-        size: 228, R: 126, a, box: { a: ga, s: 1 + 0.15 * open, x: MID.x, y: MID.y + 40 } });
+      const ga = range(t, g0, g0 + 0.1) * (1 - range(t, tw + 0.16, tw + 0.36));   // the box: in, a shake, gone
+      const open = range(t, tw + 0.08, tw + 0.5), lv = range(t, tOut - 0.3, tOut), k = 1 - 0.3 * lv;
+      const a = range(t, tw + 0.08, tw + 0.3) * (1 - lv);
+      const R = Math.min(126, MAXR - 10);
+      out.push({ i, w, kind: 'gift', x: MIDP.x, y: MIDP.y - lv * 28 + (1 - easeOut(open)) * 50 + Math.sin(t * 1.8) * 4,
+        size: R * 1.81 * k, R: R * k, a, box: { a: ga, s: 1 + 0.12 * range(t, tw, tw + 0.3), x: MIDP.x, y: MIDP.y + 20 } });
       return;
     }
     if (t < tw - 0.02 || t >= tOut) return;
     if (p === 'glow') {
-      const e = easeOut(range(t, tw, tw + 0.6)), lv = range(t, tOut - 0.4, tOut);
-      out.push({ i, w, kind: 'glow', x: MID.x, y: MID.y + (1 - e) * 60 - lv * 50 + Math.sin(t * 1.6) * 6, size: 228, R: 126, a: range(t, tw, tw + 0.35) * (1 - lv) });
+      const e = easeOut(range(t, tw, tw + 0.6)), lv = range(t, tOut - 0.3, tOut), k = 1 - 0.3 * lv;
+      const R = Math.min(126, MAXR - 10);
+      out.push({ i, w, kind: 'glow', x: MIDP.x, y: MIDP.y + (1 - e) * 60 - lv * 28 + Math.sin(t * 1.6) * 5, size: R * 1.81 * k, R: R * k, a: range(t, tw, tw + 0.35) * (1 - lv) });
     } else if (p === 'spot') {
       const s = lerp(1.32, 1, backOut(range(t, tw, tw + 0.25), 1.2)) * (1 + 0.04 * beatPulse(t)) * (1 - 0.1 * range(t, tOut - 0.15, tOut));
-      out.push({ i, w, kind: 'spot', x: MID.x, y: MID.y, size: 244 * Math.min(1, s), R: 150, a: range(t, tw, tw + 0.08) * (1 - range(t, tOut - 0.15, tOut)), squash: s });
+      const R = Math.min(142, MAXR);
+      out.push({ i, w, kind: 'spot', x: MIDP.x, y: MIDP.y, size: R * 1.72 * Math.min(1, s), R, a: range(t, tw, tw + 0.08) * (1 - range(t, tOut - 0.15, tOut)), squash: s });
     } else if (p === 'tiles') {
       const pos = tilePos[i], s = lerp(0.8, 1, backOut(range(t, tw, tw + 0.35), 1.4));
-      out.push({ i, w, kind: 'tile', x: pos.x, y: pos.y, size: 124 * s, R: TILE / 2 * s, a: range(t, tw, tw + 0.12) * (1 - range(t, tOut - 0.2, tOut)), num: i + 1 });
+      out.push({ i, w, kind: 'tile', x: pos.x, y: pos.y, size: 118 * s, R: TILE / 2 * s, a: range(t, tw, tw + 0.12) * (1 - range(t, tOut - 0.2, tOut)), num: i + 1 });
     } else {
       const spot = spotOf(w, i);
       const x = spot.x - (sNow - scrollAt(tw)) * spot.par;
@@ -258,9 +276,9 @@ function claps(t) {
 function itemBox(it) {
   if (it.kind === 'claps') return [it.x - it.size / 2, it.y - it.size / 2, it.x + it.size / 2, it.y + it.size / 2];
   if (it.kind === 'water') return [it.x - it.size / 2, it.y - it.size / 2 - (it.jump ? 10 : 0), it.x + it.size / 2, it.y + it.size / 2];
-  if (it.kind === 'rosette') return [it.x - it.R * 1.06, it.y - it.R * 1.06, it.x + it.R * 1.06, it.y + it.R * 1.25];
+  if (it.kind === 'rosette') return [it.x - it.R * 1.06, it.y - it.R * 1.06, it.x + it.R * 1.06, it.y + it.R * 1.12];
   if (it.kind === 'gift') return [it.x - it.R * 1.25, it.y - it.R * 1.25, it.x + it.R * 1.25, Math.max(it.y + it.R * 1.25, it.box.y + 110)];
-  if (it.kind === 'spot') return [it.x - it.R, it.y - it.R, it.x + it.R, it.y + it.R];
+  if (it.kind === 'spot') return [it.x - it.R, it.y - it.R, it.x + it.R, it.y + it.R + 7];
   if (it.kind === 'glow') return [it.x - it.R * 1.25, it.y - it.R * 1.25, it.x + it.R * 1.25, it.y + it.R * 1.25];
   return [it.x - it.R, it.y - it.R, it.x + it.R + 5, it.y + it.R + 9];
 }
@@ -279,14 +297,14 @@ function drawPresent(c, t) {
       glowBubble(c, it.x, it.y, it.R, it.a);
       probeBox(c, 'bubble', it.x - it.R, it.y - it.R, it.x + it.R, it.y + it.R, { role: 'prop', group: g, alpha: it.a });
     } else if (it.kind === 'spot') {
-      c.save(); c.globalAlpha *= it.a; c.beginPath(); c.rect(0, 664, W, 320); c.clip(); rays(c, it.x, it.y, 300, t, beatPulse(t), SOUND_COLOR); c.restore();
-      disc(c, it.x, it.y, 142, lip(worlds.walk), it.a);
-      probeBox(c, 'spot', it.x - 142, it.y - 142, it.x + 142, it.y + 149, { role: 'prop', group: g, alpha: it.a });
+      c.save(); c.globalAlpha *= it.a; c.beginPath(); c.rect(0, ZONE.top, W, ZONE.bottom - ZONE.top + 20); c.clip(); rays(c, it.x, it.y, 300, t, beatPulse(t), SOUND_COLOR); c.restore();
+      disc(c, it.x, it.y, it.R, lip(worlds.walk), it.a);
+      probeBox(c, 'spot', it.x - it.R, it.y - it.R, it.x + it.R, it.y + it.R + 7, { role: 'prop', group: g, alpha: it.a });
     } else if (it.kind === 'tile') {
       tile(c, it.x, it.y, it.R * 2, it.num, SOUND_COLOR, L, it.a);
-      probeBox(c, 'tile', it.x - it.R - 30, it.y - it.R - 30, it.x + it.R, it.y + it.R + 9, { role: 'prop', group: g, alpha: it.a });
+      probeBox(c, 'tile', it.x - it.R - 16, it.y - it.R - 16, it.x + it.R, it.y + it.R + 9, { role: 'prop', group: g, alpha: it.a });
     } else if (it.kind === 'gift') {
-      if (it.box.a > 0.01) asRole('prop', g, () => drawImg(c, img.wrapped_gift, it.box.x, it.box.y, 180 * it.box.s, Math.sin(t * 9) * 0.05 * (1 - it.box.a), it.box.a));
+      if (it.box.a > 0.01) asRole('prop', g, () => drawImg(c, img.wrapped_gift, it.box.x, it.box.y, 200 * it.box.s, Math.sin(t * 30) * 0.08, it.box.a));
       if (it.a > 0.01) glowBubble(c, it.x, it.y, it.R, it.a * 0.9);
       if (it.a > 0.01) probeBox(c, 'bubble', it.x - it.R, it.y - it.R, it.x + it.R, it.y + it.R, { role: 'prop', group: g, alpha: it.a });
       if (t >= wordAt(it.i) && t < wordAt(it.i) + 0.7) sparkles(c, it.x, it.y, t, wordAt(it.i), K.mango, 8, 170);
@@ -546,10 +564,10 @@ function renderAt(t) {
   // the snake boat in front of their legs, the oars from their outer hands
   if (boatOn(t)) {
     const a = toWalk * (1 - back);
-    ctx.save(); ctx.globalAlpha = a; probe.alphaMul = a;
+    ctx.save(); ctx.globalAlpha = a; probe.alphaMul = a; probe.layer = 'walk';
     if (t >= C.walk && t < C.recap) { const b = beatAt(t), ph = ((b.k + b.u) / 2) * Math.PI * 2; oar(ctx, A.last.hands.L, -1, ph, FEET + 10); oar(ctx, B.last.hands.R, 1, ph + 0.4, FEET + 10); }
     snakeBoat(ctx, t, 190, 860, FEET - 52, boatBob(t));
-    ctx.restore(); probe.alphaMul = 1;
+    ctx.restore(); probe.alphaMul = 1; probe.layer = null;
   }
   // sunglasses on (the beach): they slide down onto both faces after the gag
   if (LOOK.ambient.includes('sunglasses') && t >= C.walk + 0.7 && (C.outroScene == null || t < C.outroScene)) {
@@ -571,7 +589,8 @@ function renderAt(t) {
     // no picture for the whole burst (none when both have one: the hop alone is the beat)
     const s = pop(t, e, 0.3) * (1 - range(t, e + 0.6, e + 0.9));
     const inGag = t < C.walk + 0.5 || (C.outroScene != null && t >= C.outroScene);
-    const at = inGag ? burstSpot(G) : GENTLE ? null : echoSpot(e);   // the lullaby: a hop, no burst
+    // in the gag (before the walk) a hop only: the gag's own puffs and bursts are there
+    const at = t < C.walk + 0.5 ? null : inGag ? burstSpot(G) : GENTLE ? null : echoSpot(e);   // the lullaby: a hop, no burst
     if (at) burst(ctx, at.x, at.y, s * (at.s ?? 0.85), soundParts(GRAPH + '!'), { rot: -0.1 });
   }
   cards(t);

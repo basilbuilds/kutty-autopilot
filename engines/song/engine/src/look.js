@@ -241,7 +241,7 @@ export function rosette(ctx, x, y, R, c1, c2, t, a = 1) {
   ctx.save(); ctx.globalAlpha *= a;
   for (const [dx, col] of [[-1, c1], [1, c2]]) {   // ribbons
     ctx.fillStyle = col; ctx.save(); ctx.translate(x + dx * R * 0.28, y + R * 0.6); ctx.rotate(dx * 0.18 + Math.sin(t * 4 + dx) * 0.05);
-    ctx.beginPath(); ctx.moveTo(-R * 0.17, 0); ctx.lineTo(R * 0.17, 0); ctx.lineTo(R * 0.17, R * 0.62); ctx.lineTo(0, R * 0.5); ctx.lineTo(-R * 0.17, R * 0.62); ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.moveTo(-R * 0.17, 0); ctx.lineTo(R * 0.17, 0); ctx.lineTo(R * 0.17, R * 0.5); ctx.lineTo(0, R * 0.38); ctx.lineTo(-R * 0.17, R * 0.5); ctx.closePath(); ctx.fill(); ctx.restore();
   }
   const n = 18;
   ctx.fillStyle = c1; ctx.beginPath();
@@ -269,7 +269,7 @@ export function tile(ctx, x, y, S, num, color, lip, a = 1) {
   ctx.fillStyle = 'rgba(43,35,80,0.16)'; rrect(ctx, x - S / 2 + 5, y - S / 2 + 12, S, S, 30); ctx.fill();
   ctx.fillStyle = lip; rrect(ctx, x - S / 2, y - S / 2 + 9, S, S, 30); ctx.fill();
   ctx.fillStyle = '#FFFFFF'; rrect(ctx, x - S / 2, y - S / 2, S, S, 30); ctx.fill();
-  const bx = x - S / 2 + 8, by = y - S / 2 + 8, br = 30;
+  const bx = x - S / 2 + 14, by = y - S / 2 + 14, br = 30;
   ctx.fillStyle = color; ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5; ctx.stroke();
   ctx.fillStyle = '#FFFFFF'; ctx.font = '700 44px Andika'; ctx.textAlign = 'center'; ctx.fillText(String(num), bx, by + 15); ctx.textAlign = 'left';

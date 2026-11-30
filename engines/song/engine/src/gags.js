@@ -174,7 +174,7 @@ export const GAGS = {
           puff(ctx, G.CX + 84 + (k % 2 ? 16 : -6), Math.min(A.last.top, B.last.top) - 40 - u * 180, 'sss', G.spec.letters[0].color, Math.sin(u * Math.PI), 0.8 + u * 0.3);
         }
       }
-      if (B.last) burst(ctx, B.last.x + 40, B.last.top - 110, pop(t, cueBSound(C), 0.3) * (1 - range(t, C.together + 0.2, C.together + 0.5)), [{ text: 'shhh!', color: K.ink }], { edge: G.spec.letters[1].color });
+      if (B.last) burst(ctx, B.last.x + 40, B.last.top - 150, pop(t, cueBSound(C), 0.3) * (1 - range(t, C.together + 0.2, C.together + 0.5)), [{ text: 'shhh!', color: K.ink }], { edge: G.spec.letters[1].color });
       mergeBurst(ctx, t, G);
     },
     outro(ctx, t, G) {

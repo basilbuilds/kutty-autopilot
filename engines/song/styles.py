@@ -16,7 +16,8 @@ import datetime as dt
 #   look      one line for Claude and the README (what the viewer sees)
 #   walk      the world after the gag (the gag keeps its own world first)
 #   words     how many picture words (min, max) suit its shape
-#   chunks    verse, chorus, outro durations in ms (a slow style sings fewer words in more time)
+#   chunks    the verse's ms, the chorus's ms per sung line, the outro's ms. The chorus grows with its lines: the music
+#             model drops lines it has no time for (2026-11-30: 5 lines in 11 s lost one; the lullaby at 72 bpm lost three)
 #   music     positive and negative styles for the verse; the chorus and outro add theirs ("same singer" first)
 #   chorus    the chorus pattern: how each word is sung ({S} the sound capitalised, {s} the sound, {w} the word,
 #             {n} the word's number in words, {tag} a short tag Claude writes, one per word)
@@ -27,7 +28,7 @@ import datetime as dt
 #   settle    seconds after a word is sung until its picture has settled (the reviewer's still is taken then)
 STYLES = {
     'clap': dict(
-        name='Clap-along pop', walk='kovalam', words=(4, 6), chunks=(10500, 9000, 4500),
+        name='Clap-along pop', walk='kovalam', words=(4, 6), chunks=(10500, 2300, 4500),
         look='upbeat pop: the letters walk and hop through a sunny world past each word in a white circle, clapping hands pop on every word, confetti on the recap',
         music=(["upbeat children's pop song", "Indian English female singer", "sweet clear vocal",
                 "a group of children sings along on the chorus", "handclaps on every beat", "ukulele", "glockenspiel",
@@ -38,28 +39,32 @@ STYLES = {
         chorus='{S}, {s}, {w}!', per_line=2, tail='Clap your hands and sing with me!',
         outro='{L1} and {L2} say {s}!'),
     'lullaby': dict(
-        name='Moonlight lullaby', walk='night', words=(4, 4), chunks=(12000, 11500, 5500), settle=0.7,
+        # 88 bpm and longer chunks: at 72 bpm in 12 s the music model dropped whole lines, the hook among them
+        # (2026-11-30: it began with the third line)
+        name='Moonlight lullaby', walk='night', words=(4, 4), chunks=(14000, 3250, 5000), settle=0.7,
         look='a night-time lullaby: moon and stars, the letters sway slowly hand in hand, each word rises in a glowing bubble in the middle of the sky, sleepy eyes at the end',
         music=(["gentle lullaby for small children", "Indian English female singer", "soft warm vocal", "music box",
-                "soft piano", "celesta", "slow 72 bpm", "calm and dreamy", "every word sung slowly and clearly",
+                "soft piano", "celesta", "88 bpm", "calm and dreamy", "every lyric line sung, in order, clearly",
                 "great production quality", "the singer starts on the first beat"],
                ["drums", "loud", "fast", "rap", "autotune", "male vocal", "long instrumental intro", "mumbled lyrics"]),
-        chorus_music=(["same singer", "soft and slow", "music box", "clear diction"], ["drums", "fast", "mumbled lyrics"]),
+        chorus_music=(["same singer", "soft and gentle", "music box", "every word sung clearly"], ["drums", "fast", "mumbled lyrics"]),
         chorus='{S}, {s}, {w}, {tag}.', per_line=1, tags=['sleep tight', 'close your eyes', 'stars so bright', 'sweet dreams'],
         outro='Goodnight! {L1} and {L2} say {s}.'),
     'boat': dict(
-        name='Vallam kali boat song', walk='vallamkali', words=(4, 5), chunks=(10500, 11000, 4500),
-        look='a Kerala boat-race song: a snake boat glides on the river, the letters stand on the bank and clap the rowing rhythm, words float up on the water or pop up on the bank',
+        name='Vallam kali boat song', walk='vallamkali', words=(4, 5), chunks=(10500, 2500, 4500),
+        look='a Kerala boat-race song: the letters ride a snake boat (chundan vallam) down a wide river and paddle on the beat, each word pops up in a white circle, left and right in turn',
         music=(["Kerala boat race song for children", "vanchipattu rowing rhythm", "chenda drum", "handclaps",
                 "a lead female singer sings each line and a group of children answers", "108 bpm",
                 "joyful festival energy", "clear Indian English vocal", "every word easy to hear",
                 "great production quality", "the singer starts on the first beat"],
                ["rap", "autotune", "electronic", "mumbled lyrics", "long instrumental intro", "male vocal"]),
         chorus_music=(["same singer", "the children answer every line", "chenda drum and claps", "clear diction"], ["rap", "mumbled lyrics"]),
-        chorus='{S}, {s}, {w}! Thei, thei, thei!', per_line=1,
-        outro='Thei, thei! {L1} and {L2} say {s}!'),
+        # "Thei, thei, thei" (the boat song's own refrain) came back as "A-A, day": in a phonics song it sounds like
+        # the ai sound, and the model lost three words around it (2026-11-30). "Paddle, paddle" has none of the sounds.
+        chorus='{S}, {s}, {w}! Paddle, paddle!', per_line=1,
+        outro='Paddle home! {L1} and {L2} say {s}!'),
     'chant': dict(
-        name='Call and response chant', walk='pooram', words=(4, 5), chunks=(10000, 11000, 4500),
+        name='Call and response chant', walk='pooram', words=(4, 5), chunks=(10000, 2600, 4500),
         look='a call-and-response chant on a festival stage: the teacher asks "Who says sh?", the children answer, each word slams into a spotlight in the middle, the letters bounce on the beat',
         music=(["kids call and response chant", "a female teacher calls and a group of children answers",
                 "steady hip hop beat for kids", "boom bap drums", "finger snaps", "96 bpm", "spoken-sung, clear and slow",
@@ -70,7 +75,7 @@ STYLES = {
         chorus='Who says {s}? {S}, {s}, {w}!', per_line=1,
         outro='{L1} and {L2} say {s}!'),
     'parade': dict(
-        name='Marching band', walk='onam', words=(4, 6), chunks=(10000, 9500, 4500),
+        name='Marching band', walk='onam', words=(4, 6), chunks=(10000, 2400, 4500),
         look='a festival parade: bunting over the street, the letters march with their knees up, each word passes on a parade rosette with ribbons',
         music=(["children's marching band song", "snare drum", "bass drum", "brass band", "trumpets", "glockenspiel",
                 "116 bpm march", "proud and happy", "Indian English female singer", "clear vocal",
@@ -81,7 +86,7 @@ STYLES = {
         chorus='Left, right, {s}, {s}, {w}!', per_line=1,
         outro='March along! {L1} and {L2} say {s}!'),
     'beach': dict(
-        name='Kovalam calypso', walk='kovalam', words=(4, 5), chunks=(10500, 10500, 4500),
+        name='Kovalam calypso', walk='kovalam', words=(4, 5), chunks=(10500, 2600, 4500),
         look='a sunny calypso on Kovalam beach: the letters put on sunglasses and sway, words ride in on the waves or pop up on the sand',
         music=(["calypso children's song", "steel drums", "ukulele", "shaker", "offbeat reggae rhythm", "100 bpm",
                 "sunny and relaxed", "Indian English female singer", "warm clear vocal", "every word easy to hear",
@@ -91,7 +96,7 @@ STYLES = {
         chorus='{S}, {s}, {w}, {tag}!', per_line=1, tags=['by the sea', 'in the sun', 'on the sand', 'having fun', 'sway with me'],
         outro='Sway along! {L1} and {L2} say {s}!'),
     'count': dict(
-        name='Counting song', walk='munnar', words=(4, 5), chunks=(10000, 11000, 4500),
+        name='Counting song', walk='munnar', words=(4, 5), chunks=(10000, 2600, 4500),
         look='a counting song: each word fills a numbered tile (1, 2, 3...) in a grid above the letters, the letters hop on every number',
         music=(["nursery counting song", "piano", "xylophone", "pizzicato strings", "104 bpm", "playful and clear",
                 "Indian English female singer", "sweet clear vocal", "every word easy to hear",
@@ -101,7 +106,7 @@ STYLES = {
         chorus='{S}, {s}, {w}! That is {n}!', per_line=1,
         outro='{L1} and {L2} say {s}!'),
     'carol': dict(
-        name='Christmas carol', walk='night', words=(4, 5), chunks=(11000, 10000, 5000), season=((12, 15), (1, 5)), settle=0.6,
+        name='Christmas carol', walk='night', words=(4, 5), chunks=(11000, 2400, 5000), season=((12, 15), (1, 5)), settle=0.6,
         look='a Christmas carol: fairy lights and a paper star lantern at night, each word pops out of a gift box in the middle',
         music=(["Christmas carol for children", "sleigh bells", "celesta", "warm strings",
                 "a soft children's choir on the chorus", "96 bpm", "joyful and cosy", "Indian English female singer",
@@ -169,11 +174,29 @@ def outro_line(style, l1, l2, sing):
     return STYLES[style]['outro'].format(L1=l1, L2=l2, s=sing)
 
 
+def chorus_ms(style, lines):
+    """the chorus's length for this many sung lines (and a breath at the end)"""
+    return int(STYLES[style]['chunks'][1] * lines + 600)
+
+
+def fit(spec, style):
+    """the style's music on a spec's three chunks: its styles, and lengths that fit the lyrics as written"""
+    ch = (spec.get('song') or {}).get('chunks') or []
+    if len(ch) != 3:
+        return spec
+    ref = chunks(style, ch[0]['text'], [l for l in ch[1]['text'].split('\n')[1:] if l.strip()], '')
+    for c, r in zip(ch, ref):
+        c.update({k: r[k] for k in ('positive_styles', 'negative_styles', 'duration_ms')})
+    spec['style'] = style
+    return spec
+
+
 def chunks(style, verse_text, chorus, outro):
     st = STYLES[style]
     pos, neg = st['music']
     cpos, cneg = st['chorus_music']
-    dv, dc, do = st['chunks']
+    dv, _, do = st['chunks']
+    dc = chorus_ms(style, len(chorus))
     return [
         {'text': verse_text, 'duration_ms': dv, 'positive_styles': list(pos), 'negative_styles': list(neg)},
         {'text': '[Chorus]\n' + '\n'.join(chorus), 'duration_ms': dc, 'positive_styles': list(cpos), 'negative_styles': list(cneg)},

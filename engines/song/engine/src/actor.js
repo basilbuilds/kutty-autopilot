@@ -195,7 +195,12 @@ export class Letter {
     // the whole letter (body, hands, shoes) in canvas pixels
     const P = this._pts;
     this.last.box = [Math.min(...P.map(p => p[0] - p[2])), Math.min(...P.map(p => p[1] - p[2])), Math.max(...P.map(p => p[0] + p[2])), Math.max(...P.map(p => p[1] + p[2]))].map(v => Math.round(v));
-    if (probe.on) probe.items.push({ name: 'letter:' + this.id, role: 'letter', box: this.last.box, alpha: +(ctx.globalAlpha * probe.alphaMul).toFixed(3),
+    // its parts for the checks: the body (the glyph's corners) and each hand (a picture may sit near a raised hand
+    // without touching the body; one box round both is mostly empty)
+    const body = P.filter(p => !p[2]), hands = Object.values(this._hands || {});
+    const parts = [[Math.min(...body.map(p => p[0])), Math.min(...body.map(p => p[1])), Math.max(...body.map(p => p[0])), Math.max(...body.map(p => p[1]))]]
+      .concat(hands.map(h => [h.x - this.F * 0.04 * sc, h.y - this.F * 0.04 * sc, h.x + this.F * 0.04 * sc, h.y + this.F * 0.04 * sc])).map(b => b.map(v => Math.round(v)));
+    if (probe.on) probe.items.push({ name: 'letter:' + this.id, role: 'letter', box: this.last.box, parts, alpha: +(ctx.globalAlpha * probe.alphaMul).toFixed(3),
       free: !!s.free, entering: !!s.entering, x: Math.round(s.x), scale: sc, body: [Math.round(this.last.left), Math.round(this.last.right)],
       face: [this._face.x - this._face.r, this._face.y - this._face.r, this._face.x + this._face.r, this._face.y + this._face.r].map(v => Math.round(v)) });
     ctx.restore();

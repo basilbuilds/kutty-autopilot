@@ -186,7 +186,7 @@ def still_moments(tl, spec):
     # one still per word, so the reviewer sees every word's card (with two, it reported the others as missing); taken
     # when its card and picture have settled, before the next word's call or card
     nxt = [ws[i + 1] if i + 1 < len(ws) else C['recap'] for i in range(len(ws))]
-    moments += [(f'4-word{k + 1}-{w["w"]}', max(t + 0.3, min(t + settle, nxt[k] - 0.2))) for k, (w, t) in enumerate(zip(spec['words'], ws))]
+    moments += [(f'4-word{k + 1}-{w["w"]}', max(t + 0.3, min(t + settle, nxt[k] - 0.4))) for k, (w, t) in enumerate(zip(spec['words'], ws))]
     # the recap cards come in 0.08 s apart: the still once the last one is in, before they go
     last_in = C['recap'] + (len(spec['words']) - 1) * 0.08 + 0.4
     fade = min(C['logo'] - 0.25, C.get('outroScene') or 1e9)
@@ -246,6 +246,13 @@ def _hit(a, b, m=6):
     return min(a[2], b[2]) - max(a[0], b[0]) > m and min(a[3], b[3]) - max(a[1], b[1]) > m
 
 
+def _pic_px(i):
+    """how big a picture reads: its visible pixels (the emoji's alpha box), or 180 when it is drawn 200 px or more
+    (some emoji, like the wing, leave a wide empty margin: drawn at 220 they show 167 px)"""
+    vis = max(i['box'][2] - i['box'][0], i['box'][3] - i['box'][1])
+    return max(vis, 180) if i.get('drawn', 0) >= 200 else vis
+
+
 def _label(i):
     return (i.get('text') or i['name'])[:40]
 
@@ -261,7 +268,7 @@ def probe_checks(work, spec=None):
     walk, logo = T['walk'], T['logo']
     back = T['outroScene'] + 0.5 if T.get('outroScene') is not None else 1e9
     up, out_props, out_text, overlaps, out_letters, covered = (0.0, ''), [], [], [], [], []
-    text_hits, decor_hits = [], []
+    text_hits, decor_hits, pic_letter = [], [], []
     off_max, off_at, centred_frames = 0.0, '', 0
     seen, events, gag_at, word_px = {}, [0.0], None, {}
     emoji_word = {w.get('emoji'): w['w'] for w in spec.get('words', [])}
@@ -274,13 +281,13 @@ def probe_checks(work, spec=None):
                 up = (i['up'], f"{i['name']} at {t:.1f} s")
             # a word's picture big in a card counts for the word too
             if i.get('img') and i['role'] == 'card' and i['name'] in emoji_word and i.get('alpha', 1) >= 0.5:
-                g = emoji_word[i['name']]; word_px[g] = max(word_px.get(g, 0), max(i['box'][2] - i['box'][0], i['box'][3] - i['box'][1]))
+                g = emoji_word[i['name']]; word_px[g] = max(word_px.get(g, 0), _pic_px(i))
         props = [i for i in vis if i['role'] == 'prop']
         for i in props:
             if not _inside(i['box']):
                 out_props.append(f"{i['name']} at {t:.1f} s {i['box']}")
             if i.get('img') and (i.get('group') or '').startswith('word:'):
-                g = i['group'][5:]; word_px[g] = max(word_px.get(g, 0), max(i['box'][2] - i['box'][0], i['box'][3] - i['box'][1]))
+                g = i['group'][5:]; word_px[g] = max(word_px.get(g, 0), _pic_px(i))
         for i in vis:
             if (i['role'] == 'cardbox' or (i['role'] == 'mark' and i.get('box'))) and not _inside(i.get('box')):
                 out_text.append(f"{i['name']}{' ' + i['text'] if i.get('text') else ''} at {t:.1f} s {i['box']}")
@@ -308,6 +315,12 @@ def probe_checks(work, spec=None):
             for L in faces:
                 if _hit(a['box'], L['face']):
                     text_hits.append(f"{_label(a)} over the face of {L['name']} at {t:.1f} s")
+        # a word's picture never behind or over a letter (a head, a raised hand)
+        for b in pics:
+            if (b.get('group') or '').startswith('word:'):
+                for L in [i for i in shown if i['role'] == 'letter']:
+                    if any(_hit(b['box'], part) for part in (L.get('parts') or [L['box']])):
+                        pic_letter.append(f"{b['name']} and {L['name']} at {t:.1f} s")
         # scenery never behind or over a picture or a card
         for d in [i for i in shown if i['role'] == 'decor' and i.get('box')]:
             for b in pics + [i for i in shown if i['role'] == 'cardbox']:
@@ -373,6 +386,7 @@ def probe_checks(work, spec=None):
         'bursts_clear': {'ok': not covered, 'covering': few(covered)},
         'text_clear': {'ok': not text_hits, 'overlaps': few(text_hits)},
         'scenery_clear': {'ok': not decor_hits, 'overlaps': few(decor_hits)},
+        'pictures_clear_of_letters': {'ok': not pic_letter, 'overlaps': few(pic_letter)},
         'stills_settled': {'ok': bool(still_frames) and not unsettled, 'unsettled': few(unsettled), 'stills': len(still_frames)},
     }
 
