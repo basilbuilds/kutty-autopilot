@@ -61,7 +61,8 @@ export function paintWorld(ctx, world, t, scroll, seed = 3, opts = {}) {
   }
   // sun with a soft glow
   if (!w.night) {
-  const sx = W * 0.8, sy = HORIZON * 0.3, sr = unit * 0.075;
+  // the sun and the clouds stay above the cards (y 300 to 660): nothing busy behind the text
+  const sx = W * 0.84, sy = 172, sr = unit * 0.075;
   ctx.fillStyle = 'rgba(255,224,102,0.25)';
   ctx.beginPath(); ctx.arc(sx, sy, sr * (1.9 + 0.08 * Math.sin(t * 2 * Math.PI * 0.4)), 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#FFD43B';
@@ -74,16 +75,33 @@ export function paintWorld(ctx, world, t, scroll, seed = 3, opts = {}) {
     const speed = 14 + k * 5;
     const span = W * 1.4;
     const x = ((k * 0.29 * span + t * speed + scroll * 0.06 * (k + 1)) % span);
-    cloud(ctx, W * 1.15 - x, HORIZON * (0.14 + 0.13 * k), unit * (0.05 + 0.012 * k));
+    cloud(ctx, W * 1.15 - x, k % 2 ? 214 : 118, unit * (0.045 + 0.008 * k));
   }
 
   // something behind the hills (a gag's moon rising)
   if (opts.sky) opts.sky(ctx);
   // far and near hills
   ctx.fillStyle = w.far; hills(ctx, HORIZON, unit * 0.11, 2.2, 0.7, seed, scroll * 0.15); ctx.fill();
-  if (w.decor === 'kovalam') lighthouse(ctx, 300 - scroll * 0.05, HORIZON + 10, 330);
+  if (w.decor === 'kovalam') lighthouse(ctx, 250 - scroll * 0.05, HORIZON + 10, 200);   // short: its lamp stays under the cards
   ctx.fillStyle = w.near; hills(ctx, HORIZON + unit * 0.05, unit * 0.07, 3.1, 0.2, seed * 2, scroll * 0.3); ctx.fill();
 
+  if (opts.river) {
+    // a wide river to the bottom of the frame (the boat song: the letters ride a snake boat on it)
+    const wg = ctx.createLinearGradient(0, GROUND_TOP, 0, H);
+    wg.addColorStop(0, lighten(w.water || '#1689C4', 0.3)); wg.addColorStop(1, w.water || '#1689C4');
+    ctx.fillStyle = wg; ctx.fillRect(0, GROUND_TOP, W, H - GROUND_TOP);
+    ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    for (let row = 0; row < 9; row++) {
+      const y = GROUND_TOP + 30 + row * 100;
+      ctx.beginPath();
+      for (let x = -20; x < W + 20; x += 8) {
+        const yy = y + Math.sin(((x + scroll * (0.5 + row * 0.12)) / W) * 7 + t * 2 * Math.PI * 0.3 + row) * 7;
+        x === -20 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy);
+      }
+      ctx.stroke();
+    }
+    return;
+  }
   if (w.water) {
     const wt = GROUND_TOP, wb = WATER_BOTTOM;
     const wg = ctx.createLinearGradient(0, wt, 0, wb);
@@ -135,24 +153,37 @@ export function lighthouse(ctx, x, base, h) {
 
 // Scenery that sits in the walk's world and scrolls with the ground: boats (small emoji) and palms or trees drawn as
 // shapes (sharp at any size). The intro and outro worlds have none: the gag's own things are the scenery there.
+// Where each piece stands is planned by main.js (planDecor) so that no piece is ever behind or over a word's picture
+// or a card: DECOR lists the pieces a world may have and their boxes; paintDecor draws the planned ones.
+export const DECOR_SPAN = W * 2.2;
+export const decorX = (x0, scroll, par = 1) => (((x0 - scroll * par) % DECOR_SPAN) + DECOR_SPAN) % DECOR_SPAN - 300;
+export const DECOR = {
+  backwaters: [{ kind: 'palm', y: WATER_BOTTOM + 10, h: 330, lean: 60, par: 1, prefer: [40, 1250, 1900] }],
+  kovalam: [{ kind: 'palm', y: WATER_BOTTOM + 20, h: 320, lean: -50, par: 1, prefer: [180, 1100, 1800] }],
+  munnar: [{ kind: 'tree', y: GROUND_TOP + 20, h: 230, w: 230, par: 0.55, prefer: [100, 1300] }],
+  spice: [{ kind: 'tree', y: GROUND_TOP + 20, h: 230, w: 230, par: 0.55, prefer: [100, 1300] }],
+  night: [{ kind: 'palm', y: GROUND_TOP + 30, h: 260, lean: 50, par: 0.55, dark: true, prefer: [100, 1300] }],
+  pooram: [{ kind: 'palm', y: GROUND_TOP + 30, h: 260, lean: 50, par: 0.55, prefer: [100, 1300] }],
+  onam: [{ kind: 'palm', y: GROUND_TOP + 30, h: 260, lean: 50, par: 0.55, prefer: [100, 1300] }],
+  vallamkali: [{ kind: 'palm', y: GROUND_TOP + 30, h: 260, lean: 50, par: 0.55, prefer: [100, 1300] }],
+};
+// the box a piece covers when its foot is at screen x
+export function decorBox(d, x) {
+  if (d.kind === 'palm') {
+    const len = d.h * 0.46, cx = x + d.lean, cy = d.y - d.h, w0 = d.h * 0.085;
+    return [Math.min(x - w0, cx - len * 0.95), cy - len * 0.5, Math.max(x + w0, cx + len * 0.95), d.y];
+  }
+  const ch = d.w * 0.7, ccy = d.y - d.h + ch / 2;
+  return [x - d.w / 2, ccy - ch * 0.56, x + d.w / 2, d.y];
+}
 export function paintDecor(ctx, world, t, scroll, img, opts = {}) {
-  if (opts.none) return;
-  const span = W * 2.2;
-  const at = (x0, par = 1) => (((x0 - scroll * par) % span) + span) % span - 300;
+  if (opts.none || !opts.items) return;
   asRole('decor', null, () => {
-    if (world === 'backwaters') {
-      drawImg(ctx, img.canoe, at(260), GROUND_TOP + 70 + Math.sin(t * 2) * 4, 150);
-      drawImg(ctx, img.sailboat, at(1500), GROUND_TOP + 40 + Math.sin(t * 1.7) * 4, 120);
-      for (const x0 of [40, 1250, 1900]) palmTree(ctx, at(x0), WATER_BOTTOM + 10, 330, t, { lean: 60, seed: x0 });
-    } else if (world === 'kovalam') {
-      drawImg(ctx, img.sailboat, 760 - scroll * 0.08, GROUND_TOP + 45 + Math.sin(t * 1.7) * 4, 110);
-      for (const x0 of [180, 1100, 1800]) palmTree(ctx, at(x0), WATER_BOTTOM + 20, 320, t, { lean: -50, seed: x0 });
-    } else if (world === 'munnar' || world === 'spice') {
-      for (const x0 of [100, 1300]) leafyTree(ctx, at(x0, 0.55), GROUND_TOP + 20, 230, 230, t, { flowers: false });
-    } else if (world === 'night') {
-      for (const x0 of [100, 1300]) palmTree(ctx, at(x0, 0.55), GROUND_TOP + 30, 260, t, { lean: 50, seed: x0, color: '#2E7D6A', colorBack: '#1F5A4C', coconuts: false });
-    } else {
-      for (const x0 of [100, 1300]) palmTree(ctx, at(x0, 0.55), GROUND_TOP + 30, 260, t, { lean: 50, seed: x0 });
+    for (const d of opts.items) {
+      const x = decorX(d.x0, scroll, d.par);
+      if (x < -400 || x > W + 400) continue;
+      if (d.kind === 'palm') palmTree(ctx, x, d.y, d.h, t, d.dark ? { lean: d.lean, seed: d.x0, color: '#2E7D6A', colorBack: '#1F5A4C', coconuts: false } : { lean: d.lean, seed: d.x0 });
+      else leafyTree(ctx, x, d.y, d.h, d.w, t, { flowers: false });
     }
   });
 }

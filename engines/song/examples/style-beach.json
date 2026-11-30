@@ -1,0 +1,165 @@
+{
+ "kind": "song",
+ "name": "ee-beach",
+ "sound": "ee",
+ "soundId": "ee",
+ "sing": "ee",
+ "soundColor": "#FF3D5F",
+ "letters": [
+  {
+   "g": "e",
+   "color": "#FF4F70"
+  },
+  {
+   "g": "e",
+   "color": "#FFC23C"
+  }
+ ],
+ "gag": "bee",
+ "worlds": {
+  "intro": "spice",
+  "walk": "kovalam"
+ },
+ "returnToIntro": true,
+ "words": [
+  {
+   "w": "bee",
+   "ml": "തേനീച്ച",
+   "emoji": "honeybee",
+   "place": "sky"
+  },
+  {
+   "w": "tree",
+   "ml": "മരം",
+   "emoji": "deciduous_tree",
+   "place": "ground"
+  },
+  {
+   "w": "sheep",
+   "ml": "ചെമ്മരിയാട്",
+   "emoji": "ewe",
+   "place": "ground"
+  },
+  {
+   "w": "cheese",
+   "ml": "ചീസ്",
+   "emoji": "cheese_wedge",
+   "place": "ground"
+  }
+ ],
+ "cues": [
+  [
+   "title",
+   "E and E"
+  ],
+  [
+   "answer",
+   "<S>"
+  ],
+  [
+   "gagA",
+   "A bee"
+  ],
+  [
+   "gagB",
+   "We smile"
+  ],
+  [
+   "gagBSound",
+   "<S>"
+  ],
+  [
+   "together",
+   "E and E together"
+  ],
+  [
+   "merge",
+   "say"
+  ],
+  [
+   "mergeSound",
+   "<S>"
+  ],
+  [
+   "word:bee",
+   "bee"
+  ],
+  [
+   "word:tree",
+   "tree"
+  ],
+  [
+   "word:sheep",
+   "sheep"
+  ],
+  [
+   "word:cheese",
+   "cheese"
+  ],
+  [
+   "recap",
+   "E and E say"
+  ],
+  [
+   "outro",
+   "<S>"
+  ]
+ ],
+ "cueOverrides": {},
+ "song": {
+  "model_id": "music_v2_5",
+  "chunks": [
+   {
+    "text": "[Verse]\nE and E, what do they say? Ee!\nA bee is buzzing in the tree all day.\nWe smile so big and sing a long eee!\nE and E together say ee!",
+    "duration_ms": 10500,
+    "positive_styles": [
+     "calypso children's song",
+     "steel drums",
+     "ukulele",
+     "shaker",
+     "offbeat reggae rhythm",
+     "100 bpm",
+     "sunny and relaxed",
+     "Indian English female singer",
+     "warm clear vocal",
+     "every word easy to hear",
+     "great production quality",
+     "the singer starts on the first beat"
+    ],
+    "negative_styles": [
+     "rap",
+     "autotune",
+     "heavy drums",
+     "mumbled lyrics",
+     "long instrumental intro",
+     "male vocal"
+    ]
+   },
+   {
+    "text": "[Chorus]\nEe, ee, bee, by the sea!\nEe, ee, tree, in the sun!\nEe, ee, sheep, on the sand!\nEe, ee, cheese, having fun!",
+    "duration_ms": 10500,
+    "positive_styles": [
+     "same singer",
+     "steel drums",
+     "swaying rhythm",
+     "clear diction"
+    ],
+    "negative_styles": [
+     "rap",
+     "mumbled lyrics"
+    ]
+   },
+   {
+    "text": "[Outro]\nSway along! E and E say ee!",
+    "duration_ms": 4500,
+    "positive_styles": [
+     "same singer",
+     "soft ending",
+     "music fades gently"
+    ],
+    "negative_styles": []
+   }
+  ]
+ },
+ "style": "beach"
+}

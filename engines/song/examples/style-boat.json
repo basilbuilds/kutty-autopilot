@@ -1,0 +1,174 @@
+{
+ "kind": "song",
+ "name": "oa-boat",
+ "sound": "oa",
+ "soundId": "oa",
+ "sing": "oh",
+ "soundColor": "#FF3D5F",
+ "letters": [
+  {
+   "g": "o",
+   "color": "#FF3D5F"
+  },
+  {
+   "g": "a",
+   "color": "#FFC23C"
+  }
+ ],
+ "gag": "boat",
+ "worlds": {
+  "intro": "backwaters",
+  "walk": "vallamkali"
+ },
+ "returnToIntro": true,
+ "words": [
+  {
+   "w": "boat",
+   "ml": "വള്ളം",
+   "emoji": "canoe",
+   "place": "sea"
+  },
+  {
+   "w": "goat",
+   "ml": "ആട്",
+   "emoji": "goat",
+   "place": "sand"
+  },
+  {
+   "w": "coat",
+   "ml": "കോട്ട്",
+   "emoji": "coat",
+   "place": "sand"
+  },
+  {
+   "w": "soap",
+   "ml": "സോപ്പ്",
+   "emoji": "soap",
+   "place": "sand"
+  },
+  {
+   "w": "road",
+   "ml": "റോഡ്",
+   "emoji": "motorway",
+   "place": "sand"
+  }
+ ],
+ "cues": [
+  [
+   "title",
+   "O and A"
+  ],
+  [
+   "answer",
+   "<S>"
+  ],
+  [
+   "gagA",
+   "O hops"
+  ],
+  [
+   "gagB",
+   "Wobble"
+  ],
+  [
+   "gagBSound",
+   "says <S>"
+  ],
+  [
+   "together",
+   "O and A together"
+  ],
+  [
+   "merge",
+   "say"
+  ],
+  [
+   "mergeSound",
+   "<S>"
+  ],
+  [
+   "word:boat",
+   "boat"
+  ],
+  [
+   "word:goat",
+   "goat"
+  ],
+  [
+   "word:coat",
+   "coat"
+  ],
+  [
+   "word:soap",
+   "soap"
+  ],
+  [
+   "word:road",
+   "road"
+  ],
+  [
+   "recap",
+   "O and A say"
+  ],
+  [
+   "outro",
+   "<S>"
+  ]
+ ],
+ "cueOverrides": {},
+ "song": {
+  "model_id": "music_v2_5",
+  "chunks": [
+   {
+    "text": "[Verse]\nO and A, what do they say? Oh!\nO hops in a boat and floats away.\nWobble, wobble, O says oh!\nO and A together say oh!",
+    "duration_ms": 10500,
+    "positive_styles": [
+     "Kerala boat race song for children",
+     "vanchipattu rowing rhythm",
+     "chenda drum",
+     "handclaps",
+     "a lead female singer sings each line and a group of children answers",
+     "108 bpm",
+     "joyful festival energy",
+     "clear Indian English vocal",
+     "every word easy to hear",
+     "great production quality",
+     "the singer starts on the first beat"
+    ],
+    "negative_styles": [
+     "rap",
+     "autotune",
+     "electronic",
+     "mumbled lyrics",
+     "long instrumental intro",
+     "male vocal"
+    ]
+   },
+   {
+    "text": "[Chorus]\nOh, oh, boat! Thei, thei, thei!\nOh, oh, goat! Thei, thei, thei!\nOh, oh, coat! Thei, thei, thei!\nOh, oh, soap! Thei, thei, thei!\nOh, oh, road! Thei, thei, thei!",
+    "duration_ms": 11000,
+    "positive_styles": [
+     "same singer",
+     "the children answer every line",
+     "chenda drum and claps",
+     "clear diction"
+    ],
+    "negative_styles": [
+     "rap",
+     "mumbled lyrics"
+    ]
+   },
+   {
+    "text": "[Outro]\nThei, thei! O and A say oh!",
+    "duration_ms": 4500,
+    "positive_styles": [
+     "same singer",
+     "soft ending",
+     "music fades gently"
+    ],
+    "negative_styles": []
+   }
+  ]
+ },
+ "style": "boat"
+}

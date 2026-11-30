@@ -1,0 +1,174 @@
+{
+ "kind": "song",
+ "name": "ai-count",
+ "sound": "ai",
+ "soundId": "ai",
+ "sing": "ay",
+ "soundColor": "#FF3D5F",
+ "letters": [
+  {
+   "g": "a",
+   "color": "#FF3D5F"
+  },
+  {
+   "g": "i",
+   "color": "#0FB5AE"
+  }
+ ],
+ "gag": "rain",
+ "worlds": {
+  "intro": "munnar",
+  "walk": "munnar"
+ },
+ "returnToIntro": true,
+ "words": [
+  {
+   "w": "rain",
+   "ml": "മഴ",
+   "emoji": "cloud_with_rain",
+   "place": "sky"
+  },
+  {
+   "w": "snail",
+   "ml": "ഒച്ച്",
+   "emoji": "snail",
+   "place": "sand"
+  },
+  {
+   "w": "train",
+   "ml": "തീവണ്ടി",
+   "emoji": "locomotive",
+   "place": "sand"
+  },
+  {
+   "w": "chain",
+   "ml": "ചങ്ങല",
+   "emoji": "chains",
+   "place": "sand"
+  },
+  {
+   "w": "paintbrush",
+   "ml": "പെയിന്റ് ബ്രഷ്",
+   "emoji": "paintbrush",
+   "place": "sand"
+  }
+ ],
+ "cues": [
+  [
+   "title",
+   "A and I"
+  ],
+  [
+   "answer",
+   "<S>"
+  ],
+  [
+   "gagA",
+   "Here comes"
+  ],
+  [
+   "gagB",
+   "Drip"
+  ],
+  [
+   "gagBSound",
+   "<S>"
+  ],
+  [
+   "together",
+   "A and I together"
+  ],
+  [
+   "merge",
+   "say"
+  ],
+  [
+   "mergeSound",
+   "<S>"
+  ],
+  [
+   "word:rain",
+   "rain"
+  ],
+  [
+   "word:snail",
+   "snail"
+  ],
+  [
+   "word:train",
+   "train"
+  ],
+  [
+   "word:chain",
+   "chain"
+  ],
+  [
+   "word:paintbrush",
+   "paintbrush"
+  ],
+  [
+   "recap",
+   "A and I say"
+  ],
+  [
+   "outro",
+   "<S>"
+  ]
+ ],
+ "cueOverrides": {},
+ "song": {
+  "model_id": "music_v2_5",
+  "chunks": [
+   {
+    "text": "[Verse]\nA and I, what do they say? Ay!\nHere comes the rain, a rainy day!\nDrip, drop, the rain on our roof says ay!\nA and I together say ay!",
+    "duration_ms": 10000,
+    "positive_styles": [
+     "nursery counting song",
+     "piano",
+     "xylophone",
+     "pizzicato strings",
+     "104 bpm",
+     "playful and clear",
+     "Indian English female singer",
+     "sweet clear vocal",
+     "every word easy to hear",
+     "great production quality",
+     "the singer starts on the first beat"
+    ],
+    "negative_styles": [
+     "rap",
+     "heavy drums",
+     "autotune",
+     "mumbled lyrics",
+     "long instrumental intro",
+     "male vocal"
+    ]
+   },
+   {
+    "text": "[Chorus]\nAy, ay, rain! That is one!\nAy, ay, snail! That is two!\nAy, ay, train! That is three!\nAy, ay, chain! That is four!\nAy, ay, paintbrush! That is five!",
+    "duration_ms": 11000,
+    "positive_styles": [
+     "same singer",
+     "xylophone",
+     "counting along",
+     "clear diction"
+    ],
+    "negative_styles": [
+     "rap",
+     "mumbled lyrics"
+    ]
+   },
+   {
+    "text": "[Outro]\nA and I say ay!",
+    "duration_ms": 4500,
+    "positive_styles": [
+     "same singer",
+     "soft ending",
+     "music fades gently"
+    ],
+    "negative_styles": []
+   }
+  ]
+ },
+ "style": "count"
+}

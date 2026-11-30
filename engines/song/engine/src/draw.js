@@ -59,8 +59,8 @@ export const EMOJI_MAX = 256;
 //   letter  the two letter characters
 //   mark    something new on screen that is not a picture (a card's text, a burst, a world, a pose)
 // `group` joins things drawn as one (Unni in her cradle, the bee in its tree): they may overlap each other.
-export const probe = { on: false, items: [], role: 'prop', group: null, alphaMul: 1 };
-export function probeReset() { probe.items = []; probe.role = 'prop'; probe.group = null; probe.alphaMul = 1; }
+export const probe = { on: false, items: [], role: 'prop', group: null, alphaMul: 1, layer: null };
+export function probeReset() { probe.items = []; probe.role = 'prop'; probe.group = null; probe.alphaMul = 1; probe.layer = null; }
 // run fn with a role and group for everything it draws
 export function asRole(role, group, fn) {
   const r = probe.role, g = probe.group;
@@ -73,7 +73,7 @@ export function probeBox(ctx, name, x0, y0, x1, y1, o = {}) {
   const m = ctx.getTransform();
   const pts = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-  probe.items.push({ name, role: o.role ?? probe.role, group: o.group ?? probe.group ?? null,
+  probe.items.push({ name, role: o.role ?? probe.role, group: o.group ?? probe.group ?? null, layer: probe.layer,
     alpha: +(ctx.globalAlpha * probe.alphaMul * (o.alpha ?? 1)).toFixed(3),
     box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)].map(v => Math.round(v)), ...(o.extra || {}) });
 }

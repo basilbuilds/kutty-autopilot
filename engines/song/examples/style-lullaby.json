@@ -1,0 +1,167 @@
+{
+ "kind": "song",
+ "name": "oo-lullaby",
+ "sound": "oo",
+ "soundId": "oo2",
+ "sing": "oo",
+ "soundColor": "#FF3D5F",
+ "letters": [
+  {
+   "g": "o",
+   "color": "#FF3D5F"
+  },
+  {
+   "g": "o",
+   "color": "#7B4BFF"
+  }
+ ],
+ "gag": "moon",
+ "worlds": {
+  "intro": "night",
+  "walk": "night"
+ },
+ "returnToIntro": true,
+ "words": [
+  {
+   "w": "moon",
+   "ml": "ചന്ദ്രൻ",
+   "emoji": "crescent_moon",
+   "place": "sky"
+  },
+  {
+   "w": "spoon",
+   "ml": "സ്പൂൺ",
+   "emoji": "spoon",
+   "place": "ground"
+  },
+  {
+   "w": "boot",
+   "ml": "ബൂട്ട്",
+   "emoji": "hiking_boot",
+   "place": "ground"
+  },
+  {
+   "w": "broom",
+   "ml": "ചൂൽ",
+   "emoji": "broom",
+   "place": "ground"
+  }
+ ],
+ "cues": [
+  [
+   "title",
+   "O and O"
+  ],
+  [
+   "answer",
+   "<S>"
+  ],
+  [
+   "gagA",
+   "Look up"
+  ],
+  [
+   "gagB",
+   "Round"
+  ],
+  [
+   "gagBSound",
+   "<S>"
+  ],
+  [
+   "together",
+   "O and O together"
+  ],
+  [
+   "merge",
+   "say"
+  ],
+  [
+   "mergeSound",
+   "<S>"
+  ],
+  [
+   "word:moon",
+   "moon"
+  ],
+  [
+   "word:spoon",
+   "spoon"
+  ],
+  [
+   "word:boot",
+   "boot"
+  ],
+  [
+   "word:broom",
+   "broom"
+  ],
+  [
+   "recap",
+   "O and O say"
+  ],
+  [
+   "outro",
+   "<S>"
+  ]
+ ],
+ "cueOverrides": {},
+ "song": {
+  "model_id": "music_v2_5",
+  "chunks": [
+   {
+    "text": "[Verse]\nO and O, what do they say? Oo!\nLook up high, the moon is on its way!\nRound and bright, we say ooo!\nO and O together say oo!",
+    "duration_ms": 12000,
+    "positive_styles": [
+     "gentle lullaby for small children",
+     "Indian English female singer",
+     "soft warm vocal",
+     "music box",
+     "soft piano",
+     "celesta",
+     "slow 72 bpm",
+     "calm and dreamy",
+     "every word sung slowly and clearly",
+     "great production quality",
+     "the singer starts on the first beat"
+    ],
+    "negative_styles": [
+     "drums",
+     "loud",
+     "fast",
+     "rap",
+     "autotune",
+     "male vocal",
+     "long instrumental intro",
+     "mumbled lyrics"
+    ]
+   },
+   {
+    "text": "[Chorus]\nOo, oo, moon, sleep tight.\nOo, oo, spoon, close your eyes.\nOo, oo, boot, stars so bright.\nOo, oo, broom, sweet dreams.",
+    "duration_ms": 11500,
+    "positive_styles": [
+     "same singer",
+     "soft and slow",
+     "music box",
+     "clear diction"
+    ],
+    "negative_styles": [
+     "drums",
+     "fast",
+     "mumbled lyrics"
+    ]
+   },
+   {
+    "text": "[Outro]\nGoodnight! O and O say oo.",
+    "duration_ms": 5500,
+    "positive_styles": [
+     "same singer",
+     "soft ending",
+     "music fades gently"
+    ],
+    "negative_styles": []
+   }
+  ]
+ },
+ "style": "lullaby"
+}

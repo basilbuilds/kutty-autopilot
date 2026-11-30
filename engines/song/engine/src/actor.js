@@ -177,6 +177,11 @@ export class Letter {
     ctx.drawImage(this.canvas, -this.cx, -this.cy);
     for (const [x, y] of [[this.left, this.top], [this.right, this.top], [this.left, this.bottom], [this.right, this.bottom]]) this._pt(ctx, x - this.cx, y - this.cy);
     this.drawFace(ctx, s);
+    { // the face in canvas pixels (sunglasses, and the checks: no text over a face)
+      const m = ctx.getTransform(), k = Math.hypot(m.a, m.b), f = this.face;
+      this._face = { x: m.a * f.x + m.c * f.y + m.e, y: m.b * f.x + m.d * f.y + m.f, r: f.r * k, rot: Math.atan2(m.b, m.a) };
+    }
+    this._hands = {};
     for (const side of [-1, 1]) this.drawArm(ctx, s, side);
     ctx.restore();
 
@@ -185,12 +190,14 @@ export class Letter {
     this.last = {
       top: yb + sc * (this.top - this.cy), mouth: { x: s.x + sc * this.face.x, y: yb + sc * (this.face.y + this.face.r * 0.5) },
       x: s.x, left: s.x + sc * (this.left - this.cx), right: s.x + sc * (this.right - this.cx),
+      face: this._face, hands: this._hands,
     };
     // the whole letter (body, hands, shoes) in canvas pixels
     const P = this._pts;
     this.last.box = [Math.min(...P.map(p => p[0] - p[2])), Math.min(...P.map(p => p[1] - p[2])), Math.max(...P.map(p => p[0] + p[2])), Math.max(...P.map(p => p[1] + p[2]))].map(v => Math.round(v));
     if (probe.on) probe.items.push({ name: 'letter:' + this.id, role: 'letter', box: this.last.box, alpha: +(ctx.globalAlpha * probe.alphaMul).toFixed(3),
-      free: !!s.free, entering: !!s.entering, x: Math.round(s.x), scale: sc, body: [Math.round(this.last.left), Math.round(this.last.right)] });
+      free: !!s.free, entering: !!s.entering, x: Math.round(s.x), scale: sc, body: [Math.round(this.last.left), Math.round(this.last.right)],
+      face: [this._face.x - this._face.r, this._face.y - this._face.r, this._face.x + this._face.r, this._face.y + this._face.r].map(v => Math.round(v)) });
     ctx.restore();
   }
 
@@ -218,6 +225,7 @@ export class Letter {
     }
     ctx.beginPath(); ctx.arc(hx, hy, F * 0.036, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     this._pt(ctx, hx, hy, F * 0.04);
+    { const m = ctx.getTransform(); this._hands[side < 0 ? 'L' : 'R'] = { x: m.a * hx + m.c * hy + m.e, y: m.b * hx + m.d * hy + m.f }; }
     if (shush) this._pt(ctx, hx, hy - F * 0.075);
   }
 

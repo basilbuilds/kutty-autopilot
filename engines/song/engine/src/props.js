@@ -49,10 +49,11 @@ export function card(ctx, x, y, scale, lines, lip, opts = {}) {
   const maxW = opts.maxW ?? 2 * Math.min(x - SAFE.x0, SAFE.x1 - x), maxH = 2 * Math.min(y - SAFE.y0, SAFE.y1 - y) - lipH;
   const text = lines.map(l => l.parts ? l.parts.map(p => p.text).join('') : l.text).join(' / ');
   probeMark('card:' + text, Math.min(1, scale * 2 - 0.6) * (opts.alpha ?? 1));
+  const fit = Math.min(1, maxW / w, maxH / h);
   scale = Math.min(scale, maxW / w, maxH / h);   // a pop or a pulse never takes it past the safe area either
   ctx.save();
   ctx.translate(x, y); ctx.scale(scale, scale);
-  probeBox(ctx, 'card', -w / 2, -h / 2, w / 2, h / 2 + lipH, { role: 'cardbox', extra: { text } });
+  probeBox(ctx, 'card', -w / 2, -h / 2, w / 2, h / 2 + lipH, { role: 'cardbox', alpha: opts.alpha ?? 1, extra: { text, scale: +(scale / fit).toFixed(3) } });   // scale: 1 when settled
   if (opts.rot) ctx.rotate(opts.rot);
   ctx.globalAlpha *= opts.alpha ?? 1;
   ctx.fillStyle = 'rgba(43,35,80,0.18)'; rrect(ctx, -w / 2 + 6, -h / 2 + lipH + 10, w, h, r); ctx.fill();
@@ -97,7 +98,10 @@ export function burst(ctx, x, y, s, parts, opts = {}) {
 // Little "sss" puffs floating out of a mouth
 export function puff(ctx, x, y, text, color, a, s = 1) {
   if (a <= 0) return;
-  probeMark('fx:' + text, a);
+  ctx.save(); ctx.font = '700 64px Andika';
+  const pw = ctx.measureText(text).width * s / 2 + 6 * s;
+  probeMark('fx:' + text, a, { box: [x - pw, y - 52 * s, x + pw, y + 18 * s].map(Math.round), kind: 'puff' });
+  ctx.restore();
   ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(s, s);
   ctx.font = '700 64px Andika'; ctx.textAlign = 'center';
   ctx.lineWidth = 12; ctx.lineJoin = 'round'; ctx.strokeStyle = '#FFFFFF'; ctx.strokeText(text, 0, 0);
@@ -164,11 +168,12 @@ export function sparkles(ctx, x, y, t, t0, color = "#FFC23C", n = 9, R = 300) {
 }
 
 // The end badge: app icon, name in English and Malayalam
-export function badge(ctx, x, y, s, icon) {
-  if (s <= 0.01) return;
-  probeMark('card:Kutty Phonics', Math.min(1, s));
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+export function badge(ctx, x, y, s, icon, a = 1, base = 1) {
+  if (s <= 0.01 || a <= 0) return;
+  probeMark('card:Kutty Phonics', a);
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(s * base, s * base);
   const w = 640, h = 170;
+  probeBox(ctx, 'card', -w / 2, -h / 2, w / 2, h / 2 + 12, { role: 'cardbox', extra: { text: 'Kutty Phonics', scale: +s.toFixed(3) } });
   ctx.fillStyle = 'rgba(43,35,80,0.18)'; rrect(ctx, -w / 2 + 6, -h / 2 + 12, w, h, h / 2); ctx.fill();
   ctx.fillStyle = '#FFFFFF'; rrect(ctx, -w / 2, -h / 2, w, h, h / 2); ctx.fill();
   ctx.save(); rrect(ctx, -w / 2 + 22, -h / 2 + 18, h - 36, h - 36, 30); ctx.clip();
@@ -180,12 +185,13 @@ export function badge(ctx, x, y, s, icon) {
 
 // The official store badges side by side (Google Play, then App Store), centred on (x, y), h px tall.
 // Never recolour or redraw them (Apple's and Google's badge rules); only scale.
-export function storeBadges(ctx, x, y, h, gp, as, s = 1) {
-  if (s <= 0.01) return;
-  probeMark('card:store badges', Math.min(1, s));
+export function storeBadges(ctx, x, y, h, gp, as, s = 1, a = 1) {
+  if (s <= 0.01 || a <= 0) return;
+  probeMark('card:store badges', a);
   const wg = h * gp.width / gp.height, wa = h * 119.66407 / 40, gap = h * 0.25;
   const total = wg + gap + wa;
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(s, s);
+  probeBox(ctx, 'card', -total / 2, -h / 2, total / 2 + 4, h / 2 + 8, { role: 'cardbox', extra: { text: 'store badges', scale: s } });
   ctx.fillStyle = 'rgba(43,35,80,0.22)';
   rrect(ctx, -total / 2 + 4, -h / 2 + 8, wg, h, h * 0.16); ctx.fill();
   rrect(ctx, -total / 2 + wg + gap + 4, -h / 2 + 8, wa, h, h * 0.16); ctx.fill();

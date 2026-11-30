@@ -142,28 +142,74 @@ def _fill(template, values):
     return template
 
 
-def plan_song(sid, hist, feedback=None):
+def _song_styles():
+    s = importlib.util.spec_from_file_location('song_styles', os.path.join(ROOT, 'engines', 'song', 'styles.py'))
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    return m
+
+
+def _song_style(sid, hist, sound, styles):
+    """the day's song style (Bazi 2026-11-30: "generate different style of songs"): by the slot's day, never the
+    style of the day before, none again within 4 days, and never the style this sound had last time
+    (engines/song/styles.py pick). Songs from before the styles had the clap-along's music and look."""
+    recent = [(_day(h['id']), (h.get('topic') or {}).get('sound'), (h.get('topic') or {}).get('format') or 'clap')
+              for h in hist if h.get('kind') == 'song' and h.get('id') != sid]
+    return styles.pick(_day(sid), sound, recent)
+
+
+def plan_song(sid, hist, feedback=None, style=None, sound=None):
+    """style and sound are for tests only (the daily run picks both)"""
     song = _engine('song')
+    styles = _song_styles()
     exs = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(ROOT, 'engines', 'song', 'examples', '*.json')))]
-    # only sounds with at least 3 words whose picture names them (qu has one today: squid)
-    exs = [e for e in exs if e.get('sound') and len(_song_words(song, e)) >= 3]
+    # only the gags' examples (not the style examples), and only sounds with at least 3 words whose picture names
+    # them (qu has one today: squid)
+    exs = [e for e in exs if e.get('sound') and not e.get('style') and len(_song_words(song, e)) >= 3]
     k = len(_past(hist, 'song', 1000))
-    ex = dict(exs[k % len(exs)])
+    ex = dict(next(e for e in exs if e['sound'] == sound) if sound else exs[k % len(exs)])
     ex.pop('song_file', None); ex.pop('stt_file', None)
-    sound, sid_ = ex['sound'], ex.get('soundId', ex['sound'])
+    snd, sid_ = ex['sound'], ex.get('soundId', ex['sound'])
+    style = style or _song_style(sid, hist, snd, styles)
+    st = styles.STYLES[style]
+    ex = styles.restyle(ex, style)
+    words = _song_words(song, ex)
     prompt = _fill(claude.read('prompts/write_song.md'), {
-        'topic': f"{sound} ({SOUNDS[sid_]['intro_en']})", 'example': json.dumps(ex, ensure_ascii=False),
-        'words': json.dumps(_song_words(song, ex), ensure_ascii=False), 'engine': claude.read('engines/song/README.md')[:8000],
+        'topic': f"{snd} ({SOUNDS[sid_]['intro_en']})", 'example': json.dumps(ex, ensure_ascii=False),
+        'style': f"{style}, {st['name']}: {st['look']}", 'nwords': f"{st['words'][0]} to {st['words'][1]}",
+        'chorus': st['chorus'] + (f' (then the line "{st["tail"]}")' if st.get('tail') else '') + (', one word a line' if st['per_line'] == 1 else ', two words a line'),
+        'outro': st['outro'],
+        'words': json.dumps(words, ensure_ascii=False), 'engine': claude.read('engines/song/README.md')[:9000],
         'recent': _recent(hist, 'song'), 'rules': claude.read('brand/rules.md'), 'feedback': feedback or ''})
-    spec = claude.ask_json(prompt)
+    def styled(sp):
+        # the music is the style: its chunks' styles and lengths are set here, whatever came back
+        sp['style'] = style
+        ch = (sp.get('song') or {}).get('chunks') or []
+        if len(ch) == len(ex['song']['chunks']):
+            for c, ref in zip(ch, ex['song']['chunks']):
+                c.update({k: ref[k] for k in ('positive_styles', 'negative_styles', 'duration_ms')})
+        return sp
+    spec = styled(claude.ask_json(prompt))
     # the engine's own rules (words whose picture names them, the hook line, cue phrases in the lyrics): one fix-up
-    errs = song.check_spec(spec)
+    errs = song.check_spec(spec) + _style_errors(spec, st)
     if errs:
-        spec = claude.ask_json(prompt + '\n\nYour spec broke these rules of the engine, fix them and return the whole spec again: ' + '; '.join(errs))
+        spec = styled(claude.ask_json(prompt + '\n\nYour spec broke these rules of the engine, fix them and return the whole spec again: ' + '; '.join(errs)))
     spec.pop('song_file', None); spec.pop('stt_file', None)
     _validate('song', spec)
     words = ', '.join(w['w'] if isinstance(w, dict) else str(w) for w in spec.get('words', []))
-    return spec, f"Sound song for {sound} (gag {spec.get('gag')}): two letters sing their sound, then {words}.", {'sound': sound, 'gag': spec.get('gag')}
+    return spec, f"Sound song for {snd} ({st['name']}, gag {spec.get('gag')}): two letters sing their sound, then {words}.", \
+        {'sound': snd, 'gag': spec.get('gag'), 'format': style}
+
+
+def _style_errors(spec, st):
+    """the style's own shape: its number of words and its three chunks"""
+    errs = []
+    lo, hi = st['words']
+    if not lo <= len(spec.get('words', [])) <= hi:
+        errs.append(f'this style sings {lo} to {hi} words')
+    if len((spec.get('song') or {}).get('chunks') or []) != 3:
+        errs.append('keep the three chunks of the example (verse, chorus, outro)')
+    return errs
 
 
 # ---------------------------------------------------------------- the story

@@ -256,6 +256,44 @@ def song_env(path, fps=30):
     return env, end, len(a) / 16000
 
 
+def song_beats(path):
+    """the song's beat: a regular grid of times (s) at its tempo, lined up with its strongest onsets, for the styles
+    that move on the beat (clap, bounce, row, sway). [] when the song has no clear beat (a test hum); main.js then
+    uses a grid at the tempo the style asked for."""
+    try:
+        import numpy as np
+    except ImportError:
+        return []
+    sr, hop, n = 22050, 256, 1024
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(sr), '-f', 's16le', '-'], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+    if len(x) < sr * 4:
+        return []
+    frames = np.lib.stride_tricks.sliding_window_view(x, n)[::hop] * np.hanning(n)
+    mag = np.log1p(20 * np.abs(np.fft.rfft(frames, axis=1)))
+    flux = np.maximum(0, np.diff(mag, axis=0)).sum(axis=1)
+    flux = flux - np.convolve(flux, np.ones(16) / 16, mode='same')      # onsets above the local level
+    flux = np.maximum(flux, 0)
+    if flux.std() < 1e-6:
+        return []
+    fps = sr / hop
+    ac = np.correlate(flux, flux, mode='full')[len(flux) - 1:]
+    lo, hi = int(fps * 60 / 160), int(fps * 60 / 66)
+    lag = lo + int(np.argmax(ac[lo:hi]))
+    if ac[lag] < 0.12 * ac[0]:
+        return []
+    # prefer the beat in 80 to 150 bpm (a half or double lag that is nearly as strong)
+    for cand in (lag // 2, lag * 2):
+        if lo <= cand < hi and ac[cand] > 0.8 * ac[lag] and 80 <= 60 * fps / cand <= 150 and not 80 <= 60 * fps / lag <= 150:
+            lag = cand
+    period = lag / fps
+    phases = np.arange(lag)
+    score = [flux[p::lag].sum() for p in phases]
+    p0 = int(phases[int(np.argmax(score))]) / fps
+    dur = len(x) / sr
+    return [round(p0 + k * period, 3) for k in range(int((dur - p0) / period) + 1)]
+
+
 LEAD_KEEP = 0.35     # music kept before the first sung word
 LEAD_FADE = 0.15     # and faded in
 
@@ -358,12 +396,14 @@ def build(work):
         cues.setdefault('outroScene', over.get('outroScene', round(max(cues['recap'] + 1.15, cues['logo'] - 0.6), 3)))
     duration = round(min(length, max(cues['logo'] + 1.8, min(sound_end + 0.3, cues['logo'] + END_HOLD))), 2)
     # echo beats: something new at least every GAP_MAX seconds from the answer to the end card
-    beats = {0.0, cues['logo']} | {v for v in cues.values() if v <= cues['logo']}
+    # (the outro line shows nothing new while the walk's world is still up: the gag's pose comes back with its world)
+    quiet = {'outro'} if 'outroScene' in cues and cues.get('outro', 0) < cues['outroScene'] + 0.25 else set()
+    beats = {0.0, cues['logo']} | {v for k, v in cues.items() if v <= cues['logo'] and k not in quiet}
     if cues['walk'] + 1.0 < first_word - 0.3:
         beats.add(cues['walk'] + 1.0)        # the sound card
     # the recap cards pop one after another across the time until the gag's world comes back (main.js)
     n = len(spec['words'])
-    recap_step = round(min(0.45, max(0.1, (cues.get('outroScene', cues['logo']) - cues['recap'] - 0.4) / max(1, n - 1))), 3)
+    recap_step = 0.08      # main.js: the recap cards come in one after another, 0.08 s apart, and stay together
     beats |= {round(cues['recap'] + k * recap_step, 3) for k in range(n)}
     beats = sorted(beats)
     start = min(cues.get('answer', 3.0), 3.0)
@@ -377,7 +417,8 @@ def build(work):
     seq = [cues[n] for n in order if n in cues]
     if any(b < a - 0.05 for a, b in zip(seq, seq[1:])):
         warnings.append('cues out of order: ' + ', '.join(f'{n}={cues[n]}' for n in order))
-    out = {'cues': cues, 'words': words, 'env': env, 'duration': duration, 'warnings': warnings, 'found': found, 'lead_cut': cut,
+    beats = [] if spec.get('fake_song') else song_beats(os.path.join(work, 'song.mp3'))
+    out = {'cues': cues, 'words': words, 'env': env, 'duration': duration, 'warnings': warnings, 'found': found, 'lead_cut': cut, 'beats': beats,
            'echoes': echoes, 'recapStep': recap_step, 'lyrics': [{k: t.get(k) for k in ('text', 'start', 'end', 'heard')} for t in lyr]}
     json.dump(out, open(os.path.join(work, 'timeline.json'), 'w'))
     return out
