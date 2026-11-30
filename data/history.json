@@ -213,5 +213,114 @@
    "youtube": "https://youtube.com/shorts/rg3vkblrklI",
    "threads": "https://www.threads.com/@kuttyphonics/post/DgXoFw3hWcs"
   }
+ },
+ {
+  "id": "2026-12-01-0800",
+  "kind": "game",
+  "topic": {
+   "format": "odd_one_out",
+   "sounds": [
+    "s",
+    "f"
+   ],
+   "words": [
+    "star",
+    "sock",
+    "fox",
+    "scooter",
+    "fan",
+    "bee",
+    "frog",
+    "fish"
+   ],
+   "lang": "ml"
+  },
+  "status": "ready",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with s, one does not: star, sock, fox, scooter: the odd one is fox (it starts with f); three pictures start with f, one does not: fan, bee, frog, fish: the odd one is bee (it starts with b)",
+  "note": "approved by Bazi 2026-11-30 from kutty-review/game; video on the media branch"
+ },
+ {
+  "id": "2026-12-02-0800",
+  "kind": "game",
+  "topic": {
+   "format": "blend",
+   "sounds": [
+    "b",
+    "h"
+   ],
+   "words": [
+    "bed",
+    "hut"
+   ],
+   "lang": "ml"
+  },
+  "status": "ready",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says b... e... d... sound by sound (beads), then faster; the child says the word; the answer is bed (the mystery card turns over); the teacher says h... u... t... sound by sound (beads), then faster; the child says the word; the answer is hut (the mystery card turns over)",
+  "note": "approved by Bazi 2026-11-30 from kutty-review/game; video on the media branch"
+ },
+ {
+  "id": "2026-12-03-0800",
+  "kind": "game",
+  "topic": {
+   "format": "which_letter",
+   "sounds": [
+    "p",
+    "d"
+   ],
+   "words": [
+    "plane",
+    "door"
+   ],
+   "lang": "ml"
+  },
+  "status": "ready",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of plane and the letter tiles p, sh, c: plane starts with p; a picture of door and the letter tiles g, d, n: door starts with d",
+  "note": "approved by Bazi 2026-11-30 from kutty-review/game; video on the media branch"
+ },
+ {
+  "id": "2026-12-04-0800",
+  "kind": "game",
+  "topic": {
+   "format": "end_sound",
+   "sounds": [
+    "n",
+    "s"
+   ],
+   "words": [
+    "gift",
+    "rose",
+    "yarn",
+    "house",
+    "phone",
+    "crown"
+   ],
+   "lang": "ml"
+  },
+  "status": "ready",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), ending sound: which one ends with n? gift, rose, yarn: the answer is yarn (y-ar-n); which one ends with s? house, phone, crown: the answer is house (h-ou-se)",
+  "note": "approved by Bazi 2026-11-30 from kutty-review/game; video on the media branch"
+ },
+ {
+  "id": "2026-12-05-0800",
+  "kind": "game",
+  "topic": {
+   "format": "first_sound",
+   "sounds": [
+    "m",
+    "sh"
+   ],
+   "words": [
+    "hen",
+    "monkey",
+    "ring",
+    "candle",
+    "hammer",
+    "shirt"
+   ],
+   "lang": "ml"
+  },
+  "status": "ready",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with m? hen, monkey, ring: the answer is monkey; which one starts with sh? candle, hammer, shirt: the answer is shirt",
+  "note": "approved by Bazi 2026-11-30 from kutty-review/game; video on the media branch"
  }
 ]
