@@ -1,0 +1,10 @@
+{
+  "kind": "game",
+  "format": "end_sound",
+  "lang": "ml",
+  "world": "kathakali",
+  "rounds": [
+    {"sound": "n", "choices": ["cat", "sun", "dog"], "answer": 1},
+    {"sound": "s", "choices": ["hat", "pig", "bus"], "answer": 2}
+  ]
+}
