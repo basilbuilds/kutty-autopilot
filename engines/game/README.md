@@ -1,61 +1,121 @@
-# Game engine: "Which one starts with sss?"
+# Game engine: the 08:00 sound game, five formats
 
-A phonics sound quiz in the look of the app's own reels (it is a port of Kutty Phonics' reel engine, "02 guess the
-sound"): the question on top, three of the app's pictures on cards, the teacher says the sound twice, a 3-2-1
-countdown so a parent can pause, then the right card lights up green with confetti, the teacher says the word, the
-sound again and a word of praise. It closes on the end card: icon, Kutty Phonics / കുട്ടി ഫോണിക്സ്, Free to
-download, the App Store and Google Play badges, "APP എന്ന് കമന്റ് ചെയ്യൂ" and the trademark lines.
-One round is about 15 s, two rounds about 25 s.
+A phonics sound quiz in the look of the app's own reels (it began as a port of Kutty Phonics' reel engine, "02 guess the
+sound"). Every day is a different game (Bazi 2026-11-30: "every day different types of games"), each with its own
+question, its own composition, its own world and its own music key and tempo:
+
+| Format | The question (Malayalam / English) | What the viewer sees and does | World, music |
+|---|---|---|---|
+| `first_sound` | ഏതാണ് sss-ൽ തുടങ്ങുന്നത്? / Which one starts with sss? | three white cards in a pyramid (one over two); pick the picture that starts with the sound | backwaters (blue sky, water, palms), 112 bpm in C |
+| `odd_one_out` | ഏതാണ് sss-ൽ തുടങ്ങാത്തത്? / Which one does not start with sss? | four pastel cards in a square; three start with the sound, one does not; at the reveal every card shows its first letters (s s s and f) | kovalam (sunset), 120 bpm in D |
+| `blend` | ശബ്ദങ്ങൾ ചേർത്തു പറയൂ! / Blend the sounds! | sound beads (s, u, n: consonants blue, vowels red) light up as the teacher says each sound, then faster; the child says the word; the beads join and the mystery card turns over | munnar (tea hills), 100 bpm in F |
+| `which_letter` | ഏത് അക്ഷരത്തിൽ തുടങ്ങുന്നു? / Which letter does it start with? | one big picture, three letter tiles; the teacher names the picture; pick its first letter | onam (festival gold), 116 bpm in A |
+| `end_sound` | ഏതാണ് sss-ൽ അവസാനിക്കുന്നത്? / Which one ends with sss? | three rows, each word's sounds as dots with the last one ringed; at the reveal the right row spells its sounds (b u s, the last in mango) | kathakali (night, stars), 96 bpm in G |
+
+Every round: the question, the teacher (the sound itself said from the app's own spelling of it), a 3-2-1 countdown so a
+parent can pause, then the answer lit green with a burst of light rays and confetti from BEHIND its card, the word, its
+Malayalam meaning (Malayalam days), the sound, a word of praise. Two rounds, 27 to 31 s. It closes on the end card:
+icon, Kutty Phonics / കുട്ടി ഫോണിക്സ്, Free to download, the App Store and Google Play badges, "APP എന്ന് കമന്റ്
+ചെയ്യൂ" and the trademark lines; the end card stays up to the last frame.
+
+## Which game on which day
+
+`plan_game` in pipeline/kinds.py picks the format from the slot's day: the five in the order above, one a day, starting
+from 2026-11-30 (a first-sound game). So two days running never share a format and a format comes back after five days.
+A format used in the last 4 days (a remade or moved slot) is skipped for the next one in the order, and a format that
+cannot be planned (not enough fresh words) gives way to the next. It plans the two rounds from the app's own data
+(data/words.json breakdowns, data/sounds.json), with the quiz picture list QUIZ_OK, the look-alike sounds CONFUSE (and
+CONFUSE_END for endings, LOOKALIKE for letter shapes), no word from the last 12 games, then runs the engine's
+`check_spec`. The topic it records has `format`, `sounds`, `words` and `lang`.
 
 ## Run
 
 ```sh
 npm ci && npx playwright install chromium        # once
-python3 engines/game/make.py --spec engines/game/examples/s_m_en.json --out out/game
+python3 engines/game/make.py --spec engines/game/examples/odd_one_out_ml.json --out out/game
+python3 engines/game/make.py --spec <spec> --out <dir> --silent --check-only     # layout check only, no credits
+python3 engines/game/test_game.py                                               # tests (no credits)
 ```
 
 Needs ffmpeg, Node 18+, Python 3.9+ (standard library only), and `ELEVENLABS_API_KEY` (or `GEMINI_API_KEY`, the
 fallback voice) in the environment. Writes the contract's files (engines/README.md): `video.mp4`, `cover.jpg`,
-`report.json`, `stills/` (one PNG per beat). Takes about 35 s for one round and 50 s for two on a Mac.
+`report.json`, `stills/` (one PNG per scene). About a minute for a 30 s video on a Mac.
 
 Split rendering (contract): `--from 0 --to 9 --part 1` writes `part_1.mp4` (no sound) and `--join <dir>` joins the
-parts with the sound, cover and stills. `--draft` encodes faster at lower quality. `--prefer gemini` tries Gemini first.
+parts with the sound, cover and stills (each part checks its own frames; the join adds their findings). `--draft`
+encodes faster at lower quality. `--prefer gemini` tries Gemini first. `--silent` puts silence of about the right
+length in place of every line (layout tests only; never posted).
 
 ## Spec
 
-`spec.schema.json`; examples in `examples/`:
+`spec.schema.json`; one example per format in `examples/`:
 
 ```json
-{"kind": "game", "lang": "en", "world": "backwaters",
- "rounds": [{"sound": "s", "choices": ["tiger", "snake", "apple"], "answer": 1},
-            {"sound": "m", "choices": ["moon", "fish", "cat"], "answer": 0}]}
+{"kind": "game", "format": "odd_one_out", "lang": "ml", "world": "kovalam",
+ "rounds": [{"sound": "s", "choices": ["sun", "sock", "fish", "snake"], "answer": 2},
+            {"sound": "b", "choices": ["bus", "hat", "bell", "bag"], "answer": 1}]}
 ```
 
-- `lang`: `en` is Arun Sir (teacher_en) with English text; `ml` is Naina Teacher (teacher_ml) with Malayalam text,
-  and she adds the word's Malayalam meaning ("എന്നാൽ കപ്പൽ.").
-- `sound`: an id from data/sounds.json. make.py refuses the magic-e sounds, a right answer that does not start with
-  the sound (judged by the word's sound breakdown, so "ship" does not start with s, and c, k and ck count as one
-  sound) and a wrong answer that does. Held sounds (s, m, n, f, l, v, z, sh) sound best; the plosives (t, p, k, b,
-  d, g) are cut to a short burst as the app does.
-- `choices`: word ids from data/words.json that have a picture.
-- `world`: the scenery colour (see the schema). The ferry that crosses the backwater is left out when one of the
-  cards is a boat (a ship round would otherwise show two ships).
+- `format`: one of the five (an older spec without it is a `first_sound` game).
+- `lang`: `ml` is Naina Teacher (teacher_ml) with Malayalam text, and she adds the word's Malayalam meaning
+  ("എന്നാൽ കപ്പൽ."); `en` is Arun Sir (teacher_en) with English text. Malayalam every day for now (kinds.game_lang).
+- `world`: the scenery (see the schema); without it, the format's own world.
+- Rounds, one or two (no picture twice in one video):
+  - `first_sound`: `sound`, three `choices`, `answer`. The right word starts with the sound by its breakdown in
+    data/words.json ("ship" starts with sh, not s; c, k and ck count as one sound), the others do not. No magic-e sounds.
+  - `odd_one_out`: `sound`, four `choices`, `answer` = the one that does NOT start with the sound. The other three start
+    with it AND with the same letters (they are labelled at the reveal, so cat, cow, kite is refused).
+  - `blend`: `word`, 2 to 4 sounds that spell it in order (sun = s+u+n; a split vowel such as snake's a_e is refused),
+    each sound one the teacher can say on its own (lib/sounds_say.json).
+  - `which_letter`: `word`, three `letters` (letters or pairs the app teaches: s, m, sh, ch...), `answer`. The right tile
+    is the spelling of the word's first sound; a tile that is also right (k for cat) or that the word starts with (s for
+    ship) is refused.
+  - `end_sound`: `sound`, three `choices`, `answer`. The right word ends with the sound by its breakdown and spells it
+    sound by sound (the reveal shows h ou se); the others do not end with it.
+- The ferry that crosses the backwater is left out when a card is a boat (a ship round would show two ships).
 
-Captions follow each spoken line word by word (the word being said lit in mango) and step aside before the speaker
-chip that shows the sound ("sss") comes up in the same place.
+## Layout
+
+One layout for every format, inside the brand safe area (brand.json: x 60 to 918, y 290 to 1600), centred on the frame
+in a 756 px column (x 162 to 918):
+
+| Zone | Where | What |
+|---|---|---|
+| top | y 300 to 560 | the question (70 px Malayalam, two lines), then the answer word (132 px, its sound's letters in mango) |
+| centre | y 590 to 1390 | the format's cards, centred in the zone (330 px pyramid cards, 316 px square cards, 170 px beads and a 460 px mystery card, a 440 px picture and 200 px tiles, 700 x 232 rows) |
+| voice band | y 1410 to 1590 | ONE thing at a time: the caption of the spoken line (48 px, the word being said in mango, at most two lines: a longer line is shown in parts, split in the page by measurement), the sound chip (speaker and "sss") while the sound plays, or the countdown |
+
+Every card has one radius (44 px) and one shadow. Effects live in a layer under the scenes: the right answer's light
+rays and confetti come out from behind its card and can never cover a picture, a word or a face. A wrong card is greyed
+and a little smaller (not faded); in the odd one out the three same-sound cards keep their colours with a mango ring.
+Each round slides in while the last slides out, 1080 px apart, so they never overlap. Nothing in the voice band comes
+up before the one before it is gone (a sound chip still fading out over the caption was the ghost of 2026-11-30).
+
+## Checks
+
+`report.json` `checks`:
+
+- `loudness_ok`: -14 LUFS, true peak under -1 dB.
+- `layout_ok` and `layout_issues`: render.mjs runs `layoutIssues` (lib/page.js) in the page at every second frame, every
+  still and the cover. Every element that is read or that the video is about carries class `blk` (data-name says what it
+  is). At each moment none of them may overlap another (text on text, text on a card, card on card), be covered by
+  anything else (confetti, a stray element: asked of the page with elementFromPoint), be cut by the frame, be outside the
+  safe area, or be half visible while nothing is moving (a ghost); inside a card its picture, letters and dots (class
+  `sub`) may not overlap. Stills and the cover are taken at a settled moment near their time (nothing mid-fade) and
+  checked strictly.
+- `safe_area_ok` and `safe_area_issues`: the same, at the stills.
+
+A failed layout or safe-area check holds the video: make.py writes the report and exits 4. `test_game.py` proves the
+check catches what went wrong on 2026-11-30 (confetti over the right card, a sound chip over the caption) and a card cut
+by the frame, renders every example's layout clean, and plans 15 days in a row.
 
 ## How it sounds
 
-- Every line goes through pipeline/voice.py and is cached in `<out>/cache` by voice and text, so re-rendering costs
-  nothing. The sound itself is spoken from the app's own spelling of it (`lib/sounds_say.json`, taken from the app's
-  content source: "സ്സ്സ്" for s), which both teachers' voices read as the pure sound; words use the app's spelling
-  overrides (`lib/say_word.json`). An English two-round video costs about 100 ElevenLabs credits the first time, a
-  Malayalam one-round video about 40.
-- Music and effects are made from sine waves in `lib/synth.py` (a kalimba arpeggio loop at 112 bpm, a woodblock tick,
-  a card pop, a right-answer chime, a sparkle): nothing licensed, nothing to download. The music ducks under the voice;
-  the mix is -14 LUFS, true peak under -1.5 dB.
-
-## Checks it reports
-
-`report.json` `checks`: loudness and true peak of the final file, and `safe_area_ok` with any element that pokes out of
-the safe area (brand.json: y 290 to 1600, x 60 to 918) at each still's moment, measured in the page itself.
+- Every line goes through pipeline/voice.py and is cached in `<out>/cache` by voice and text (and in
+  `KUTTY_VOICE_CACHE` between GitHub runs), so re-rendering costs nothing. The sound itself is spoken from the app's own
+  spelling of it (`lib/sounds_say.json`, taken from the app's content source: "സ്സ്സ്" for s), which both teachers'
+  voices read as the pure sound; words use the app's spelling overrides (`lib/say_word.json`). A new Malayalam game costs
+  about 100 to 200 ElevenLabs credits; its repeating lines (each format's question, the praise, the sounds) are paid once.
+- Music and effects are made from sine waves in `lib/synth.py` (a kalimba arpeggio loop in each format's key and tempo, a
+  woodblock tick, a card pop, a right-answer chime, a sparkle): nothing licensed, nothing to download. The music ducks
+  under the voice; the mix is -14 LUFS, true peak under -1.5 dB.

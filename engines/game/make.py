@@ -66,7 +66,7 @@ TXT = {
            'premium': 'Worlds 1 and 2 free, Premium unlocks the rest',
            'first_sound': {'head': 'Which one starts<br>with {d}?', 'ask': ['Which picture starts with this sound?']},
            'odd_one_out': {'head': 'Which one does not<br>start with {d}?',
-                           'ask': ['Three of them start with this sound.', 'One is different. Which one?'], 'rest': 'The other three:'},
+                           'ask': ['Three of them start with this sound.', 'One is different. Which one?']},
            'blend': {'head': 'Blend the<br>sounds!', 'ask': ['Put these sounds together. What word is it?'], 'fast': 'Now faster!'},
            'which_letter': {'head': 'Which letter does<br>it start with?', 'ask': ['Which letter does it start with?']},
            'end_sound': {'head': 'Which one ends<br>with {d}?', 'ask': ['Which picture ends with this sound?']}},
@@ -74,7 +74,7 @@ TXT = {
            'premium': '1, 2 ലോകങ്ങൾ സൗജന്യം, ബാക്കി Premium-ൽ',
            'first_sound': {'head': 'ഏതാണ് {d}-ൽ<br>തുടങ്ങുന്നത്?', 'ask': ['ഈ ശബ്ദത്തിൽ തുടങ്ങുന്ന ചിത്രം ഏതാണ്?']},
            'odd_one_out': {'head': 'ഏതാണ് {d}-ൽ<br>തുടങ്ങാത്തത്?',
-                           'ask': ['മൂന്നെണ്ണം ഈ ശബ്ദത്തിൽ തുടങ്ങുന്നു.', 'ഒരെണ്ണം മാത്രം വേറെയാണ്. ഏതാണത്?'], 'rest': 'ബാക്കി മൂന്നും'},
+                           'ask': ['മൂന്നെണ്ണം ഈ ശബ്ദത്തിൽ തുടങ്ങുന്നു.', 'ഒരെണ്ണം മാത്രം വേറെയാണ്. ഏതാണത്?']},
            'blend': {'head': 'ശബ്ദങ്ങൾ<br>ചേർത്തു പറയൂ!', 'ask': ['ഈ ശബ്ദങ്ങൾ ചേർത്തു പറഞ്ഞാൽ ഏത് വാക്കാണ്?'], 'fast': 'ഇനി വേഗത്തിൽ!'},
            'which_letter': {'head': 'ഏത് അക്ഷരത്തിൽ<br>തുടങ്ങുന്നു?', 'ask': ['ഇത് ഏത് അക്ഷരത്തിലാണ് തുടങ്ങുന്നത്?']},
            'end_sound': {'head': 'ഏതാണ് {d}-ൽ<br>അവസാനിക്കുന്നത്?', 'ask': ['ഈ ശബ്ദത്തിൽ അവസാനിക്കുന്ന ചിത്രം ഏതാണ്?']}},
@@ -456,6 +456,8 @@ def word_title(w, mark):
         hi = (0, len(w))
     elif mark == 'first' and ps and w.startswith(ps[0][1]):
         hi = (0, len(ps[0][1]))
+    elif mark == 'first' and not ps and first_sound(w) in SOUNDS and w.startswith(SOUNDS[first_sound(w)]['g']):
+        hi = (0, len(SOUNDS[first_sound(w)]['g']))      # a word without a breakdown (mango): its keyword sound
     elif mark == 'last' and ps and w.endswith(ps[-1][1]):
         hi = (len(w) - len(ps[-1][1]), len(w))
     shown = word[0].upper() + word[1:]
@@ -507,7 +509,8 @@ def end_html(lang, at=0.0):
         f'<div class="blk" data-name="end: name ml" lang="ml" {A(at + .25, "pop")} style="font:800 58px/1.3 Baloo;color:#fff;'
         f'paint-order:stroke fill;-webkit-text-stroke:12px #2B2350">കുട്ടി ഫോണിക്സ്</div>',
         f'<span class="pill mango blk" data-name="end: free" style="{pill};white-space:nowrap" {A(at + .4)}>{T["free"]}</span>',
-        f'<div class="blk" data-name="end: premium" {A(at + .5, "fade")} style="font:700 {32 if lang == "ml" else 34}px/1.3 '
+        # the English line is longer: 30 px keeps it inside the 756 px column (34 px was 806 px wide)
+        f'<div class="blk" data-name="end: premium" {A(at + .5, "fade")} style="font:700 {32 if lang == "ml" else 30}px/1.3 '
         f'{"Baloo" if lang == "ml" else "Andika"};color:#2B2350;background:rgba(255,255,255,.9);border-radius:16px;'
         f'padding:6px 20px;white-space:nowrap">{T["premium"]}</div>',
         # Apple's badge never moves: the pair only fades in
@@ -562,14 +565,15 @@ def build_round(spec, k, r, V):
         ask = [('say', say(F['ask'][0])), ('gap', .2), ('snd', S), ('gap', .3), ('say', say(F['ask'][1]))]
         if k:      # the second round: the sound and "one is different, which one?" (the first round said the rest)
             ask = [('snd', S), ('gap', .3), ('say', say(F['ask'][1]))]
-        rev = [('say', word(right)), ('gap', .15)] + meaning(right) + [('say', say(F['rest'])), ('gap', .15), ('snd', S), ('gap', .35), praise]
+        # the letters on the cards show why (s s s and f): a spoken "the other three: sss" made it 35 s long
+        rev = [('say', word(right)), ('gap', .15)] + meaning(right) + [('gap', .1), praise]
     elif fmt == 'blend':
         ps = parts(r['word'])
         each = [snd(s) for s, _ in ps]
         # the sounds one by one, then faster so they run together; the second round goes straight to the sounds
         ask = [('say', say(F['ask'][0])), ('gap', .35)] if not k else []
         for i, it in enumerate(each):
-            ask += [('bead', dict(it, bead=i)), ('gap', .38)]
+            ask += [('bead', dict(it, bead=i)), ('gap', .32)]
         ask += [('gap', .05), ('say', say(F['fast'])), ('gap', .3)] if not k else [('gap', .25)]
         for i, it in enumerate(each):
             ask += [('bead', dict(it, bead=i)), ('gap', .1)]
@@ -587,7 +591,7 @@ def build_round(spec, k, r, V):
     last = k == len(spec['rounds']) - 1
     return [
         # a round that slides in starts talking once its cards are in (the beads of a blend light with their sounds)
-        {'id': f'ask{k}', 'round': k, 'phase': 'ask', 'audio': ask, 'lead': .05 if first else (1.0 if fmt == 'blend' else .45), 'hold': .35,
+        {'id': f'ask{k}', 'round': k, 'phase': 'ask', 'audio': ask, 'lead': .05 if first else (.85 if fmt == 'blend' else .45), 'hold': .35,
          'enter': 'cut' if first else 'slide', 'keep': True, 'sfx': [(0.02, 'whoosh', .5)] if not first else []},
         {'id': f'count{k}', 'round': k, 'phase': 'count', 'audio': [('gap', 3.0)], 'lead': 0, 'hold': 0, 'enter': 'cut',
          'keep': True, 'sfx': [(j + .02, 'tick', .8) for j in range(3)]},
@@ -728,9 +732,8 @@ def build_timeline(spec, V):
         says = [a for (kind, _), a in zip(sc['audio'], sc['at']) if kind == 'say']
         if sc.get('phase') == 'ask' and len(says) >= 2:
             sc['ask_at'] = says[1]
-        snds = [a for (kind, _), a in zip(sc['audio'], sc['at']) if kind == 'snd']
-        if sc.get('phase') == 'reveal' and snds:
-            sc['labels_at'] = snds[-1]
+        if sc.get('phase') == 'reveal':
+            sc['labels_at'] = says[1] if len(says) > 1 else .9     # odd one out: the letters pop as the meaning is said
         sfx = list(sc.get('sfx', []))
         if sc.get('phase') == 'ask':
             n = 1 if spec.get('format') == 'which_letter' else len(boxes(spec.get('format', 'first_sound'), spec['rounds'][sc['round']]))
@@ -776,24 +779,6 @@ def sc_sound(spec, sc):
     return r['sound']
 
 
-CAP_CHARS = 24     # a caption chunk: about two lines of 48 px Malayalam in the 756 px band
-
-
-def chunks(words, limit=CAP_CHARS):
-    """split a line into chunks of whole words of about `limit` characters, the last one never a lone short word"""
-    out, cur = [], []
-    for i, w in enumerate(words):
-        if cur and len(' '.join(cur + [w])) > limit:
-            out.append(cur); cur = []
-        cur.append(w)
-    if cur:
-        if out and len(' '.join(cur)) < 8 and len(' '.join(out[-1] + cur)) <= limit + 10:
-            out[-1] += cur
-        else:
-            out.append(cur)
-    return out
-
-
 def caption_cues(band):
     out = []
     for e in band:
@@ -806,14 +791,9 @@ def caption_cues(band):
             d = it['dur'] / max(1, len(shown))
             ws = [{'s': i * d, 'e': (i + 1) * d} for i in range(len(shown))]
         t0 = e['a'] + .05
-        timed = [[esc(w), round(t0 + x['s'], 3), round(t0 + x['e'], 3)] for w, x in zip(shown, ws)]
-        groups, k = [], 0
-        for c in chunks(shown):
-            groups.append(timed[k:k + len(c)]); k += len(c)
-        for j, g in enumerate(groups):
-            a = e['a'] if j == 0 else g[0][1] - .05
-            b = e['b'] if j == len(groups) - 1 else groups[j + 1][0][1] - .05
-            out.append({'a': round(a, 3), 'b': round(b, 3), 'w': g})
+        # a line too long for two lines in the band is split in the page, where it is measured (page.js capParts)
+        out.append({'a': round(e['a'], 3), 'b': round(e['b'], 3),
+                    'w': [[esc(w), round(t0 + x['s'], 3), round(t0 + x['e'], 3)] for w, x in zip(shown, ws)]})
     return out
 
 

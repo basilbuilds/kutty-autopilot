@@ -1,28 +1,44 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Kutty Phonics sound game",
-  "description": "\"Which one starts with sss?\": one or two rounds of three pictures, the teacher says a sound, a 3-2-1 countdown, the answer. make.py also checks that the right word starts with the sound (by the word's sound breakdown in data/words.json) and that the other two do not.",
+  "description": "A phonics sound game in one of five formats (README.md): one or two rounds, the teacher, a 3-2-1 countdown, the answer. make.py check_spec also checks every answer by the words' sound breakdowns in data/words.json.",
   "type": "object",
   "required": ["kind", "lang", "rounds"],
   "additionalProperties": false,
   "properties": {
     "kind": {"const": "game"},
+    "format": {"enum": ["first_sound", "odd_one_out", "blend", "which_letter", "end_sound"], "default": "first_sound",
+               "description": "first_sound: which picture starts with the sound; odd_one_out: which one of four does not; blend: say the word from its sounds; which_letter: which letter a picture starts with; end_sound: which picture ends with the sound"},
     "lang": {"enum": ["en", "ml"], "description": "en: Arun Sir's voice and English text; ml: Naina Teacher's voice and Malayalam text (the word's Malayalam meaning is said too)"},
-    "world": {"enum": ["backwaters", "munnar", "kovalam", "spice", "pooram", "vallamkali", "onam", "kathakali"], "description": "scenery: blue sky (backwaters, munnar, spice, vallamkali), sunset (kovalam, pooram), festival gold (onam), night (kathakali)"},
+    "world": {"enum": ["backwaters", "munnar", "kovalam", "spice", "pooram", "vallamkali", "onam", "kathakali"],
+              "description": "scenery: blue sky (backwaters, spice, vallamkali), tea hills (munnar), sunset (kovalam, pooram), festival gold (onam), night (kathakali); without it, the format's own world"},
     "rounds": {
       "type": "array", "minItems": 1, "maxItems": 2,
-      "description": "one round is about 15 s with the end card, two about 25 s",
+      "description": "two rounds make 27 to 31 s with the end card; no picture twice in one video",
       "items": {
         "type": "object",
-        "required": ["sound", "choices", "answer"],
         "additionalProperties": false,
         "properties": {
-          "sound": {"type": "string", "description": "a sound id from data/sounds.json that can start a word (not the magic-e sounds a_e, i_e, o_e, u_e). Held sounds (s, m, n, f, l, v, z, sh) play best"},
-          "choices": {"type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true, "items": {"type": "string"},
-                      "description": "three word ids from data/words.json that have a picture (emoji)"},
-          "answer": {"enum": [0, 1, 2], "description": "which choice starts with the sound"}
+          "sound": {"type": "string", "description": "first_sound, odd_one_out, end_sound: a sound id from data/sounds.json (not the magic-e sounds a_e, i_e, o_e, u_e). Held sounds (s, m, n, f, l, v, z, sh) play best"},
+          "choices": {"type": "array", "minItems": 3, "maxItems": 4, "uniqueItems": true, "items": {"type": "string"},
+                      "description": "word ids from data/words.json that have a picture: three (first_sound, end_sound) or four (odd_one_out)"},
+          "answer": {"type": "integer", "minimum": 0, "maximum": 3,
+                     "description": "the right choice (odd_one_out: the one that does NOT start with the sound; which_letter: the right letter tile)"},
+          "word": {"type": "string", "description": "blend, which_letter: the word id (with a picture and a sound breakdown)"},
+          "letters": {"type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true, "items": {"type": "string"},
+                      "description": "which_letter: three letter tiles (letters or pairs the app teaches: s, m, sh, ch...)"}
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {"if": {"properties": {"format": {"enum": ["blend"]}}, "required": ["format"]},
+     "then": {"properties": {"rounds": {"items": {"required": ["word"]}}}}},
+    {"if": {"properties": {"format": {"enum": ["which_letter"]}}, "required": ["format"]},
+     "then": {"properties": {"rounds": {"items": {"required": ["word", "letters", "answer"]}}}}},
+    {"if": {"properties": {"format": {"enum": ["odd_one_out", "end_sound", "first_sound"]}}, "required": ["format"]},
+     "then": {"properties": {"rounds": {"items": {"required": ["sound", "choices", "answer"]}}}}},
+    {"if": {"not": {"required": ["format"]}},
+     "then": {"properties": {"rounds": {"items": {"required": ["sound", "choices", "answer"]}}}}}
+  ]
 }

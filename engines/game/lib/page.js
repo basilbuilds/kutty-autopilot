@@ -77,7 +77,15 @@ function anim(el, lt, len) {
     if (c === 'dim') { const q = P(lt, a0, .3); tr += ` scale(${1 - .07 * out3(q)})`; filter = `grayscale(${q})`; moving = moving || q < 1; }
     if (c === 'right') { const q = P(lt, a0, .5); tr += ` scale(${1 + .05 * Math.sin(Math.PI * q)})`; moving = moving || q < 1; }
   }
-  if (el.dataset.lit) el.classList.toggle('lit', el.dataset.lit.split(',').some(w => { const [a, b] = w.split('-').map(parseFloat); return lt >= a && lt < b; }));
+  if (el.dataset.lit) {          // a bead hops up and rings while its sound plays
+    let hop = 0;
+    for (const w of el.dataset.lit.split(',')) {
+      const [a, b] = w.split('-').map(parseFloat);
+      if (lt >= a - .02 && lt < b + .16) hop = Math.max(hop, Math.min(out3(P(lt, a - .02, .12)), 1 - P(lt, b, .16)));
+    }
+    el.classList.toggle('lit', hop > .5);
+    if (hop > 0) { tr += ` translateY(${-20 * hop}px) scale(${1 + .08 * hop})`; moving = moving || hop < 1; }
+  }
   if (el.dataset.merge) {
     const [a, dx] = el.dataset.merge.split(':').map(parseFloat), q = P(lt, a, .5);
     tr = `translateX(${dx * inout(q)}px) ` + tr; moving = moving || (q > 0 && q < 1);
@@ -141,18 +149,14 @@ function render(t) {
     el.querySelectorAll('[data-in]').forEach(e => anim(e, lt, s.keep ? 1e9 : len));
     el.querySelectorAll('[data-from]').forEach(e => count(e, lt));
   });
-  // captions: a phrase at a time, the word being said lit; always in the voice band
+  // captions: a phrase at a time, the word being said lit; always in the voice band, never more than two lines
   const cap = $('cap'), box = cap.firstElementChild;
-  const cue = D.caps.find(c => t >= c.a && t < c.b);
+  const whole = D.caps.find(c => t >= c.a && t < c.b);
+  const cue = whole && capParts(whole, box).find(c => t >= c.a && t < c.b);
   if (cue) {
     cap.style.visibility = 'visible';
     const html = cue.w.map(([w, a, b]) => `<i class="${t >= a && t < b + .06 ? 'now' : (t >= a ? 'on' : '')}">${w}</i>`).join(' ');
-    if (box.innerHTML !== html) {
-      box.innerHTML = html;
-      box.style.fontSize = '';
-      // a long line shrinks a little rather than spill out of the band (never below 44 px)
-      for (let fs = parseFloat(getComputedStyle(box).fontSize); box.offsetHeight > 172 && fs > 44; fs -= 2) box.style.fontSize = fs - 2 + 'px';
-    }
+    if (box.innerHTML !== html) box.innerHTML = html;
     const p = P(t, cue.a, .14);
     cap.style.transform = `scale(${.92 + .08 * out3(p)})`;
     cap.style.opacity = p;
@@ -160,6 +164,39 @@ function render(t) {
   } else cap.style.visibility = 'hidden';
   drawFx(t);
   return true;
+}
+
+// A spoken line that needs more than two lines in the band is shown in parts, measured here with the real font: whole
+// words, as many as fit; a part ends after punctuation where it can, never on a lone "this" (ഈ, ഇത്, ആ) and never
+// leaves one short word alone. Each part is up from its first word (the first from the line's start) to the next part.
+const GLUE = new Set(['ഈ', 'ഇത്', 'ആ', 'ഈ', 'the', 'this', 'these', 'a', 'an']);
+const TWO_LINES = 172;
+function capParts(cue, box) {
+  if (cue.parts) return cue.parts;
+  const fits = ws => { box.innerHTML = ws.map(w => `<i>${w[0]}</i>`).join(' '); return box.offsetHeight <= TWO_LINES; };
+  const vis = box.parentElement.style.visibility;
+  box.parentElement.style.visibility = 'hidden';
+  let parts = [];
+  if (fits(cue.w)) parts = [cue.w];
+  else {
+    let cur = [];
+    for (const w of cue.w) { if (cur.length && !fits([...cur, w])) { parts.push(cur); cur = []; } cur.push(w); }
+    parts.push(cur);
+    for (let j = 1; j < parts.length; j++) {
+      const prev = parts[j - 1], next = parts[j];
+      const move = k => { const m = prev.splice(prev.length - k, k); next.unshift(...m); };
+      // end the earlier part after punctuation when the words after it still fit in the next part
+      const pi = prev.slice(0, -1).map(w => /[.!?,:]$/.test(w[0])).lastIndexOf(true);
+      if (pi >= 0 && fits([...prev.slice(pi + 1), ...next])) move(prev.length - 1 - pi);
+      while (prev.length > 1 && GLUE.has(prev[prev.length - 1][0]) && fits([prev[prev.length - 1], ...next])) move(1);
+      while (prev.length > 1 && next.map(w => w[0]).join(' ').length < 10 && fits([prev[prev.length - 1], ...next])) move(1);
+    }
+    parts = parts.filter(p => p.length);
+  }
+  box.parentElement.style.visibility = vis;
+  box.innerHTML = '';
+  cue.parts = parts.map((w, j) => ({ w, a: j ? w[0][1] - .05 : cue.a, b: j < parts.length - 1 ? parts[j + 1][0][1] - .05 : cue.b }));
+  return cue.parts;
 }
 
 // ------------------------------------------------------------------ checks

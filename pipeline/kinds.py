@@ -21,13 +21,14 @@ SOUNDS = {s['id']: s for s in json.load(open(os.path.join(ROOT, 'data', 'sounds.
 WORLDS = ['backwaters', 'munnar', 'kovalam', 'spice', 'pooram', 'vallamkali', 'onam']
 # The quiz uses only pictures a 3 year old names with that word at a glance: everyday things, no faces, arrows,
 # numbers, colours or scenes (the "night" picture is a city with a moon: two right answers), nothing scary or unwell
-# (axe, syringe, pill, bone, fire, clown, cockroach...). Review 2026-11-27.
+# (axe, syringe, pill, bone, fire, clown, cockroach...). Review 2026-11-27. No picture with letters on it: "shop" (a
+# store with a "24 H" sign) left on 2026-11-30, when the cards got bigger and a game asks for letters.
 QUIZ_OK = set('''ant apple bag ball balloon banana bed bee bell bird boat book boot box broom brush bus cake candle cap
 car cat chair cheese cherry chick chocolate clock cloud coat coconut coin computer corn cow crab crayon crown cucumber
 dog door drum duck egg elephant envelope fan feather fish flag flamingo flower flute fork fox frog gift globe goat grapes
 guitar hammer hat hen horse house hut jar jeans jellyfish kangaroo key kite ladder leaf lemon light lion lizard lock mango
 milk mirror monkey moon mouse nest nose octopus orange owl ox paintbrush panda parrot pen phone pig plane plug popcorn
-purse puzzle rabbit ring robot rock rocket rose school scooter sheep shell ship shirt shoe shop shorts skate slide snail
+purse puzzle rabbit ring robot rock rocket rose school scooter sheep shell ship shirt shoe shorts skate slide snail
 snake soap sock spoon squid star sun tent thread thumb tiger tomato toolbox train tree tub turtle umbrella unicorn vest
 violin watch watermelon whale window worm yarn yoyo zebra'''.split())
 # held sounds first (they play best as a quiz sound); the rest join once a person has listened to them

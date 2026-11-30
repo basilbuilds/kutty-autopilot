@@ -5,7 +5,7 @@ posted to Instagram, Facebook, YouTube and Threads with no one in the loop:
 
 | Time (India) | Video | How it is made |
 |---|---|---|
-| 08:00 | **Sound game**: "Which one starts with sss?" | planned from the app's own sounds, words and pictures; a teacher voice; a countdown |
+| 08:00 | **Sound game**: a different game each day (first sound, odd one out, blend, which letter, ending sound) | planned from the app's own sounds, words and pictures; a teacher voice; a countdown |
 | 17:00 | **Sound song**: two letters come alive and sing their sound (sh, ch, th...) | Claude writes the lyrics into a gag from the library; ElevenLabs Music sings; every word is heard back |
 | 20:00 | **3D story** for parents with a curious hook | Claude writes the story from a library of 3D shots, sets and props; Malayalam narration |
 

@@ -54,8 +54,8 @@ h1 .w { font-family:Andika, Baloo, sans-serif; }
 /* end sound: a row per picture, its sounds as dots, the last one ringed */
 .card.row { justify-content:flex-start; padding-left:22px; }
 .track { position:absolute; left:236px; right:20px; top:0; bottom:0; display:flex; align-items:center; justify-content:center; gap:16px; }
-.dot { width:40px; height:40px; border-radius:50%; background:#D9D4EE; flex:none; }
-.dot.end { width:68px; height:68px; background:#fff; border:12px solid var(--mango); }
+.dot { width:48px; height:48px; border-radius:50%; background:#D9D4EE; flex:none; }
+.dot.end { width:80px; height:80px; background:#fff; border:14px solid var(--mango); }
 .seg { font:700 72px/1 Andika, sans-serif; color:var(--ink); padding:2px 10px 16px; border-radius:18px; flex:none; }
 .seg.end { background:var(--mango); box-shadow:0 6px 0 var(--mango-d); }
 

@@ -93,6 +93,7 @@ def test_planning():
 
 def run_check(spec, out, mutate=None, frm=None, to=None):
     """prepare the page in silent mode, optionally break it, and run the layout check; returns the render report"""
+    out.mkdir(parents=True, exist_ok=True)
     p = out / 'spec.json'
     p.write_text(json.dumps(spec, ensure_ascii=False))
     meta, work = M.prepare(p, out, 30, silent=True)
