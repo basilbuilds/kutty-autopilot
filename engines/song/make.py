@@ -182,7 +182,7 @@ def still_moments(tl, spec):
     ws = [C['word:' + w['w']] for w in spec['words']]
     settle = stylesmod.STYLES[spec.get('style', 'clap')].get('settle', 0.4)
     moments = [('0-hook', min(answer_at(C) + 0.45, 3.0)), ('1-intro', (C['gagA'] + C['gagB']) / 2), ('2-gag', C.get('gagBSound', C.get('gagBSh', C['gagB'] + 0.6)) + 0.35),
-               ('3-merge', ms + 0.25)]
+               ('3-merge', merge_moment(C, ws))]
     # one still per word, so the reviewer sees every word's card (with two, it reported the others as missing); taken
     # when its card and picture have settled, before the next word's call or card
     nxt = [ws[i + 1] if i + 1 < len(ws) else C['recap'] for i in range(len(ws))]
@@ -192,6 +192,13 @@ def still_moments(tl, spec):
     fade = min(C['logo'] - 0.25, C.get('outroScene') or 1e9)
     moments += [('6-recap', min(last_in, fade - 0.1)), ('7-end', min(tl['duration'] - 0.2, C['logo'] + 0.9))]
     return moments
+
+
+def merge_moment(C, ws):
+    """just after the sound is said together, and before the world starts changing for the first word (a take with a
+    short break left the cover half way between two worlds)"""
+    ms = C.get('mergeSound', C.get('mergeSh'))
+    return max(answer_at(C) + 0.45, min(ms + 0.25, min(ws) - 0.8))
 
 
 def stills(work, out, tl):
@@ -206,7 +213,7 @@ def stills(work, out, tl):
     for name, t in moments:
         shutil.move(os.path.join(tmp, f't_{t:.2f}.png'), os.path.join(sd, f'{name}.png'))
     shutil.rmtree(tmp, ignore_errors=True)
-    cover_t = spec.get('coverAt', ms + 0.2)
+    cover_t = spec.get('coverAt', merge_moment(C, [C['word:' + w['w']] for w in spec['words']]) - 0.05)
     run(['node', os.path.join(ENGINE, 'render.mjs'), work, 'stills', f'{cover_t:.2f}', tmp], stdout=subprocess.DEVNULL)
     run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(tmp, f't_{cover_t:.2f}.png'), '-q:v', '2', os.path.join(out, 'cover.jpg')])
     shutil.rmtree(tmp, ignore_errors=True)
