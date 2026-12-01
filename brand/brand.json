@@ -5,8 +5,8 @@
   "audience": "Malayali parents (Kerala, the Gulf, UK, US) and their children aged 3 to 8",
   "timezone": "Asia/Kolkata",
   "slots": [
-    {"time": "08:00", "type": "game"},
-    {"time": "17:00", "type": "song"},
+    {"time": "08:00", "type": "game", "lead_hours": 5},
+    {"time": "17:00", "type": "song", "lead_hours": 5},
     {"time": "20:00", "type": "story", "lead_hours": 5}
   ],
   "times_by_weekday": {

@@ -2,8 +2,11 @@
 """Which slot should this run make? Prints "<id> <kind>" (id = YYYY-MM-DD-HHMM in India time) or nothing.
 
     python3 pipeline/slot.py            the next slot starting within its lead time (lead_hours in brand.json,
-                                        default 3; the story has 5: GitHub renders it on the CPU) or up to 90 minutes late
-                                        that has no entry in data/history.json yet
+                                        default 3; 5 for all three since 2026-12-01: GitHub fires the 30-minute
+                                        schedule only every 2 to 3 hours, and the day's three times can be 2 hours
+                                        apart; keep it under the post job's 350 minutes) or up to 90 minutes late
+                                        that has no entry in data/history.json yet (and whose day has no video of
+                                        its kind at another time)
     python3 pipeline/slot.py --any      the next slot without an entry, however far ahead (manual runs)
     python3 pipeline/slot.py --ready [ID]   a slot whose video was made outside the daily run (its entry has
                                         "status": "ready"), due within 5 hours or up to 3 hours late; with ID, that
