@@ -3,11 +3,31 @@
 Three short videos a day for [Kutty Phonics](https://kuttyphonics.com), an English phonics app for Kerala children,
 posted to Instagram, Facebook, YouTube and Threads with no one in the loop:
 
-| Time (India) | Video | How it is made |
+| Order | Video | How it is made |
 |---|---|---|
-| 08:00 | **Sound game**: a different game each day (first sound, odd one out, blend, which letter, ending sound) | planned from the app's own sounds, words and pictures; a teacher voice; a countdown |
-| 17:00 | **Sound song**: two letters come alive and sing their sound (sh, ch, th...), in a different style each day (clap-along, lullaby, boat song, chant, parade, beach, counting; a carol at Christmas) | Claude writes the lyrics into a gag from the library; ElevenLabs Music sings; every word is heard back |
-| 20:00 | **3D story** for parents, a different kind each day (riddle, hunt, race, mix-up, mystery, magic letter, bedtime; Christmas in the season) | Claude writes the story from a library of 3D shots, sets and props; Malayalam narration |
+| 1st | **Sound game**: a different game each day (first sound, odd one out, blend, which letter, ending sound) | planned from the app's own sounds, words and pictures; a teacher voice; a countdown |
+| 2nd | **Sound song**: two letters come alive and sing their sound (sh, ch, th...), in a different style each day (clap-along, lullaby, boat song, chant, parade, beach, counting; a carol at Christmas) | Claude writes the lyrics into a gag from the library; ElevenLabs Music sings; every word is heard back |
+| 3rd | **3D story** for parents, a different kind each day (riddle, hunt, race, mix-up, mystery, magic letter, bedtime; Christmas in the season) | Claude writes the story from a library of 3D shots, sets and props; Malayalam narration |
+
+The times change by weekday (Bazi 2026-12-01: post at the best times in India each day; brand/brand.json
+`times_by_weekday`, read by pipeline/slot.py; India time):
+
+| Day | Game | Song | Story |
+|---|---|---|---|
+| Monday | 17:00 | 19:00 | 21:00 |
+| Tuesday | 15:00 | 17:00 | 19:30 |
+| Wednesday | 08:00 | 12:00 | 18:30 |
+| Thursday | 09:00 | 13:00 | 19:30 |
+| Friday | 07:00 | 16:00 | 21:00 |
+| Saturday | 11:00 | 19:00 | 21:00 |
+| Sunday | 10:00 | 17:00 | 21:00 |
+
+Chosen from Buffer's 2026 studies (times in the poster's local time: Instagram 9.6M posts, Facebook 14M, YouTube
+1.8M videos with Shorts separate), Sprout Social 2026 and Indian guides (evening peak 7 to 9 PM): Instagram's top
+hours first, at least two hours apart, the game earliest and the story in the evening. A slot id is the date and
+its time (2026-12-02-1830), so a day's ids follow the table; slot.py also treats a day that already has its game,
+song or story (at any time) as done, so changing the table never makes a second one. To move videos that are already
+"ready", rename their history ids and their files on the media branch together.
 
 ```mermaid
 flowchart LR

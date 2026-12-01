@@ -18,6 +18,15 @@ from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+WEEKDAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']
+
+
+def slot_time(brand, day, slot):
+    """the slot's time on that day: brand.json times_by_weekday (Bazi 2026-12-01: the best posting times in India
+    differ by day), else the slot's own time"""
+    return (brand.get('times_by_weekday', {}).get(WEEKDAYS[day.weekday()]) or {}).get(slot['type'], slot['time'])
+
+
 def slots(now, days=2):
     brand = json.load(open(os.path.join(ROOT, 'brand', 'brand.json')))
     tz = ZoneInfo(brand['timezone'])
@@ -25,14 +34,17 @@ def slots(now, days=2):
     for d in range(-1, days):
         day = (local + dt.timedelta(days=d)).date()
         for s in brand['slots']:
-            h, m = map(int, s['time'].split(':'))
+            h, m = map(int, slot_time(brand, day, s).split(':'))
             at = dt.datetime(day.year, day.month, day.day, h, m, tzinfo=tz)
             yield at, f'{day.isoformat()}-{h:02d}{m:02d}', s['type'], s.get('lead_hours', 3)
 
 
 def taken():
+    """the slot ids in the history, plus (date, kind) pairs: a day that already has its game, song or story at another
+    time (made before the times changed, or a ready video) never gets a second one"""
     p = os.path.join(ROOT, 'data', 'history.json')
-    return {h['id'] for h in json.load(open(p))} if os.path.exists(p) else set()
+    hist = json.load(open(p)) if os.path.exists(p) else []
+    return {h['id'] for h in hist} | {(h['id'][:10], h.get('kind')) for h in hist}
 
 
 def ready(now, want=None):
@@ -64,7 +76,7 @@ def main():
     done = taken()
     anyslot = '--any' in sys.argv
     for at, sid, kind, lead in sorted(slots(now)):
-        if sid in done:
+        if sid in done or (sid[:10], kind) in done:
             continue
         ahead = (at - now).total_seconds() / 3600
         if anyslot and ahead > -1.5:

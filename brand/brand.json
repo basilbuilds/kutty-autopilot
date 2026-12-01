@@ -9,6 +9,16 @@
     {"time": "17:00", "type": "song"},
     {"time": "20:00", "type": "story", "lead_hours": 5}
   ],
+  "times_by_weekday": {
+    "_why": "Bazi 2026-12-01: post at the best times in India for each day. From Buffer 2026 (local time, so IST: Instagram 9.6M posts, Facebook 14M, YouTube Shorts 1.8M videos), Sprout Social 2026 and Indian guides (evening peak 7 to 9 PM), with the game earliest and the story in the evening. A day missing here uses each slot's time above.",
+    "mon": {"game": "17:00", "song": "19:00", "story": "21:00"},
+    "tue": {"game": "15:00", "song": "17:00", "story": "19:30"},
+    "wed": {"game": "08:00", "song": "12:00", "story": "18:30"},
+    "thu": {"game": "09:00", "song": "13:00", "story": "19:30"},
+    "fri": {"game": "07:00", "song": "16:00", "story": "21:00"},
+    "sat": {"game": "11:00", "song": "19:00", "story": "21:00"},
+    "sun": {"game": "10:00", "song": "17:00", "story": "21:00"}
+  },
   "links": {
     "get": "https://kuttyphonics.com/get",
     "app_store": "https://apps.apple.com/app/id6826593608",

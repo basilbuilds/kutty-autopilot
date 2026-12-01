@@ -1,7 +1,7 @@
 name: Daily Kutty video
 
-# Three Kutty Phonics videos a day (brand/brand.json slots, India time): 08:00 a sound game, 17:00 a sound song,
-# 20:00 a 3D story. Each run makes the next slot that has no video yet: Claude writes it (except the game, which is
+# Three Kutty Phonics videos a day (brand/brand.json slots, India time): a sound game, a sound song and a 3D story,
+# at the times for that weekday (brand.json times_by_weekday). Each run makes the next slot that has no video yet: Claude writes it (except the game, which is
 # planned from the app's own data), the engine voices and renders it, Claude reviews the stills and the words, and
 # only a video that passes is posted at its slot time to Instagram, Facebook, YouTube and Threads. A video that fails
 # the review is held and an issue is opened instead; so is a slot that runs out of voice or music credits (no other kind
