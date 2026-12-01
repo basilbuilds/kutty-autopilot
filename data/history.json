@@ -356,5 +356,173 @@
   "status": "ready",
   "summary": "3D story for parents (Malayalam, Riddle: what is it?) about the sound o. Hook: ഇത് ആരാ?!. Lines: കടലിൽ ഒരു നിഴൽ! ഇത് ആരാണ്? / ആദ്യത്തെ സൂചന: o... o... / രണ്ടാമത്തെ സൂചന: ഇതിന് എട്ട് കൈകൾ! / octopus! നീരാളി! / Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ o പറഞ്ഞുതരും. / o... octopus! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
   "note": "approved by Bazi 2026-12-01 from kutty-review/story (riddle); video on the media branch"
+ },
+ {
+  "id": "2026-12-02-1700",
+  "kind": "song",
+  "topic": {
+   "sound": "ow",
+   "gag": "coconut",
+   "format": "parade"
+  },
+  "status": "ready",
+  "summary": "Sound song for ow (Marching band, gag coconut): two letters sing their sound, then cow, owl, flower, crown.",
+  "note": "approved by Bazi 2026-12-01 from kutty-review/song (parade); video on the media branch"
+ },
+ {
+  "id": "2026-12-02-2000",
+  "kind": "story",
+  "topic": {
+   "fact": "r",
+   "lang": "ml",
+   "format": "mystery"
+  },
+  "status": "ready",
+  "summary": "3D story for parents (Malayalam, Mystery: who left these prints?) about the sound r. Hook: ആരുടെ കാൽപ്പാടുകൾ?!. Lines: ഈ കാൽപ്പാടുകൾ ആരുടേതാ? / സൂചന: ർ... ർ... / rabbit! ർ... rabbit! / മിടുക്കി! / Kutty Phonics-ൽ ഈ r പഠിക്കാം. / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+  "note": "approved by Bazi 2026-12-01 from kutty-review/story (mystery); video on the media branch"
+ },
+ {
+  "id": "2026-12-03-1700",
+  "kind": "song",
+  "topic": {
+   "sound": "ai",
+   "gag": "rain",
+   "format": "count"
+  },
+  "status": "ready",
+  "summary": "Sound song for ai (Counting song, gag rain): two letters sing their sound, then rain, snail, train, chain, paintbrush.",
+  "note": "approved by Bazi 2026-12-01 from kutty-review/song (count); video on the media branch"
+ },
+ {
+  "id": "2026-12-03-2000",
+  "kind": "story",
+  "topic": {
+   "fact": "c",
+   "lang": "ml",
+   "format": "magic"
+  },
+  "status": "ready",
+  "summary": "3D story for parents (Malayalam, Magic letter) about the sound c. Hook: ഒരക്ഷരം മാറിയാൽ?!. Lines: ഇതാ ഒരു hat. / ക്... ക്... മാജിക് അക്ഷരം! / h പോയി, c വന്നു: cat! / ഹായ്! മാജിക്! / Kutty Phonics-ൽ ഈ c പഠിക്കാം. / ക്... cat! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+  "note": "approved by Bazi 2026-12-01 from kutty-review/story (magic); video on the media branch"
+ },
+ {
+  "id": "2026-12-04-1700",
+  "kind": "song",
+  "topic": {
+   "sound": "oa",
+   "gag": "boat",
+   "format": "boat"
+  },
+  "status": "ready",
+  "summary": "Sound song for oa (Vallam kali boat song, gag boat): two letters sing their sound, then boat, goat, road, coat, soap.",
+  "note": "approved by Bazi 2026-12-01 from kutty-review/song (boat); video on the media branch"
+ },
+ {
+  "id": "2026-12-04-2000",
+  "kind": "story",
+  "topic": {
+   "fact": "v",
+   "lang": "ml",
+   "format": "race"
+  },
+  "status": "ready",
+  "summary": "3D story for parents (Malayalam, Race) about the sound v. Hook: ആര് ജയിക്കും?!. Lines: van-ഉം bus-ഉം തമ്മിൽ ഓട്ടം! / വ്... വ്... ഈ ശബ്ദം ജയിക്കും! / van ജയിച്ചു! വ്... van! / കൊള്ളാം! / Kutty Phonics-ൽ ഈ v പഠിക്കാം. / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+  "note": "approved by Bazi 2026-12-01 from kutty-review/story (race); video on the media branch"
+ },
+ {
+  "id": "2026-12-05-1700",
+  "kind": "song",
+  "topic": {
+   "sound": "ch",
+   "gag": "train",
+   "format": "chant"
+  },
+  "status": "ready",
+  "summary": "Sound song for ch (Call and response chant, gag train): two letters sing their sound, then chick, chain, cherry, watch, chocolate.",
+  "note": "approved by Bazi 2026-12-01 from kutty-review/song (chant); video on the media branch"
+ },
+ {
+  "id": "2026-12-05-2000",
+  "kind": "story",
+  "topic": {
+   "fact": "ee",
+   "lang": "ml",
+   "format": "bedtime"
+  },
+  "status": "ready",
+  "summary": "3D story for parents (Malayalam, Bedtime under the moon) about the sound ee. Hook: എല്ലാവരും ഉറങ്ങിയോ?!. Lines: നിലാവുള്ള രാത്രി. sheep ഉറങ്ങി. / ee... ee... നീട്ടി പറയണം. / sheep-ലും bee-ലും ഒരേ ee. / ശുഭരാത്രി, bee! / Kutty Phonics-ൽ ഈ ee പഠിക്കാം. / ee... sheep. ശുഭരാത്രി! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+  "note": "approved by Bazi 2026-12-01 from kutty-review/story (bedtime); video on the media branch"
+ },
+ {
+  "id": "2026-12-06-1700",
+  "kind": "song",
+  "topic": {
+   "sound": "sh",
+   "gag": "shush",
+   "format": "clap"
+  },
+  "status": "ready",
+  "summary": "Sound song for sh (Clap-along pop, gag shush): two letters sing their sound, then ship, shell, shop, shorts, fish, brush.",
+  "note": "approved by Bazi 2026-12-01 from kutty-review/song (clap); video on the media branch"
+ },
+ {
+  "id": "2026-12-06-2000",
+  "kind": "story",
+  "topic": {
+   "fact": "p",
+   "lang": "ml",
+   "format": "hunt"
+  },
+  "status": "ready",
+  "summary": "3D story for parents (Malayalam, Treasure hunt) about the sound p. Hook: മൂന്നെണ്ണം എവിടെ?!. Lines: നിധി വേട്ട! മൂന്നെണ്ണം എവിടെ? / പ്... പ്... ഈ ശബ്ദം. / ഒന്ന്: pig! / രണ്ട്: parrot! / മൂന്ന്: pen! / Kutty Phonics-ൽ ഈ p പഠിക്കാം. / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+  "note": "approved by Bazi 2026-12-01 from kutty-review/story (hunt); video on the media branch"
+ },
+ {
+  "id": "2026-12-07-1700",
+  "kind": "song",
+  "topic": {
+   "sound": "ee",
+   "gag": "bee",
+   "format": "beach"
+  },
+  "status": "ready",
+  "summary": "Sound song for ee (Kovalam calypso, gag bee): two letters sing their sound, then tree, bee, sheep, cheese.",
+  "note": "approved by Bazi 2026-12-01 from kutty-review/song (beach); video on the media branch"
+ },
+ {
+  "id": "2026-12-07-2000",
+  "kind": "story",
+  "topic": {
+   "fact": "i",
+   "lang": "ml",
+   "format": "mixup"
+  },
+  "status": "ready",
+  "summary": "3D story for parents (Malayalam, Mix-up comedy) about the sound i. Hook: തോട്ടത്തിൽ കപ്പലോ?!. Lines: അമ്മേ! തോട്ടത്തിൽ കപ്പൽ! / i... i... ഇംഗ്ലീഷിൽ പറയൂ. / sheep! അയ്യോ, ship! / ചെറിയ i, വലിയ മാറ്റം! / Kutty Phonics-ൽ ഈ i പഠിക്കാം. / i... ship! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+  "note": "approved by Bazi 2026-12-01 from kutty-review/story (mixup); video on the media branch"
+ },
+ {
+  "id": "2026-12-15-1700",
+  "kind": "song",
+  "topic": {
+   "sound": "ng",
+   "gag": "bell",
+   "format": "carol"
+  },
+  "status": "ready",
+  "summary": "Sound song for ng (Christmas carol, gag bell): two letters sing their sound, then wing, ring, kangaroo, mango, flamingo.",
+  "note": "approved by Bazi 2026-12-01 from kutty-review/song (carol); video on the media branch"
+ },
+ {
+  "id": "2026-12-15-2000",
+  "kind": "story",
+  "topic": {
+   "fact": "c",
+   "lang": "ml",
+   "format": "festival"
+  },
+  "status": "ready",
+  "summary": "3D story for parents (Malayalam, Christmas season) about the sound c. Hook: ക്രിസ്മസ് കേക്കോ?!. Lines: അമ്മേ! ഒരു cake! / ക്... ക്... കേൾക്കൂ. / cake-ഉം candle-ഉം, രണ്ടും ക്. / ക്രിസ്മസ് ആശംസകൾ! / Kutty Phonics-ൽ ഈ c പഠിക്കാം. / ക്... cake! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+  "note": "approved by Bazi 2026-12-01 from kutty-review/story (festival); video on the media branch"
  }
 ]
