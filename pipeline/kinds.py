@@ -77,6 +77,19 @@ def _past(hist, kind, n):
     return [h for h in hist if h.get('kind') == kind][-n:]
 
 
+def _least_recent(order, sound_of, hist, kind, field, sid):
+    """the day's sound: the one in `order` (the rotation from today's place) whose sound this kind used longest ago,
+    never-used first, ties in rotation order. A counted rotation alone repeated sounds once slots were filled outside
+    it (Bazi's approved songs and stories, 2026-12-01: the planner would have made an ee song the day after the ee
+    beach song). A ready slot later in the calendar counts as recent, so the planner does not make it twice."""
+    last = {}
+    for h in hist:
+        t = h.get('topic') if isinstance(h.get('topic'), dict) else {}
+        if h.get('kind') == kind and h.get('id') != sid and t.get(field):
+            last[t[field]] = max(_day(h['id']), last.get(t[field], dt.date.min))
+    return min(order, key=lambda o: last.get(sound_of(o), dt.date.min))
+
+
 # ---------------------------------------------------------------- the game
 # Five formats, one a day in this order (Bazi 2026-11-30: "every day different types of games"). The day picks it, so
 # two days running never share a format and a format comes back after five days; a format used within GAME_GAP days
@@ -353,8 +366,9 @@ def plan_song(sid, hist, feedback=None, style=None, sound=None):
     # only the gags' examples (not the style examples), and only sounds with at least 3 words whose picture names
     # them (qu has one today: squid)
     exs = [e for e in exs if e.get('sound') and not e.get('style') and len(_song_words(song, e)) >= 3]
-    k = len(_past(hist, 'song', 1000))
-    ex = dict(next(e for e in exs if e['sound'] == sound) if sound else exs[k % len(exs)])
+    i = len([h for h in _past(hist, 'song', 1000) if h.get('id') != sid]) % len(exs)
+    ex = dict(next(e for e in exs if e['sound'] == sound) if sound else
+              _least_recent(exs[i:] + exs[:i], lambda e: e['sound'], hist, 'song', 'sound', sid))
     ex.pop('song_file', None); ex.pop('stt_file', None)
     snd, sid_ = ex['sound'], ex.get('soundId', ex['sound'])
     style = style or _song_style(sid, hist, snd, styles)
@@ -1035,7 +1049,8 @@ def check_format(spec, fmt):
 def plan_story(sid, hist, feedback=None):
     sounds = [s['id'] for s in SOUNDS.values() if s.get('note_en')]   # the same rotation as before
     k = len([h for h in _past(hist, 'story', 1000) if h.get('id') != sid])   # a remade slot never counts itself
-    sound = sounds[k % len(sounds)]   # the next sound each day, so the English and the Malayalam days never tell the same story
+    i = k % len(sounds)   # the next sound each day, so the English and the Malayalam days never tell the same story
+    sound = _least_recent(sounds[i:] + sounds[:i], lambda s: s, hist, 'story', 'fact', sid)
     lang = story_lang(sid)
     fmt = story_format(sid, hist, sound)
     topic = _story_topic(sound)
