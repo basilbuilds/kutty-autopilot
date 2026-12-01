@@ -352,7 +352,7 @@ function measureHook() {
 function fitHook() {
   const b = hookEl.querySelector('b'), plate = hookEl.querySelector('.plate');
   if (!b) return;
-  const maxW = 572 - 60;
+  const maxW = 504 - 60;   // the plate's width less its padding
   for (let s = 84; s >= 44 && b.scrollWidth > maxW; s -= 4) b.style.fontSize = s + 'px';
   const head = hookEl.querySelector('.head');
   for (let s = 50; s >= 36 && head.scrollWidth > maxW + 1; s -= 2) head.style.fontSize = s + 'px';

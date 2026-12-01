@@ -229,8 +229,8 @@ function poseTogether(R, t, Tg, { mode = 'down', sit = 1, point = 0, ammuSmile =
 }
 // the tablet held up to us ('show'): in front of Amma's chest, under her face and beside Ammu's, clear of the captions
 const SHOW_TAB = { tabUp: 0.26, tabFwd: 0.04, tabSide: 0.1 };
-// sx: the camera and its target move sideways (m), so the pair sits in the middle of the safe area (x 60 to 918 of
-// 1080: left of the frame's middle), not under the app's buttons on the right
+// sx: the camera and its target move sideways (m). 0 since 2026-12-01: the pair sits in the frame's middle (the
+// 0.05 m shift put it in the safe area's middle, x 489, which Bazi saw as "more to left")
 function frameTwo(c, fa, fb, { dist = 1.2, yTop = 0.3, up = 0.06, dx = 0, sx = 0 } = {}) {
   const top = fa.y > fb.y ? fa : fb, mid = fa.clone().lerp(fb, 0.5);
   const half = dist * Math.tan(THREE.MathUtils.degToRad(c.fov / 2));
@@ -292,9 +292,9 @@ function frameObj(c, center, h, { fill = 0.4, fillW = 0.74, side = 0.15, up = 0.
 // world boxes, seen from it, fill the region as much as they can and sit in its middle: measured, so a long boat, a
 // tall tree and two props side by side all stay whole and clear of the captions (Bazi 2026-11-30: the ship cut by the
 // frame's left edge, the fish cut in compare_props).
-export const REGION = { x0: 96, x1: 882, y0: 330, y1: 1330 };
+export const REGION = { x0: 198, x1: 882, y0: 330, y1: 1330 };   // centred on x 540 (2026-12-01), was 96 to 882 (centre 489)
 // a head in a close shot: about 40% of the frame's height, its middle at y 700, the shoulders below it above the captions
-export const HEAD_REGION = { x0: 214, x1: 764, y0: 390, y1: 1040 };
+export const HEAD_REGION = { x0: 265, x1: 815, y0: 390, y1: 1040 };   // centred on x 540 (2026-12-01)
 const _p = new THREE.Vector3();
 // the world points that stand for what is to be framed: a Box3's 8 corners, or up to ~300 vertices of every visible
 // mesh of an object (its real outline: the box of a long boat turned toward us is much bigger than the boat)
@@ -533,7 +533,7 @@ export const TEMPLATES = {
         c.fov = 32;
         // both heads inside the safe area: a little wider than before and moved left (Amma's head ran past x 918 and
         // above y 290, under the app's buttons and the hook)
-        const mid = frameTwo(c, fa, fb, { dist: lerp(1.96, 1.86, k), yTop: 0.3, up: 0.1, dx: 0.05, sx: 0.05 });
+        const mid = frameTwo(c, fa, fb, { dist: lerp(1.96, 1.86, k), yTop: 0.3, up: 0.1, dx: 0.05 });
         return lite(X, { dof: { focus: focusOn(c, R.tab.getWorldPosition(V(0, 0, 0)).lerp(mid, 0.3)), aperture: 0.0012, maxblur: 0.005 }, bloom: 0, exposure: 1.35, grade: WARM });   // the card sharp, no glow
       },
     };
@@ -656,13 +656,13 @@ export const TEMPLATES = {
         c.fov = 32;
         if (mode === 'show') {   // the screen faces us: dimmer, and a softer bloom, so the card does not glow white
           R.tab.setGlitch({ bright: 0.82 });
-          const mid = frameTwo(c, fa, fb, { dist: lerp(1.93, 1.86, k), yTop: 0.3, up: 0.1, dx: 0.05, sx: 0.05 });
+          const mid = frameTwo(c, fa, fb, { dist: lerp(1.93, 1.86, k), yTop: 0.3, up: 0.1, dx: 0.05 });
           return lite(X, { dof: { focus: focusOn(c, R.tab.getWorldPosition(V(0, 0, 0)).lerp(mid, 0.3)), aperture: 0.0012, maxblur: 0.005 }, bloom: 0, exposure: 1.35, grade: WARM });   // the card sharp, no glow
         }
         // the end: both whole faces centred above the end card (it covers y 760 to 960 of 1280)
         // both heads inside the safe area (x 60 to 918, y 290 to 1600): wider than the kit's framing and moved left
-        const mid = mode === 'end' ? frameTwo(c, fa, fb, { dist: lerp(2.2, 2.12, k), yTop: 0.295, up: 0.08, dx: 0.06, sx: 0.05 })
-          : frameTwo(c, fa, fb, { dist: lerp(1.84, 1.77, k), yTop: 0.325, up: 0.08, dx: -0.03, sx: 0.047 });
+        const mid = mode === 'end' ? frameTwo(c, fa, fb, { dist: lerp(2.2, 2.12, k), yTop: 0.295, up: 0.08, dx: 0.06 })
+          : frameTwo(c, fa, fb, { dist: lerp(1.84, 1.77, k), yTop: 0.325, up: 0.08, dx: -0.03 });
         return lite(X, { dof: { focus: focusOn(c, mid), aperture: 0.003, maxblur: 0.01 }, bloom: 0.55, bloomThreshold: 0.75, exposure: 1.4, grade: WARM });
       },
     };

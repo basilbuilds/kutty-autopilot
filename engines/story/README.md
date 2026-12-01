@@ -365,7 +365,8 @@ parents hear "a..." as the cat's sound. pipeline/kinds.py offers the writer the 
 
 Everything the video is about stays inside the safe area in brand/brand.json (y 290 to 1600, x 60 to 918 of 1080x1920)
 in three zones: the hook plate at the top (from y 290), the picture in the middle, the caption band at y 1360 to 1560.
-The safe area's middle is left of the frame's middle (x 489 of 1080), so every composition is centred there.
+Every composition is centred on the frame's middle (x 540 of 1080) in the games' column, x 162 to 918 (2026-12-01; the
+30 Nov layout centred on the safe area's middle, x 489, and Bazi saw it as "more to left").
 
 Framing is measured, not guessed (templates.js `fitView`): a template hands over what the shot is about (the props, the
 cards, the vehicle at both ends of its run, a person's head) and the camera is placed so their real outline (mesh

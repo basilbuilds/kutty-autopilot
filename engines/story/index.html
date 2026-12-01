@@ -26,27 +26,28 @@
   canvas { display: block; }
   /* Layout (2026-11-30, Bazi: "the alignment is totally broken"): one fixed layout for every frame, on this 720x1280
      page (x 1.5 = the 1080x1920 video). The brand safe area (brand.json: x 60 to 918, y 290 to 1600) is x 40 to 612,
-     y 193 to 1067 here; its middle is x 326 (489 of 1080), left of the frame's middle because Instagram's buttons sit
-     on the right. Three zones: the hook (top, from y 193), the picture (the shots frame what they are about between the
+     y 193 to 1067 here. Since 2026-12-01 (Bazi: the 30 Nov layout sat "more to left") everything is centred on the
+     frame's middle, x 360 here (540 of 1080), in the games' column: x 108 to 612 here (162 to 918), symmetric about the
+     middle and still clear of Instagram's buttons on the right. Three zones: the hook (top, from y 193), the picture (the shots frame what they are about between the
      hook and y 900), and ONE caption band, y 907 to 1040 here (1360 to 1560 of 1920), used by every shot and kept free
      of faces, cards and props (render.mjs dump measures it, make.py layout_ok holds a video that breaks it). */
   .shadowtext { color: #fff; }
   /* captions: a white card with ink letters, as in the game (the brand's look), its top always at y 912 (1368);
      Ammu's lines on a mango card. One row is 64 px tall, two rows end by y 1040 (1560). */
   #cap {
-    position: absolute; left: 56px; width: 540px; top: 912px; min-height: 64px;
+    position: absolute; left: 108px; width: 504px; top: 912px; min-height: 64px;
     display: flex; justify-content: center; align-items: flex-start;
     text-align: center; white-space: nowrap; font: 700 46px 'Cap', 'CapML', sans-serif; letter-spacing: 0; font-synthesis: none;
     color: #2B2350;
   }
-  #cap span { display: inline-block; padding: 0 22px; border-radius: 22px; line-height: 64px; max-width: 540px; box-sizing: border-box;
+  #cap span { display: inline-block; padding: 0 22px; border-radius: 22px; line-height: 64px; max-width: 504px; box-sizing: border-box;
     background: #fff; box-shadow: 0 6px 0 rgba(43,35,80,0.22), 0 10px 22px rgba(20,14,40,0.18); }
   #cap.quote span { background: #FFC23C; box-shadow: 0 6px 0 #E59A00, 0 10px 22px rgba(20,14,40,0.18); }
   #cap.wrap span { white-space: normal; line-height: 1.24; padding: 6px 22px 7px; }
   /* the hook: a solid ink plate (a soft dark band over a busy set read as muddy, Bazi 2026-11-30), white rows and one
-     big mango row; its top at y 193 (290 of 1920), centred on the safe area's middle */
-  #hook { position: absolute; left: 40px; width: 572px; top: 193px; text-align: center; }
-  #hook .plate { display: inline-block; max-width: 572px; box-sizing: border-box; padding: 12px 30px 14px; border-radius: 30px;
+     big mango row; its top at y 193 (290 of 1920), centred on the frame's middle */
+  #hook { position: absolute; left: 108px; width: 504px; top: 193px; text-align: center; }
+  #hook .plate { display: inline-block; max-width: 504px; box-sizing: border-box; padding: 12px 30px 14px; border-radius: 30px;
     background: rgba(43,35,80,0.95); box-shadow: 0 7px 0 rgba(20,14,40,0.28), 0 14px 30px rgba(20,14,40,0.28); }
   #hook .head { font: 800 50px/1.2 'Baloo', sans-serif; letter-spacing: 0; color: #fff; }
   #hook .head b { display: block; color: #FFC23C; font-weight: 800; font-size: 84px; line-height: 1.08; white-space: nowrap; }
@@ -54,14 +55,14 @@
      both scripts, "free to download", both store badges, the APP ask and the trademark lines */
   #end { position: absolute; inset: 0; opacity: 0; background: rgba(43,35,80,0.30);
     -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); }
-  #end .panel { position: absolute; left: 50px; width: 552px; top: 236px; box-sizing: border-box; padding: 30px 24px 22px;
+  #end .panel { position: absolute; left: 108px; width: 504px; top: 236px; box-sizing: border-box; padding: 30px 24px 22px;
     display: flex; flex-direction: column; align-items: center; gap: 15px; text-align: center;
     background: #FFF7E8; border-radius: 40px; box-shadow: 0 10px 0 rgba(43,35,80,0.18), 0 24px 60px rgba(20,14,40,0.35); }
   #end .icon { width: 132px; height: 132px; border-radius: 30px; display: block; box-shadow: 0 12px 24px rgba(43,35,80,0.32); }
   #end .name { font: 800 64px/1.05 'Baloo', sans-serif; color: #fff; paint-order: stroke fill; -webkit-text-stroke: 12px #2B2350;
     text-shadow: 0 7px 0 rgba(43,35,80,0.22); white-space: nowrap; margin-top: 2px; }
   #end .name-ml { font: 800 38px/1.25 'Baloo', sans-serif; color: #fff; paint-order: stroke fill; -webkit-text-stroke: 9px #2B2350; margin-top: -10px; }
-  #end .free { font: 800 27px/1.3 'Baloo', sans-serif; color: #2B2350; background: #FFC23C; border-radius: 30px; padding: 8px 22px 5px;
+  #end .free { font: 800 24px/1.3 'Baloo', sans-serif; color: #2B2350; background: #FFC23C; border-radius: 30px; padding: 8px 18px 5px;   /* 24 px (was 27) fits the 504 px card */
     box-shadow: 0 6px 0 #E59A00; white-space: nowrap; }
   #end .premium { font: 700 20px/1.3 'Baloo', sans-serif; color: #2B2350; background: #fff; border-radius: 12px; padding: 5px 14px 3px; margin-top: -6px; white-space: nowrap; }
   #end .badges { display: flex; justify-content: center; align-items: center; gap: 14px; }
@@ -70,7 +71,7 @@
     box-shadow: 0 6px 0 rgba(43,35,80,0.16); white-space: nowrap; }
   #end .ask b { display: inline-block; font: 800 24px/1 'Andika', sans-serif; color: #2B2350; background: #FFC23C; border-radius: 10px;
     padding: 6px 10px 4px; margin-right: 8px; box-shadow: 0 3px 0 #E59A00; vertical-align: 2px; }
-  #end .legal { font: 600 11.5px/1.3 'Baloo', sans-serif; color: #5D5683; max-width: 470px; }
+  #end .legal { font: 600 11.5px/1.3 'Baloo', sans-serif; color: #5D5683; max-width: 456px; }
   /* the app screen (app_lesson): a flat canvas over the 3D frame, drawn by kutty.js appLesson() */
   #app { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; display: none; }
   /* loads the caption face before the first frame (window.ready waits for document.fonts) */

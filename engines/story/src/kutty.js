@@ -811,18 +811,18 @@ export function feedUI(g, W, H, { t = 0, vid = 0, prog = 0.3, scroll = 0, next =
 // o: { sound (story.js soundOf), word: {w, emoji, ml}, parts: [[text, marked], ...], lt (s into the shot), t }
 export const APP_LAYOUT = { bar: 340, tile: 572, pill: 800, card: [884, 1094], teach: 1180, name: 1294 };
 export function appLesson(g, W, H, { sound, word, parts, lt = 1, t = 0, en = false } = {}) {
-  const k = W / 1080, L = APP_LAYOUT, CX = 489;   // the safe area's middle
+  const k = W / 1080, L = APP_LAYOUT, CX = 540;   // the frame's middle (was 489, the safe area's middle, until 2026-12-01)
   g.save(); g.setTransform(k, 0, 0, k, 0, 0);
   scenery(g, 1080, 1920, t, { horizon: 0.6, water: 0.5, sunAt: false });
   const boxes = [];
   const pop = (a, d = 0.32) => { const x = clamp((lt - a) / d); return { s: x >= 1 ? 1 : 0.6 + 0.4 * elastic(x), o: clamp(x * 2.2), moving: x < 1 }; };
   // the game bar: close, progress with a star, the speaker (the app's GameFrame)
-  roundButton(g, 116, L.bar, 38, K.hibiscus, K.hibiscusDark, 'x');
-  roundButton(g, 862, L.bar, 38, K.sky, K.skyDark, 'speaker');
-  g.fillStyle = 'rgba(255,255,255,0.7)'; rrect(g, 176, L.bar - 17, 626, 34, 17); g.fill();
-  g.fillStyle = '#FFA43A'; rrect(g, 176, L.bar - 17, 120, 34, 17); g.fill();
-  circle(g, 194, L.bar, 22, '#fff'); emoji(g, 'star', 194, L.bar, 34);
-  boxes.push({ what: 'game bar', box: [78, L.bar - 40, 900, L.bar + 44], opacity: 1 });
+  roundButton(g, 200, L.bar, 38, K.hibiscus, K.hibiscusDark, 'x');
+  roundButton(g, 880, L.bar, 38, K.sky, K.skyDark, 'speaker');
+  g.fillStyle = 'rgba(255,255,255,0.7)'; rrect(g, 260, L.bar - 17, 560, 34, 17); g.fill();
+  g.fillStyle = '#FFA43A'; rrect(g, 260, L.bar - 17, 120, 34, 17); g.fill();
+  circle(g, 278, L.bar, 22, '#fff'); emoji(g, 'star', 278, L.bar, 34);
+  boxes.push({ what: 'game bar', box: [162, L.bar - 40, 918, L.bar + 44], opacity: 1 });
   // the letter card
   const SG = sound.g.replace('_', ' _ '), SC = sound.vowel ? K.vowel : K.consonant;
   const p1 = pop(0);
@@ -858,7 +858,7 @@ export function appLesson(g, W, H, { sound, word, parts, lt = 1, t = 0, en = fal
     g.font = B(42, 700); const mlw = word.ml ? g.measureText(word.ml).width : 0;
     g.font = LET(wsz);
     const inner = Math.max(textW(), mlw);
-    const cardW = Math.min(840, pic + 44 + inner + 96);
+    const cardW = Math.min(756, pic + 44 + inner + 96);   // the column 162 to 918
     g.save(); g.globalAlpha = p3.o; g.translate(CX, (y0 + y1) / 2); g.scale(p3.s, p3.s);
     shadowed(g, () => { g.fillStyle = '#fff'; rrect(g, -cardW / 2, -chh / 2, cardW, chh, 44); g.fill(); }, { blur: 22, y: 10, col: 'rgba(43,35,80,0.25)' });
     g.strokeStyle = K.mango; g.lineWidth = 7; rrect(g, -cardW / 2, -chh / 2, cardW, chh, 44); g.stroke();

@@ -205,7 +205,7 @@ function huntHud(g, W, H, { snd, parts, Tg, alpha, moving }) {
   g.clearRect(0, 0, W, H);
   if (alpha <= 0.001) return [];
   const k = W / 1080; g.save(); g.setTransform(k, 0, 0, k, 0, 0); g.globalAlpha = alpha;
-  const cx = 489, y = 378, h = 128, slot = 104, gap = 22, tileW = 120;
+  const cx = 540, y = 378, h = 128, slot = 104, gap = 22, tileW = 120;
   const w = tileW + 3 * slot + 4 * gap + 36;
   g.fillStyle = 'rgba(43,35,80,0.22)'; g.beginPath(); g.roundRect(cx - w / 2, y - h / 2 + 8, w, h, 40); g.fill();
   g.fillStyle = '#fff'; g.beginPath(); g.roundRect(cx - w / 2, y - h / 2, w, h, 40); g.fill();
