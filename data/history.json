@@ -343,7 +343,11 @@
   },
   "status": "ready",
   "summary": "Sound song for oo (Moonlight lullaby, gag moon): two letters sing their sound, then moon, spoon, balloon, boot.",
-  "note": "approved by Bazi 2026-12-01 from kutty-review/song (lullaby); video on the media branch"
+  "note": "approved by Bazi 2026-12-01 from kutty-review/song (lullaby); video on the media branch",
+  "claim": {
+   "run": "46611361451",
+   "at": "2026-12-01T11:30:00Z"
+  }
  },
  {
   "id": "2026-12-01-1930",
