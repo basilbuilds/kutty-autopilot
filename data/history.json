@@ -266,7 +266,11 @@
   },
   "status": "ready",
   "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says b... e... d... sound by sound (beads), then faster; the child says the word; the answer is bed (the mystery card turns over); the teacher says h... u... t... sound by sound (beads), then faster; the child says the word; the answer is hut (the mystery card turns over)",
-  "note": "approved by Bazi 2026-11-30 from kutty-review/game; video on the media branch"
+  "note": "approved by Bazi 2026-11-30 from kutty-review/game; video on the media branch",
+  "claim": {
+   "run": "46759370425",
+   "at": "2026-12-02T02:30:00Z"
+  }
  },
  {
   "id": "2026-12-03-0900",
