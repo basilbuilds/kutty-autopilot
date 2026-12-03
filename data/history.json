@@ -449,12 +449,18 @@
    "gag": "rain",
    "format": "count"
   },
-  "status": "ready",
+  "status": "posted",
   "summary": "Sound song for ai (Counting song, gag rain): two letters sing their sound, then rain, snail, train, chain, paintbrush.",
   "note": "approved by Bazi 2026-12-01 from kutty-review/song (count); video on the media branch; moved from 17:00 to 13:00 on 2026-12-01 (best posting times per weekday)",
   "claim": {
    "run": "47013819342",
    "at": "2026-12-03T07:30:00Z"
+  },
+  "posted": {
+   "instagram": "https://www.instagram.com/reel/DgemLrXI5OH/",
+   "facebook": "https://www.facebook.com/reel/1696849148892888/",
+   "youtube": "https://youtube.com/shorts/EXXeuCcxhfI",
+   "threads": "https://www.threads.com/@kuttyphonics/post/DgemdNcuXCO"
   }
  },
  {
