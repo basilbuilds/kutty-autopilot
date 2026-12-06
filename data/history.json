@@ -664,5 +664,29 @@
   "status": "ready",
   "summary": "3D story for parents (Malayalam, Christmas season) about the sound c. Hook: ക്രിസ്മസ് കേക്കോ?!. Lines: അമ്മേ! ഒരു cake! / ക്... ക്... കേൾക്കൂ. / cake-ഉം candle-ഉം, രണ്ടും ക്. / ക്രിസ്മസ് ആശംസകൾ! / Kutty Phonics-ൽ ഈ c പഠിക്കാം. / ക്... cake! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
   "note": "approved by Bazi 2026-12-01 from kutty-review/story (festival); video on the media branch; moved from 20:00 to 19:30 on 2026-12-01 (best posting times per weekday)"
+ },
+ {
+  "id": "2026-12-06-1000",
+  "kind": "game",
+  "topic": {
+   "format": "odd_one_out",
+   "sounds": [
+    "b",
+    "c"
+   ],
+   "words": [
+    "bus",
+    "flower",
+    "bell",
+    "broom",
+    "cake",
+    "owl",
+    "cow",
+    "cat"
+   ],
+   "lang": "ml"
+  },
+  "status": "held",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with b, one does not: bus, flower, bell, broom: the odd one is flower (it starts with f); three pictures start with c, one does not: cake, owl, cow, cat: the odd one is owl (it starts with ow)"
  }
 ]

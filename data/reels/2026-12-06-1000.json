@@ -1,0 +1,148 @@
+{
+ "id": "2026-12-06-1000",
+ "kind": "game",
+ "started": "2026-12-06T00:22:01Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "odd_one_out",
+    "sounds": [
+     "b",
+     "c"
+    ],
+    "words": [
+     "bus",
+     "flower",
+     "bell",
+     "broom",
+     "cake",
+     "owl",
+     "cow",
+     "cat"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "visuals, ask0.png: a cloud sits directly behind the end of the headline 'തുടങ്ങാത്തത്?'. White cloud under dark outlined text is text over a picture and looks cluttered.",
+     "visuals, count0.png and count1.png: the same cloud-behind-headline overlap. In count0 the cloud runs under 'ത്തത്?'. In count1 the cloud edge touches the top-left of the headline.",
+     "visuals, ask0.png, ask1.png, count0.png and count1.png: a cloud pokes out from behind the top edge of the top-left or top-middle card and looks like a stray shape.",
+     "visuals, ask0.png and ask1.png: the left palm tree is cut by the caption pill, and there is a faint ghost artefact at the pill's left edge (x about 190, y 1500 to 1580). In ask0 the sailboat is also cut by the left screen edge.",
+     "visuals, all stills: the sailboat has a hard rectangular blue block under it that reads as a stray box rather than a boat on water.",
+     "visuals, all stills: the cards use only y 650 to 1330, with a large dead orange area above the headline (y 0 to 330) and a large empty sea band below (y 1620 to 1920). The composition is not balanced.",
+     "hook: the first still is a plain question with four pictures. There is no stake, no reaction and no motion cue, and the first line is a generic instruction ('three start with this sound'). A parent has no strong reason to stay past 2 seconds.",
+     "clarity: about 3.5 seconds (6.12 to 9.62) and again about 3.5 seconds (17.73 to 21.23) of near-silent waiting rely on a small '2' countdown. The pacing is slow for 3 to 8 year olds."
+    ],
+    "fixes": [
+     "Remove the clouds from the headline and card zones, or lock them to the empty band at y 150 to 300 so they never touch the headline, the cards or the caption.",
+     "Keep palms and the boat clear of the caption pill and the screen edges. Redraw the boat with a clean hull and no rectangular water block.",
+     "Rebalance the layout: move the headline and card grid up a little, or enlarge the cards, so the empty top and bottom areas shrink.",
+     "Strengthen the hook. Open with a big, punchy first line such as 'ഏതാണ് വേറെ?' or 'b കേൾക്കൂ... ഒരെണ്ണം തെറ്റാണ്!', and have the first still show the sound b large with the pictures popping in.",
+     "Shorten each think pause to about 2 seconds, or add a light tick or a gentle voice cue 'ആലോചിക്കൂ' so the pause does not feel dead."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "game",
+   "topic": {
+    "format": "odd_one_out",
+    "sounds": [
+     "b",
+     "c"
+    ],
+    "words": [
+     "bus",
+     "flower",
+     "bell",
+     "broom",
+     "cake",
+     "owl",
+     "cow",
+     "cat"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "visuals, ask0.png: a white cloud sits directly behind the end of the headline (തുടങ്ങാത്തത്?), so the outlined text overlaps a cloud. A second cloud peeks out from behind the top edge of the bus card.",
+     "visuals, count0.png: a cloud sits behind the right end of the headline's second line. A cloud also pokes out from behind the bus card.",
+     "visuals, count1.png: a cloud touches the left end of the headline's first line and another is tucked behind the cake and owl cards.",
+     "visuals, ask1.png: a cloud overlaps the 'ഏതാണ് c-ൽ' headline and another sits behind the cake and owl cards.",
+     "visuals, reveal0.png: a cloud touches the '!' of 'Flower!' and another overlaps the top of the bus and flower cards. The sunburst rays look ghosted and half-faded, with pale rectangular patches at the screen edges.",
+     "visuals, reveal1.png: a cloud sits behind the owl card's top edge, and the sunburst rays are again ghosted and uneven.",
+     "visuals, ask0.png and ask1.png: a faint pale vertical smudge shows at the bottom-left inside the caption pill, so it looks like a stray leftover.",
+     "visuals, ask0.png: the sailboat is clipped at the left screen edge and its water base is a hard rectangle, which looks cheap. This is also visible in the other stills.",
+     "visuals, end.png: the lower third is empty water while everything is stacked in the middle. The store-trademark line is tiny and hard to read.",
+     "hook: the first still shows a quiet puzzle with no energy, and the first line, 'three start with this sound', is a flat instruction. Nothing makes a parent or child need the next second. The spoken line also arrives before the sound is shown.",
+     "clarity: there is about 3.5 s of silent waiting (6.1 s to 9.6 s) per round before the answer, and the end card adds more. The video runs long for a one-idea game."
+    ],
+    "fixes": [
+     "Remove the clouds from the headline and card zones (y 290 to 1330). Keep them only in the top band above y 290 or fully behind a solid panel, so no text or card is ever overlapped.",
+     "Redraw the sunburst on the reveal screens as clean, evenly faded rays that cover the full frame. Drop the pale rectangular patches.",
+     "Fix the caption pill so no stray smudge appears, and keep the sailboat fully inside the frame. Give it a proper hull instead of a hard rectangular water block.",
+     "Rebalance the end card: move the content block lower or add a mascot or picture so the screen is not half empty. Make the trademark line larger.",
+     "Open with a hook line such as 'ഏതാണ് വേറെ? 3 സെക്കൻഡിൽ പറയാമോ?' over the first still. Start the countdown ring right away, and play the sound clip first so the child hears b straight away.",
+     "Cut the silent gap to about 2 s so the video is shorter and the game moves faster."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "format": "odd_one_out",
+  "sounds": [
+   "b",
+   "c"
+  ],
+  "words": [
+   "bus",
+   "flower",
+   "bell",
+   "broom",
+   "cake",
+   "owl",
+   "cow",
+   "cat"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with b, one does not: bus, flower, bell, broom: the odd one is flower (it starts with f); three pictures start with c, one does not: cake, owl, cow, cat: the odd one is owl (it starts with ow)",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 33089,
+   "out": 2379,
+   "cost_equiv_usd": 0.1432149,
+   "turns": 8
+  },
+  {
+   "in": 4,
+   "cache_read": 62116,
+   "out": 2870,
+   "cost_equiv_usd": 0.0349196,
+   "turns": 8
+  }
+ ],
+ "finished": "2026-12-06T00:24:46Z"
+}
