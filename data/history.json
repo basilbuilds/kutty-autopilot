@@ -603,7 +603,11 @@
   },
   "status": "ready",
   "summary": "Sound song for sh (Clap-along pop, gag shush): two letters sing their sound, then ship, shell, shop, shorts, fish, brush.",
-  "note": "approved by Bazi 2026-12-01 from kutty-review/song (clap); video on the media branch"
+  "note": "approved by Bazi 2026-12-01 from kutty-review/song (clap); video on the media branch",
+  "claim": {
+   "run": "47619516843",
+   "at": "2026-12-06T11:30:00Z"
+  }
  },
  {
   "id": "2026-12-06-2100",
