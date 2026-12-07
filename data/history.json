@@ -708,5 +708,23 @@
   },
   "status": "held",
   "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with b, one does not: bus, flower, bell, broom: the odd one is flower (it starts with f); three pictures start with c, one does not: cake, owl, cow, cat: the odd one is owl (it starts with ow)"
+ },
+ {
+  "id": "2026-12-07-1700",
+  "kind": "game",
+  "topic": {
+   "format": "blend",
+   "sounds": [
+    "l",
+    "ch"
+   ],
+   "words": [
+    "lock",
+    "chick"
+   ],
+   "lang": "ml"
+  },
+  "status": "held",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says l... o... ck... sound by sound (beads), then faster; the child says the word; the answer is lock (the mystery card turns over); the teacher says ch... i... ck... sound by sound (beads), then faster; the child says the word; the answer is chick (the mystery card turns over)"
  }
 ]

@@ -1,0 +1,126 @@
+{
+ "id": "2026-12-07-1700",
+ "kind": "game",
+ "started": "2026-12-07T07:39:43Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "blend",
+    "sounds": [
+     "l",
+     "ch"
+    ],
+    "words": [
+     "lock",
+     "chick"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "visuals, ask0.png: a cloud sits directly behind the right end of the headline (\"പറയൂ!\"). Text should never overlap another picture, and the cloud blurs the outline on that word.",
+     "visuals, ask0, ask1, count0, count1, reveal0, reveal1: a cloud drifts behind the middle bead in every still (the 'o' or 'i' bead, and sometimes the 'ck' bead too). Clouds touching the beads look like stray overlaps and make the bead row messy.",
+     "visuals, ask0.png and reveal1.png: the caption pill is half grey. \"വേഗത്തിൽ!\" and \"ശരിയാണ്.\" are low-contrast grey on white, so they look faded or ghosted. A caption mid-highlight should not be what a still catches.",
+     "visuals, all game stills: the screen is flat. There are no characters, and the top 340px and the grass below the caption are empty while everything sits in the middle. It reads as a plain template next to professional kids' channels, not a finished brand piece.",
+     "visuals, count0.png and count1.png: the grey ring with a yellow arc and a \"2\" sits alone on the hill with no label. A parent muting the sound will not know it is a timer for the child to answer.",
+     "hook, ask0.png (the cover): the first image is a generic prompt, \"ശബ്ദങ്ങൾ ചേർത്തു പറയൂ!\", over three letter beads and a '?' card. There is no character, no emotion and no stake, so nothing makes a parent or child need the next second. The first spoken line, \"ഈ ശബ്ദങ്ങൾ ചേർത്തു പറഞ്ഞാൽ ഏത് വാക്കാണ്?\", is also a flat instruction and takes 3 seconds.",
+     "clarity: there are about 3 seconds of silence while the child answers. With the sound off, nothing says what to do or when the answer is coming, except the unlabelled timer."
+    ],
+    "fixes": [
+     "Remove or push the clouds out of the headline band (y 340 to 530) and the bead row (y 640 to 820). Keep clouds only in the empty sky above y 300 and keep them off the screen edges.",
+     "Show captions at full contrast. Do not render the unspoken part of a caption in grey, and capture the stills when the whole line is lit.",
+     "Make the hook a curiosity line, for example \"ഈ 3 ശബ്ദങ്ങൾ ചേർന്നാൽ ഏത് വാക്ക്? 🤔\" or \"Can your child guess it?\" in Malayalam. Put the teacher or a friendly Kerala character beside the '?' card on the first frame, with open eyes and a smile, and start the first sound within 1 second.",
+     "Add a clear cue for the answer pause. Put the Malayalam text \"നിങ്ങൾ പറയൂ!\" (\"You say it!\") next to the timer, or show a speaking-mouth icon, so the pause makes sense without sound.",
+     "Fill the layout better. Move the bead row and card slightly higher and larger, or add a friendly character in the empty lower area, so the composition is balanced inside the safe area.",
+     "Phonics is fine (l, o, ck as the k sound; ch, i, ck). Keep it as is."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "game",
+   "topic": {
+    "format": "blend",
+    "sounds": [
+     "l",
+     "ch"
+    ],
+    "words": [
+     "lock",
+     "chick"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 7
+    },
+    "pass": false,
+    "problems": [
+     "visuals, ask0.png: a white cloud sits directly behind the end of the headline line 'ചേർത്തു പറയൂ!', so the dark text with its outline touches and overlaps a cloud. A second cloud peeks out from behind the 'o' bead, so the bead row reads as cluttered.",
+     "visuals, count0.png, count1.png, ask1.png, reveal0.png, reveal1.png: a cloud keeps drifting behind the middle bead ('o' or 'i') and the third bead. In count0.png a cloud also sits behind the 'ചേർത്തു പറയൂ!' line. The text and bead row need a clean backdrop.",
+     "visuals, reveal0.png, reveal1.png: the cloud above the headline touches the top of 'Lock!' and 'Chick!'. In reveal1.png the cloud bottom meets the top of the 'C' and 'h', so the answer word has no breathing room.",
+     "visuals, end.png: clouds sit behind the app icon (right edge of the icon) and behind the 'Kutty Phonics' wordmark area. The tiny trademark footnote is hard to read on a phone. The screen is busy: icon, two titles, a yellow pill, a white pill, two badges, a comment chip and a footnote.",
+     "visuals, all question stills: the top 300 px is empty sky while the headline, beads and card sit in the middle. The composition looks plain next to professional kids' channels, with no character or teacher presence.",
+     "hook: the first 2 seconds are a static still of three beads and a '?' card. The first line is a generic instruction ('ഈ ശബ്ദങ്ങൾ ചേർത്തു പറഞ്ഞാൽ ഏത് വാക്കാണ്?'). Nothing makes a parent or child need the next second, and there is no motion or curiosity gap.",
+     "hook: the headline on the cover is 'ശബ്ദങ്ങൾ ചേർത്തു പറയൂ!' and shows no mystery or reward, such as a picture clue or a bold 'Can you guess?'.",
+     "minor: the 'Lock!' and 'Chick!' answers are spoken about 3.5 s after the second blend, and the spoken line is the English word only. The silent wait is covered by the countdown, but the pacing is slow for a short video."
+    ],
+    "fixes": [
+     "Stop clouds from drifting behind the headline, the bead row and the answer headline. Move them to the top band (y under 290), or hold them in a lane that never overlaps text or beads. A clean gradient behind text is better than any cloud there.",
+     "On the end card, remove the clouds behind the icon and the wordmark, drop or enlarge the trademark footnote, and cut one pill (for example merge the free-worlds pill and the comment chip) to reduce clutter.",
+     "Strengthen the hook. Open on the bead row with the first sound already popping and a bold Malayalam headline such as 'ഈ വാക്ക് പറയാമോ?' with a big shaking '?' card. Open the voice with the first sound ('l...') instead of the long instruction, or shorten it to 'പറയാമോ?'.",
+     "Use the empty top area for a friendly element, such as a bigger headline or a teacher avatar placed fully inside the safe area, so the layout feels balanced instead of bottom-heavy.",
+     "Tighten the silent wait after the blend so the answer lands sooner. Keep the countdown, but show it from the start of the wait and make it bigger."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "format": "blend",
+  "sounds": [
+   "l",
+   "ch"
+  ],
+  "words": [
+   "lock",
+   "chick"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says l... o... ck... sound by sound (beads), then faster; the child says the word; the answer is lock (the mystery card turns over); the teacher says ch... i... ck... sound by sound (beads), then faster; the child says the word; the answer is chick (the mystery card turns over)",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 33462,
+   "out": 3020,
+   "cost_equiv_usd": 0.15115420000000002,
+   "turns": 8
+  },
+  {
+   "in": 4,
+   "cache_read": 62862,
+   "out": 2678,
+   "cost_equiv_usd": 0.033074200000000005,
+   "turns": 8
+  }
+ ],
+ "finished": "2026-12-07T07:43:03Z"
+}
