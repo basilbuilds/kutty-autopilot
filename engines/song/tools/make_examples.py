@@ -32,7 +32,7 @@ G = {
    a="Q looks around: where is U today?", b="Here comes U, and the duck says quack!", ca="Q looks", cb="Here comes", cbs="quack",
    words=[('queen', 'ground'), ('question', 'sky'), ('quiet', 'ground'), ('squid', 'sea')]),
  'hands': dict(sound='ck', sing='k', letters=[('c', ROYAL), ('k', LEAF)], color=BLUE, worlds=('munnar', 'kovalam'), gagWord='duck', gagEmoji='duck',
-   a="They hold hands at the end of the day.", b="Put them after du and it says duck!", ca="They hold", cb="Put them", cbs="duck",
+   a="They hold hands at the end of the day.", b="Put them at the end, and it says duck!", ca="They hold", cb="Put them", cbs="duck",
    words=[('sock', 'sand'), ('clock', 'sky'), ('rock', 'sand'), ('lock', 'sand'), ('rocket', 'sky'), ('duck', 'sea')], end="Sock! Duck! Ck at the end!"),
  'bee': dict(sound='ee', sing='ee', letters=[('e', HIB), ('e', MANGO)], color=RED, worlds=('spice', 'munnar'),
    a="A bee is buzzing in the tree all day.", b="We smile so big and sing a long eee!", ca="A bee", cb="We smile", cbs="<S>",
