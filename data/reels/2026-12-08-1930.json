@@ -1,0 +1,49 @@
+{
+ "id": "2026-12-08-1930",
+ "kind": "story",
+ "started": "2026-12-08T09:11:09Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "ng",
+    "lang": "ml",
+    "format": "riddle"
+   },
+   "render": "exit 4"
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "ng",
+    "lang": "ml",
+    "format": "riddle"
+   },
+   "render": "exit 4"
+  }
+ ],
+ "topic": {
+  "fact": "ng",
+  "lang": "ml",
+  "format": "riddle"
+ },
+ "summary": "3D story for parents (Malayalam, Riddle: what is it?) about the sound ng. Hook: {'lines': ['ഇത്'], 'gold': 'എന്താ?!'}. Lines: തോട്ടത്തിൽ ഒരു നിഴൽ! ഇത് എന്താണ്? / ആദ്യത്തെ സൂചന: ng... ng... / രണ്ടാമത്തെ സൂചന: വിരലിൽ ഇടും, വട്ടത്തിൽ തിളങ്ങും! / ring! മോതിരം! / Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ ng പറഞ്ഞുതരും. / ng... ring! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 2508,
+   "cost_equiv_usd": 0.209164,
+   "turns": 1
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 2359,
+   "cost_equiv_usd": 0.1652834,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-08T09:12:32Z"
+}
