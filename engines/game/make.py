@@ -63,20 +63,22 @@ WORLD_THEME = {'backwaters': 'sky', 'spice': 'sky', 'vallamkali': 'sky', 'munnar
                'pooram': 'sunset', 'onam': 'pookalam', 'kathakali': 'night'}
 TXT = {
     'en': {'praise': ['Well done!', 'Great listening!'], 'mean': None, 'free': 'Free to download',
+           'dare': '3-second challenge!', 'say_it': 'Say your answer!', 'say_word': 'Say the word!',
            'premium': 'Worlds 1 and 2 free, Premium unlocks the rest',
            'first_sound': {'head': 'Which one starts<br>with {d}?', 'ask': ['Which picture starts with this sound?']},
            'odd_one_out': {'head': 'Which one does not<br>start with {d}?',
                            'ask': ['Three of them start with this sound.', 'One is different. Which one?']},
            'blend': {'head': 'Blend the<br>sounds!', 'ask': ['Put these sounds together. What word is it?'], 'fast': 'Now faster!'},
-           'which_letter': {'head': 'Which letter does<br>it start with?', 'ask': ['Which letter does it start with?']},
+           'which_letter': {'head': 'What is the<br>first letter?', 'ask': ['Which letter does it start with?']},
            'end_sound': {'head': 'Which one ends<br>with {d}?', 'ask': ['Which picture ends with this sound?']}},
     'ml': {'praise': ['വളരെ നന്നായി!', 'സൂപ്പർ! ശരിയാണ്.'], 'mean': 'എന്നാൽ {ml}.', 'free': 'സൗജന്യമായി ഡൗൺലോഡ് ചെയ്യാം',
+           'dare': '3 സെക്കൻഡ് ചലഞ്ച്!', 'say_it': 'ഉത്തരം പറയൂ!', 'say_word': 'വാക്ക് പറയൂ!',
            'premium': '1, 2 ലോകങ്ങൾ സൗജന്യം, ബാക്കി Premium-ൽ',
            'first_sound': {'head': 'ഏതാണ് {d}-ൽ<br>തുടങ്ങുന്നത്?', 'ask': ['ഈ ശബ്ദത്തിൽ തുടങ്ങുന്ന ചിത്രം ഏതാണ്?']},
            'odd_one_out': {'head': 'ഏതാണ് {d}-ൽ<br>തുടങ്ങാത്തത്?',
                            'ask': ['മൂന്നെണ്ണം ഈ ശബ്ദത്തിൽ തുടങ്ങുന്നു.', 'ഒരെണ്ണം മാത്രം വേറെയാണ്. ഏതാണത്?']},
            'blend': {'head': 'ശബ്ദങ്ങൾ<br>ചേർത്തു പറയൂ!', 'ask': ['ഈ ശബ്ദങ്ങൾ ചേർത്തു പറഞ്ഞാൽ ഏത് വാക്കാണ്?'], 'fast': 'ഇനി വേഗത്തിൽ!'},
-           'which_letter': {'head': 'ഏത് അക്ഷരത്തിൽ<br>തുടങ്ങുന്നു?', 'ask': ['ഇത് ഏത് അക്ഷരത്തിലാണ് തുടങ്ങുന്നത്?']},
+           'which_letter': {'head': 'ആദ്യത്തെ അക്ഷരം<br>ഏതാണ്?', 'ask': ['ഇത് ഏത് അക്ഷരത്തിലാണ് തുടങ്ങുന്നത്?']},
            'end_sound': {'head': 'ഏതാണ് {d}-ൽ<br>അവസാനിക്കുന്നത്?', 'ask': ['ഈ ശബ്ദത്തിൽ അവസാനിക്കുന്ന ചിത്രം ഏതാണ്?']}},
 }
 LEGAL = ('Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. '
@@ -447,6 +449,14 @@ def title_html(text, at, size='h2', anim='up', name='title'):
     return f'<div class="wrap title"><{size} class="blk" data-name="{name}" {A(at, anim)}>{text}</{size}></div>'
 
 
+def ask_title(text, dare, at):
+    """the question, with the challenge over it: a ringing alarm clock and "3-second challenge!" (the countdown is 3 s,
+    so it is true). Held reviews 2026-12-06 to 12-08: a plain question on the cover gave nobody a reason to stay."""
+    clock = f'<span class="clock"><img src="{pic("alarm_clock")}"></span>'
+    return (f'<div class="wrap ask"><div class="dare blk" data-name="challenge" {A(at, "pop")}>{clock}<span>{esc(dare)}</span></div>'
+            f'<h2 class="blk" data-name="title" {A(at, "up")}>{text}</h2></div>')
+
+
 def word_title(w, mark):
     """the answer word for the top zone, its first or last sound's letters (or all of it) in mango"""
     ps = parts(w)
@@ -490,38 +500,43 @@ def chip_html(text, a, b):
             f'data-out="{b:.2f}"><img src="{pic("speaker_high_volume")}"><b>{esc(text)}</b></div></div>')
 
 
-def countdown_html(at, n=3):
+def countdown_html(at, label, n=3):
+    """the 3-2-1 ring and what it is for, side by side in the voice band (review 2026-12-07: a grey ring alone did not
+    say it was the child's turn)"""
     return (f'<div class="band"><div class="count blk" data-name="countdown" data-from="{at:.2f}" data-n="{n}">'
-            f'<svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="76" fill="#fff" stroke="#E8E4F7" stroke-width="14"/>'
-            f'<circle class="ring" cx="85" cy="85" r="76" fill="none" stroke="#FFC23C" stroke-width="14" stroke-linecap="round" '
-            f'stroke-dasharray="477.5" stroke-dashoffset="0"/></svg><b></b></div></div>')
+            f'<svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="76" fill="#fff" stroke="#FFE7A6" stroke-width="14"/>'
+            f'<circle class="ring" cx="85" cy="85" r="76" fill="none" stroke="#FF9F1C" stroke-width="14" stroke-linecap="round" '
+            f'stroke-dasharray="477.5" stroke-dashoffset="0"/></svg><b></b></div>'
+            f'<div class="turn blk" data-name="countdown label" data-from="{at:.2f}" data-n="{n}">{esc(label)}</div></div>')
 
 
 def end_html(lang, at=0.0):
+    """The end card, in three groups centred in the safe area: the app (icon and both names), the offer (free to
+    download, Premium for the rest, both stores' badges), the ask and the trademark lines. Held reviews 2026-12-06 to
+    12-08: it sat low with an empty top, eight separate pieces looked busy and the trademark lines were too small."""
     T = TXT[lang]
     apple = uri(ROOT / 'assets' / 'badges' / 'app-store.svg')
     play = uri(ROOT / 'assets' / 'badges' / 'google-play.png')
-    pill = 'font-size:36px;padding:10px 30px 6px' if lang == 'ml' else 'font-size:46px;padding:12px 34px'
-    rows = [
-        f'<img class="blk" data-name="end: icon" src="{uri(ROOT / "assets" / "icon.png")}" style="width:210px;height:210px;'
-        f'border-radius:48px;box-shadow:0 18px 36px rgba(43,35,80,.32)" {A(at, "pop")}>',
-        f'<h2 class="blk" data-name="end: name" {A(at + .15, "pop")} style="white-space:nowrap;font-size:96px;line-height:1.05">Kutty Phonics</h2>',
-        f'<div class="blk" data-name="end: name ml" lang="ml" {A(at + .25, "pop")} style="font:800 58px/1.3 Baloo;color:#fff;'
-        f'paint-order:stroke fill;-webkit-text-stroke:12px #2B2350">കുട്ടി ഫോണിക്സ്</div>',
-        f'<span class="pill mango blk" data-name="end: free" style="{pill};white-space:nowrap" {A(at + .4)}>{T["free"]}</span>',
-        # the English line is longer: 30 px keeps it inside the 756 px column (34 px was 806 px wide)
-        f'<div class="blk" data-name="end: premium" {A(at + .5, "fade")} style="font:700 {32 if lang == "ml" else 30}px/1.3 '
-        f'{"Baloo" if lang == "ml" else "Andika"};color:#2B2350;background:rgba(255,255,255,.9);border-radius:16px;'
-        f'padding:6px 20px;white-space:nowrap">{T["premium"]}</div>',
-        # Apple's badge never moves: the pair only fades in
-        f'<div class="blk" data-name="end: store badges" style="white-space:nowrap" {A(at + .6, "fade")}><img src="{apple}" '
-        f'style="height:104px;vertical-align:middle;margin-right:24px"><img src="{play}" style="height:104px;vertical-align:middle"></div>',
-        f'<span class="pill blk" data-name="end: APP ask" lang="ml" style="font-size:42px;padding:12px 30px 8px" {A(at + .85)}>'
-        f'<span class="app">APP</span> എന്ന് കമന്റ് ചെയ്യൂ</span>',
-        f'<div class="blk" data-name="end: trademarks" style="font:600 17px/1.3 Baloo;color:#2B2350;background:rgba(255,255,255,.85);'
-        f'border-radius:12px;padding:6px 14px;max-width:700px" {A(at + .6, "fade")}>{LEGAL}</div>',
-    ]
-    return '<div class="endcol">' + ''.join(rows) + '</div>'
+    ml = lang == 'ml'
+    brand = (
+        f'<img class="blk" data-name="end: icon" src="{uri(ROOT / "assets" / "icon.png")}" style="width:270px;height:270px;'
+        f'border-radius:62px;box-shadow:0 20px 40px rgba(43,35,80,.3)" {A(at, "pop")}>'
+        f'<h2 class="blk" data-name="end: name" {A(at + .15, "pop")} style="white-space:nowrap;font-size:110px;line-height:1.05;'
+        f'margin-top:40px">Kutty Phonics</h2>'
+        f'<h2 class="blk" data-name="end: name ml" lang="ml" {A(at + .25, "pop")} style="font-size:66px;line-height:1.3;margin-top:34px;'
+        f'-webkit-text-stroke-width:14px">കുട്ടി ഫോണിക്സ്</h2>')
+    # free to download and Premium for the rest are one offer, so they are one piece
+    offer = (f'<div class="offer blk" data-name="end: offer" {A(at + .4)}><b>{T["free"]}</b>'
+             f'<span>{T["premium"]}</span></div>'
+             # Apple's badge never moves: the pair only fades in
+             f'<div class="blk" data-name="end: store badges" style="white-space:nowrap;margin-top:34px" {A(at + .6, "fade")}>'
+             f'<img src="{apple}" style="height:110px;vertical-align:middle;margin-right:22px">'
+             f'<img src="{play}" style="height:110px;vertical-align:middle"></div>')
+    ask = (f'<span class="pill blk" data-name="end: APP ask" lang="ml" style="font-size:44px;padding:12px 32px 8px" {A(at + .85)}>'
+           f'<span class="app">APP</span> എന്ന് കമന്റ് ചെയ്യൂ</span>'
+           f'<div class="legal blk" data-name="end: trademarks" {A(at + .6, "fade")}>{LEGAL}</div>')
+    return (f'<div class="endcol"><div class="grp">{brand}</div><div class="grp">{offer}</div>'
+            f'<div class="grp" style="gap:22px">{ask}</div></div>')
 
 
 # ---------------------------------------------------------------- the formats: what is said and what is shown
@@ -562,7 +577,9 @@ def build_round(spec, k, r, V):
         rev = [('say', word(right)), ('gap', .15)] + meaning(right) + [('snd', S), ('gap', .25), praise]
     elif fmt == 'odd_one_out':
         S = snd(r['sound'])
-        ask = [('say', say(F['ask'][0])), ('gap', .2), ('snd', S), ('gap', .3), ('say', say(F['ask'][1]))]
+        # the sound comes first, so the first second is the sound and not an instruction (review 2026-12-06: "play
+        # the sound clip first so the child hears b straight away")
+        ask = [('snd', S), ('gap', .3), ('say', say(F['ask'][0])), ('gap', .2), ('say', say(F['ask'][1]))]
         if k:      # the second round: the sound and "one is different, which one?" (the first round said the rest)
             ask = [('snd', S), ('gap', .3), ('say', say(F['ask'][1]))]
         # the letters on the cards show why (s s s and f): a spoken "the other three: sss" made it 35 s long
@@ -570,11 +587,13 @@ def build_round(spec, k, r, V):
     elif fmt == 'blend':
         ps = parts(r['word'])
         each = [snd(s) for s, _ in ps]
-        # the sounds one by one, then faster so they run together; the second round goes straight to the sounds
-        ask = [('say', say(F['ask'][0])), ('gap', .35)] if not k else []
+        # the sounds one by one, then faster so they run together. The first round opens on the sounds themselves and
+        # asks its question after them (review 2026-12-07: a 3 s instruction first was no hook); the second round
+        # goes straight to the sounds
+        ask = []
         for i, it in enumerate(each):
             ask += [('bead', dict(it, bead=i)), ('gap', .32)]
-        ask += [('gap', .05), ('say', say(F['fast'])), ('gap', .3)] if not k else [('gap', .25)]
+        ask += [('gap', .05), ('say', say(F['ask'][0])), ('gap', .3), ('say', say(F['fast'])), ('gap', .3)] if not k else [('gap', .25)]
         for i, it in enumerate(each):
             ask += [('bead', dict(it, bead=i)), ('gap', .1)]
         ask = ask[:-1]
@@ -591,7 +610,8 @@ def build_round(spec, k, r, V):
     last = k == len(spec['rounds']) - 1
     return [
         # a round that slides in starts talking once its cards are in (the beads of a blend light with their sounds)
-        {'id': f'ask{k}', 'round': k, 'phase': 'ask', 'audio': ask, 'lead': .05 if first else (.85 if fmt == 'blend' else .45), 'hold': .35,
+        # a blend's first sound waits for its beads to pop in (the bead hops as its sound plays)
+        {'id': f'ask{k}', 'round': k, 'phase': 'ask', 'audio': ask, 'lead': (.8 if fmt == 'blend' else .05) if first else (.85 if fmt == 'blend' else .45), 'hold': .35,
          'enter': 'cut' if first else 'slide', 'keep': True, 'sfx': [(0.02, 'whoosh', .5)] if not first else []},
         {'id': f'count{k}', 'round': k, 'phase': 'count', 'audio': [('gap', 3.0)], 'lead': 0, 'hold': 0, 'enter': 'cut',
          'keep': True, 'sfx': [(j + .02, 'tick', .8) for j in range(3)]},
@@ -692,13 +712,13 @@ def scene_html(spec, sc, band):
         mark = {'first_sound': 'first', 'odd_one_out': 'first', 'blend': 'all', 'which_letter': 'first', 'end_sound': 'last'}[fmt]
         html += title_html(word_title(right, mark), 0, size='h1', name='answer word')
     else:
-        html += title_html(head(fmt, lang, r), -.25 if sc['round'] == 0 and sc['phase'] == 'ask' else -9)
+        html += ask_title(head(fmt, lang, r), TXT[lang]['dare'], -.25 if sc['round'] == 0 and sc['phase'] == 'ask' else -9)
     html += centre_html(spec, sc, r, local)
     for e in band:
         if e['kind'] == 'chip' and e['scene'] is sc:
             html += chip_html(e['text'], local(e['a']), local(e['b']))
         if e['kind'] == 'count' and e['scene'] is sc:
-            html += countdown_html(0, 3)
+            html += countdown_html(0, TXT[lang]['say_word' if fmt == 'blend' else 'say_it'], 3)
     return html
 
 
@@ -823,40 +843,129 @@ JS = (HERE / 'lib' / 'page.js').read_text()
 BOATS = {'ship', 'ferry', 'sailboat', 'canoe', 'speedboat', 'motor_boat', 'passenger_ship'}
 
 
-def backdrop(theme, boat=True):
-    FERRY = pic('sailboat')   # the ferry picture reads as a ship cut in half at this size (review 2026-11-27)
+# ---------------------------------------------------------------- the scenery
+# The frame in bands (README.md "Scenery"): the sky lane over the safe area (y 0 to 282: the sun or moon, clouds, birds,
+# bunting), the game in the safe area (nothing drawn behind its text, cards or caption), and the foreground under the
+# voice band (y 1600 to 1920: the water, a boat, big palms, the grass). Every piece of scenery has class "deco": the
+# layout check fails a frame where one sits behind anything that is read or a card (page.js layoutIssues), and one
+# marked data-whole (sun, moon, clouds, birds, boat) may never be cut by the frame. Held reviews 2026-12-06 to 12-08:
+# clouds drifted behind the headline, the cards and the beads; the sailboat started half off the frame with a blue
+# block under it; the caption ran into a palm; the top and bottom of the frame were empty.
+SKY_LANE = 282              # sky scenery stays above this line (the title zone starts at 300)
+FORE = 1600                 # foreground scenery stays under this line (the voice band ends at 1590)
+# each emoji's drawn part in its 256 px picture (x0, y0, x1, y1): a piece of scenery is exactly as big as what it shows,
+# so the check measures the picture and not its empty margins
+EMO_BOX = {'cloud': (16, 55, 240, 200), 'sun_with_face': (20, 15, 237, 241), 'crescent_moon': (29, 39, 239, 240),
+           'palm_tree': (32, 16, 224, 240), 'deciduous_tree': (36, 15, 220, 240), 'glowing_star': (18, 22, 239, 240),
+           'lotus': (16, 30, 240, 240), 'hibiscus': (24, 17, 247, 233), 'white_flower': (16, 24, 240, 240),
+           'duck': (16, 16, 240, 240), 'sailboat': (16, 16, 240, 193)}   # the sailboat without its block of sea
+
+
+def sprite(slug, w, x, y, name, cls='', whole=False, move=None, extra_style=''):
+    """an emoji as a piece of scenery, w px wide (its drawn part), its top left at x, y. move=(x_end, bob px): it
+    drifts to x_end over the video and bobs"""
+    x0, y0, x1, y1 = EMO_BOX[slug]
+    k = w / (x1 - x0)
+    h = round((y1 - y0) * k)
+    bg = (f'background:url({pic(slug)}) {-x0 * k:.1f}px {-y0 * k:.1f}px/{256 * k:.1f}px {256 * k:.1f}px no-repeat;'
+          f'width:{w}px;height:{h}px')
+    data = f'data-name="{name}"' + (' data-whole="1"' if whole else '')
+    if move:
+        data += f' data-x0="{x}" data-x1="{move[0]}" data-y="{y}" data-bob="{move[1]}"'
+        return f'<div class="deco {cls}" {data} style="{bg};{extra_style}"></div>'
+    return f'<div class="deco {cls}" {data} style="left:{x}px;top:{y}px;{bg};{extra_style}"></div>'
+
+
+def birds(x0, x1, y, ink='#2B2350'):
+    """three birds flying in a loose V, drifting from x0 to x1"""
+    one = (f'<svg width="54" height="24" viewBox="0 0 54 24"><path d="M3 19 Q15 3 27 15 Q39 3 51 19" fill="none" '
+           f'stroke="{ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    flock = (f'<i class="wing" style="left:0;top:22px">{one}</i><i class="wing" style="left:66px;top:0;transform:scale(.8)">{one}</i>'
+             f'<i class="wing" style="left:122px;top:30px;transform:scale(.7)">{one}</i>')
+    return (f'<div class="deco birds" data-name="birds" data-whole="1" data-x0="{x0}" data-x1="{x1}" data-y="{y}" '
+            f'data-bob="5" style="width:172px;height:58px;opacity:.7">{flock}</div>')
+
+
+def bunting(y, colors, sag=70):
+    """Onam: a string of little flags across the top of the frame, sagging in the middle"""
+    flags, n = [], 15
+    for i in range(n):
+        u = (i + .5) / n
+        x = -20 + u * 1120
+        yy = y + 4 * sag * u * (1 - u)
+        flags.append(f'<path d="M{x - 26:.0f} {yy:.0f} L{x + 26:.0f} {yy + 2:.0f} L{x:.0f} {yy + 58:.0f} Z" fill="{colors[i % len(colors)]}"/>')
+    return (f'<svg class="deco bunting" data-name="bunting" style="left:0;top:0" width="1080" height="{y + sag + 64}" '
+            f'viewBox="0 0 1080 {y + sag + 64}"><path d="M-20 {y} Q540 {y + 2 * sag} 1100 {y}" fill="none" stroke="#7A4A1E" '
+            f'stroke-width="4"/>{"".join(flags)}</svg>')
+
+
+def backdrop(theme, total, boat=True):
+    deco = []
     stars = ''
     if theme == 'night':
+        # stars only where the sky is clear: the sky lane and the strips beside the game (never behind text or a card)
         import random
         r = random.Random(4)
-        stars = ''.join(f'<div class="star" style="left:{r.randint(20, 1060)}px;top:{r.randint(40, 1200)}px"></div>' for _ in range(60))
-    clouds = '' if theme in ('night', 'pookalam') else ''.join('<div class="cloud"></div>' for _ in range(4))
+        pts = [(r.randint(24, 1050), r.randint(24, SKY_LANE - 16)) for _ in range(34)]
+        pts += [(r.choice([r.randint(16, 136), r.randint(944, 1060)]), r.randint(320, 1320)) for _ in range(22)]
+        pts = [(x, y) for x, y in pts if not (820 < x < 1040 and y < 250)]       # not on the moon
+        stars = ''.join(f'<div class="star deco" data-name="star" style="left:{x}px;top:{y}px"></div>' for x, y in pts)
+        deco.append(sprite('crescent_moon', 150, 850, 66, 'moon', whole=True))
+        deco.append(sprite('glowing_star', 62, 120, 120, 'big star', whole=True))
+        deco.append(sprite('glowing_star', 46, 560, 70, 'big star', whole=True))
+    elif theme == 'pookalam':
+        deco.append(bunting(22, ['#FF4F70', '#FFC23C', '#22B573', '#2F6BFF', '#FF8A3D', '#7B4BFF']))
+        deco.append(bunting(118, ['#FFC23C', '#FF4F70', '#7B4BFF', '#22B573', '#FF8A3D', '#48B6FF'], sag=56))
+    else:
+        # the sun in the corner of the sky lane, two clouds drifting slowly in their own lanes, birds
+        deco.append(sprite('sun_with_face', 168, 58, 70, 'sun', whole=True, cls='sun'))
+        deco.append(sprite('cloud', 196, 300, 62, 'cloud', whole=True, move=(470, 4)))
+        deco.append(sprite('cloud', 160, 690, 150, 'cloud', whole=True, move=(860, 3)))
+        deco.append(birds(330, 470, 196, ink='#2B2350' if theme != 'sunset' else '#6B2E2E'))
+    sky = stars + ''.join(deco)
     if theme == 'hills':
-        # Munnar: tea hills in rows, no water (and so no boat)
+        # Munnar: tea hills in rows, no water (and so no boat); trees beside the voice band and in the near corners
         rows = ''.join(f'<path d="M-20 {y} C 260 {y - 40} 560 {y + 26} 1100 {y - 18}"/>' for y in (300, 340, 380))
         land = f"""<svg id="hills" viewBox="0 0 1080 560" preserveAspectRatio="none">
 <path d="M0 120 C 170 50 330 70 470 120 C 640 180 800 70 1080 104 V560 H0Z" fill="#A7DDA3"/>
 <path d="M0 230 C 220 170 420 236 610 220 C 800 204 940 176 1080 214 V560 H0Z" fill="#62BE6C"/>
 <g fill="none" stroke="#3E9E52" stroke-width="12" stroke-linecap="round" stroke-opacity=".75">{rows}</g>
 <path d="M0 420 C 260 384 600 440 1080 402 V560 H0Z" fill="#3FA458"/>
-<path d="M0 470 C 300 450 700 490 1080 462 V560 H0Z" fill="#2F8F4A"/></svg>
-<img class="palm" src="{pic('deciduous_tree')}" style="left:-10px;width:210px;bottom:250px">
-<img class="palm" src="{pic('deciduous_tree')}" style="right:-14px;width:190px;bottom:236px">"""
-        return clouds + land
+<path d="M0 470 C 300 450 700 490 1080 462 V560 H0Z" fill="#2F8F4A"/></svg>"""
+        trees = (sprite('deciduous_tree', 120, 14, 1450, 'tree', cls='palm') + sprite('deciduous_tree', 120, 946, 1440, 'tree', cls='palm')
+                 + sprite('deciduous_tree', 230, -30, 1640, 'tree', cls='palm') + sprite('deciduous_tree', 210, 890, 1660, 'tree', cls='palm'))
+        return sky + land + trees
     water = {'sunset': ('#F7A35C', '#E0794A', '#2CA7B8'), 'night': ('#3B2F7F', '#2A2366', '#22306E')}.get(theme, ('#7CCB8A', '#3DBE6C', '#19B4C6'))
+    grass = {'night': ('#2E5B4A', '#24493B'), 'sunset': ('#4FAF6A', '#3C9457')}.get(theme, ('#4CC274', '#36A85E'))
     land = f"""<svg id="land" viewBox="0 0 1080 560" preserveAspectRatio="none">
 <path d="M0 150 C 160 80 300 100 430 130 C 580 165 700 90 860 100 C 980 108 1040 140 1080 126 V560 H0Z" fill="{water[0]}"/>
 <path d="M0 210 C 200 160 380 215 560 198 C 760 180 900 152 1080 190 V560 H0Z" fill="{water[1]}"/>
 <rect y="260" width="1080" height="300" fill="{water[2]}"/>
 <g id="waves" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round">
-<path d="M60 330 q 26 -9 52 0 t 52 0"/><path d="M380 372 q 26 -9 52 0 t 52 0"/><path d="M700 320 q 26 -9 52 0 t 52 0"/>
-<path d="M930 400 q 26 -9 52 0 t 52 0"/><path d="M180 450 q 26 -9 52 0 t 52 0"/><path d="M560 470 q 26 -9 52 0 t 52 0"/>
-<path d="M840 500 q 26 -9 52 0 t 52 0"/></g></svg>
-<img class="palm" src="{pic('palm_tree')}" style="left:-30px;width:250px">
-<img class="palm" src="{pic('palm_tree')}" style="left:120px;width:170px;bottom:330px">
-<img class="palm" src="{pic('palm_tree')}" style="right:-20px;width:230px;bottom:316px">
-""" + (f'<img id="boat" src="{FERRY}">' if boat else '')
-    return stars + clouds + land
+<path d="M330 318 q 26 -9 52 0 t 52 0"/><path d="M640 334 q 26 -9 52 0 t 52 0"/><path d="M460 400 q 26 -9 52 0 t 52 0"/>
+<path d="M300 452 q 26 -9 52 0 t 52 0"/><path d="M700 428 q 26 -9 52 0 t 52 0"/></g>
+<path d="M0 494 C 180 470 330 500 540 488 C 760 476 900 470 1080 486 V560 H0Z" fill="{grass[0]}"/>
+<path d="M0 524 C 240 510 520 530 1080 516 V560 H0Z" fill="{grass[1]}"/></svg>"""
+    # small palms on the far bank beside the voice band (never under the caption), big ones in the near corners
+    palms = (sprite('palm_tree', 118, 14, 1484, 'palm', cls='palm') + sprite('palm_tree', 118, 948, 1478, 'palm', cls='palm')
+             + sprite('palm_tree', 250, -46, 1626, 'palm', cls='palm') + sprite('palm_tree', 236, 884, 1640, 'palm', cls='palm flip'))
+    flowers = ''
+    if theme == 'pookalam':
+        flowers = (sprite('hibiscus', 70, 300, 1838, 'flower') + sprite('white_flower', 58, 410, 1852, 'flower')
+                   + sprite('hibiscus', 64, 700, 1846, 'flower') + sprite('white_flower', 54, 610, 1858, 'flower'))
+    elif theme == 'sky':
+        flowers = sprite('lotus', 74, 300, 1790, 'lotus') + sprite('lotus', 60, 700, 1808, 'lotus')
+    # the boat sails between the near palms, all of it in the frame, its hull on the water with a wake under it
+    ship = ''
+    if boat:
+        bw = 150
+        hull = sprite('sailboat', bw, 0, 0, 'boat hull', extra_style='position:absolute').replace('class="deco ', 'class="')
+        hull = hull.replace('data-name="boat hull" ', '')
+        ship = (f'<div class="deco" id="boat" data-name="boat" data-whole="1" data-x0="250" data-x1="{1080 - 250 - bw}" '
+                f'data-y="1652" data-bob="4" style="width:{bw}px;height:{round(177 * bw / 224) + 10}px">{hull}'
+                f'<svg class="wake" viewBox="0 0 150 16" width="{bw}" height="16"><path d="M8 6 q 34 10 67 2 q 33 -8 67 2" fill="none" '
+                f'stroke="#fff" stroke-opacity=".8" stroke-width="5" stroke-linecap="round"/></svg></div>')
+    return sky + land + ship + flowers + palms
 
 
 def bursts(spec, scenes, theme):
@@ -889,7 +998,7 @@ def page(spec, scenes, total, band, fps):
     body = ''.join(f'<div class="scene" id="s-{sc["id"]}">{scene_html(spec, sc, band)}</div>' for sc in scenes)
     return f"""<!doctype html><html lang="{spec['lang']}"><head><meta charset="utf-8"><style>{fonts_css()}{CSS}
 body {{ background:{THEMES[theme]}; }}</style></head><body>
-{backdrop(theme, boat=not any(WORDS[w]['emoji'] in BOATS for w in words))}
+{backdrop(theme, total, boat=not any(WORDS[w]['emoji'] in BOATS for w in words))}
 <div id="fx"></div>
 {body}
 <div id="cap"><div class="box"></div></div>
