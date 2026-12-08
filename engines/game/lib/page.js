@@ -166,6 +166,7 @@ function render(t) {
     // every word at full contrast: a still that caught the line half said showed grey words and a mango chip on one
     // of them, which read as faded and split oddly (reviews 2026-12-07 and 12-08)
     const html = cue.w.map(([w]) => `<i>${w}</i>`).join(' ');
+    box.style.fontSize = `${whole.fs}px`;
     if (box.innerHTML !== html) box.innerHTML = html;
     const p = P(t, cue.a, .14);
     cap.style.transform = `scale(${.92 + .08 * out3(p)})`;
@@ -186,6 +187,13 @@ function capParts(cue, box) {
   const fits = ws => { box.innerHTML = ws.map(w => `<i>${w[0]}</i>`).join(' '); return box.offsetHeight <= TWO_LINES; };
   const vis = box.parentElement.style.visibility;
   box.parentElement.style.visibility = 'hidden';
+  // a line a little too long for two lines is set a little smaller (down to 84%) rather than shown in parts: a still
+  // that caught the last part of a split question ("ചിത്രം ഏതാണ്?") read as a fragment (2026-12-08)
+  box.style.fontSize = '';
+  const base = parseFloat(getComputedStyle(box).fontSize);
+  cue.fs = base;
+  for (const k of [1, .92, .84]) { box.style.fontSize = `${base * k}px`; if (fits(cue.w)) { cue.fs = base * k; break; } }
+  box.style.fontSize = `${cue.fs}px`;
   let parts = [];
   if (fits(cue.w)) parts = [cue.w];
   else {

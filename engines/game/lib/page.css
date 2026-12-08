@@ -34,6 +34,9 @@ h1 .y, h2 .y { color:var(--mango); }
 h2 .snd { font-family:Andika, Baloo, sans-serif; color:var(--mango); }
 h1 .w { font-family:Andika, Baloo, sans-serif; }
 
+/* letters in Andika with its tailed l (cv39): the plain l read as a capital I or a bar on a tile (review 2026-12-08) */
+.tile, .bead, .seg, .card .lab b, h1 .w, h2 .snd, .chip b { font-feature-settings:"cv39" 1; }
+
 /* cards: one radius, one shadow */
 .card { position:absolute; background:#fff; border-radius:var(--r); box-shadow:var(--shadow); border:9px solid transparent;
   display:flex; align-items:center; justify-content:center; }
