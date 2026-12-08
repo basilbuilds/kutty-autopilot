@@ -1,0 +1,89 @@
+{
+ "kind": "story",
+ "id": "riddle-ng-ring",
+ "lang": "ml",
+ "format": "riddle",
+ "note": "Riddle format: a dark silhouette of the ring card with a question mark. Clue 1 is the sound ng on its own. Clue 2 is a picture clue. Ammu guesses ring, the card lights up. Words come from the app's lesson keywords (ring, king, wing).",
+ "hook": {
+  "lines": [
+   "ഇത്"
+  ],
+  "gold": "എന്താ?!"
+ },
+ "lines": [
+  {
+   "who": "narr",
+   "say": "[curious] തോട്ടത്തിൽ ഒരു നിഴൽ! ഇത് എന്താണ്?",
+   "show": "തോട്ടത്തിൽ ഒരു നിഴൽ! ഇത് എന്താണ്?"
+  },
+  {
+   "who": "narr",
+   "say": "ആദ്യത്തെ സൂചന: ങ്... ങ്...",
+   "show": "ആദ്യത്തെ സൂചന: ng... ng..."
+  },
+  {
+   "who": "narr",
+   "say": "രണ്ടാമത്തെ സൂചന: വിരലിൽ ഇടും, വട്ടത്തിൽ തിളങ്ങും!",
+   "show": "രണ്ടാമത്തെ സൂചന: വിരലിൽ ഇടും, വട്ടത്തിൽ തിളങ്ങും!"
+  },
+  {
+   "who": "ammu",
+   "say": "[excited] റിങ്! മോതിരം!",
+   "show": "ring! മോതിരം!"
+  },
+  {
+   "who": "narr",
+   "say": "[warmly] കുട്ടി ഫോണിക്സിൽ നൈന ടീച്ചർ മലയാളത്തിലും അരുൺ സാർ ഇംഗ്ലീഷിലും ഈ ങ് പറഞ്ഞുതരും.",
+   "show": "Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ ng പറഞ്ഞുതരും.",
+   "cards": [
+    "Kutty Phonics-ൽ",
+    "Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും",
+    "ഈ ng പറഞ്ഞുതരും."
+   ]
+  },
+  {
+   "who": "ammu",
+   "say": "[proudly] ങ്... റിങ്!",
+   "show": "ng... ring!"
+  },
+  {
+   "who": "narr",
+   "say": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, ആപ്പ് എന്ന് കമന്റ് ചെയ്യൂ.",
+   "show": "ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+  }
+ ],
+ "shots": [
+  {
+   "template": "riddle",
+   "params": {
+    "set": "garden",
+    "prop": "card:ring",
+    "word": "ring",
+    "mark": "ng",
+    "clue_at": [
+     "L1@ng",
+     "L2@വിരലിൽ"
+    ],
+    "reveal_at": "L3@ring!"
+   }
+  },
+  {
+   "at": "L4",
+   "template": "app_lesson",
+   "params": {
+    "sound": "ng",
+    "word": "ring"
+   }
+  },
+  {
+   "at": "L5",
+   "template": "prop_in_world",
+   "params": {
+    "set": "garden",
+    "prop": "card:ring",
+    "camera": "hero"
+   }
+  }
+ ],
+ "end_at": "L6"
+}

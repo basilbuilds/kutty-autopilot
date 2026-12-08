@@ -6,7 +6,9 @@
     python3 engines/story/make.py --spec spec.json --out DIR --from 0 --to 6 --part 1    one part, DIR/part_1.mp4 (no sound)
     python3 engines/story/make.py --join DIR                             joins DIR/part_*.mp4, adds the sound, cover, stills, report
 Options: --fps 30, --draft (15 fps, lite rendering), --silent (no voice calls: word times guessed from the text, no
-speech in the sound; for layout checks), --stills-only (stills and cover, no video).
+speech in the sound; for layout checks), --stills-only (stills and cover, no video), --check-layout (the layout check
+alone with silent voices, nothing rendered: exit 4 and report.json when it fails; pipeline/kinds.py runs it on every
+story spec before any voice is made).
 
 The spec (engines/story/spec.schema.json, examples/): lines (who, say, show, tag), a hook headline, and shots (a template
 and its parameters, timed by cues on the spoken words). Voices go through pipeline/voice.py (ElevenLabs, Gemini fallback)
@@ -576,6 +578,9 @@ def main():
     a.add_argument('--join')
     a.add_argument('--no-hold', action='store_true', help='render even when the layout check fails (for looking at a problem; the report still says layout_ok false)')
     a.add_argument('--parts', type=int, help='with --out DIR (prepared): print N part ranges as JSON, [[from, to], ...] cut at shot starts, for parallel part jobs')
+    a.add_argument('--check-layout', action='store_true', help='the layout check alone, with silent voices (no voice calls, no '
+                   'render, a few seconds): exit 0 when it passes, 4 with report.json listing the problems (the planner runs it '
+                   'before any voice is made)')
     a.add_argument('--keep-timeline', action='store_true', help="re-render DIR from its own timeline.json (no voice calls): "
                    "the takes' timing is kept, the shots come from --spec (same lines), a silent sound track when DIR has no vo.wav")
     o = a.parse_args()
@@ -592,6 +597,19 @@ def main():
     out = os.path.abspath(o.out); os.makedirs(out, exist_ok=True)
     spec = json.load(open(o.spec))
     check_spec(spec)
+    if o.check_layout:
+        # the captions' rows and the framing do not depend on the voices' timing, so silence stands in for them: a spec
+        # that breaks the layout goes back to the writer before any credits are spent (the story of 2026-12-08 was voiced
+        # and held twice for the same two layout problems)
+        tl, _, _ = compose(spec, out, True, os.path.dirname(os.path.abspath(o.spec)))
+        check_cues(spec, tl)
+        node(out, 'dump', lite=True)
+        edit = json.load(open(os.path.join(out, 'edit.json')))
+        o.no_hold = o.stills_only = False
+        hold_on_layout(out, edit, o)   # exit 4 with report.json when it fails
+        json.dump({'duration': edit.get('DURATION'), 'voices': [], 'warnings': [], 'checks': {'layout_ok': True}},
+                  open(os.path.join(out, 'report.json'), 'w'), ensure_ascii=False, indent=1)
+        return
     if o.keep_timeline:   # e.g. a GitHub run's out dir, re-rendered here after an engine change
         tlp = os.path.join(out, 'timeline.json')
         if not os.path.exists(tlp): die(2, f'--keep-timeline: no {tlp}')

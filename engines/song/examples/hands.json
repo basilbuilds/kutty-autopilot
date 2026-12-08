@@ -134,7 +134,7 @@
   "model_id": "music_v2_5",
   "chunks": [
    {
-    "text": "[Verse]\nC and K, what do they say? K!\nThey hold hands at the end of the day.\nPut them after du and it says duck!\nC and K together say k!",
+    "text": "[Verse]\nC and K, what do they say? K!\nThey hold hands at the end of the day.\nPut them at the end, and it says duck!\nC and K together say k!",
     "duration_ms": 11000,
     "positive_styles": [
      "cheerful children's nursery song",

@@ -124,7 +124,10 @@ function riddle({ makeStage, p, X }) {
       glow.position.set(0.4, top + 0.4, 0.8);
       if (!fit) {
         const cb = cardBox(V(0, top + 0.3, 0.05), 0.62);
-        fit = twoFits(c, X, [P.root, cb, new THREE.Box3().setFromCenterAndSize(V(0, top + 0.26, 0.05), V(0.36, 0.4, 0.1))], { dir: [0.16, 0.26, 1], fill: 0.9 });
+        // framed with the question mark AND the tick: a flat picture card ("card:ring", 2026-12-08) is short, so the
+        // word card's width set the framing and the tick, left out of it, ran past the safe area's right edge (x 979 of 918)
+        const tb = new THREE.Box3().setFromCenterAndSize(V(0.36, top + 0.1, 0.1), V(tick.userData.size, tick.userData.size, 0.1));
+        fit = twoFits(c, X, [P.root, cb, new THREE.Box3().setFromCenterAndSize(V(0, top + 0.26, 0.05), V(0.36, 0.4, 0.1)), tb], { dir: [0.16, 0.26, 1], fill: 0.9 });
       }
       const kk = easeInOut(range(t, 0, 5));
       placeCam(c, fit, Tg, lerp(1.02, 0.98, kk));

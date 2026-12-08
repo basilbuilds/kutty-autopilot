@@ -78,7 +78,9 @@ does not, the words are spread by position and the report warns.
 
 Since 2026-11-30 every caption sits in ONE band for the whole story: a white card with ink letters (the game's look),
 its top always at y 1368 of 1920, inside y 1360 to 1560 (one or two rows, never three: long cards get smaller words,
-46 down to 38 px on the 720 page, 69 to 57 px of 1080, then two rows down to 32 px). Ammu's lines are on a mango card.
+46 down to 38 px on the 720 page, 69 to 57 px of 1080, then two rows down to 30 px, 45 of 1080: 32 px until the band
+narrowed from 540 to 504 px on 2026-12-01, when the app line's card "Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും"
+took three rows and held the story of 2026-12-08). Ammu's lines are on a mango card.
 Every template frames what it is about above the band, so a caption never covers a face, a card or a prop (the layout
 check below holds a video where one does).
 
@@ -387,7 +389,10 @@ Checks (report.json; any false holds the video):
   the frame's edge or runs more than 36 px past the safe area, or anything is half faded after its own fade is over.
   The end card's panel and blur cover the frame on purpose and are exempt. This runs right after the prepare step:
   a failure holds the video there (exit 4, report.json lists every problem with its first time) before the long
-  render; `--no-hold` renders anyway for looking at it.
+  render; `--no-hold` renders anyway for looking at it. `--check-layout` runs this check alone with silent voices (a few
+  seconds, no credits, nothing rendered): pipeline/kinds.py runs it on every story the writer sends and hands its
+  problems back to the writer before any voice is made (2026-12-08: a story was voiced and held twice for the same two
+  layout problems). `python3 engines/story/test_story.py` checks the examples and the held story with it.
 - `faces_in_frame`, `faces_in_safe_area`: every person's head (the face, the ears and the hair cap) at three times per
   shot, through the shot's camera; heads under 110 px tall are not judged.
 - `hook_clear`: the hook plate covers no face and at most 12% of a prop (the probes during the hook and the cover).

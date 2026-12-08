@@ -64,6 +64,56 @@ def song_words(sound_id, grapheme):
     return [w for w in APP_WORDS.values() if w['w'] in CLEAR and has_sound(w['w'], sound_id, grapheme)]
 
 
+def lyric_lines(spec):
+    """the sung lines, without [Verse] tags"""
+    out = []
+    for ch in (spec.get('song') or {}).get('chunks') or []:
+        for ln in (ch.get('text') or '').split('\n'):
+            ln = re.sub(r'\[[^\]]*\]|\{[^}]*\}', ' ', ln).strip()
+            if ln:
+                out.append(ln)
+    return out
+
+
+# words in a line that make it a spelling claim ("put them after du and it says duck")
+CLAIM = re.compile(r"\b(after|before|put|puts|add|adds|plus|then|says|say|makes|make|spells|becomes|turns)\b", re.I)
+
+
+def phonics_errors(spec):
+    """Spelling claims sung wrong (2026-12-08, the ck song, held twice: "Put them after du and it says duck!" was sung
+    and heard as "after do", and do + ck spells dock). A line that names a picture word may not sing a piece of it
+    ("du", "so") or spell letters out ("d-u": letter names), and "after X ... <word>" must spell the word: X + the sound's
+    letters start it. Sing whole words and what happens instead ("Put them at the end, and it says duck!")."""
+    errs = []
+    g = (spec.get('sound') or '').replace('_', '').lower()
+    if not g:
+        return errs
+    pics = {x.get('w', '').lower() for x in spec.get('words') or [] if x.get('w')}
+    if spec.get('gagWord'):
+        pics.add(spec['gagWord'].lower())
+    for ln in lyric_lines(spec):
+        low = ln.lower()
+        toks = re.findall(r"[a-z]+(?:-[a-z]+)*", low)
+        named = [w for w in pics if w in toks]
+        if not named or not CLAIM.search(low):
+            continue
+        for w in named:
+            i = w.find(g)
+            pieces = {p for p in ((w[:i], w[i + len(g):]) if i >= 0 else ()) if len(p) >= 2}
+            for t in toks:
+                bare = t.replace('-', '')
+                if bare != w and (bare in pieces or ('-' in t and bare in w)):
+                    errs.append(f'"{ln}": "{t}" is a piece of "{w}", not a word (sung, "du" is heard as "do", and spelled '
+                                f'letters are letter names): sing whole words and what happens, for example "Put them at '
+                                f'the end, and it says {w}!"')
+            for m in re.finditer(r'\bafter\s+([a-z]+(?:-[a-z]+)*)', low):
+                x = m.group(1).replace('-', '')
+                if x and x[0] == w[0] and len(x) < len(w) and not w.startswith(x + g):
+                    errs.append(f'"{ln}": "{x}" + "{g}" spells "{x + g}", not "{w}": a wrong phonics claim; sing what '
+                                f'happens instead, for example "Put them at the end, and it says {w}!"')
+    return errs
+
+
 def check_spec(spec):
     errs = []
     for k in ('sound', 'letters', 'gag', 'words', 'cues', 'song'):
@@ -130,6 +180,7 @@ def check_spec(spec):
             ws = [t['text'] for t in verse if t['line'] == ln]
             if len(ws) < 5:
                 errs.append(f'"{" ".join(ws)}" is not a sentence to sing; write each verse line as a short sentence of 5 or more words (what the letters do is animated, not sung)')
+    errs += phonics_errors(spec)
     lyrics = ' '.join(c['text'] for c in spec['song'].get('chunks', [])).lower()
     for bad in NEVER:
         if re.search(rf'\b{bad}\b', lyrics):
@@ -143,6 +194,12 @@ def check_spec(spec):
 def prepare(spec, out):
     work = os.path.join(out, 'work')
     os.makedirs(work, exist_ok=True)
+    # a new take replaces everything made from the last one: cues.py keeps the untrimmed take to build again from it,
+    # and on 2026-12-08 the pipeline's second attempt (new lyrics, the same out dir) was built from the FIRST take, so the
+    # reviewer heard the old, wrong line ("Put them after do...") again
+    for f in ('song.mp3', 'song.stt.json', 'song.untrimmed.mp3', 'song.stt.untrimmed.json', 'timeline.json'):
+        if os.path.exists(os.path.join(work, f)):
+            os.remove(os.path.join(work, f))
     json.dump(spec, open(os.path.join(work, 'spec.json'), 'w'), ensure_ascii=False, indent=1)
     if spec.get('song_file'):
         shutil.copy(os.path.expanduser(spec['song_file']), os.path.join(work, 'song.mp3'))

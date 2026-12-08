@@ -146,7 +146,10 @@ if (HOOK) hookEl.innerHTML = `<div class="plate"><div class="head">${(HOOK.lines
 else hookEl.style.display = 'none';
 window.STORY = { DURATION, SFX, COVER_T, SHOTS: SHOTS.map(s => ({ start: s.start, end: s.end, template: s.template })), CAPTIONS };
 // the caption card: 46 px words (69 of 1080), smaller only for a long card (down to 38 px, 57 of 1080), then two rows
-const CAP_FONT = 46, CAP_MIN = 38;
+// (down to CAP_WRAP_MIN). That was 32 px when the band was 540 px wide; the band narrowed to 504 px on 2026-12-01 and the
+// app line's card "Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും" then took three rows (the story of 2026-12-08 was
+// held twice). 30 px (45 of 1080) is 32 x 504 / 540: two rows hold as much text as they did before the band narrowed.
+const CAP_FONT = 46, CAP_MIN = 38, CAP_WRAP_MIN = 30;
 const QUOTE_SET = new Set(CAPTIONS.filter(c => c[3] === 'q').map(c => c[1]));
 let capText = null;
 function setCaption(text) {
@@ -164,7 +167,7 @@ function setCaption(text) {
   if (over()) {   // two rows at most: the band (y 1360 to 1560 of 1920) holds two
     capEl.classList.add('wrap');
     fs = Math.min(fs, 42); capEl.style.fontSize = fs + 'px';
-    while (fs > 32 && s.getBoundingClientRect().height > fs * 1.24 * 2 + 16) { fs -= 1; capEl.style.fontSize = fs + 'px'; }
+    while (fs > CAP_WRAP_MIN && s.getBoundingClientRect().height > fs * 1.24 * 2 + 16) { fs -= 1; capEl.style.fontSize = fs + 'px'; }
   }
 }
 
