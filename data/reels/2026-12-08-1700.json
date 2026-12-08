@@ -1,0 +1,116 @@
+{
+ "id": "2026-12-08-1700",
+ "kind": "song",
+ "started": "2026-12-08T06:34:58Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "ck",
+    "gag": "hands",
+    "format": "lullaby"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 8,
+     "phonics": 5,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": false,
+    "problems": [
+     "Phonics: the line \"Put them after do and it says duck\" is wrong as sung. Do + ck reads \"dock\", not \"duck\", so the lyric teaches a false fact. The on-screen card says \"du_\" (stills 0-hook, 1-intro), so the sound and the picture disagree. The sound-off text and the voice contradict each other, and a child hearing \"do\" would learn the wrong vowel.",
+     "Hook (0-hook): the first still shows an unfinished card, \"du_\", with two sleepy letters standing apart. It is a decent puzzle, but nothing in the first line, \"C and K, what do they say?\", names a payoff. The still reads as calm and slightly static rather than urgent.",
+     "Visuals (4-word1-sock to 7-end): the clouds have flat, translucent rounded bars drawn across them. They look like leftover shapes, and they sit behind the moon on 4-word2-clock and 4-word3-rock.",
+     "Visuals (1-intro, 2-gag, 6-recap, 7-end): the signpost pole runs through the gap between the letters and is partly hidden by k's feet, so the layering looks accidental. Every still also leaves the lower 300 px or more empty below the characters.",
+     "Visuals (3-merge, 7-end): the store badges are fine, but the whole composition on 7-end sits high. The bottom band from about y 1600 to 1920 is dead space."
+    ],
+    "fixes": [
+     "Change the lyric to \"Put them after du and it says duck.\" Better still, use words the app teaches and sing it as: \"Put ck after d-u, and it says duck.\" Check the take with speech-to-text so it is heard as \"du\", not \"do\". Make sure the card \"du_\" matches exactly what is sung.",
+     "Open on a stronger first line, for example \"Two letters, one sound: K!\" over the same still, so the hook promises the payoff in the first 2 seconds.",
+     "Remove the translucent bar overlays from the cloud shapes, or redraw the clouds as plain soft shapes.",
+     "Put the signpost pole fully behind the letters, or drop it on the shots that do not need it. Move the characters and cards a little lower, or add a ground element, to fill the empty bottom band."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "ck",
+    "gag": "hands",
+    "format": "lullaby"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 6,
+     "phonics": 4,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 7
+    },
+    "pass": false,
+    "problems": [
+     "PHONICS (fails the video): the lyric 'Put them after do and it says duck' is wrong. The sign shows 'du_' and the answer is 'duck', but the sung word is 'do', which is spelled d-o. A child hears 'do + ck', which would be 'dock', and the sound clue is lost. Stills 0-hook, 1-intro, 2-gag and 3-merge all show 'du', so the audio and picture disagree.",
+     "PHONICS/CLARITY: the intro sings the letter names ('C and K, what do they say?'). Then the line 'C and K together say K' is easy to mishear, because 'say K' sounds like the letter name K instead of the sound /k/. The app teaches the sound, not the letter name. Nothing on screen or in the words stresses that the sound is the short, clipped /k/ and not the letter name.",
+     "HOOK, 0-hook still: the cover has no hook headline, only the formula card and a 'du_' sign. A parent scrolling by gets no question or promise from it. The engine also did not hear the 'Two letters' title cue (placed at 0.10 s by guess), so the intended headline may not be there at all.",
+     "VISUALS, 0-hook and 1-intro: the sign pole runs in front of the k's stem, and the c and k overlap it. The 'du_' sign is also stuck with a star half hidden behind its left edge (about x 380, y 757). It reads as a layering mistake.",
+     "VISUALS, 2-gag: the duck looks pasted onto the sign's right edge, partly over the hill, and is smaller than the other props. The composition is lopsided.",
+     "VISUALS, 4-word1 to 4-word4, 6-recap: the bottom of the frame (below y 1450, about a quarter of the screen) is empty while everything sits in the upper two thirds. No captions are visible in a caption band. In 6-recap the 2x2 word grid is pushed to the top and there is a large gap above the characters.",
+     "VISUALS: a palm tree is cut by the right edge in the word, recap and end stills, and it is outside the safe area. The scene also switches from the hill and flowers backdrop to the beach backdrop between 3-merge and 4-word1, which feels inconsistent.",
+     "CLARITY: the middle has a 2.2 s dead gap (12 to 14.2 s) with no sound. 'Good night' and 'sweet dreams' add a bedtime theme that distracts from a single idea."
+    ],
+    "fixes": [
+     "Rewrite the duck line so the sung syllable matches the sign: 'Put them after d-u, and it says duck.' You can also sing 'duh-uh' or 'Put them after DU and you get duck', and keep the 'du_' sign on screen. Never sing 'do'. Re-record and run the speech-to-text check on the new line.",
+     "Change 'say K' in every line to a form that makes the sound clear. For example: 'C and K together say /k/, k-k-k, like in duck', or have the letters sing 'k, k, k' with a short mouth-tip pause. Make sure the sung K is the short sound, not the letter name 'kay'.",
+     "Put a real hook headline on the cover, drawn on the first still. For example 'Two letters, ONE sound!' or 'C + K = ?' in large high-contrast text in the safe area, with the audio saying the question in the first second. Make the title cue land at the start.",
+     "Fix the layering: move the sign pole behind the letters, or move the sign so the pole does not touch the k. Remove stray stars that sit on the sign edge. Place the duck fully clear of the sign, at the same scale as the other props.",
+     "Re-balance the layout: move the word card, picture and characters down a little, or add the caption band, so the bottom 25% is not empty. Place the palm tree fully inside the frame or remove it. Use the same backdrop in all scenes.",
+     "Fill the 12 to 14.2 s gap with an instrumental line or a held 'k, k, k' chant. Optionally drop the 'Good night' framing so the video teaches one idea: C and K together make /k/."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "sound": "ck",
+  "gag": "hands",
+  "format": "lullaby"
+ },
+ "summary": "Sound song for ck (Moonlight lullaby, gag hands): two letters sing their sound, then sock, clock, rock, lock.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1253,
+   "cost_equiv_usd": 0.099542,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 35171,
+   "out": 2361,
+   "cost_equiv_usd": 0.17112309999999997,
+   "turns": 11
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1641,
+   "cost_equiv_usd": 0.0637994,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 35208,
+   "out": 3102,
+   "cost_equiv_usd": 0.17868479999999998,
+   "turns": 11
+  }
+ ],
+ "finished": "2026-12-08T06:41:12Z"
+}

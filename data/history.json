@@ -764,5 +764,16 @@
   },
   "status": "held",
   "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of light and the letter tiles sh, l, j: light starts with l; a picture of jar and the letter tiles c, t, j: jar starts with j"
+ },
+ {
+  "id": "2026-12-08-1700",
+  "kind": "song",
+  "topic": {
+   "sound": "ck",
+   "gag": "hands",
+   "format": "lullaby"
+  },
+  "status": "held",
+  "summary": "Sound song for ck (Moonlight lullaby, gag hands): two letters sing their sound, then sock, clock, rock, lock."
  }
 ]
