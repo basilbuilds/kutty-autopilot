@@ -45,7 +45,8 @@ function drawFx(t) {
     b.rays.style.display = on ? 'block' : 'none';
     if (on) {
       const s = .35 + .65 * out3(P(lc, 0, .45));
-      b.rays.style.opacity = .75 * P(lc, 0, .2) * (1 - P(t, b.until - .25, .25));
+      // softer than before (.75): the rays behind the tiles and the caption read as busy (review 2026-12-08)
+      b.rays.style.opacity = .6 * P(lc, 0, .2) * (1 - P(t, b.until - .25, .25));
       b.rays.style.transform = `translate(${b.x - 520}px, ${b.y - 520}px) rotate(${lc * 14}deg) scale(${s})`;
     }
     for (const c of b.ps) {
