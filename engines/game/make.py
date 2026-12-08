@@ -933,8 +933,10 @@ def backdrop(theme, total, shown=(), boat=True):
         deco.append(bunting(22, ['#FF4F70', '#FFC23C', '#22B573', '#2F6BFF', '#FF8A3D', '#7B4BFF']))
         deco.append(bunting(118, ['#FFC23C', '#FF4F70', '#7B4BFF', '#22B573', '#FF8A3D', '#48B6FF'], sag=56))
     else:
-        # the sun in the corner of the sky lane, two clouds drifting slowly in their own lanes, birds
-        deco.append(sun_svg(60, 64))
+        # the sun in the corner of the sky lane (not over a sun card: sun_with_face, sunflower), two clouds drifting
+        # slowly in their own lanes, birds
+        if not any('sun' in s for s in shown):
+            deco.append(sun_svg(60, 64))
         if 'cloud' not in shown:
             deco.append(sprite('cloud', 196, 300, 62, 'cloud', whole=True, move=(470, 4)))
             deco.append(sprite('cloud', 160, 690, 150, 'cloud', whole=True, move=(860, 3)))
