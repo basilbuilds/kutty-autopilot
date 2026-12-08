@@ -5,17 +5,29 @@ html,body { width:1080px; height:1920px; overflow:hidden; font-family:Baloo, And
 body { position:relative; }
 .abs { position:absolute; }
 /* hit testing (the layout check asks what is on top at a point): containers let points through, what is drawn does not */
-.scene, #cap, #fx, .wrap, .band, #land, .palm, .cloud, .star, #boat, #hills { pointer-events:none; }
+.scene, #cap, #fx, .wrap, .band, #land, #hills, .deco, .deco * { pointer-events:none; }
 .blk, #cap .box, .confetti, .ray { pointer-events:auto; }   /* children inherit it */
 .scene { position:absolute; inset:0; visibility:hidden; z-index:2; }
 #fx { position:absolute; inset:0; z-index:1; overflow:hidden; }
 #cap { z-index:3; }
 
-/* the top zone: the question, then the answer word */
+/* the top zone: the challenge and the question, then the answer word */
+.wrap.ask { position:absolute; left:162px; right:162px; top:296px; height:290px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:22px; text-align:center; }
+.dare { display:inline-flex; align-items:center; background:var(--royal); color:#fff; border-radius:40px;
+  padding:4px 34px 4px 18px; box-shadow:0 8px 0 var(--royal-d); font-size:42px; font-weight:800; line-height:1.45;
+  white-space:nowrap; }
+:lang(en) .dare { font-size:44px; line-height:1.35; padding:8px 34px 8px 18px; }
+.dare .clock { position:relative; width:66px; height:66px; margin-right:14px; transform:rotate(-12deg); }
+.dare .clock img { width:66px; height:66px; display:block; }
 .wrap.title { position:absolute; left:162px; right:162px; top:300px; height:260px; display:flex; align-items:center;
   justify-content:center; text-align:center; }
+/* Outlined text. Chrome's text stroke leaves a pinhole in the small closed loops of Malayalam letters (ത, ട, ന്ന), and
+   the frame behind showed through as stray dots under the headline and the end card's name (review 2026-12-08). Four
+   ink copies of the letters 3 px out (inside the 9 px outline, so it looks no thicker) fill those holes with ink. */
+:root { --plug:3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 3px 0 var(--ink), 0 -3px 0 var(--ink); }
 h1,h2 { font-weight:800; color:#fff; paint-order:stroke fill; -webkit-text-stroke:18px var(--ink);
-  text-shadow:0 10px 0 rgba(43,35,80,.22); line-height:1.1; letter-spacing:-.5px; }
+  text-shadow:var(--plug), 0 10px 0 rgba(43,35,80,.22); line-height:1.1; letter-spacing:-.5px; }
 h1 { font-size:132px; } h2 { font-size:86px; }
 :lang(ml) h2 { font-size:70px; line-height:1.36; }
 h1 .y, h2 .y { color:var(--mango); }
@@ -65,17 +77,19 @@ h1 .w { font-family:Andika, Baloo, sans-serif; }
   box-shadow:0 10px 0 rgba(43,35,80,.16); }
 .chip img { width:80px; height:80px; margin-right:16px; }
 .chip b { font:700 76px/1.2 Andika, sans-serif; color:var(--ink); padding-bottom:8px; }
+.band { gap:28px; }
+.turn { background:#fff; border-radius:40px; padding:10px 36px 6px; font-size:50px; font-weight:800; line-height:1.4;
+  box-shadow:0 10px 0 rgba(43,35,80,.18); white-space:nowrap; }
+:lang(ml) .turn { font-size:46px; line-height:1.5; padding:8px 34px 4px; }
 .count { position:relative; display:grid; place-items:center; width:170px; height:170px; }
 .count svg { position:absolute; inset:0; transform:rotate(-90deg); }
 .count b { position:relative; z-index:1; font-size:104px; font-weight:800; color:#fff; paint-order:stroke fill;
   -webkit-text-stroke:14px var(--ink); line-height:1; padding-top:12px; }
 #cap { position:absolute; left:162px; right:162px; top:1410px; height:180px; display:flex; align-items:center; justify-content:center; text-align:center; }
-#cap .box { display:inline-block; background:rgba(255,255,255,.97); border-radius:34px; padding:12px 30px 10px;
+#cap .box { display:inline-block; background:#fff; border-radius:34px; padding:12px 30px 10px;
   font-size:54px; font-weight:800; line-height:1.26; box-shadow:0 10px 0 rgba(43,35,80,.18); max-width:756px; }
 :lang(ml) #cap .box { font-size:48px; line-height:1.46; padding:10px 28px 4px; }
-#cap i { font-style:normal; color:var(--ink); opacity:.45; }
-#cap i.on { color:var(--ink); opacity:1; }
-#cap i.now { background:var(--mango); border-radius:14px; box-shadow:0 0 0 6px var(--mango); opacity:1; }
+#cap i { font-style:normal; color:var(--ink); }
 
 /* effects live under everything that is read (#fx is below the scenes) */
 .confetti { position:absolute; left:0; top:0; width:22px; height:34px; border-radius:6px; }
@@ -88,14 +102,30 @@ h1 .w { font-family:Andika, Baloo, sans-serif; }
 .pill.mango { background:var(--mango); box-shadow:0 10px 0 var(--mango-d); }
 .pill .app { display:inline-block; font:800 34px/1 Andika, sans-serif; color:var(--ink); background:var(--mango);
   border-radius:12px; padding:8px 14px 6px; margin-right:10px; vertical-align:middle; box-shadow:0 4px 0 var(--mango-d); }
-.endcol { position:absolute; left:162px; right:162px; top:290px; height:1310px; display:flex; flex-direction:column;
-  align-items:center; justify-content:center; gap:26px; text-align:center; }
+.endcol { position:absolute; left:162px; right:162px; top:300px; height:1290px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:56px; text-align:center; }
+.endcol .grp { display:flex; flex-direction:column; align-items:center; }
+.offer { display:flex; flex-direction:column; align-items:center; background:var(--mango); border-radius:36px;
+  padding:12px 30px 12px; box-shadow:0 10px 0 var(--mango-d); max-width:756px; }
+.offer b { font-size:54px; font-weight:800; line-height:1.25; white-space:nowrap; }
+.offer span { font:700 28px/1.35 Andika, Baloo, sans-serif; color:var(--ink); white-space:nowrap; }
+:lang(ml) .offer b { font-size:36px; line-height:1.5; }
+:lang(ml) .offer span { font:700 30px/1.45 Baloo, sans-serif; }
+.legal { font:600 22px/1.35 Baloo, sans-serif; color:var(--ink); background:#fff; border-radius:16px; padding:8px 18px;
+  max-width:740px; }
 
-/* scenery */
-.cloud { position:absolute; background:#fff; border-radius:999px; opacity:.95; width:220px; height:66px; }
-.cloud::before,.cloud::after { content:""; position:absolute; background:#fff; border-radius:50%; }
-.cloud::before { width:100px; height:100px; left:32px; top:-48px; } .cloud::after { width:78px; height:78px; left:110px; top:-32px; }
+/* scenery (class "deco"): the sky lane over the safe area and the foreground under the voice band, never behind
+   anything that is read or a card (README.md "Scenery") */
+.deco { position:absolute; left:0; top:0; }
+.deco[data-x0] { left:0; top:0; }
 #land, #hills { position:absolute; left:0; bottom:0; width:1080px; height:560px; }
-#boat { position:absolute; width:150px; bottom:170px; }
-.palm { position:absolute; bottom:300px; transform-origin:50% 100%; }
+#boat .wake { position:absolute; left:0; bottom:0; }
+.palm { transform-origin:50% 100%; }
+.birds .wing { position:absolute; display:block; }
+.birds .wing svg { display:block; transform-origin:50% 60%; }
 .star { position:absolute; width:8px; height:8px; border-radius:50%; background:#fff; }
+.bunting { position:absolute; }
+
+/* letters in Andika with its tailed l (cv39): the plain l read as a capital I or a bar on a tile (review 2026-12-08).
+   Last in the file: the font shorthand of .tile, .bead and the others resets font-feature-settings. */
+.tile, .bead, .seg, .card .lab b, h1 .w, h2 .snd, .chip b { font-feature-settings:"cv39" 1; }

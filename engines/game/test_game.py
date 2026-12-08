@@ -9,7 +9,9 @@
    plan passes check_spec, no word comes back within 12 games
 3. every example renders a clean layout at 15 moments a second (render.mjs --check-only)
 4. the layout check catches what went wrong on 2026-11-30: confetti over the right card, a sound chip still showing
-   over the caption, a card cut by the frame
+   over the caption, a card cut by the frame; and on 2026-12-06 to 12-08: a cloud behind the headline, the boat cut by
+   the frame, a palm behind the caption, a star behind a card
+5. the scenery never repeats a card's picture and stays in its bands
 """
 import copy, datetime as dt, json, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -132,11 +134,44 @@ def test_catches(tmp):
     # a card pushed off the frame edge
     rep, _ = run_check(spec, tmp / 'c3', lambda h: h.replace('left:192px;top:', 'left:-40px;top:', 1), 0, 3)
     ok(any('cut by the frame' in s for s in rep['layout_issues']), 'catches a card cut by the frame: ' + (rep['layout_issues'] or ['nothing'])[0])
+    # the clouds of 2026-12-06 to 12-08: a cloud drifting behind the headline (its lane moved into the title zone)
+    rep, _ = run_check(spec, tmp / 'c4', lambda h: h.replace('data-y="62"', 'data-y="380"', 1), 0, 2)
+    ok(any('scenery behind: cloud' in s for s in rep['layout_issues']), 'catches a cloud behind the headline: '
+       + (rep['layout_issues'] or ['nothing'])[0])
+    # the sailboat of 2026-12-08: starting half off the left edge of the frame
+    rep, _ = run_check(spec, tmp / 'c5', lambda h: h.replace('data-x0="250"', 'data-x0="-180"', 1), 0, 1)
+    ok(any('scenery cut by the frame: boat' in s for s in rep['layout_issues']), 'catches the boat cut by the frame: '
+       + (rep['layout_issues'] or ['nothing'])[0])
+    # a palm moved up into the voice band, behind the caption (2026-12-08: the caption ran into the palm's fronds)
+    rep, _ = run_check(spec, tmp / 'c6', lambda h: re.sub(r'(data-name="palm" style="left:)14px;top:1484px', r'\g<1>150px;top:1440px', h, count=1),
+                       0, meta['scenes'][0]['len'])
+    ok(any('scenery behind: palm' in s and 'caption' in s for s in rep['layout_issues']), 'catches a palm behind the caption: '
+       + (rep['layout_issues'] or ['nothing'])[0])
+    # a star of the night sky behind a card
+    night = json.loads((HERE / 'examples' / 'end_sound_ml.json').read_text())
+    rep, _ = run_check(night, tmp / 'c7', lambda h: re.sub(r'(class="star deco" data-name="star" style=")left:\d+px;top:\d+px',
+                                                          r'\g<1>left:400px;top:700px', h, count=1), 1, 2)
+    ok(any('scenery behind: star' in s for s in rep['layout_issues']), 'catches a star behind a card: ' + (rep['layout_issues'] or ['nothing'])[0])
+
+
+def test_scenery():
+    """the scenery never repeats a picture the game asks about, and never leaves its bands"""
+    plain = M.backdrop('sky', 30, set())
+    ok('cloud.webp' in plain and 'sailboat.webp' in plain, 'the backwaters have clouds and a boat')
+    shown = M.backdrop('sky', 30, {'cloud', 'sun_with_face'})
+    ok('cloud.webp' not in shown and 'sun_with_face' not in shown, 'no cloud in the sky when a card is a cloud, never the sun picture')
+    ok('crescent_moon' not in M.backdrop('night', 30, {'crescent_moon'}), 'no moon in the sky when a card is the moon')
+    ok('hibiscus' not in M.backdrop('pookalam', 30, set()) and 'white_flower' not in M.backdrop('pookalam', 30, set()),
+       'Onam flowers are neither the flower card nor the Japanese stamp flower')
+    for theme in ('sky', 'hills', 'sunset', 'night', 'pookalam'):
+        tops = [int(y) for y in re.findall(r'data-y="(\d+)"', M.backdrop(theme, 30, set()))]
+        ok(all(y < M.SKY_LANE or y > M.FORE - 10 for y in tops), f'{theme}: what drifts stays in the sky lane or the foreground ({tops})')
 
 
 if __name__ == '__main__':
     test_specs()
     test_planning()
+    test_scenery()
     if '--quick' not in sys.argv:
         with tempfile.TemporaryDirectory() as d:
             test_layout(Path(d))

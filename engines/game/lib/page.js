@@ -45,7 +45,8 @@ function drawFx(t) {
     b.rays.style.display = on ? 'block' : 'none';
     if (on) {
       const s = .35 + .65 * out3(P(lc, 0, .45));
-      b.rays.style.opacity = .75 * P(lc, 0, .2) * (1 - P(t, b.until - .25, .25));
+      // softer than before (.75): the rays behind the tiles and the caption read as busy (review 2026-12-08)
+      b.rays.style.opacity = .6 * P(lc, 0, .2) * (1 - P(t, b.until - .25, .25));
       b.rays.style.transform = `translate(${b.x - 520}px, ${b.y - 520}px) rotate(${lc * 14}deg) scale(${s})`;
     }
     for (const c of b.ps) {
@@ -110,24 +111,32 @@ function anim(el, lt, len) {
 function count(el, lt) {
   const a = parseFloat(el.dataset.from), n = parseInt(el.dataset.n);
   const u = lt - a;
+  el.style.visibility = u >= 0 && u < n ? 'inherit' : 'hidden';
+  if (!el.querySelector('.ring')) return;      // the label beside the ring: up as long as the ring is
   const k = Math.max(1, n - Math.floor(Math.max(0, u)));
   el.querySelector('b').textContent = u < n ? k : '';
   el.querySelector('.ring').style.strokeDashoffset = 477.5 * clamp(u / n);   // 2 pi r, r = 76
-  el.style.visibility = u >= 0 && u < n ? 'inherit' : 'hidden';
   el.style.transform = `scale(${1 + .07 * Math.max(0, 1 - (u % 1) * 4)})`;
 }
 
 // ------------------------------------------------------------------ the world goes on behind
+// Scenery (class "deco") lives in the sky lane over the safe area and in the foreground under the voice band. What
+// drifts (data-x0 to data-x1 over the whole video: clouds, birds, the boat) stays in its lane and in the frame.
 function world(t) {
-  document.querySelectorAll('.cloud').forEach((c, k) => {
-    const [x, y, v] = [[-120, 300, 16], [520, 470, 11], [880, 230, 14], [200, 640, 9]][k % 4];
-    c.style.transform = `translate(${((x + t * v + 400) % 1500) - 300}px, ${y}px) scale(${k % 2 ? .8 : 1})`;
+  const u = clamp(t / D.total);
+  document.querySelectorAll('.deco[data-x0]').forEach((e, k) => {
+    const x = +e.dataset.x0 + (+e.dataset.x1 - +e.dataset.x0) * u;
+    const y = +e.dataset.y + Math.sin(t * 1.6 + k * 1.3) * +(e.dataset.bob || 0);
+    e.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
   });
-  const boat = $('boat');
-  if (boat) boat.style.transform = `translateX(${-180 + t * (1300 / D.total)}px) translateY(${Math.sin(t * 2.2) * 5}px)`;
+  document.querySelectorAll('.wing').forEach((w, k) => w.firstElementChild.style.transform = `scaleY(${(.55 + .45 * Math.abs(Math.sin(t * 5 + k))).toFixed(3)})`);
+  const rays = document.querySelector('.sun .rays'); if (rays) rays.setAttribute('transform', `rotate(${(t * 8).toFixed(2)})`);
+  // the challenge's alarm clock rings in short bursts
+  document.querySelectorAll('.dare .clock').forEach(c => c.style.transform = `rotate(${(-12 + 9 * Math.sin(t * 26) * Math.max(0, Math.sin(t * 2.4))).toFixed(2)}deg)`);
   const waves = $('waves'); if (waves) waves.style.transform = `translateX(${Math.sin(t * .9) * 16}px)`;
   document.querySelectorAll('.star').forEach((s, k) => s.style.opacity = .35 + .65 * Math.abs(Math.sin(t * 1.3 + k)));
-  document.querySelectorAll('.palm').forEach((p, k) => p.style.transform = `rotate(${Math.sin(t * 1.1 + k * 1.7) * 2.2}deg)`);
+  document.querySelectorAll('.palm').forEach((p, k) =>
+    p.style.transform = `${p.classList.contains('flip') ? 'scaleX(-1) ' : ''}rotate(${Math.sin(t * 1.1 + k * 1.7) * 1.6}deg)`);
 }
 
 function render(t) {
@@ -155,7 +164,10 @@ function render(t) {
   const cue = whole && capParts(whole, box).find(c => t >= c.a && t < c.b);
   if (cue) {
     cap.style.visibility = 'visible';
-    const html = cue.w.map(([w, a, b]) => `<i class="${t >= a && t < b + .06 ? 'now' : (t >= a ? 'on' : '')}">${w}</i>`).join(' ');
+    // every word at full contrast: a still that caught the line half said showed grey words and a mango chip on one
+    // of them, which read as faded and split oddly (reviews 2026-12-07 and 12-08)
+    const html = cue.w.map(([w]) => `<i>${w}</i>`).join(' ');
+    box.style.fontSize = `${whole.fs}px`;
     if (box.innerHTML !== html) box.innerHTML = html;
     const p = P(t, cue.a, .14);
     cap.style.transform = `scale(${.92 + .08 * out3(p)})`;
@@ -176,6 +188,13 @@ function capParts(cue, box) {
   const fits = ws => { box.innerHTML = ws.map(w => `<i>${w[0]}</i>`).join(' '); return box.offsetHeight <= TWO_LINES; };
   const vis = box.parentElement.style.visibility;
   box.parentElement.style.visibility = 'hidden';
+  // a line a little too long for two lines is set a little smaller (down to 84%) rather than shown in parts: a still
+  // that caught the last part of a split question ("ചിത്രം ഏതാണ്?") read as a fragment (2026-12-08)
+  box.style.fontSize = '';
+  const base = parseFloat(getComputedStyle(box).fontSize);
+  cue.fs = base;
+  for (const k of [1, .92, .84]) { box.style.fontSize = `${base * k}px`; if (fits(cue.w)) { cue.fs = base * k; break; } }
+  box.style.fontSize = `${cue.fs}px`;
   let parts = [];
   if (fits(cue.w)) parts = [cue.w];
   else {
@@ -225,6 +244,7 @@ function label(e) {
   if (b && b.closest('#cap')) return `caption "${b.textContent.slice(0, 40)}"`;
   return (e.tagName || '').toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : '') + (e.id ? '#' + e.id : '');
 }
+const DECO_GAP = 8;
 function layoutIssues(t, strict) {
   const S = D.safe, out = [];
   const all = [];
@@ -249,6 +269,21 @@ function layoutIssues(t, strict) {
     if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
     const ix = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), iy = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
     if (ix > 2 && iy > 2) out.push(`overlap: ${a.nm} and ${b.nm} (${Math.round(ix)}x${Math.round(iy)} px)`);
+  }
+  // scenery (class "deco": clouds, sun, moon, stars, birds, bunting, palms, the boat) never sits behind anything that is
+  // read or a card, with an 8 px gap (it has pointer-events off, so the elementFromPoint test below cannot see it), and
+  // the pieces marked data-whole are never cut by the frame. A round sliding in or out crosses the scenery on purpose.
+  for (const d of document.querySelectorAll('.deco')) {
+    if (effOpacity(d) < .04) continue;
+    const r = d.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
+    const nm = d.dataset.name || 'scenery';
+    if (d.dataset.whole && (r.left < -1 || r.top < -1 || r.right > 1081 || r.bottom > 1921)) out.push(`scenery cut by the frame: ${nm} at ${pos(r)}`);
+    for (const b of bs) {
+      if (b.smv) continue;
+      const ix = Math.min(r.right, b.r.right + DECO_GAP) - Math.max(r.left, b.r.left - DECO_GAP);
+      const iy = Math.min(r.bottom, b.r.bottom + DECO_GAP) - Math.max(r.top, b.r.top - DECO_GAP);
+      if (ix > 0 && iy > 0) out.push(`scenery behind: ${nm} and ${b.nm} at ${pos(r)}`);
+    }
   }
   // inside one card: its picture, its letters, its dots never overlap (class "sub"; the tick badge sits in a corner)
   for (const b of bs) {
