@@ -129,7 +129,9 @@ function world(t) {
     e.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
   });
   document.querySelectorAll('.wing').forEach((w, k) => w.firstElementChild.style.transform = `scaleY(${(.55 + .45 * Math.abs(Math.sin(t * 5 + k))).toFixed(3)})`);
-  const sun = document.querySelector('.sun'); if (sun) sun.style.transform = `rotate(${Math.sin(t * .8) * 4}deg)`;
+  const rays = document.querySelector('.sun .rays'); if (rays) rays.setAttribute('transform', `rotate(${(t * 8).toFixed(2)})`);
+  // the challenge's alarm clock rings in short bursts
+  document.querySelectorAll('.dare .clock').forEach(c => c.style.transform = `rotate(${(-12 + 9 * Math.sin(t * 26) * Math.max(0, Math.sin(t * 2.4))).toFixed(2)}deg)`);
   const waves = $('waves'); if (waves) waves.style.transform = `translateX(${Math.sin(t * .9) * 16}px)`;
   document.querySelectorAll('.star').forEach((s, k) => s.style.opacity = .35 + .65 * Math.abs(Math.sin(t * 1.3 + k)));
   document.querySelectorAll('.palm').forEach((p, k) =>

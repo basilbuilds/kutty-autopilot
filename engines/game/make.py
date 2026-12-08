@@ -449,10 +449,11 @@ def title_html(text, at, size='h2', anim='up', name='title'):
     return f'<div class="wrap title"><{size} class="blk" data-name="{name}" {A(at, anim)}>{text}</{size}></div>'
 
 
-def ask_title(text, dare, at):
+def ask_title(text, dare, at, clock=True):
     """the question, with the challenge over it: a ringing alarm clock and "3-second challenge!" (the countdown is 3 s,
     so it is true). Held reviews 2026-12-06 to 12-08: a plain question on the cover gave nobody a reason to stay."""
-    clock = f'<span class="clock"><img src="{pic("alarm_clock")}"></span>'
+    # no clock when a card is the app's clock picture (the ribbon never repeats a picture the game asks about)
+    clock = f'<span class="clock"><img src="{pic("alarm_clock")}"></span>' if clock else ''
     return (f'<div class="wrap ask"><div class="dare blk" data-name="challenge" {A(at, "pop")}>{clock}<span>{esc(dare)}</span></div>'
             f'<h2 class="blk" data-name="title" {A(at, "up")}>{text}</h2></div>')
 
@@ -712,7 +713,9 @@ def scene_html(spec, sc, band):
         mark = {'first_sound': 'first', 'odd_one_out': 'first', 'blend': 'all', 'which_letter': 'first', 'end_sound': 'last'}[fmt]
         html += title_html(word_title(right, mark), 0, size='h1', name='answer word')
     else:
-        html += ask_title(head(fmt, lang, r), TXT[lang]['dare'], -.25 if sc['round'] == 0 and sc['phase'] == 'ask' else -9)
+        shown = {WORDS[w]['emoji'] for q in spec['rounds'] for w in (q.get('choices') or [q.get('word')])}
+        html += ask_title(head(fmt, lang, r), TXT[lang]['dare'], -.25 if sc['round'] == 0 and sc['phase'] == 'ask' else -9,
+                          clock='alarm_clock' not in shown)
     html += centre_html(spec, sc, r, local)
     for e in band:
         if e['kind'] == 'chip' and e['scene'] is sc:
@@ -855,10 +858,10 @@ SKY_LANE = 282              # sky scenery stays above this line (the title zone 
 FORE = 1600                 # foreground scenery stays under this line (the voice band ends at 1590)
 # each emoji's drawn part in its 256 px picture (x0, y0, x1, y1): a piece of scenery is exactly as big as what it shows,
 # so the check measures the picture and not its empty margins
-EMO_BOX = {'cloud': (16, 55, 240, 200), 'sun_with_face': (20, 15, 237, 241), 'crescent_moon': (29, 39, 239, 240),
-           'palm_tree': (32, 16, 224, 240), 'deciduous_tree': (36, 15, 220, 240), 'glowing_star': (18, 22, 239, 240),
-           'lotus': (16, 30, 240, 240), 'hibiscus': (24, 17, 247, 233), 'white_flower': (16, 24, 240, 240),
-           'duck': (16, 16, 240, 240), 'sailboat': (16, 16, 240, 193)}   # the sailboat without its block of sea
+EMO_BOX = {'cloud': (16, 55, 240, 200), 'crescent_moon': (29, 39, 239, 240), 'palm_tree': (32, 16, 224, 240),
+           'deciduous_tree': (36, 15, 220, 240), 'glowing_star': (18, 22, 239, 240), 'lotus': (16, 30, 240, 240),
+           'sunflower': (41, 16, 216, 241), 'blossom': (39, 18, 218, 241),
+           'sailboat': (16, 16, 240, 193)}   # the sailboat without its block of sea
 
 
 def sprite(slug, w, x, y, name, cls='', whole=False, move=None, extra_style=''):
@@ -899,7 +902,18 @@ def bunting(y, colors, sag=70):
             f'stroke-width="4"/>{"".join(flags)}</svg>')
 
 
-def backdrop(theme, total, boat=True):
+def sun_svg(x, y, d=176):
+    """the sun, drawn (the app's sun picture is a quiz word, so the sky never shows that picture): its rays turn"""
+    rays = ''.join(f'<rect x="-9" y="-{d // 2 - 2}" width="18" height="{d // 2 - 62}" rx="9" transform="rotate({k * 30})"/>' for k in range(12))
+    return (f'<svg class="deco sun" data-name="sun" data-whole="1" style="left:{x}px;top:{y}px" width="{d}" height="{d}" '
+            f'viewBox="-{d // 2} -{d // 2} {d} {d}"><defs><radialGradient id="sung"><stop offset="0" stop-color="#FFF6C4"/>'
+            f'<stop offset=".6" stop-color="#FFD54F"/><stop offset="1" stop-color="#FFB627"/></radialGradient></defs>'
+            f'<g class="rays" fill="#FFC23C">{rays}</g><circle r="54" fill="url(#sung)" stroke="#FFB020" stroke-width="4"/></svg>')
+
+
+def backdrop(theme, total, shown=(), boat=True):
+    """shown: the emoji on this video's cards. The scenery never repeats a picture the game asks about (a sun in the
+    sky over a sun card, a cloud over a cloud card), so those pieces are left out."""
     deco = []
     stars = ''
     if theme == 'night':
@@ -910,17 +924,20 @@ def backdrop(theme, total, boat=True):
         pts += [(r.choice([r.randint(16, 136), r.randint(944, 1060)]), r.randint(320, 1320)) for _ in range(22)]
         pts = [(x, y) for x, y in pts if not (820 < x < 1040 and y < 250)]       # not on the moon
         stars = ''.join(f'<div class="star deco" data-name="star" style="left:{x}px;top:{y}px"></div>' for x, y in pts)
-        deco.append(sprite('crescent_moon', 150, 850, 66, 'moon', whole=True))
-        deco.append(sprite('glowing_star', 62, 120, 120, 'big star', whole=True))
-        deco.append(sprite('glowing_star', 46, 560, 70, 'big star', whole=True))
+        if 'crescent_moon' not in shown:
+            deco.append(sprite('crescent_moon', 150, 850, 66, 'moon', whole=True))
+        if 'glowing_star' not in shown:
+            deco.append(sprite('glowing_star', 62, 120, 120, 'big star', whole=True))
+            deco.append(sprite('glowing_star', 46, 560, 70, 'big star', whole=True))
     elif theme == 'pookalam':
         deco.append(bunting(22, ['#FF4F70', '#FFC23C', '#22B573', '#2F6BFF', '#FF8A3D', '#7B4BFF']))
         deco.append(bunting(118, ['#FFC23C', '#FF4F70', '#7B4BFF', '#22B573', '#FF8A3D', '#48B6FF'], sag=56))
     else:
         # the sun in the corner of the sky lane, two clouds drifting slowly in their own lanes, birds
-        deco.append(sprite('sun_with_face', 168, 58, 70, 'sun', whole=True, cls='sun'))
-        deco.append(sprite('cloud', 196, 300, 62, 'cloud', whole=True, move=(470, 4)))
-        deco.append(sprite('cloud', 160, 690, 150, 'cloud', whole=True, move=(860, 3)))
+        deco.append(sun_svg(60, 64))
+        if 'cloud' not in shown:
+            deco.append(sprite('cloud', 196, 300, 62, 'cloud', whole=True, move=(470, 4)))
+            deco.append(sprite('cloud', 160, 690, 150, 'cloud', whole=True, move=(860, 3)))
         deco.append(birds(330, 470, 196, ink='#2B2350' if theme != 'sunset' else '#6B2E2E'))
     sky = stars + ''.join(deco)
     if theme == 'hills':
@@ -932,8 +949,9 @@ def backdrop(theme, total, boat=True):
 <g fill="none" stroke="#3E9E52" stroke-width="12" stroke-linecap="round" stroke-opacity=".75">{rows}</g>
 <path d="M0 420 C 260 384 600 440 1080 402 V560 H0Z" fill="#3FA458"/>
 <path d="M0 470 C 300 450 700 490 1080 462 V560 H0Z" fill="#2F8F4A"/></svg>"""
-        trees = (sprite('deciduous_tree', 120, 14, 1450, 'tree', cls='palm') + sprite('deciduous_tree', 120, 946, 1440, 'tree', cls='palm')
-                 + sprite('deciduous_tree', 230, -30, 1640, 'tree', cls='palm') + sprite('deciduous_tree', 210, 890, 1660, 'tree', cls='palm'))
+        t = 'palm_tree' if 'deciduous_tree' in shown else 'deciduous_tree'
+        trees = (sprite(t, 120, 14, 1450, 'tree', cls='palm') + sprite(t, 120, 946, 1440, 'tree', cls='palm')
+                 + sprite(t, 230, -30, 1640, 'tree', cls='palm') + sprite(t, 210, 890, 1660, 'tree', cls='palm'))
         return sky + land + trees
     water = {'sunset': ('#F7A35C', '#E0794A', '#2CA7B8'), 'night': ('#3B2F7F', '#2A2366', '#22306E')}.get(theme, ('#7CCB8A', '#3DBE6C', '#19B4C6'))
     grass = {'night': ('#2E5B4A', '#24493B'), 'sunset': ('#4FAF6A', '#3C9457')}.get(theme, ('#4CC274', '#36A85E'))
@@ -951,8 +969,9 @@ def backdrop(theme, total, boat=True):
              + sprite('palm_tree', 250, -46, 1626, 'palm', cls='palm') + sprite('palm_tree', 236, 884, 1640, 'palm', cls='palm flip'))
     flowers = ''
     if theme == 'pookalam':
-        flowers = (sprite('hibiscus', 70, 300, 1838, 'flower') + sprite('white_flower', 58, 410, 1852, 'flower')
-                   + sprite('hibiscus', 64, 700, 1846, 'flower') + sprite('white_flower', 54, 610, 1858, 'flower'))
+        # marigold-yellow flowers as in a pookalam (not the hibiscus: it is the app's "flower" picture)
+        flowers = (sprite('sunflower', 62, 300, 1836, 'flower') + sprite('blossom', 56, 400, 1852, 'flower')
+                   + sprite('sunflower', 58, 704, 1842, 'flower') + sprite('blossom', 52, 612, 1856, 'flower'))
     elif theme == 'sky':
         flowers = sprite('lotus', 74, 300, 1790, 'lotus') + sprite('lotus', 60, 700, 1808, 'lotus')
     # the boat sails between the near palms, all of it in the frame, its hull on the water with a wake under it
@@ -998,7 +1017,7 @@ def page(spec, scenes, total, band, fps):
     body = ''.join(f'<div class="scene" id="s-{sc["id"]}">{scene_html(spec, sc, band)}</div>' for sc in scenes)
     return f"""<!doctype html><html lang="{spec['lang']}"><head><meta charset="utf-8"><style>{fonts_css()}{CSS}
 body {{ background:{THEMES[theme]}; }}</style></head><body>
-{backdrop(theme, total, boat=not any(WORDS[w]['emoji'] in BOATS for w in words))}
+{backdrop(theme, total, {WORDS[w]['emoji'] for w in words}, boat=not any(WORDS[w]['emoji'] in BOATS for w in words))}
 <div id="fx"></div>
 {body}
 <div id="cap"><div class="box"></div></div>
