@@ -1,0 +1,94 @@
+{
+ "id": "2026-12-09-0800",
+ "kind": "game",
+ "started": "2026-12-08T22:00:01Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "end_sound",
+    "sounds": [
+     "l",
+     "m"
+    ],
+    "words": [
+     "corn",
+     "vest",
+     "snail",
+     "drum",
+     "box",
+     "rock"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "hook (ask0.png): the opening is a quiz card with a '3 സെക്കൻഡ് ചലഞ്ച്' pill, a plain headline and a spoken 'lll'. It is clear, but there is no surprise or character to make a parent stop scrolling. The 'lll' before the question is also a flat sound with no visual to pair it with.",
+     "visuals (ask0.png, count0.png): the three l's in 'ഏതാണ് lll-ൽ' are tall plain bars in this font. At a glance they look like capital I's or a barcode. The word 'mmm' in ask1.png reads fine. This is legible but weaker than the mmm round.",
+     "visuals (reveal0.png, reveal1.png): the light rays behind the cards show in the gaps between the greyed cards. This is slightly busy but does not touch any text or the answer. The greyed distractor cards are dim and low contrast, which is intended.",
+     "visuals (end.png): the end card is dense, with the app icon, two titles, an offer pill, two store badges, a comment prompt and a small legal line. It stays inside the safe area and is readable, but it is crowded around y 1300 to 1510.",
+     "clarity: the timer reads '3, 2' while the voice is still finishing the 3-second question. The 'ഉത്തരം പറയൂ!' prompt arrives only after the question has been read, so the 3 seconds feel generous. This is minor."
+    ],
+    "fixes": [
+     "Open with a stronger first still: put the snail or drum picture large, with a short Malayalam line such as 'ഈ ശബ്ദം കേട്ടോ?' above it, and have the audio start on the sound immediately.",
+     "Show the sound as a styled chip or tile (a rounded yellow 'l' tile, as on the reveal card) instead of three bare l letters in the headline, so it cannot be read as capital I's. A single 'l' with sound waves would also work.",
+     "Soften or reduce the sunburst rays behind the greyed cards on the reveal stills so the answer card is the only bright element.",
+     "Remove one element from the end card, for example move the 'APP എന്ന് കമന്റ് ചെയ്യൂ' pill below the legal line or drop it, to give the badges more room."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഇന്നത്തെ Sound game: lll എന്ന sound-ൽ അവസാനിക്കുന്നത് ഏത്? corn, vest, snail. mmm എന്ന sound-ൽ അവസാനിക്കുന്നത് ഏത്? drum, box, rock.\nകുട്ടിയോടൊപ്പം ഇരുന്ന് കളിച്ചുനോക്കൂ. ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഇന്നത്തെ Sound game: lll എന്ന sound-ൽ അവസാനിക്കുന്നത് ഏത്? corn, vest, snail. mmm എന്ന sound-ൽ അവസാനിക്കുന്നത് ഏത്? drum, box, rock.\nകുട്ടിയോടൊപ്പം ഇരുന്ന് കളിച്ചുനോക്കൂ. ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nSound game: lll-ൽ അവസാനിക്കുന്നത് ഏത്? corn, vest, snail. mmm-ൽ അവസാനിക്കുന്നത് ഏത്? drum, box, rock. കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Ending Sounds Game: Which Word Ends with L or M? | Kutty Phonics",
+  "youtube_description": "A phonics sound game for kids: listen to the ending sound (lll, then mmm) and pick the picture that ends with it.\nPlay along: say each word out loud with your child, then choose before the video tells you.\nകുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ, ഓരോ വാക്കിന്റെയും അവസാനത്തെ sound കേട്ട് ശരിയായ ചിത്രം കണ്ടെത്തൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "end_sound",
+  "sounds": [
+   "l",
+   "m"
+  ],
+  "words": [
+   "corn",
+   "vest",
+   "snail",
+   "drum",
+   "box",
+   "rock"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), ending sound: which one ends with l? corn, vest, snail: the answer is snail (s-n-ai-l); which one ends with m? drum, box, rock: the answer is drum (d-r-u-m)",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 33238,
+   "out": 2874,
+   "cost_equiv_usd": 0.1487758,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1535,
+   "cost_equiv_usd": 0.0472585,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-08T22:02:08Z"
+}

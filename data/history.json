@@ -786,5 +786,27 @@
   },
   "status": "held",
   "summary": "3D story for parents (Malayalam, Riddle: what is it?) about the sound ng. Hook: {'lines': ['ഇത്'], 'gold': 'എന്താ?!'}. Lines: തോട്ടത്തിൽ ഒരു നിഴൽ! ഇത് എന്താണ്? / ആദ്യത്തെ സൂചന: ng... ng... / രണ്ടാമത്തെ സൂചന: വിരലിൽ ഇടും, വട്ടത്തിൽ തിളങ്ങും! / ring! മോതിരം! / Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ ng പറഞ്ഞുതരും. / ng... ring! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+ },
+ {
+  "id": "2026-12-09-0800",
+  "kind": "game",
+  "topic": {
+   "format": "end_sound",
+   "sounds": [
+    "l",
+    "m"
+   ],
+   "words": [
+    "corn",
+    "vest",
+    "snail",
+    "drum",
+    "box",
+    "rock"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), ending sound: which one ends with l? corn, vest, snail: the answer is snail (s-n-ai-l); which one ends with m? drum, box, rock: the answer is drum (d-r-u-m)"
  }
 ]
