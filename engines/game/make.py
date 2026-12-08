@@ -1137,6 +1137,11 @@ def stills_of(scenes, band):
             continue
         mid = t0 + sc['len'] * .6
         held = [(max(e['a'] + .5, t0 + .8), e['b'] - .3) for e in band if e['scene'] is sc and e['kind'] in ('cap', 'chip')]
+        if not held and sc.get('lit'):
+            # a blend round with no spoken line: the middle bead lit with its sound, not a row of idle beads
+            a, b = sc['lit'][len(sc['lit']) // 2][0]
+            out.append((sc['id'], round((a + b) / 2, 3)))
+            continue
         held = [(a, b) for a, b in held if b > a]
         if held:
             a, b = min(held, key=lambda ab: 0 if ab[0] <= mid <= ab[1] else min(abs(ab[0] - mid), abs(ab[1] - mid)))
