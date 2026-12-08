@@ -78,7 +78,9 @@ does not, the words are spread by position and the report warns.
 
 Since 2026-11-30 every caption sits in ONE band for the whole story: a white card with ink letters (the game's look),
 its top always at y 1368 of 1920, inside y 1360 to 1560 (one or two rows, never three: long cards get smaller words,
-46 down to 38 px on the 720 page, 69 to 57 px of 1080, then two rows down to 32 px). Ammu's lines are on a mango card.
+46 down to 38 px on the 720 page, 69 to 57 px of 1080, then two rows down to 30 px, 45 of 1080: 32 px until the band
+narrowed from 540 to 504 px on 2026-12-01, when the app line's card "Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും"
+took three rows and held the story of 2026-12-08). Ammu's lines are on a mango card.
 Every template frames what it is about above the band, so a caption never covers a face, a card or a prop (the layout
 check below holds a video where one does).
 
