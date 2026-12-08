@@ -1133,7 +1133,8 @@ def stills_of(scenes, band):
             out.append((sc['id'], round(t0 + sc['len'] * .8, 3)))
             continue
         if sc.get('phase') == 'count':
-            out.append((sc['id'], round(t0 + 1.5, 3)))
+            # the first round's countdown at 3, the second's at 2: two stills both at 2 read as a stuck timer (12-08)
+            out.append((sc['id'], round(t0 + (.55 if sc['round'] == 0 else 1.55), 3)))
             continue
         mid = t0 + sc['len'] * .6
         held = [(max(e['a'] + .5, t0 + .8), e['b'] - .3) for e in band if e['scene'] is sc and e['kind'] in ('cap', 'chip')]
