@@ -73,7 +73,8 @@ the same number of words as "say" (in English lines they are the same words; in 
 "a... a..." are two words each). The schema's descriptions and the example spec are written for the Malayalam days:
 follow their structure, but write every line in English as above. Code checks the hook, the early sound, the
 sound-only lines, the claims, the teachers and the picture-word match before anything is rendered, and sends a broken
-spec back.
+spec back. Then the engine lays your spec out with silent voices and sends back what does not fit: a caption card
+that takes three rows (two at most), a prop, card or picture outside the safe area, text on a face or a prop.
 
 The engine (templates, props, sets, parameters): {{engine}}
 Schema: {{schema}}
@@ -82,4 +83,7 @@ App words with pictures (w, emoji, ml): {{words}}
 Facts: {{facts}}
 Rules: {{rules}}
 Recent stories (do not repeat their hooks or words): {{recent}}
+
+When there is a note below, this slot was tried before and held: it says what you wrote and what the reviewer or the
+engine found. Fix every one of those problems and keep what was fine.
 {{feedback}}

@@ -7,13 +7,17 @@
             Claude from the engine's spec schema, examples, the facts and the rules
 2. render   engines/<kind>/make.py (exit 3 = out of voice or music credits: the slot becomes a game instead)
 3. review   Claude looks at every still and the transcript (prompts/critic.md); a failed review gets one rewrite with
-            the reviewer's fixes, then the video is held (not posted, an issue is opened)
+            the reviewer's problems and fixes, the last lyrics or lines and what was heard sung, then the video is held
+            (not posted, an issue is opened). A render the engine refused or held gets one rewrite with the engine's
+            reasons (report.json warnings, or its last words). Every attempt renders into a clean out/<id>/: the song's
+            second attempt of 2026-12-08 reused the first attempt's take (engines/song kept it in out/<id>/work/) and
+            the reviewer heard the old, wrong lyric again.
 4. captions Claude writes the four post texts (prompts/captions.md), checked by code
 Writes out/<id>/ (video.mp4, cover.jpg, post.json, review.json, record.json, entry.json) and data/reels/<id>.json,
 data/history.json (on GitHub, pipeline/save.py commits them on top of the newest main).
 Sets the GitHub outputs held (true/false) and kind.
 """
-import argparse, json, os, re, subprocess, sys, time
+import argparse, collections, json, os, re, shutil, subprocess, sys, threading, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import claude, kinds  # noqa: E402
@@ -34,11 +38,63 @@ def history():
 
 
 def render(kind, spec_path, odir):
+    """runs the engine; its output goes to the log as it comes. Returns (exit code, its last 40 lines)."""
     t0 = time.time()
-    r = subprocess.run([sys.executable, os.path.join(ROOT, 'engines', kind, 'make.py'), '--spec', spec_path, '--out', odir],
-                       cwd=ROOT, timeout=3 * 3600)
-    print(f'render {kind}: exit {r.returncode} in {time.time() - t0:.0f} s')
-    return r.returncode
+    p = subprocess.Popen([sys.executable, os.path.join(ROOT, 'engines', kind, 'make.py'), '--spec', spec_path, '--out', odir],
+                         cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace')
+    timer = threading.Timer(3 * 3600, p.kill)
+    timer.start()
+    tail = collections.deque(maxlen=40)
+    try:
+        for line in p.stdout:
+            print(line, end='', flush=True)
+            tail.append(line.rstrip('\n'))
+        p.wait()
+    finally:
+        timer.cancel()
+    print(f'render {kind}: exit {p.returncode} in {time.time() - t0:.0f} s')
+    return p.returncode, list(tail)
+
+
+def render_reasons(rc, odir, tail):
+    """why the engine stopped: report.json's warnings when it wrote them (the story's layout check, the song's picture
+    checks), else what its output says (kinds.why_stopped)"""
+    rp = os.path.join(odir, 'report.json')
+    if rc == 4 and os.path.exists(rp):
+        try:
+            w = json.load(open(rp)).get('warnings') or []
+        except (OSError, ValueError):
+            w = []
+        if w:
+            return w
+    return kinds.why_stopped(tail)
+
+
+def render_feedback(rc, reasons):
+    return (f'Your last spec was stopped by the engine (exit {rc}) before it became a video. The engine said:\n- '
+            + '\n- '.join(reasons) + '\nFix each of these, keep everything that was fine, and keep to the schema and the examples exactly.')
+
+
+def review_feedback(kind, spec, verdict, transcript, avoid=()):
+    """what the writer needs to fix a held video: the reviewer's problems and fixes, what it wrote, and (a song) what the
+    singer was heard singing, which is what the reviewer read"""
+    out = ['The reviewer held your last video. Fix every problem your spec controls (a song: the lyrics, the words and the '
+           'cues; a story: the lines, the cards, the shots and the props); the engine draws the rest, so leave the look alone.']
+    if kind == 'song':
+        chunks = (spec.get('song') or {}).get('chunks') or []
+        out.append('Your last lyrics: ' + ' / '.join(c.get('text', '').replace('\n', ' / ') for c in chunks))
+        if transcript:
+            out.append('What the singer was heard singing (speech-to-text; the reviewer reads this): '
+                       + ' / '.join(t.get('text', '') for t in transcript))
+    elif kind == 'story':
+        out.append('Your last lines: ' + ' / '.join(l.get('show', '') for l in spec.get('lines') or []))
+    out.append('Problems:\n- ' + '\n- '.join(verdict.get('problems') or ['(none listed)']))
+    if verdict.get('fixes'):
+        out.append('Fixes the reviewer asked for:\n- ' + '\n- '.join(verdict['fixes']))
+    if avoid:
+        out.append('These lines failed the phonics review: never sing them again, reworded or not; write a new line that '
+                   'makes a true claim with whole words:\n- ' + '\n- '.join(avoid))
+    return '\n'.join(out)
 
 
 def review(kind, summary, odir):
@@ -126,7 +182,7 @@ def main():
         odir = os.path.join(ROOT, 'out', o.id); os.makedirs(odir, exist_ok=True)
         spec, summary, topic = kinds.plan('game', o.id, history())
         json.dump(spec, open(os.path.join(odir, 'spec.json'), 'w'), indent=1, ensure_ascii=False)
-        rc = render('game', os.path.join(odir, 'spec.json'), odir)
+        rc, _ = render('game', os.path.join(odir, 'spec.json'), odir)
         print(summary); out('held', 'true'); out('kind', 'game')
         sys.exit(rc)
     if not os.environ.get('CLAUDE_CODE_OAUTH_TOKEN') and os.environ.get('GITHUB_ACTIONS'):
@@ -137,14 +193,17 @@ def main():
     os.makedirs(odir, exist_ok=True)
     hist = history()
     record = {'id': sid, 'kind': kind, 'started': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'attempts': []}
-    feedback, held, verdict, summary, topic, why = None, True, None, '', None, ''
+    feedback, retry, held, verdict, summary, topic, why = None, None, True, None, '', None, ''
     attempt = 0
     while attempt < 2:
         attempt += 1
-        spec, summary, topic = kinds.plan(kind, sid, hist, feedback)
+        spec, summary, topic = kinds.plan(kind, sid, hist, feedback, retry)
+        # a clean directory for every attempt: nothing of the last one (a song take, a timeline, a report) is reused
+        shutil.rmtree(odir, ignore_errors=True)
+        os.makedirs(odir, exist_ok=True)
         spec_path = os.path.join(odir, 'spec.json')
         json.dump(spec, open(spec_path, 'w'), indent=1, ensure_ascii=False)
-        rc = render(kind, spec_path, odir)
+        rc, tail = render(kind, spec_path, odir)
         if rc == 3:
             # out of voice or music credits: the slot is held and an issue says so. No game stands in any more: one game
             # a day (Bazi 2026-11-29, after the 17:00 song of 2026-11-28 became a second game)
@@ -154,8 +213,12 @@ def main():
             summary = summary or f'{kind} not made: {why}'
             break
         if rc != 0:
-            record['attempts'].append({'kind': kind, 'topic': topic, 'render': f'exit {rc}'})
-            feedback = f'the render failed (exit {rc}); keep to the schema and the examples exactly'
+            # the engine's own reasons go back to the writer (2026-12-08: "the render failed (exit 4)" alone brought the
+            # same story, with the same two layout problems, a second time)
+            reasons = render_reasons(rc, odir, tail)
+            record['attempts'].append({'kind': kind, 'topic': topic, 'render': f'exit {rc}', 'reasons': reasons})
+            feedback = render_feedback(rc, reasons)
+            retry = {'topic': topic, 'spec': spec, 'render': rc, 'reasons': reasons}
             continue
         verdict = review(kind, summary, odir)
         record['attempts'].append({'kind': kind, 'topic': topic, 'review': verdict})
@@ -164,7 +227,10 @@ def main():
         if verdict['pass_final']:
             held = False
             break
-        feedback = 'The reviewer asked for these changes: ' + '; '.join(verdict.get('problems', []) + verdict.get('fixes', []))
+        transcript = json.load(open(os.path.join(odir, 'report.json'))).get('transcript') or []
+        avoid = kinds.flagged_lines(kind, spec, verdict)
+        feedback = review_feedback(kind, spec, verdict, transcript, avoid)
+        retry = {'topic': topic, 'spec': spec, 'review': verdict, 'avoid': avoid}
     if not held:
         post = captions(kind, summary, odir)
         json.dump(post, open(os.path.join(odir, 'post.json'), 'w'), indent=1, ensure_ascii=False)

@@ -68,6 +68,8 @@ Words shown on cards must be app words (list below).
 "say" is what the voice gets (English words written as they are said in Malayalam script); "show" is the caption, with
 English words in English letters, and must have the same number of words as "say". Code checks the hook, the early
 sound, the claims, the teachers and the picture-word match before anything is rendered, and sends a broken spec back.
+Then the engine lays your spec out with silent voices and sends back what does not fit: a caption card that takes
+three rows (two at most), a prop, card or picture outside the safe area, text on a face or a prop.
 
 The engine (templates, props, sets, parameters): {{engine}}
 Schema: {{schema}}
@@ -76,4 +78,7 @@ App words with pictures (w, emoji, ml): {{words}}
 Facts: {{facts}}
 Rules: {{rules}}
 Recent stories (do not repeat their hooks or words): {{recent}}
+
+When there is a note below, this slot was tried before and held: it says what you wrote and what the reviewer or the
+engine found. Fix every one of those problems and keep what was fine.
 {{feedback}}

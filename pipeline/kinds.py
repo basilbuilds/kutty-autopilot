@@ -312,6 +312,18 @@ def plan_game(sid, hist, feedback=None):
     raise RuntimeError('no game format could be planned: ' + '; '.join(errors))
 
 
+def why_stopped(lines):
+    """what an engine's output says about why it stopped: its "bad spec:" or "bad cues:" block (the problems are on the
+    lines under it), else its lines that say why ("held: ...", "heard as ...", "checks failed: ...", "no clean song
+    take"), else its last line"""
+    lines = [l.rstrip() for l in lines if l.strip()]
+    for k in range(len(lines) - 1, -1, -1):
+        if re.match(r'^\s*bad (spec|cues)\b', lines[k]):
+            return [l.strip() for l in lines[k:]][:12]
+    why = [l.strip() for l in lines if re.search(r'^\s*(held|heard as|no clean)|checks failed|^failed: ', l)]
+    return why[-6:] or lines[-1:]
+
+
 def _engine(kind):
     s = importlib.util.spec_from_file_location(f'engine_{kind}', os.path.join(ROOT, 'engines', kind, 'make.py'))
     m = importlib.util.module_from_spec(s)
@@ -358,8 +370,9 @@ def _song_style(sid, hist, sound, styles):
     return styles.pick(_day(sid), sound, recent)
 
 
-def plan_song(sid, hist, feedback=None, style=None, sound=None):
-    """style and sound are for tests only (the daily run picks both)"""
+def plan_song(sid, hist, feedback=None, style=None, sound=None, retry=None):
+    """style and sound are for tests only (the daily run picks both). retry: the slot's attempt before this one
+    (daily.py): lines its review failed for phonics ("avoid") must not be sung again"""
     song = _engine('song')
     styles = _song_styles()
     exs = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(ROOT, 'engines', 'song', 'examples', '*.json')))]
@@ -382,20 +395,93 @@ def plan_song(sid, hist, feedback=None, style=None, sound=None):
         'outro': st['outro'],
         'words': json.dumps(words, ensure_ascii=False), 'engine': claude.read('engines/song/README.md')[:9000],
         'recent': _recent(hist, 'song'), 'rules': claude.read('brand/rules.md'), 'feedback': feedback or ''})
+    avoid = (retry or {}).get('avoid') or []
     def styled(sp):
         # the music is the style: its chunks' styles are set here, whatever came back, and the chorus is given time
         # for every line Claude wrote (the music model drops lines it has no time for)
         return styles.fit(sp, style)
     spec = styled(claude.ask_json(prompt))
-    # the engine's own rules (words whose picture names them, the hook line, cue phrases in the lyrics): one fix-up
-    errs = song.check_spec(spec) + _style_errors(spec, st)
-    if errs:
-        spec = styled(claude.ask_json(prompt + '\n\nYour spec broke these rules of the engine, fix them and return the whole spec again: ' + '; '.join(errs)))
+    # the engine's own rules (words whose picture names them, the hook line, cue phrases in the lyrics, true spelling
+    # claims) and the lines the last review failed: two fix-ups, each checked again
+    for attempt in range(3):
+        errs = song.check_spec(spec) + _style_errors(spec, st) + _repeated(song, spec, avoid)
+        if not errs or attempt == 2:
+            break
+        print('song spec problems:', *errs, sep='\n  ')
+        spec = styled(claude.ask_json(prompt + '\n\nYour spec broke these rules, fix them and return the whole spec again:\n- ' + '\n- '.join(errs)))
     spec.pop('song_file', None); spec.pop('stt_file', None)
     _validate('song', spec)
     words = ', '.join(w['w'] if isinstance(w, dict) else str(w) for w in spec.get('words', []))
     return spec, f"Sound song for {snd} ({st['name']}, gag {spec.get('gag')}): two letters sing their sound, then {words}.", \
         {'sound': snd, 'gag': spec.get('gag'), 'format': style}
+
+
+def _words_of(text):
+    return re.findall(r"[a-z]+", text.lower())
+
+
+def _similar(a, b):
+    """how alike two lines are (0 to 1), by their words; a short line is matched against the best stretch of a longer one
+    (the reviewer quotes part of a line, or what speech-to-text heard: "after do" for "after du")"""
+    import difflib
+    wa, wb = _words_of(a), _words_of(b)
+    if not wa or not wb:
+        return 0.0
+    if len(wa) > len(wb):
+        wa, wb = wb, wa
+    qa = ' '.join(wa)
+    return max(difflib.SequenceMatcher(None, qa, ' '.join(wb[k:k + len(wa)])).ratio() for k in range(len(wb) - len(wa) + 1))
+
+
+QUOTED = re.compile(r'"([^"]+)"|\u201c([^\u201d]+)\u201d|\u2018([^\u2019]+)\u2019|(?<![A-Za-z])\'([^\']+?)\'(?![A-Za-z])')
+FIXED_CUES = ('title', 'together', 'recap', 'outro')   # the style's own lines: the hook, the "together" line, the outro
+
+
+def flagged_lines(kind, spec, verdict):
+    """the song's own lines (not the hook, the "together" line or the outro, which every song of the style sings) that
+    the review quoted in a phonics problem: the written line, matched to what the reviewer quoted (it reads what
+    speech-to-text heard, "after do" for "after du"). The next attempt may not sing them again (2026-12-08: the ck
+    song failed twice on the same line)."""
+    if kind != 'song' or not spec.get('song'):
+        return []
+    song = _engine('song')
+    lines = song.lyric_lines(spec)
+    try:
+        lyr, at, _ = song.cuesmod.locate(spec)
+        fixed = {lyr[at[c][0]]['line'] for c in FIXED_CUES if c in at}
+    except (KeyError, TypeError, AttributeError, IndexError):
+        fixed = set()
+    if lines:
+        fixed.add(len(lines) - 1)   # the outro's line
+    out = []
+    for p in verdict.get('problems') or []:
+        if not re.search(r'phonic', p, re.I):
+            continue
+        for m in QUOTED.finditer(p):
+            q = next(g for g in m.groups() if g)
+            if len(_words_of(q)) < 3:
+                continue
+            best = max(range(len(lines)), key=lambda k: _similar(q, lines[k]), default=None)
+            if best is not None and best not in fixed and _similar(q, lines[best]) >= 0.75 and lines[best] not in out:
+                out.append(lines[best])
+    return out
+
+
+def _same_line(a, b):
+    """the same line again, word for word or nearly ("after do" for "after du", a word added): 0.8 or more of the words
+    in order. A new line about the same thing ("Put them at the end, and it says duck!") is 0.7."""
+    import difflib
+    return difflib.SequenceMatcher(None, _words_of(a), _words_of(b)).ratio() >= 0.8
+
+
+def _repeated(song, spec, avoid):
+    """lines of the new spec that sing a line the last review failed for phonics again"""
+    errs = []
+    for ln in song.lyric_lines(spec):
+        for a in avoid:
+            if _same_line(ln, a):
+                errs.append(f'"{ln}" is the line the last review failed for phonics ("{a}"): write a new line, whole words and a true claim')
+    return errs
 
 
 def _style_errors(spec, st):
@@ -905,10 +991,11 @@ def format_fits(fmt, snd, day=None):
     return None
 
 
-def story_format(sid, hist, snd):
+def story_format(sid, hist, snd, skip=()):
     """the day's format: the rotation's format for the slot's day, or the next one in the rotation that the sound can
     carry and that no story in the 4 days before used (so two days in a row never share one, and none comes back
-    within 4 days). In the Christmas season the festival story comes first whenever it can."""
+    within 4 days). In the Christmas season the festival story comes first whenever it can. skip: formats this slot
+    already tried and could not lay out (the next one is picked the same way; 'mixup' fits every sound)."""
     day = _day(sid)
     recent, last = set(), {}
     for h in hist:
@@ -923,6 +1010,7 @@ def story_format(sid, hist, snd):
     order = FORMAT_ORDER[i:] + FORMAT_ORDER[:i]
     if _festive_season(day):
         order = ['festival'] + order
+    order = [f for f in order if f not in skip]
     for f in order:
         if f not in recent and not format_fits(f, snd, day):
             return f
@@ -1046,38 +1134,102 @@ def check_format(spec, fmt):
     return err
 
 
-def plan_story(sid, hist, feedback=None):
+LAYOUT_HELP = ('The engine\'s layout check (a dry run of your spec with silent voices) held it for these problems. '
+               'A caption that takes 3 rows: give that line shorter "cards" or a shorter line (both teachers stay on one card: '
+               '"Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും" fits two rows). A prop, card or picture outside the safe area '
+               'or cut by the frame: use a 3D prop from the library instead of a picture card, or another shot. Text on a '
+               'face, a card or a prop: move that line to another shot. Keep everything else that was fine')
+
+
+def story_layout(spec):
+    """the story engine's own layout check of this spec with silent voices (make.py --check-layout: no voice calls, no
+    render, seconds): its problems, empty when it passes. The story of 2026-12-08 was voiced and held twice for two layout
+    problems the writer never heard about; now they go back to the writer before any credits are spent. When the check
+    cannot run here (no browser), it says nothing: the render runs the same check and daily.py passes its reasons on."""
+    import subprocess, sys, tempfile
+    with tempfile.TemporaryDirectory() as d:
+        sp, out = os.path.join(d, 'spec.json'), os.path.join(d, 'out')
+        json.dump(spec, open(sp, 'w'), ensure_ascii=False)
+        try:
+            r = subprocess.run([sys.executable, os.path.join(ROOT, 'engines', 'story', 'make.py'), '--spec', sp, '--out', out,
+                                '--check-layout'], cwd=ROOT, capture_output=True, text=True, timeout=900)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            print(f'story layout check could not run: {e}')
+            return []
+        rep = os.path.join(out, 'report.json')
+        if r.returncode == 4 and os.path.exists(rep):
+            return json.load(open(rep)).get('warnings') or ['the layout check failed']
+        if r.returncode == 2:   # the engine refused the spec (a cue on no spoken word...): the writer can fix that
+            return why_stopped((r.stdout + '\n' + r.stderr).splitlines())
+        if r.returncode:
+            print(f'story layout check could not run (exit {r.returncode}): {(r.stderr or r.stdout)[-300:]}')
+        return []
+
+
+def _write_story(prompt, sound, fmt, lang):
+    """Claude writes the story; code checks it, then the engine's layout check: two chances to fix what they find.
+    Returns (spec, rule problems, layout problems)."""
+    spec = fix_story(claude.ask_json(prompt)); spec['lang'] = lang
+    errs, lay = [], []
+    for attempt in range(3):
+        errs = check_story(spec, sound) + check_format(spec, fmt)
+        lay = [] if errs else story_layout(spec)
+        if not errs and not lay:
+            break
+        if attempt == 2:
+            break
+        if errs:
+            print('story spec problems:', *errs, sep='\n  ')
+            ask = 'Your spec broke these story rules. Fix every one and return the whole spec again:\n- ' + '\n- '.join(errs)
+        else:
+            print('story layout problems:', *lay, sep='\n  ')
+            ask = LAYOUT_HELP + '. Return the whole spec again:\n- ' + '\n- '.join(lay)
+        spec = fix_story(claude.ask_json(prompt + '\n\n' + ask))
+        spec['lang'] = lang
+    return spec, errs, lay
+
+
+def plan_story(sid, hist, feedback=None, retry=None):
+    """retry: the slot's attempt before this one (daily.py), {"topic", "render": exit code}: a format whose render the
+    layout check held is not tried again for this slot"""
     sounds = [s['id'] for s in SOUNDS.values() if s.get('note_en')]   # the same rotation as before
     k = len([h for h in _past(hist, 'story', 1000) if h.get('id') != sid])   # a remade slot never counts itself
     i = k % len(sounds)   # the next sound each day, so the English and the Malayalam days never tell the same story
     sound = _least_recent(sounds[i:] + sounds[:i], lambda s: s, hist, 'story', 'fact', sid)
     lang = story_lang(sid)
-    fmt = story_format(sid, hist, sound)
+    skip = set()
+    if retry and retry.get('render') == 4 and (retry.get('topic') or {}).get('format'):
+        skip.add(retry['topic']['format'])
     topic = _story_topic(sound)
-    ex_path = os.path.join(ROOT, 'engines', 'story', 'examples', f'{fmt}.json')
-    if not os.path.exists(ex_path):
-        ex_path = os.path.join(ROOT, 'engines', 'story', 'examples', 'cat_kite.json')
-    ex = json.load(open(ex_path))
     schema = open(os.path.join(ROOT, 'engines', 'story', 'spec.schema.json')).read()
     readme = claude.read('engines/story/README.md')
     readme = readme[:readme.find('## Framing')] if '## Framing' in readme else readme[:24000]   # templates, props and sets
-    prompt = _fill(claude.read('prompts/write_story_en.md' if lang == 'en' else 'prompts/write_story.md'), {
-        'topic': topic, 'format': _format_brief(fmt, sound), 'engine': readme, 'schema': schema[:16000],
-        'example': json.dumps(ex, ensure_ascii=False)[:12000],
-        'words': json.dumps([{'w': w['w'], 'emoji': w['emoji'], 'ml': w['ml']} for w in STORY_WORDS.values()], ensure_ascii=False),
-        'facts': claude.read('brand/facts.md'), 'rules': claude.read('brand/rules.md'), 'recent': _recent(hist, 'story'),
-        'feedback': feedback or ''})
-    spec = fix_story(claude.ask_json(prompt)); spec['lang'] = lang
-    # the rules code can check: two chances to fix them, then the slot fails here instead of after an hour of rendering
-    for attempt in range(3):
-        errs = check_story(spec, sound) + check_format(spec, fmt)
-        if not errs:
+    # the day's format, then (when the writer could not lay it out in three tries) the next one: a different plan
+    for n in range(2):
+        fmt = story_format(sid, hist, sound, skip)
+        ex_path = os.path.join(ROOT, 'engines', 'story', 'examples', f'{fmt}.json')
+        if not os.path.exists(ex_path):
+            ex_path = os.path.join(ROOT, 'engines', 'story', 'examples', 'cat_kite.json')
+        ex = json.load(open(ex_path))
+        prompt = _fill(claude.read('prompts/write_story_en.md' if lang == 'en' else 'prompts/write_story.md'), {
+            'topic': topic, 'format': _format_brief(fmt, sound), 'engine': readme, 'schema': schema[:16000],
+            'example': json.dumps(ex, ensure_ascii=False)[:12000],
+            'words': json.dumps([{'w': w['w'], 'emoji': w['emoji'], 'ml': w['ml']} for w in STORY_WORDS.values()], ensure_ascii=False),
+            'facts': claude.read('brand/facts.md'), 'rules': claude.read('brand/rules.md'), 'recent': _recent(hist, 'story'),
+            'feedback': feedback or ''})
+        spec, errs, lay = _write_story(prompt, sound, fmt, lang)
+        if not errs and not lay:
             break
-        if attempt == 2:
-            raise RuntimeError('the story spec broke the story rules three times: ' + '; '.join(errs))
-        print('story spec problems:', *errs, sep='\n  ')
-        spec = fix_story(claude.ask_json(prompt + '\n\nYour spec broke these story rules. Fix every one and return the whole spec again:\n- ' + '\n- '.join(errs)))
-        spec['lang'] = lang
+        if n == 0 and story_format(sid, hist, sound, skip | {fmt}) != fmt:
+            print(f'story: {FORMAT_NAMES[fmt]} could not be laid out or written by the rules in three tries: another format')
+            skip.add(fmt)
+            continue
+        break
+    # the rules code can check: the slot fails here instead of after an hour of rendering
+    if errs:
+        raise RuntimeError('the story spec broke the story rules three times: ' + '; '.join(errs))
+    if lay:   # the render holds it again and daily.py's next attempt gets the reasons and another format
+        print('story: the layout check still fails; the render will say so:', *lay, sep='\n  ')
     _validate('story', spec)
     hook = spec.get('hook') or spec.get('hook_headline') or ''
     lines = ' / '.join(l.get('show', '') for l in spec.get('lines', []))
@@ -1085,5 +1237,9 @@ def plan_story(sid, hist, feedback=None):
     return spec, f"3D story for parents ({lname}, {FORMAT_NAMES[fmt]}) about the sound {SOUNDS[sound]['g']}. Hook: {hook}. Lines: {lines}", {'fact': sound, 'lang': lang, 'format': fmt}
 
 
-def plan(kind, sid, hist, feedback=None):
-    return {'game': plan_game, 'song': plan_song, 'story': plan_story}[kind](sid, hist, feedback)
+def plan(kind, sid, hist, feedback=None, retry=None):
+    """retry: what happened to the slot's attempt before this one (daily.py): its topic and spec, and its render exit
+    code or its review. The song and the story use it to change what failed; the game is planned the same way again."""
+    if kind == 'game':
+        return plan_game(sid, hist, feedback)
+    return {'song': plan_song, 'story': plan_story}[kind](sid, hist, feedback, retry=retry)

@@ -34,6 +34,12 @@ How to write the lyrics (the music model sings every word you write, exactly):
   Ee, ee, cheese!" Never shorten one ("Ee, cheese") or change the pattern.
 - Write the sound as the example spells it ("ee", "sh", "ay"); never put the letter's name where a word belongs
   ("E a bee" is wrong; "Ee! A bee in a tree" is right).
+- Every claim about letters and words is true letter for letter, and sung in whole words. Never sing a piece of a word
+  or spell letters out ("du", "d-u", "sh-ip"): the singer sings "du" as "do", and do + ck spells dock, so "Put them after
+  du and it says duck" failed the review twice (2026-12-08). The gag may show part of a word on a sign ("du_"); the
+  lyrics never name that part, they sing what happens: "Put them at the end, and it says duck!" Code refuses a line
+  that sings a piece of its picture word, and an "after X ... word" line where X and the sound's letters do not start
+  the word.
 - The songs are sung in English (a test on 2026-11-30 found the music model sang Malayalam lines unclearly and
   heard the letter H as M). The Malayalam meaning of every word is on screen.
 
@@ -51,4 +57,7 @@ was heard as one). Use only true phonics: the sound, not the letter name. Keep i
 Engine notes: {{engine}}
 Recent songs (do not repeat their words or lines): {{recent}}
 Rules: {{rules}}
+
+When there is a note below, this slot was tried before and held: it says what you wrote, what was heard, and what the
+reviewer or the engine found. Fix every one of those problems; never send back a line it names as wrong.
 {{feedback}}
