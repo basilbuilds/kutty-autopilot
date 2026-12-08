@@ -421,16 +421,16 @@ def _words_of(text):
 
 
 def _similar(a, b):
-    """how alike two lines are (0 to 1), by their words; a short line is matched against the best stretch of a longer one
-    (the reviewer quotes part of a line, or what speech-to-text heard: "after do" for "after du")"""
+    """how alike two lines are (0 to 1), word by word; a short line is matched against the best stretch of a longer one
+    (the reviewer quotes part of a line, or what speech-to-text heard: "after do" for "after du" is 0.875, a new line
+    about the same thing, "Put them at the end, and it says duck!", 0.7)"""
     import difflib
     wa, wb = _words_of(a), _words_of(b)
     if not wa or not wb:
         return 0.0
     if len(wa) > len(wb):
         wa, wb = wb, wa
-    qa = ' '.join(wa)
-    return max(difflib.SequenceMatcher(None, qa, ' '.join(wb[k:k + len(wa)])).ratio() for k in range(len(wb) - len(wa) + 1))
+    return max(difflib.SequenceMatcher(None, wa, wb[k:k + len(wa)]).ratio() for k in range(len(wb) - len(wa) + 1))
 
 
 QUOTED = re.compile(r'"([^"]+)"|\u201c([^\u201d]+)\u201d|\u2018([^\u2019]+)\u2019|(?<![A-Za-z])\'([^\']+?)\'(?![A-Za-z])')
