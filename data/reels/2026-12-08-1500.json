@@ -1,0 +1,131 @@
+{
+ "id": "2026-12-08-1500",
+ "kind": "game",
+ "started": "2026-12-08T05:35:05Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "which_letter",
+    "sounds": [
+     "l",
+     "j"
+    ],
+    "words": [
+     "light",
+     "jar"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 9,
+     "brand": 8,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "visuals, end.png: the whole card sits in the lower middle (y 480 to 1410) and the top 480px is empty, so the screen is unbalanced and half of it is blank. The disclaimer line is tiny and low contrast. It also sits tight against the palm trees.",
+     "visuals, ask0.png and ask1.png: the caption box (x 162 to 918) runs into the left palm's fronds, so the caption overlaps a picture element instead of sitting clear in its own band.",
+     "visuals, ask0.png, ask1.png, count0.png, count1.png and end.png: small stray beige dots sit under letters in the Malayalam headline, for example beneath 'തുടങ്ങുന്നു' at about (412,503), (587,510) and (700,505). End.png has similar dots under 'കൂട്ടി ഫോണിക്സ്'. They look like rendering artifacts and break the finish.",
+     "visuals, ask0.png: the sailboat is cut off by the left frame edge at the bottom (x 0 to 80).",
+     "visuals, ask0.png and ask1.png: the caption highlight chip splits oddly. In ask0 only 'തുടങ്ങുന്നത്?' is highlighted, and in ask1 'അക്ഷരത്തിലാണ്' and 'തുടങ്ങുന്നത്?' are highlighted on two lines. The result looks uneven and amateur.",
+     "hook, ask0.png: the cover is a generic Malayalam question over a lightbulb. There is nothing playful or urgent to make a parent or child stop, and the spoken 'Light!' is not shown on the first still.",
+     "clarity and length: a two-question game that runs 29 seconds. The 'Light!' and 'Jar!' prompts are repeated, and a count-down gap of about 3 seconds follows each question, so the pacing drags for 3 to 8 year olds. The bulb picture may also be read as 'bulb', not 'light'."
+    ],
+    "fixes": [
+     "Rebuild the end card as a balanced layout: move the logo, tagline and badges up or centre the whole block vertically in the safe area (y 290 to 1600). Enlarge the disclaimer text and give it a higher-contrast background, with clear space from the palms.",
+     "Narrow the caption box or move the palms outward or behind it, so the caption stays in its own clear band with equal margins and nothing overlapping.",
+     "Find and remove the stray dots, probably a glyph or particle layer leaking under the Malayalam text. Re-render and check each headline at full size.",
+     "Keep the boat fully inside the frame, or start its animation inside the margins.",
+     "Highlight the same word or phrase consistently across the caption on each question. Highlight only the key word 'അക്ഷരത്തിൽ' or none, with no half-line chips.",
+     "Strengthen the cover. For example, show the big word 'Light' with a glowing bulb and 'ആദ്യ ശബ്ദം ഏതാണ്?' as the headline, so the first frame is a clear challenge.",
+     "Shorten the count-down gaps to about 2 seconds so the whole game runs about 20 seconds. If the bulb is kept, have Naina Teacher say the word clearly once before the question."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "game",
+   "topic": {
+    "format": "which_letter",
+    "sounds": [
+     "l",
+     "j"
+    ],
+    "words": [
+     "light",
+     "jar"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 7,
+     "phonics": 8,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 7
+    },
+    "pass": false,
+    "problems": [
+     "visuals, ask0.png (the cover): the question caption band (y 1425-1575) is crowded by the palm trees. The left palm's leaves tuck under the card edge at x 160-190. The boat is cut by the left frame edge at x 0. The top 340px is empty while everything else sits low.",
+     "visuals, ask1.png: the same caption band and palm tuck as ask0. The caption shows the question twice, because the same Malayalam question is already the big headline above.",
+     "hook, ask0.png: the first line the viewer sees is the generic question ഏത് അക്ഷരത്തിൽ തുടങ്ങുന്നു?, shown both as the headline and in the caption. The picture of a bulb with tiles is plain. Nothing creates curiosity, and the word 'Light!' is not shown until the reveal. The first 2 seconds read as a worksheet, not a hook.",
+     "clarity and visuals, ask0.png and count0.png: the lowercase 'l' tile in the app font is a plain vertical bar. It looks like a capital I or a pipe, so a 3 to 8 year old cannot tell which letter it is. The 'sh' tile is also a different width from 'l' and 'j'.",
+     "clarity, count0.png and count1.png: the transcript has silence from 4.28s to 7.78s and from 17.4s to 20.9s (3.5s each) with only a '2' ring and no caption. That is dead air in a short video. The ring also shows '2' on both stills, so the countdown reads as stuck.",
+     "phonics, transcript: the sound cues are written as '(lll, the sound)' and '(j, the sound)'. This is a risk that the TTS spoke the description or a letter name instead of the isolated sound, and the engine report only says words_checked. The distractor 'c' for jar is fine, but 'sh' and 'c' as distractors without any sound cue make the answer rely only on the Malayalam voice.",
+     "visuals, reveal1.png: in the caption 'സൂപ്പർ! ശരിയാണ്.' the second half is light grey on white (a dim karaoke state). It has low contrast and looks half-faded. In reveal0.png, the yellow 'L' in the title is low contrast on the pale yellow background and relies only on its outline.",
+     "visuals, reveal0.png and reveal1.png: the distractor tiles are shrunk and greyed, but the sun-ray overlay runs behind the tiles and the caption band and tints the green hill and the water. The result looks busy next to the clean ask stills.",
+     "visuals, end.png: the whole top 470px is empty while the logo, title, pills, badges and disclaimer are squeezed into the bottom half, which makes it unbalanced. The disclaimer text is tiny and hard to read. The Apple and Google badges are real brand logos, which is acceptable only because the rules require both stores.",
+     "visuals, ask1.png: the jar picture is a pale glass jar with a blank grey label and a lid. It could read as a medicine or lab bottle, and the app asks a child to name it 'jar' (ഭരണി). The picture is weak for a 3 to 8 year old."
+    ],
+    "fixes": [
+     "Make the cover a real hook: show the picture large with a short headline such as 'Light! Which sound?' in English and Malayalam. Remove the duplicate question caption so the question appears once, in the headline or in the caption band.",
+     "Move the caption band clear of the palm trees (narrower, or the palms shifted outward) and keep the boat fully inside the frame on every still. Pull the content block up and balance the top of the frame, or put the headline in the empty top area.",
+     "Render the 'l' tile with a clear lowercase l (a slab or looped l, or with a small tail) and give all three tiles the same width and size.",
+     "Fill the 3.5s waits: add a caption such as 'Sound ഏതാണ്?' with a visible countdown that counts 3, 2, 1, or shorten each wait to about 2s. Check that the '(lll)' and '(j)' cues are spoken as the pure sounds, not a description, and replace the placeholders in the script.",
+     "Make the second half of the reveal caption dark and fully readable (no dim karaoke state). Soften or remove the sun rays behind the caption and the tiles.",
+     "Rebalance the end card so the logo and title sit in the centre of the frame (about y 480 to 1400 is fine) with the top space reduced, and make the disclaimer larger or move it into the caption.",
+     "Swap the jar picture for one the app uses for 'jar' that reads clearly (for example a jam jar with a lid and a label), or add the Malayalam word in the picture card."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "format": "which_letter",
+  "sounds": [
+   "l",
+   "j"
+  ],
+  "words": [
+   "light",
+   "jar"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of light and the letter tiles sh, l, j: light starts with l; a picture of jar and the letter tiles c, t, j: jar starts with j",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 33142,
+   "out": 3044,
+   "cost_equiv_usd": 0.1501422,
+   "turns": 8
+  },
+  {
+   "in": 4,
+   "cache_read": 62237,
+   "out": 3899,
+   "cost_equiv_usd": 0.04522169999999999,
+   "turns": 8
+  }
+ ],
+ "finished": "2026-12-08T05:38:37Z"
+}

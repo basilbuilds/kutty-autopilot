@@ -746,5 +746,23 @@
   },
   "status": "held",
   "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says l... o... ck... sound by sound (beads), then faster; the child says the word; the answer is lock (the mystery card turns over); the teacher says ch... i... ck... sound by sound (beads), then faster; the child says the word; the answer is chick (the mystery card turns over)"
+ },
+ {
+  "id": "2026-12-08-1500",
+  "kind": "game",
+  "topic": {
+   "format": "which_letter",
+   "sounds": [
+    "l",
+    "j"
+   ],
+   "words": [
+    "light",
+    "jar"
+   ],
+   "lang": "ml"
+  },
+  "status": "held",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of light and the letter tiles sh, l, j: light starts with l; a picture of jar and the letter tiles c, t, j: jar starts with j"
  }
 ]
