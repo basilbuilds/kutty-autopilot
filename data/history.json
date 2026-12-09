@@ -807,6 +807,10 @@
    "lang": "ml"
   },
   "status": "made",
-  "summary": "Sound game (Naina Teacher's Malayalam voice), ending sound: which one ends with l? corn, vest, snail: the answer is snail (s-n-ai-l); which one ends with m? drum, box, rock: the answer is drum (d-r-u-m)"
+  "summary": "Sound game (Naina Teacher's Malayalam voice), ending sound: which one ends with l? corn, vest, snail: the answer is snail (s-n-ai-l); which one ends with m? drum, box, rock: the answer is drum (d-r-u-m)",
+  "claim": {
+   "run": "48171259835",
+   "at": "2026-12-09T02:30:00Z"
+  }
  }
 ]
