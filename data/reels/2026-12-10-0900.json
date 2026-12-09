@@ -1,0 +1,92 @@
+{
+ "id": "2026-12-10-0900",
+ "kind": "game",
+ "started": "2026-12-09T22:44:27Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "first_sound",
+    "sounds": [
+     "n",
+     "f"
+    ],
+    "words": [
+     "nest",
+     "squid",
+     "ladder",
+     "shorts",
+     "feather",
+     "robot"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "reveal1.png: the green check badge sits on the tip of the feather picture, so the badge touches the answer. The correct card also moves to a different slot from where it was in ask1/count1, and it is drawn larger than the two grey cards.",
+     "ask0.png and ask1.png: the question appears twice, in the big headline and again in the white caption card, so the first frame reads as busy. The hook is also a generic quiz line, with no sense of fun or surprise for a parent scrolling past.",
+     "count0.png and count1.png: the 'ഉത്തരം പറയൂ!' pill is small next to the timer circle, and the lower part of the screen is mostly hills and water. This is minor.",
+     "end.png: the legal line is small text, but it sits inside the safe area and is readable. The Premium wording matches the facts."
+    ],
+    "fixes": [
+     "In reveal0 and reveal1, move the check badge to the card's top-left corner or just outside the card edge so it never touches the picture. Keep the winning card in its original slot and at the same size as the others, with the other two greyed out.",
+     "In ask0 and ask1, drop the duplicate caption card, or replace it with a short prompt such as 'കേൾക്കൂ!' (listen). Alternatively, make the headline livelier, for example 'nnn കേട്ടോ? ഏത് ചിത്രം?'",
+     "In the count shots, make the 'ഉത്തരം പറയൂ!' pill larger, or add a small mouth or ear icon so the prompt reads with the sound off."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഇന്നത്തെ phonics sound game: nnn, fff എന്നീ sounds കേട്ട്, ഏത് ചിത്രമാണ് ആ sound-ൽ തുടങ്ങുന്നത് എന്ന് കണ്ടുപിടിക്കാം.\nഉത്തരം video-യിൽ ഉണ്ട്. കുട്ടിയോടൊപ്പം ഇരുന്ന് കളിച്ചുനോക്കൂ.\nFree ആയി download ചെയ്യാം, ads ഇല്ല.\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഇന്നത്തെ phonics sound game: nnn, fff എന്നീ sounds കേട്ട്, ഏത് ചിത്രമാണ് ആ sound-ൽ തുടങ്ങുന്നത് എന്ന് കണ്ടുപിടിക്കാം.\nഉത്തരം video-യിൽ ഉണ്ട്. കുട്ടിയോടൊപ്പം ഇരുന്ന് കളിച്ചുനോക്കൂ.\nFree ആയി download ചെയ്യാം, ads ഇല്ല.\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nഇന്നത്തെ phonics sound game: nnn, fff sounds കേട്ട്, ഏത് ചിത്രമാണ് ആ sound-ൽ തുടങ്ങുന്നത് എന്ന് കണ്ടുപിടിക്കാം. ഉത്തരം video-യിൽ ഉണ്ട്. കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Which Picture Starts with n or f? Phonics Sound Game | Kutty Phonics",
+  "youtube_description": "A phonics sound game for kids: listen to the sounds nnn and fff, then pick the picture that starts with that sound.\nPlay along with your child and say the sound together before you choose. The answers are in the video.\nഈ sound-ൽ തുടങ്ങുന്ന ചിത്രം ഏത്? കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "first_sound",
+  "sounds": [
+   "n",
+   "f"
+  ],
+  "words": [
+   "nest",
+   "squid",
+   "ladder",
+   "shorts",
+   "feather",
+   "robot"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with n? nest, squid, ladder: the answer is nest; which one starts with f? shorts, feather, robot: the answer is feather",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 33181,
+   "out": 2367,
+   "cost_equiv_usd": 0.14347210000000002,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1721,
+   "cost_equiv_usd": 0.084946,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-09T22:46:15Z"
+}

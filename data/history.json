@@ -840,5 +840,27 @@
   },
   "status": "held",
   "summary": "3D story for parents (Malayalam, Bedtime under the moon) about the sound th. Hook: {'lines': ['തള്ളവിരൽ'], 'gold': 'ഉറങ്ങിയോ?!'}. Lines: നിലാവുള്ള രാത്രി. thumb ഉറങ്ങി. / th... th... നാവ് പല്ലുകൾക്കിടയിൽ വെച്ച് പതുക്കെ ഊതൂ. / thumb-ലും thread-ലും ഒരേ th. / എനിക്ക് ഉറക്കം വരുന്നു. / Kutty Phonics-ൽ ഈ th പഠിക്കാം. / th... thumb. ശുഭരാത്രി! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+ },
+ {
+  "id": "2026-12-10-0900",
+  "kind": "game",
+  "topic": {
+   "format": "first_sound",
+   "sounds": [
+    "n",
+    "f"
+   ],
+   "words": [
+    "nest",
+    "squid",
+    "ladder",
+    "shorts",
+    "feather",
+    "robot"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with n? nest, squid, ladder: the answer is nest; which one starts with f? shorts, feather, robot: the answer is feather"
  }
 ]
