@@ -1,0 +1,119 @@
+{
+ "id": "2026-12-09-1830",
+ "kind": "story",
+ "started": "2026-12-09T08:41:05Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "th",
+    "lang": "ml",
+    "format": "bedtime"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 8,
+     "phonics": 8,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 5
+    },
+    "pass": false,
+    "problems": [
+     "visuals, shot_02_face_react: the teacher character looks uncanny. The head sits on the body like a helmet, the eyes are half-shut and droopy, and the arms are stiff, tube-like and streaky. The face is dim and not clearly smiling. The brief fails this exactly (a wooden doll with half-shut eyes).",
+     "visuals, shot_02_face_react: the 'th... th...' caption sits on the busy floral shirt and on the character's body. The caption should be in its own band, clear of the character and the pattern. The character also fills the frame, and its arms are cut by the bottom and side edges.",
+     "visuals, shot_02_face_react: the textures are glitchy. The curtain on the left has streaky stretched stripes, and the sleeve and arm patterns smear. This looks 'AI made' and cheap.",
+     "visuals, cover and shot_01: the scene is a flat, muddy green and maroon ground with a plain dark sign and a lone black pole. The sign is small, and the lower half of the frame is empty grass and path. The composition is unbalanced and looks like a game placeholder, not a professional kids' channel.",
+     "visuals, shot_04_app_lesson: the 'Kutty Phonics-ൽ' caption sits over the water and the small teacher avatars, with a large empty green block below. The screen content is squeezed into the upper half and the bottom third is dead space.",
+     "visuals, shot_05_end_card: the card is fine, but the blurred background is dull and the lower 35 percent of the frame is empty. The disclaimer text is tiny.",
+     "hook: the first still is a small sign with a thumb emoji on a muddy field. The line 'തള്ളവിരൽ ഉറങ്ങിയോ?!' is a good question, but the image behind it is not eye-catching. There is no face, motion or warmth in the first 2 seconds.",
+     "phonics: 'th... th... പതുക്കെ ഊതൂ' (blow gently) is a weak mouth tip for th. The tongue between the teeth is the key, and 'blow' could be read as a puff like 'p' or 'f'. The sound itself and the words are correct."
+    ],
+    "fixes": [
+     "Re-render shot_02 with a properly lit, friendly character: open bright eyes, a natural smile, correct head-to-body joins and clean fabric textures. Use a closer, centred framing with the whole head and shoulders inside the safe area. Move the 'th... th...' caption into the caption band over a plain area, or replace the character with a close-up of a mouth showing the tongue tip between the teeth.",
+     "Redo the cover so the first still has a big, centred thumb card or a cute sleepy 3D thumb with a clear face, moon and stars on a rich night-sky background. Fill the frame and avoid the flat green and maroon block ground and the lone black pole.",
+     "Rebalance the shot_01 and shot_03 compositions: put the cards larger and centred, with a soft moonlit gradient behind them, and keep the captions in their band without leaving the lower half empty.",
+     "Rewrite the mouth tip as 'നാവ് പല്ലുകൾക്കിടയിൽ വെച്ച് th... പതുക്കെ ഊതൂ' (tongue between the teeth, th, blow softly), as long as the app's tip for th says the same. Otherwise use 'th... th... നാവ് പല്ലുകൾക്കിടയിൽ'.",
+     "In shot_04, scale the app screen so it fills the frame, or centre it vertically, and put the 'Kutty Phonics-ൽ' caption in the caption band, clear of the avatars. Do the same for the end card so the whole composition is vertically centred."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "th",
+    "lang": "ml",
+    "format": "bedtime"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 7,
+     "phonics": 8,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 4
+    },
+    "pass": false,
+    "problems": [
+     "shot_03_face_react: Ammu looks uncanny. Her eyes are heavy-lidded and looking down, her mouth is a flat smear, and her head sits on the body with no neck. The sleeves and dress have stretched, smeared pattern textures, and the arms are stiff and tube-like. The face is dim and not a natural smile, which the visuals rules treat as a fail. The caption pill also sits across the dress pattern.",
+     "cover.jpg (hook): the first frame is a small thumbs-up word card standing on empty grass in the dark, with a floating 'zzz'. About 60% of the frame is flat green and brown. The headline pill overlaps the muddy brown wall. The hook text 'തള്ളവിരൽ ഉറങ്ങിയോ?!' reads well, but the image gives a child nothing to want to see. The card is a thumbs-up, which does not read as 'sleeping'.",
+     "shot_01_prop_in_world: same weak composition. The small card sits in the middle, the bottom 40% is empty grass and a flat path, and the 'th... th...' pill floats alone in the empty area. The ground texture is noisy and the wall is muddy. The cheap, low-detail 3D look does not match professional kids' channels.",
+     "shot_02_compare_props: the two cards and their word chips are small and uneven. The chip for 'thumb' is placed away from its card and the chip for 'thread' sits higher than its card, so the layout looks accidental. The lower half is again empty grass and path. The caption on the still is cut at 'thumb-ലും thread-ലും', but that is only the moment the still was taken.",
+     "shot_04_app_lesson: the app screen fills only the top 70%. The lower third is flat green with nothing in it, and the 'Kutty Phonics-ൽ' caption sits over the water band. The two teacher avatars are tiny. The cut from a dark night scene to a bright daytime app screen is jarring.",
+     "Story: a story about sleep that takes place in a dark, empty field and never shows a bed or a moon. The line 'നിലാവുള്ള രാത്രി' (a moonlit night) has no moon in any still. The only character shown is Ammu in shot_03, and the amma voice is never shown. The idea is clear but the visuals do not carry it with the sound off.",
+     "Hook line: 'thumb ഉറങ്ങി' in the first spoken line does not set up the th sound or any question for the parent."
+    ],
+    "fixes": [
+     "Redo the Ammu shot: open both eyes wide with a soft smile, fix the neck and shoulder join, replace the stretched sleeve textures with a clean flat or low-detail fabric, and move the caption pill off the dress pattern. Use a frame with a sleepy yawn and a warm light on the face instead of a half-shut look.",
+     "Rebuild the hook frame: put a bigger thumb card or a cute sleeping thumb character in the centre with a visible moon and a bed or pillow, fill the frame so there is no large empty grass area, and put the headline in a clean band that does not overlap the brick wall.",
+     "Place each word chip directly above its own card and level with the other, make the two cards the same size, and bring the camera closer so the pair fills the frame.",
+     "In shot_04 scale the app screen or the background so no flat green block is left. Move 'Kutty Phonics-ൽ' to the caption band below the teacher avatars, not over the water. Consider a short fade between the night scene and the app screen.",
+     "Add a moon and a bed to the scene so 'നിലാവുള്ള രാത്രി' is shown, and show Amma as a character in at least one shot.",
+     "Open with a hook line like 'തള്ളവിരൽ ഉറങ്ങിയോ? th... th... പതുക്കെ!' so the sound is in the first two seconds."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "fact": "th",
+  "lang": "ml",
+  "format": "bedtime"
+ },
+ "summary": "3D story for parents (Malayalam, Bedtime under the moon) about the sound th. Hook: {'lines': ['തള്ളവിരൽ'], 'gold': 'ഉറങ്ങിയോ?!'}. Lines: നിലാവുള്ള രാത്രി. thumb ഉറങ്ങി. / th... th... നാവ് പല്ലുകൾക്കിടയിൽ വെച്ച് പതുക്കെ ഊതൂ. / thumb-ലും thread-ലും ഒരേ th. / എനിക്ക് ഉറക്കം വരുന്നു. / Kutty Phonics-ൽ ഈ th പഠിക്കാം. / th... thumb. ശുഭരാത്രി! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 2574,
+   "cost_equiv_usd": 0.17436849999999998,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 33190,
+   "out": 2592,
+   "cost_equiv_usd": 0.104739,
+   "turns": 7
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 3405,
+   "cost_equiv_usd": 0.1823194,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 35054,
+   "out": 2696,
+   "cost_equiv_usd": 0.0991494,
+   "turns": 7
+  }
+ ],
+ "finished": "2026-12-09T09:03:29Z"
+}
