@@ -818,5 +818,16 @@
    "youtube": "https://youtube.com/shorts/efMFHcgTzjg",
    "threads": "https://www.threads.com/@kuttyphonics/post/Dgtg4BQQox1"
   }
+ },
+ {
+  "id": "2026-12-09-1200",
+  "kind": "song",
+  "topic": {
+   "sound": "th",
+   "gag": "shy",
+   "format": "parade"
+  },
+  "status": "held",
+  "summary": "Sound song for th (Marching band, gag shy): two letters sing their sound, then thumb, thread, feather, thermometer."
  }
 ]

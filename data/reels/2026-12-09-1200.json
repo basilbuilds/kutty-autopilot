@@ -1,0 +1,128 @@
+{
+ "id": "2026-12-09-1200",
+ "kind": "song",
+ "started": "2026-12-09T02:48:20Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "th",
+    "gag": "shy",
+    "format": "parade"
+   },
+   "review": {
+    "scores": {
+     "hook": 5,
+     "clarity": 5,
+     "phonics": 3,
+     "kid_safe": 6,
+     "brand": 8,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "PHONICS and AUDIO: the sung words are wrong. The transcript has 'the theft, the thumb', 'Left, började, the theft, the thread' and 'the theft, feather'. 'theft' is not a target word and is not in the app. 'började' is a Swedish word, so the lyric is garbled. The singer never clearly sings thumb, thread, feather and thermometer as the labelled words, and the card for each word does not match what is sung. One wrong phonics fact fails the video.",
+     "KID SAFE: 'theft' is sung three times, and the first of these is the moment the 'th' sound should land. A stolen-goods word does not belong in a 3 to 8 year old's sound song. The garbled 'började' could be misheard as something else. Doubtful, so it fails.",
+     "CLARITY: the sound is never sung cleanly. The line 'T and H together say the...' stops without a clean 'thhh', and the engine could not hear the 'answer', 'gagBSound', 'recap' and 'outro' cues, which were guessed (4 of 14). The recap and outro voice lines are missing, so the 'T and H say th' payoff never lands. The last audio is only 'March along.'",
+     "HOOK (0-hook.png): the cover has no hook headline or question. It shows only the 't + h = th' equation card, with the two letters standing smiling and still. Nothing creates curiosity in the first 2 seconds. The marching-band gag is not visible; the stills show bunting only, with no band props.",
+     "VISUALS, 1-intro.png: the 't' character has its arms crossed over its eyes and is tilted, so it has no readable face. It looks like a rendering glitch rather than 'shy'. The big empty band between the equation card (y~600) and the characters (y~1000) leaves a hollow middle.",
+     "VISUALS, 0-hook.png, 1-intro.png, 2-gag.png, 3-merge.png: the sun and clouds collide with the bunting strings and flags. A cloud sits behind coloured flags, and the sun is covered by flags and a grey halo. This looks cluttered and cheap at the top of the frame.",
+     "VISUALS, 2-gag.png: the 'thhh!' burst is rotated and its text is tilted and crowds the burst's edge. The 't' character's mouth is a small dark 'o', which looks surprised or worried rather than friendly.",
+     "VISUALS, 4-word1-thumb.png: the word-card badge ring and the emoji repeat the same picture twice, once on the card and once in the badge. The thumb emoji is a heavy 3D render that clashes with the flat vector characters. 4-word4-thermometer.png has the characters with open 'o' mouths, which look startled.",
+     "VISUALS, 6-recap.png and 7-end.png: the recap has no caption or headline, and the grid of small word chips floats at the top with a big empty gap above the characters. 7-end.png has a large empty band y 600 to 1000 between the logo pill and the characters.",
+     "VISUALS, 3-merge.png: the 't' and 'h' overlap each other (the t's arm and body cross the h), and 'th!' sits close to the equation card."
+    ],
+    "fixes": [
+     "Re-generate the song with exact lyrics. Replace the chorus with: 'T and H, what do they say? T is shy and hides away. H sticks out its tongue: thhh! T and H together say th! Thumb, thumb, th-th-thumb! Thread, thread, th-th-thread! Feather, feather, th-th-feather! Thermometer, th-th-thermometer! March along, th, th, th!'. Do not use the words 'theft', 'left' or 'right'. The song takes its words only from data/words.json.",
+     "Run the speech-to-text check on the new take and reject any take with 'theft' or a non-English word. Make sure the cues for answer, gagBSound, recap and outro are actually heard rather than placed by guess, and that the recap line 'T and H say th' is sung.",
+     "Hook: change the first still and first line to a question headline such as 'What do T and H say together?', big and high-contrast, with the letters in a marching-band pose (a drum or a hat) to show the gag. Put the letters' faces forward with open eyes and a smile.",
+     "Fix the 't' character's shy pose so the eyes are visible, for example with the hands near the cheeks, or use a peeking pose with open eyes. Use friendly smiles on both letters in every word still, not a surprised 'o' mouth.",
+     "Clean up the sky: keep the sun and clouds clear of the bunting strings, or remove the sun halo.",
+     "Use the equation card in the gag still, but tidy the layout. Keep the 'thhh!' burst level and inside its band. Stop the letters overlapping in the merge still. Put the picture in one place per word, either on the card or in the badge, not both.",
+     "Recap and end: add a short caption such as 'th = thhh', and move the word chips and the logo into the empty bands so the composition fills the safe area evenly."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "th",
+    "gag": "shy",
+    "format": "parade"
+   },
+   "review": {
+    "scores": {
+     "hook": 5,
+     "clarity": 6,
+     "phonics": 4,
+     "kid_safe": 9,
+     "brand": 8,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "PHONICS: The sung line 'March, march, theether' is a garbled word. The engine did not hear 'thermometer' (cue placed by guess at 20.14 s). The 4th word is sung as nonsense, so the video teaches a wrong word. This alone fails it.",
+     "PHONICS: The lyric 'T is shy and hides away. H sticks out, strong' is not how the app teaches th (the sound comes from the tongue between the teeth). The 'T hides' idea is not in the facts. It also sits oddly with the visuals, where t is not hiding and both letters are fully visible. The 'thhh!' burst in 2-gag shows 'thhh' while the lyric says 'H sticks out', which is confusing.",
+     "HOOK (0-hook.png): The cover shows only a 't + h = th' formula card and two idle letters with closed-eye smiles. There is no headline, no gag object, no marching band and nothing to make a parent or child need the next second. The brief says 'Marching band, gag shy' but no band or shy gag appears in any still.",
+     "CLARITY: Nothing visual shows a marching band or the 'shy t' story. The two ideas (shy T, march) never connect, so with sound off it reads as a plain letter card followed by a word list.",
+     "VISUALS 1-intro.png: The t character's arms are crossed over its face and its eyes are covered by white hand circles. The face is hidden and looks uncanny and glitchy, not friendly.",
+     "VISUALS 3-merge.png and 4-word stills: The t and h characters overlap, and the t's hand sits on the h's body. The t's face is partly crowded by the h. The pair reads as a clump, not a clean composition.",
+     "VISUALS 0-hook, 1-intro, 2-gag: Large empty band of sky between the card and the characters, and the bottom ~25% of the frame is empty grass. The composition is top and middle heavy, with the characters low.",
+     "VISUALS 4-word1/2/3/4: The picture is shown twice, once in the card and once in the badge. The badge has a stray yellow tail or ghost shape below the ring. The thumb emoji is a dark mauve that looks muddy on the card.",
+     "VISUALS all stills: The bunting overlaps the clouds and the sun, and the pale sun halo looks like a muddy grey-teal disc (visible in 0-hook, 1-intro, 7-end). The background is busy behind the top area.",
+     "VISUALS 6-recap.png: The four word cards sit in the top third with a large empty middle. A palm tree and the characters are far below, so the layout feels unbalanced. The store badges are drawn as real third-party brand logos (Google Play, App Store). The rules ban brand names, although the facts allow naming the stores."
+    ],
+    "fixes": [
+     "Regenerate the song with the fourth line as a clearly sung 'thermometer'. Rewrite it so the word lands on a beat, e.g. 'March, march, thermometer' with a held 'ther-mom-e-ter'. Re-run speech-to-text and require the cue to be heard, not guessed, for all four words and for the sound cues. Do not ship 'theether'.",
+     "Replace the 'T is shy and hides away. H sticks out' lyric with the app's own th teaching (the sound and the mouth tip from data/sounds.json). Keep it consistent with the visuals. Do not use 'T hides' unless the animation actually shows t hiding behind h.",
+     "Fix the hook. Make the first frame a bold headline (e.g. 'th: tongue out!') with a visible gag, such as a tiny marching band of th words or a shy t peeking out. Put the gag object in frame at 0.3 s and the answer sound by 2 s. Show the first still with open eyes and a clear, funny pose.",
+     "Fix the t character's intro pose so the arms never cover the eyes. Check every frame for open eyes and a visible smile. Space t and h so they do not overlap, or overlap with a deliberate hug pose where both faces are fully visible.",
+     "Rebalance the layout. Move the characters up to the vertical centre of the safe area (about y 900-1400 is fine if the card is tighter), shrink the empty sky and fill the bottom with the word picture or the headline. In 6-recap put the four word cards in a 2x2 grid, centred in the safe area, with the characters beneath.",
+     "Show the word picture once, large, instead of in both the card and the badge. Remove the stray yellow tail under the badge. Pick a lighter, clearer thumb skin tone if available in assets/emoji.",
+     "Clean the background. Move the bunting away from the cloud and sun, or drop the sun halo so no muddy grey disc shows behind the title.",
+     "Keep both store badges only if the brand rules treat them as the app's own required store pictures. Otherwise use plain text 'App Store and Google Play' with the https://kuttyphonics.com/get link."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "sound": "th",
+  "gag": "shy",
+  "format": "parade"
+ },
+ "summary": "Sound song for th (Marching band, gag shy): two letters sing their sound, then thumb, thread, feather, thermometer.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1364,
+   "cost_equiv_usd": 0.0651685,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 33373,
+   "out": 3058,
+   "cost_equiv_usd": 0.1850653,
+   "turns": 11
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1612,
+   "cost_equiv_usd": 0.0692214,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 35122,
+   "out": 3365,
+   "cost_equiv_usd": 0.18097420000000003,
+   "turns": 11
+  }
+ ],
+ "finished": "2026-12-09T02:54:46Z"
+}
