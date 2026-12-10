@@ -1,0 +1,121 @@
+{
+ "id": "2026-12-10-1930",
+ "kind": "story",
+ "started": "2026-12-10T10:50:19Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "thv",
+    "lang": "ml",
+    "format": "mixup"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 6,
+     "phonics": 8,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 5
+    },
+    "pass": false,
+    "problems": [
+     "visuals, shot_03_face_react: the Amma avatar looks like a stiff, cheap 3D model. The hair is a flat cap with a bald-looking forehead, and the eyes look in different directions. The yellow collar is a flat slab, the arm is a blob and the torso is bulky. The face is a mild smile while the line is 'അയ്യോ!', so the comic reaction does not show. This is the amateur or AI-made look the brand must avoid.",
+     "visuals, shot_04_app_lesson: the bottom third of the screen is an empty green band and everything is squeezed into the top two thirds. The 'Kutty Phonics-ൽ' caption sits on busy water. The teacher avatars are tiny and the lesson is the plain app screen with no framing, so it looks like a pasted screenshot rather than a composed shot.",
+     "visuals, cover and shot_01_prop_in_world: the whole frame is one small card on flat grass and a pavement, with no character, no emotion and a large empty area. The hook box sits on the brick wall and the palm pole runs behind it, which looks cluttered. It looks like a bare engine scene, not a professional kids' channel.",
+     "visuals, shot_02_compare_props: the floating 'th at' chip, the 'that?' pill and the two small cards are scattered with no clear composition. The chip hangs against the wall, and the right half of the screen is just a pavement. The cards are small and the text is hard to read.",
+     "hook: 'ഇത് ഏതാ?!' over a card that already reads 'this' gives a parent no reason to keep watching. There is no face, no surprise and no visible mix-up in the first 2 seconds.",
+     "clarity: the mix-up comedy is not visible. With the sound off there is nothing to show that Ammu says 'that' by mistake and 'this' is right. The only picture of Amma (shot_03) shows a calm face.",
+     "phonics, minor: 'th... th...' is said twice before any word, and then 'that?' comes before 'this'. The sound-first order is fine, but the lesson does not make clear that this is the voiced th as in this/that. The teaching is thin."
+    ],
+    "fixes": [
+     "Redo the Amma and Ammu avatars: proper hair with a hairline, matched eyes looking at the camera, a natural smile, a smaller collar and clean arms. Show a clear surprised face (wide eyes, open mouth) on 'അയ്യോ!'. Do not ship a character that looks like this.",
+     "Open on the cover with Ammu's happy face pointing at the card, with 'ഇത് ഏതാ?!' above in the headline band. Put the character in frame in the first 2 seconds. Remove the palm pole behind the headline box.",
+     "Make the mix-up visible. Show Ammu saying 'that?' while pointing at the near card, with a big 'that' and 'this' labelled side by side. Then tick the 'this' card and cross the 'that' card on 'അല്ല, this!'. Make both cards large and centred.",
+     "For the app shot, fill the full frame. Put the lesson screen in a phone frame or scale it to centre it inside y 290-1600, and put the caption in a clean white band outside the busy water. Enlarge the Naina Teacher and Arun Sir avatars.",
+     "Keep each frame to one clear subject: use a bigger card, remove the floating 'th at' chip or place it above the cards, and fill or crop the empty pavement.",
+     "Say the sound once clearly ('th... this!') and keep the line order: this first, then the 'that' correction."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "thv",
+    "lang": "ml",
+    "format": "mixup"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 7,
+     "phonics": 8,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 4
+    },
+    "pass": false,
+    "problems": [
+     "cover.jpg and shot_01: the 'this' card is cut by the white pillar at the right edge, and the pointing-down hand is half hidden. The thing the hook is about is not fully in frame.",
+     "cover.jpg and shot_01: the cards are small and sit in the middle. The lower 40 percent of the frame is a dark, empty floor and ledge, and the pillar fills the right side. It looks unbalanced and cheap, and there is no character or face to pull a child or parent in.",
+     "cover.jpg: the hook asks 'ഇത് അതോ ഏതാ?!' over a dim, muddy wardrobe room with only the 'that' card clearly visible. The 'this' versus 'that' contrast the hook promises does not show.",
+     "shot_02: thin white vertical lines run down both edges of the wardrobe doors, a rendering glitch. The 'th' chip floats above the card without clear purpose. The yellow 'that?' caption sits on a dark band, where the dim background makes it look muddy.",
+     "shot_03: the Amma character looks uncanny. The head is a stiff, bald-looking dome with a painted-on bindi and hairline, the eyes look sideways with an unnatural stare, and the mouth is a tiny flat line. The yellow shawl edge is clipped and jagged, with a stray gold fragment at the right shoulder, and the lighting is dim. This is the 'wooden doll' problem Bazi archived a story for.",
+     "shot_03: there is no sign of the child, Ammu, in any still, although she speaks the first and last lines. The visuals do not show who is saying 'അമ്മേ! that!'.",
+     "shot_04: the 'Kutty Phonics-ൽ' caption sits on top of the app screen, over the water. The bottom 30 percent of the screen is empty green, and the app UI is a small, low-resolution upscale.",
+     "shot_05: the end card is clean, but the dim, blurred background shows a stiff pink figure that looks stray. The disclaimer text is tiny and unreadable on a phone.",
+     "Clarity: with the sound off, the viewer sees only two cards and an unexplained worried face. The mix-up joke, Ammu saying 'that' when she means 'this', does not come across."
+    ],
+    "fixes": [
+     "Re-frame shots 1 and 2 with the two cards side by side and centred, fully clear of the pillar, filling the middle of the frame (y 400 to 1400), and brighten the lighting. Put the 'this' card, with its pointing-down hand, in the cover frame beside 'that', so the hook has its two options on screen.",
+     "Add Ammu, a smiling child with open eyes in good light, to the cover and to shots 1 and 3, holding or pointing at the cards. A character is also needed to carry the comedy.",
+     "Fix the Amma model: add hair volume and a proper hairline, soften the eyes so they look at the camera or at the child, give her a visible smile or an 'അയ്യോ' open mouth, and fix the clipped shawl geometry. If it cannot be made friendly, use a different pose or shot.",
+     "Remove the white line artifacts at the wardrobe edges, for example by widening the backdrop or moving the camera so the door seams are not at the frame edge.",
+     "Move the shot 4 caption off the app card, or place the app screen higher and larger so the lower half is not empty green. Make the shot 5 end-card background clean (a plain blur with no figure) and raise the disclaimer text size.",
+     "Keep the script. Phonics and brand are acceptable: both teachers are named, the voiced th is taught as the app does, and there are no promises. Fix the visuals and the hook frame, then re-submit."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "fact": "thv",
+  "lang": "ml",
+  "format": "mixup"
+ },
+ "summary": "3D story for parents (Malayalam, Mix-up comedy) about the sound th. Hook: {'lines': ['ഇത് അതോ'], 'gold': 'ഏതാ?!'}. Lines: അമ്മേ! that! / th... th... നാവ് പല്ലുകൾക്കിടയിൽ, ശബ്ദത്തോടെ. / that? അല്ല, this! / അയ്യോ! / Kutty Phonics-ൽ ഈ th പഠിക്കാം. / th... this! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 3010,
+   "cost_equiv_usd": 0.1789845,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 33110,
+   "out": 2673,
+   "cost_equiv_usd": 0.105233,
+   "turns": 7
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 2776,
+   "cost_equiv_usd": 0.1759334,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34909,
+   "out": 2459,
+   "cost_equiv_usd": 0.0961849,
+   "turns": 7
+  }
+ ],
+ "finished": "2026-12-10T11:11:08Z"
+}

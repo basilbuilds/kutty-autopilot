@@ -883,5 +883,16 @@
   },
   "status": "held",
   "summary": "Sound song for oo (Counting song, gag moon): two letters sing their sound, then moon, spoon, boot, broom."
+ },
+ {
+  "id": "2026-12-10-1930",
+  "kind": "story",
+  "topic": {
+   "fact": "thv",
+   "lang": "ml",
+   "format": "mixup"
+  },
+  "status": "held",
+  "summary": "3D story for parents (Malayalam, Mix-up comedy) about the sound th. Hook: {'lines': ['ഇത് അതോ'], 'gold': 'ഏതാ?!'}. Lines: അമ്മേ! that! / th... th... നാവ് പല്ലുകൾക്കിടയിൽ, ശബ്ദത്തോടെ. / that? അല്ല, this! / അയ്യോ! / Kutty Phonics-ൽ ഈ th പഠിക്കാം. / th... this! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
  }
 ]
