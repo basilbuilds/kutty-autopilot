@@ -1,0 +1,94 @@
+{
+ "id": "2026-12-11-0700",
+ "kind": "game",
+ "started": "2026-12-10T21:22:47Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "odd_one_out",
+    "sounds": [
+     "p",
+     "t"
+    ],
+    "words": [
+     "popcorn",
+     "purse",
+     "dog",
+     "pig",
+     "flute",
+     "tree",
+     "tent",
+     "tub"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "ask0.png: the top third has a lot of empty sky, and the headline and the cards sit close together. It is balanced and nothing is cut, so this is minor.",
+     "The second round's audio skips the 'മൂന്നെണ്ണം ഈ ശബ്ദത്തിൽ തുടങ്ങുന്നു' line that the first round has. It is still clear because the on-screen headline carries it, but the two rounds are slightly inconsistent.",
+     "end.png: the legal line under the store badges is small text. It sits inside the safe area and is a required trademark notice, so it is acceptable."
+    ],
+    "fixes": [
+     "Optional: say the 'മൂന്നെണ്ണം ഈ ശബ്ദത്തിൽ തുടങ്ങുന്നു' line in round 2 as well, so both rounds follow the same pattern.",
+     "Optional: move the headline and cards slightly up or down so the empty sky above them is used more evenly."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഇന്നൊരു sound game കളിച്ചാലോ? p sound-ൽ മൂന്നെണ്ണം തുടങ്ങുന്നു, ഒരെണ്ണം മാത്രം വേറെ: popcorn, purse, dog, pig. ഏതാണ് വേറെ? പിന്നെ t sound: flute, tree, tent, tub. കുട്ടിയോടൊപ്പം പറഞ്ഞു നോക്കൂ, ഉത്തരം video-യിൽ ഉണ്ട്. 🙂\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഇന്നൊരു sound game കളിച്ചാലോ? p sound-ൽ മൂന്നെണ്ണം തുടങ്ങുന്നു, ഒരെണ്ണം മാത്രം വേറെ: popcorn, purse, dog, pig. ഏതാണ് വേറെ? പിന്നെ t sound: flute, tree, tent, tub. കുട്ടിയോടൊപ്പം പറഞ്ഞു നോക്കൂ, ഉത്തരം video-യിൽ ഉണ്ട്. 🙂\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nഒരു sound game: p sound-ൽ മൂന്നെണ്ണം തുടങ്ങുന്നു, ഒരെണ്ണം വേറെ. popcorn, purse, dog, pig: ഏതാണ് വേറെ? കുട്ടിയോടൊപ്പം കളിക്കൂ.\n\n#phonics #malayaliparents #englishforkids",
+  "youtube_title": "Odd One Out Sound Game: p and t Sounds for Kids | Kutty Phonics",
+  "youtube_description": "A phonics sound game for kids. Three pictures start with the same sound and one is different, so the child listens and finds the odd one out.\nPlay along: say each picture word with your child and decide which one does not start with the sound. The answers are in the video.\nമൂന്നെണ്ണം ഒരേ ശബ്ദത്തിൽ തുടങ്ങും, ഒരെണ്ണം വേറെ. കുട്ടിയോടൊപ്പം കളിച്ചു നോക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "odd_one_out",
+  "sounds": [
+   "p",
+   "t"
+  ],
+  "words": [
+   "popcorn",
+   "purse",
+   "dog",
+   "pig",
+   "flute",
+   "tree",
+   "tent",
+   "tub"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with p, one does not: popcorn, purse, dog, pig: the odd one is dog (it starts with d); three pictures start with t, one does not: flute, tree, tent, tub: the odd one is flute (it starts with f)",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 33092,
+   "out": 1749,
+   "cost_equiv_usd": 0.1369832,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1571,
+   "cost_equiv_usd": 0.0474425,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-10T21:24:49Z"
+}

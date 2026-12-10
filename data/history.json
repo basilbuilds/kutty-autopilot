@@ -894,5 +894,29 @@
   },
   "status": "held",
   "summary": "3D story for parents (Malayalam, Mix-up comedy) about the sound th. Hook: {'lines': ['ഇത് അതോ'], 'gold': 'ഏതാ?!'}. Lines: അമ്മേ! that! / th... th... നാവ് പല്ലുകൾക്കിടയിൽ, ശബ്ദത്തോടെ. / that? അല്ല, this! / അയ്യോ! / Kutty Phonics-ൽ ഈ th പഠിക്കാം. / th... this! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+ },
+ {
+  "id": "2026-12-11-0700",
+  "kind": "game",
+  "topic": {
+   "format": "odd_one_out",
+   "sounds": [
+    "p",
+    "t"
+   ],
+   "words": [
+    "popcorn",
+    "purse",
+    "dog",
+    "pig",
+    "flute",
+    "tree",
+    "tent",
+    "tub"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with p, one does not: popcorn, purse, dog, pig: the odd one is dog (it starts with d); three pictures start with t, one does not: flute, tree, tent, tub: the odd one is flute (it starts with f)"
  }
 ]
