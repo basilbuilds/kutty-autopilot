@@ -861,6 +861,10 @@
    "lang": "ml"
   },
   "status": "made",
-  "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with n? nest, squid, ladder: the answer is nest; which one starts with f? shorts, feather, robot: the answer is feather"
+  "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with n? nest, squid, ladder: the answer is nest; which one starts with f? shorts, feather, robot: the answer is feather",
+  "claim": {
+   "run": "48423186503",
+   "at": "2026-12-10T03:30:00Z"
+  }
  }
 ]
