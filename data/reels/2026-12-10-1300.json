@@ -1,0 +1,96 @@
+{
+ "id": "2026-12-10-1300",
+ "kind": "song",
+ "started": "2026-12-10T04:17:38Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "oo",
+    "gag": "moon",
+    "format": "count"
+   },
+   "render": "exit 4",
+   "reasons": [
+    "cue 'word:balloon': \"balloon\" not heard; placed at 25.67 s after \"oo,\" (from the words around it)",
+    "cue 'recap': \"O and O say\" not heard; placed at 25.67 s after \"oo,\" (from the words around it)",
+    "check word_pictures_big failed: {\"min_px\": 196, \"small\": {}}",
+    "check stills_settled failed: {\"unsettled\": [\"broom at 25.97 s (alpha 0.5, scale 0.962)\"], \"stills\": 11}"
+   ]
+  },
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "oo",
+    "gag": "moon",
+    "format": "count"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 7
+    },
+    "pass": false,
+    "problems": [
+     "visuals, 0-hook.png: The cover still has no hook headline. It shows only the 'o + o = oo' card and two smiling letters with their eyes closed, so a scrolling parent gets no reason to stop. The first still needs a question or a promise.",
+     "visuals, 2-gag.png: The 'gag' is two tiny coin-like 'o' glyphs (about 45 px) floating over the water. They are hard to read and look like stray dots. The moon, the gag object, does nothing in this shot.",
+     "visuals, 2-gag.png and 3-merge.png: The bottom of the white 'o + o = oo' card overlaps the top of the moon's halo disc (y about 590). The card sits on a picture, so the moon looks cut off and cramped. In 0-hook.png and 1-intro.png the hill also cuts into the moon's halo.",
+     "visuals, 3-merge.png: The red and purple letters are pushed against each other with their hands overlapping at the centre. The 'oo!' burst sits over the water at the far left, on top of the wavy lines, and is off-balance against the centred pair.",
+     "visuals, 4-word1-moon.png to 7-end.png: The semi-transparent clouds drift over the sun and look ghosted or half-faded, for example the cloud over the sun in 6-recap.png and 4-word2-spoon.png. The tree is cut by the right frame edge in every daytime still.",
+     "visuals, 4-word3-boot.png: The chips sit in a 2+1 grid, so the third row has an orphan '3' chip with an empty space beside it.",
+     "visuals, 4-word1-moon.png to 4-word4-broom.png: The layout is top-heavy. The card and chips take the top 55% of the screen, then there is a large empty green field, and the bottom 300 px (below y 1600) is dead space.",
+     "visuals, 6-recap.png: There is a big empty gap between the four word cards (ending y about 620) and the hills and tree (from y about 800).",
+     "visuals, 4-word2-spoon.png: The spoon emoji is a grey-lilac metallic shape that looks flat and muddy next to the colourful cards. It nearly touches the top edge of its card.",
+     "hook, audio and transcript: The first line, 'O and O, what do they say?', names the letters by their names and is slow. Nothing the child can do or guess happens in the first 2 seconds.",
+     "clarity: The engine reports a 2.1 s silent gap (2.7 s to 4.8 s) at the start. With the sound off, nothing says 'moon, spoon, boot, broom' except the cards."
+    ],
+    "fixes": [
+     "Put a short hook headline on the first 2 s of the cover, inside the safe area and away from the moon, for example 'O + O = ooh!' or 'Can you say ooh like the moon?', with the two letters wide-eyed and mouths open in an 'ooh' shape instead of closed-eye smiles.",
+     "Make the gag visible: let the moon bounce or float down a little and a big 'ooh' bubble pop out of the letters, at least 200 px, instead of the tiny coins. Remove the stray dots.",
+     "Move the moon and its halo fully clear of the white card, or lower the card so they do not overlap. Keep the whole moon above the hills.",
+     "Space the two letters apart in the merge shot, with a clear gap or a centred hug, and centre the 'oo!' burst above them with no overlap on the water lines.",
+     "Stop the clouds passing over the sun and make them opaque, or move them off it. Move the tree fully into the frame or remove it.",
+     "Lay out the chips as a centred 4-in-a-row strip or a 2x2 grid from the start. Recentre the card, chips and characters so the empty bottom band is used or shrunk, and fill the gap in the recap.",
+     "Open the sung line on the sound, for example 'Ooh! Ooh! O and O say ooh!', so the voice is not a letter name in the first second. Close the first 2.1 s silent gap with a beat or a spoken 'ooh'.",
+     "Use a clearer spoon picture, or a brighter colour, so it reads well at small sizes."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "sound": "oo",
+  "gag": "moon",
+  "format": "count"
+ },
+ "summary": "Sound song for oo (Counting song, gag moon): two letters sing their sound, then moon, spoon, boot, broom.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1291,
+   "cost_equiv_usd": 0.0653625,
+   "turns": 1
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1275,
+   "cost_equiv_usd": 0.05967940000000001,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 33225,
+   "out": 3824,
+   "cost_equiv_usd": 0.19205049999999999,
+   "turns": 11
+  }
+ ],
+ "finished": "2026-12-10T04:22:07Z"
+}
