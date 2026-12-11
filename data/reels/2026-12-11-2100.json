@@ -1,0 +1,117 @@
+{
+ "id": "2026-12-11-2100",
+ "kind": "story",
+ "started": "2026-12-11T12:01:22Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "ai",
+    "lang": "ml",
+    "format": "hunt"
+   },
+   "review": {
+    "scores": {
+     "hook": 5,
+     "clarity": 4,
+     "phonics": 7,
+     "kid_safe": 10,
+     "brand": 8,
+     "visuals": 4
+    },
+    "pass": false,
+    "problems": [
+     "visuals, cover.jpg and shot_01_hunt.png: the scene is three plain green bushes on a flat grass field and a pixelated brick wall. There is no treasure, no character and no focal point. The bottom two thirds is empty grass and a tan path. It looks like a bare 3D test scene, not a polished kids' channel.",
+     "hook, cover.jpg: the first frame promises a treasure hunt but shows nothing to hunt for. The headline 'മൂന്ന് സാധനം എവിടെ?!' sits on a busy brick-and-grass background, and nothing in the frame makes a child need the next second.",
+     "clarity, whole video: the voice counts 'ഒന്ന്: snail! രണ്ട്: train! മൂന്ന്: whale!', but train and whale never appear on screen. Only the snail shows, on the app card. Shot 3 is named 'prop_in_world' but shows only the end card. With the sound off, a viewer cannot tell what the three things are. The shot_01 slot tracker has one 'ai' chip and three empty boxes with no explanation, and it never fills.",
+     "phonics: 'whale' has the /eɪ/ sound but is spelled with a-e, not 'ai'. The video says 'ഈ ശബ്ദമുള്ള' and then 'Kutty Phonics-ൽ ഈ ai പഠിക്കാം', which implies the ai spelling. That is misleading unless the app teaches whale under ai. snail and train are correct. I also cannot confirm from the stills that the narrator says the sound 'ay' and not the letter names.",
+     "visuals, shot_02_app_lesson.png: the bottom third is empty green hill. The two teacher avatars are tiny. The caption 'Kutty Phonics-ൽ' is a fragment that sits over the water. The screen is a simple recreation of the app UI, not a screen recording, and looks sparse.",
+     "visuals, shot_03_prop_in_world.png: the end card is crowded with small text, including a tiny trademark line, and the blurred background behind it is muddy. The card sits in the top two thirds and leaves the lower third empty.",
+     "visuals, 3D finish: the bush and wall textures look cheap and AI-made, with visible pixel blocks on the wall."
+    ],
+    "fixes": [
+     "Replace the empty hunt scene with a real treasure hunt. Show a friendly open-eyed child or the mascot, a chest, and three hiding spots. Reveal the snail, train and whale pictures as each one is named, each with its word label. Fill the slot tracker as each is found.",
+     "Make the first frame strong: the hunt character with a big question mark and the three still-hidden items visible as silhouettes, with the headline in a clean banner over a plain area.",
+     "Replace 'whale' with another word the app teaches under ai, such as 'rain', 'tail', 'paint' or 'chain'. Check data/words.json, and use only words from it. Keep the line as 'ai... ഈ ശബ്ദം' and confirm the audio says the sound 'ay' (Malayalam bridge എയ്), not the letter names.",
+     "Re-frame the app lesson shot: enlarge the ai card, the snail card and the teacher avatars, and fill the screen evenly. Show the full caption line in its band.",
+     "Simplify the end card: drop the tiny trademark text, keep the logo, the free line and the store badges, and use a clean solid or soft-gradient background. Centre it vertically in the safe area."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "ai",
+    "lang": "ml",
+    "format": "hunt"
+   },
+   "review": {
+    "scores": {
+     "hook": 5,
+     "clarity": 5,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 4
+    },
+    "pass": false,
+    "problems": [
+     "cover.jpg and shot_01_hunt.png: the 'treasure hunt' shows only three green bushes on an empty lawn, with no character, no treasure and no snail, train or rain. The hook 'മൂന്നെണ്ണം എവിടെ?!' asks 'where are the three?' over a picture with nothing to look for, so it gives a parent no reason to keep watching.",
+     "cover.jpg and shot_01_hunt.png: the layout is unbalanced. The top is a pixelated, blocky red-brick wall, which looks like a low-quality texture. The bottom half is flat grass and path with nothing in it. The bushes are tiny and floating in the middle. The overall look is cheap and 'AI made'.",
+     "shot_01_hunt.png: the 'ai' tile row (ai plus three empty dashed slots) sits near the top with no explanation. With the sound off it reads as a stray UI chip. The bottom caption 'ഈ ശബ്ദം.' is small and floats on busy grass.",
+     "Clarity with the sound off: the three answers (snail, train, rain) are spoken but their pictures are never shown. The only picture of any answer is the snail on the app screen, and it appears while the narration moves on to 'Kutty Phonics-ൽ'. The train and rain have no visuals at all, so the 'one, two, three' payoff is invisible.",
+     "shot_02_app_lesson.png: the 'Kutty Phonics-ൽ' caption sits on the water, directly under the teacher avatars and the snail card. It looks crammed and mismatched with the lesson screen, which is also static and carries the snail only. The teacher avatars are small and look like generic stickers. The bottom third of the frame is flat green and empty.",
+     "shot_03_prop_in_world.png: the end card sits in the upper-middle with a large empty blurred half below. The App Store and Google Play badges and the legal text are very small. The shot name says 'prop in world', but there is no prop and no world, only a blurred background.",
+     "Minor: the Malayalam bridge 'എയ്' is used correctly, as the app teaches it. 'Kutty Phonics-ൽ ഈ ai പഠിക്കാം' is fine and makes no promise."
+    ],
+    "fixes": [
+     "Rebuild shot 1 as a real hunt scene: a friendly open-eyed child or the mascot standing in the lower-middle, looking and pointing. Put three clearly drawn hiding spots (a bush with a snail, a toy train behind a tree, rain clouds) in a balanced layout. Replace the pixelated brick wall with a clean background, and keep the hook box above the characters.",
+     "Show each answer on screen at the moment it is spoken: a large snail card on 'ഒന്ന്: snail!', a train on 'രണ്ട്: train!' and rain on 'മൂന്ന്: rain!'. Each should have the word with 'ai' highlighted in the app colour. Make this three separate shots instead of one static app screen.",
+     "Make the hook concrete, for example 'ai ശബ്ദമുള്ള 3 സാധനങ്ങൾ എവിടെ?!' with the 'ai' tile big on the cover. The first still should show the child searching, with a visible clue.",
+     "Fill the frame: centre the app lesson card and the end card vertically in the safe area (y 290-1600) and enlarge the store badges. Keep captions in one fixed band, never over the lesson card or the avatars.",
+     "Keep the phonics lines as they are. Re-render after the visual rebuild and check every still again."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "fact": "ai",
+  "lang": "ml",
+  "format": "hunt"
+ },
+ "summary": "3D story for parents (Malayalam, Treasure hunt) about the sound ai. Hook: {'lines': ['മൂന്നെണ്ണം'], 'gold': 'എവിടെ?!'}. Lines: നിധി വേട്ട! ഈ ശബ്ദമുള്ള മൂന്ന് സാധനങ്ങൾ എവിടെ? / ai... ai... ഈ ശബ്ദം. / ഒന്ന്: snail! / രണ്ട്: train! / മൂന്ന്: rain! / Kutty Phonics-ൽ ഈ ai പഠിക്കാം. / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1643,
+   "cost_equiv_usd": 0.1652345,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 33078,
+   "out": 2711,
+   "cost_equiv_usd": 0.0948978,
+   "turns": 5
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 2045,
+   "cost_equiv_usd": 0.16862339999999998,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34876,
+   "out": 2120,
+   "cost_equiv_usd": 0.08208760000000001,
+   "turns": 5
+  }
+ ],
+ "finished": "2026-12-11T12:25:07Z"
+}
