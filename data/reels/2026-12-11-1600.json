@@ -1,0 +1,125 @@
+{
+ "id": "2026-12-11-1600",
+ "kind": "song",
+ "started": "2026-12-11T06:15:00Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "ow",
+    "gag": "coconut",
+    "format": "boat"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 6,
+     "phonics": 7,
+     "kid_safe": 9,
+     "brand": 8,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "Audio and picture disagree on owl. The sung words are cow, crown and flower, but the owl card is on screen (4-word2-owl). The engine could not hear 'owl' and placed it by guess, so a child sees owl and hears nothing. The recap cue 'O and W say' was also not heard.",
+     "The last line 'Paddle home and W say ow' is ungrammatical. It also says only W makes the sound, which weakens the digraph teaching that the two letters together say ow. Earlier lines such as 'Bonk a coconut, W says ow' do the same.",
+     "Hook (0-hook): the cover shows only the 'o + w = ow' equation card on a calm beach. There is no question, no headline and no gag. The coconut gag object is at 0 s, and the bonk does not appear until a later shot. A parent has no reason to stop scrolling. The sparkles half-hidden behind the card also look like stray debris.",
+     "Gag (2-gag): the coconut at the bottom right (x~820, y~1480) is a grey-purple translucent blob. It looks ghosted and broken, and it is not recognisable as a coconut. The W is lifted off the ground with closed eyes, and the burst sits over the lighthouse and sea.",
+     "Merge (3-merge): the 'ow!' starburst overlaps the lighthouse, and its pink underline is drawn through the starburst. Clouds clip at the right edge. The scene is busy while the lower third of the frame stays empty.",
+     "Word stills (4-word1-cow, 4-word2-owl, 4-word3-crown, 4-word4-flower): the same picture appears twice, once in the word card and again in the circle below it. For cow, the circle is a lonely duplicate on the left with nothing on the right. This looks like a layout glitch, not a design.",
+     "Boat stills: the oars poke out of the boat at odd angles with no visible hands holding them. In 4-word2-owl the oar blades reach x~10 and x~1030, outside the safe area and cut by the frame edges. The letters look stuck into the boat and are not paddling. The boat sits in the middle of the frame with the bottom third (y>1500) as empty water.",
+     "Recap (6-recap): the four word cards are packed into the top band and the middle is empty. The store badges are tucked under the boat on top of the water lines. The composition is lopsided.",
+     "Lyrics: 'Ow, ow, cow. Paddle, paddle. Paddle, paddle.' has about 2 s of dead gap between 14 and 16 s, and the paddle filler is repeated. For a song this thin it feels padded."
+    ],
+    "fixes": [
+     "Sing all four words so each one is heard: 'Ow, ow, cow! Ow, ow, owl! Ow, ow, crown! Ow, ow, flower!' Re-run speech-to-text and confirm the owl and recap cues are heard, not guessed.",
+     "Rewrite the lyric so both letters make the sound: 'O and W together say ow.' Final line: 'Paddle home, O and W say ow!' Change the gag line to 'Bonk! A coconut! Ow!' so W is not named as the only one who says ow.",
+     "Rebuild the first 2 s. Show W with a coconut already dropping toward its head, with a big readable headline such as 'Ow! What makes this sound?' or 'O + W = Ow!' in the hook band. Put the gag object in frame at 0 s.",
+     "Redraw the coconut as a clear brown round coconut with a texture and an outline, fully opaque. Keep the burst clear of the lighthouse and the sea, and keep it inside the safe area.",
+     "Show each picture once. Drop the duplicate circle, or use a single centred picture under the card. Keep the oar blades inside x 60-918. Draw the letters' hands on the oars, or remove the oars.",
+     "Re-balance the layout. Move the boat and characters higher or larger so the lower third is not empty. In the recap, centre the four word cards in the middle band and place the badges on a clean band instead of on the water lines."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "ow",
+    "gag": "coconut",
+    "format": "boat"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 7,
+     "phonics": 4,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "PHONICS: the lyric is heard as 'O N W' three times (0.1 s, 5 s and 21 s: 'O N W, what do they say?', 'O N W, together say ow!', 'O N W say ow!'). Children would hear a letter N that isn't in the spelling 'ow'. This is a wrong letter fact and fails the video by itself. If the singer means 'O and W', the take sounds like 'O N W' and must be re-sung or re-cut.",
+     "VISUALS, 2-gag.png: the coconut at the bottom right (about x 820, y 1480) is a ghosted grey-purple blob with a pink rim. It doesn't read as a coconut, and the gag depends on it. It also sits below the characters and not above W's head, where it should be falling or bouncing. It looks half-faded and broken.",
+     "VISUALS, 4-word1-cow.png: the cow appears twice, once on the word card and again in a chip below it. The chip stack looks redundant and leaves the screen cluttered.",
+     "VISUALS, 4-word3-crown.png and 4-word4-flower.png: the stale chips from earlier words (owl in the crown still, crown in the flower still) fill the row beside the new word. The viewer has to work out which picture belongs to the current word.",
+     "VISUALS, 4-word1-cow.png and 4-word4-flower.png: the left oar blade is at x about 10 to 50, almost touching the frame edge and outside the safe area. The oars float beside the boat without being held: the left oar isn't gripped by anyone's hand, and the o's left arm hangs in the air.",
+     "VISUALS, all boat stills and 6-recap.png: the lower 40% of the frame (y 1500 to 1920) is empty water. The content is packed into the top 60%, so the composition is unbalanced.",
+     "VISUALS, 6-recap.png: the store badges touch the boat hull (the hull bottom at y 1470 meets the badge tops at y 1480), which looks cramped. The gap between the word chips (y 620) and the hills is empty.",
+     "VISUALS, 3-merge.png: the pink underline runs through the bottom of 'ow' inside the burst. It looks like a stray bar instead of an underline.",
+     "HOOK, 0-hook.png: the cover is a static 'o + w = ow' equation card with no headline, question or surprise. Nothing makes a parent need the next second. The best moment, the coconut bonk, comes later.",
+     "KID_SAFE (minor): in 2-gag.png, W has its eyes shut and its hands on its head after being hit by a coconut. It is cartoonish, but it reads slightly as hurt. Keep it clearly comic."
+    ],
+    "fixes": [
+     "Re-generate the sung lyric so the letters are named 'O and W' or 'O, W' (for example 'Oh, double-u, what do they say? Ow!'). Check the speech-to-text transcript and don't accept it if it still contains an 'N'.",
+     "Redraw the gag coconut as a clear brown coconut with husk texture and a visible fall. It should land on or bounce off W's head, fully opaque, inside the safe area and above the ground line. Show W's eyes as a comic squint with a small star, not a sad face.",
+     "Show only the current word's picture. Remove the duplicate chip, or show the previous words as a small tidy row only when all four are in the recap.",
+     "Move the boat and characters up, or lower and enlarge the scene so the water doesn't leave a big empty band. Keep the oars attached to the characters' hands and inside x 60 to 918.",
+     "In the recap, add 60 px or more between the boat hull and the store badges, and move the badges lower in the empty water area.",
+     "Make the underline in the merge burst sit clear under the 'ow' text, or drop it.",
+     "Give the hook a headline in the first 2 seconds, such as a coconut about to fall on W with the line 'Ow! What bonked W?', so the cover sets up the gag and the question."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "sound": "ow",
+  "gag": "coconut",
+  "format": "boat"
+ },
+ "summary": "Sound song for ow (Vallam kali boat song, gag coconut): two letters sing their sound, then cow, owl, crown, flower.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1254,
+   "cost_equiv_usd": 0.0641605,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 33319,
+   "out": 3256,
+   "cost_equiv_usd": 0.1867519,
+   "turns": 11
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1687,
+   "cost_equiv_usd": 0.0690354,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 35023,
+   "out": 3292,
+   "cost_equiv_usd": 0.1798263,
+   "turns": 11
+  }
+ ],
+ "finished": "2026-12-11T06:22:10Z"
+}
