@@ -5,7 +5,9 @@
 
 1. plan     pipeline/kinds.py: the game is planned from the app's own data; the song and the story are written by
             Claude from the engine's spec schema, examples, the facts and the rules
-2. render   engines/<kind>/make.py (exit 3 = out of voice or music credits: the slot becomes a game instead)
+2. render   engines/<kind>/make.py (exit 3 = out of voice or music credits: the slot is held). A song gets up to 3 sung
+            takes (2 on the second attempt), each heard back and judged against its lyrics (pipeline/music.py judge);
+            with no clean take the engine stops (exit 4) and the next attempt's writer hears what each take got wrong
 3. review   Claude looks at every still and the transcript (prompts/critic.md); a failed review gets one rewrite with
             the reviewer's problems and fixes, the last lyrics or lines and what was heard sung, then the video is held
             (not posted, an issue is opened). A render the engine refused or held gets one rewrite with the engine's
@@ -71,8 +73,13 @@ def render_reasons(rc, odir, tail):
 
 
 def render_feedback(rc, reasons):
-    return (f'Your last spec was stopped by the engine (exit {rc}) before it became a video. The engine said:\n- '
-            + '\n- '.join(reasons) + '\nFix each of these, keep everything that was fine, and keep to the schema and the examples exactly.')
+    out = (f'Your last spec was stopped by the engine (exit {rc}) before it became a video. The engine said:\n- '
+           + '\n- '.join(reasons) + '\nFix each of these, keep everything that was fine, and keep to the schema and the examples exactly.')
+    if any('no clean take' in r for r in reasons):
+        out += ('\nThe singer could not sing your lyrics clearly in any take (each take was heard back with speech-to-text). '
+                'Choose other picture words from the list for any word that was not heard, keep each chorus line exactly in the '
+                "style's pattern, and keep the verse lines short and plain; the code checks the next takes the same way.")
+    return out
 
 
 def review_feedback(kind, spec, verdict, transcript, avoid=()):
@@ -106,7 +113,11 @@ def review(kind, summary, odir):
     if kind == 'story' and os.path.exists(cover):   # the hook frame: the shot stills are taken after the headline is gone
         stills = [cover] + stills
     prompt = claude.read('prompts/critic.md')
-    for k, v in {'kind': kind, 'summary': summary, 'transcript': json.dumps(rep.get('transcript', []), ensure_ascii=False),
+    # frames of the videos Bazi approved (brand/reference/<kind>-*.jpg): the reviewer's bar for visuals. Without them the
+    # reviewer scored the approved look itself 6 to 7 of 10 and held every song and story of 8 to 11 Dec (2026-12-11)
+    import glob
+    refs = sorted(glob.glob(os.path.join(ROOT, 'brand', 'reference', f'{kind}-*.jpg')))
+    for k, v in {'kind': kind, 'summary': summary, 'references': '\n' + '\n'.join(refs) if refs else '(none)', 'transcript': json.dumps(rep.get('transcript', []), ensure_ascii=False),
                  'report': json.dumps({k: rep.get(k) for k in ('duration', 'voices', 'checks', 'warnings')}, ensure_ascii=False),
                  'stills': '\n'.join(stills), 'facts': claude.read('brand/facts.md'), 'rules': claude.read('brand/rules.md')}.items():
         prompt = prompt.replace('{{' + k + '}}', str(v))
@@ -198,6 +209,9 @@ def main():
     while attempt < 2:
         attempt += 1
         spec, summary, topic = kinds.plan(kind, sid, hist, feedback, retry)
+        # song takes (pipeline/music.py, about 320 ElevenLabs credits each): 3 on the first attempt, 2 on the second;
+        # each take is heard back and only a clean one becomes the video
+        os.environ['SONG_TAKES'] = '3' if attempt == 1 else '2'
         # a clean directory for every attempt: nothing of the last one (a song take, a timeline, a report) is reused
         shutil.rmtree(odir, ignore_errors=True)
         os.makedirs(odir, exist_ok=True)
