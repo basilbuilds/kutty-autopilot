@@ -1,0 +1,45 @@
+name: Renew the Threads token
+
+# A Threads token lasts 60 days, and each refresh hands back a new one. This renews TH_TOKEN every Monday, so posting
+# never depends on a Mac being on. SECRETS_TOKEN is the repo owner's token: it may write this repository's secrets.
+# If Threads refuses (the token expired), reconnect @kuttyphonics on the Mac and run marketing-hq
+# tools/kutty/autopilot.py setup.
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  renew:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Refresh the token and store the new one
+        env:
+          TH_TOKEN: ${{ secrets.TH_TOKEN }}
+          GH_TOKEN: ${{ secrets.SECRETS_TOKEN }}
+        run: |
+          new=$(python3 - <<'EOF'
+          import json, os, sys, urllib.error, urllib.parse, urllib.request
+          q = urllib.parse.urlencode({'grant_type': 'th_refresh_token', 'access_token': os.environ['TH_TOKEN']})
+          try:
+              r = json.load(urllib.request.urlopen('https://graph.threads.net/refresh_access_token?' + q, timeout=60))
+          except urllib.error.HTTPError as e:
+              sys.exit(f'Threads refused the refresh: HTTP {e.code}')
+          print(r['access_token'])
+          EOF
+          )
+          echo "::add-mask::$new"
+          gh secret set TH_TOKEN --body "$new" --repo "${{ github.repository }}"
+          echo "TH_TOKEN renewed"
+      - name: Open an issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "${{ github.repository }}" --title "Threads token not renewed" \
+            --body "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} . Reconnect @kuttyphonics on the Mac (pizazoo-publisher threads.py), then run marketing-hq tools/kutty/autopilot.py setup."
