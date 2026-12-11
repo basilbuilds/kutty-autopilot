@@ -15,7 +15,8 @@ import datetime as dt
 #   name      what a person calls it
 #   look      one line for Claude and the README (what the viewer sees)
 #   walk      the world after the gag (the gag keeps its own world first)
-#   words     how many picture words (min, max) suit its shape
+#   words     how many picture words (min, max): 4 in every style since 2026-12-11 (a fifth line was dropped by the
+#             singer on 10 Dec and a middle one on 11 Dec; 4 lines also make an even 2 by 2 recap)
 #   chunks    the verse's ms, the chorus's ms per sung line, the outro's ms. The chorus grows with its lines: the music
 #             model drops lines it has no time for (2026-11-30: 5 lines in 11 s lost one; the lullaby at 72 bpm lost three)
 #   music     positive and negative styles for the verse; the chorus and outro add theirs ("same singer" first)
@@ -28,7 +29,7 @@ import datetime as dt
 #   settle    seconds after a word is sung until its picture has settled (the reviewer's still is taken then)
 STYLES = {
     'clap': dict(
-        name='Clap-along pop', walk='kovalam', words=(4, 6), chunks=(10500, 2300, 4500),
+        name='Clap-along pop', walk='kovalam', words=(4, 4), chunks=(10500, 2300, 4500),
         look='upbeat pop: the letters walk and hop through a sunny world past each word in a white circle, clapping hands pop on every word, confetti on the recap',
         music=(["upbeat children's pop song", "Indian English female singer", "sweet clear vocal",
                 "a group of children sings along on the chorus", "handclaps on every beat", "ukulele", "glockenspiel",
@@ -51,7 +52,7 @@ STYLES = {
         chorus='{S}, {s}, {w}, {tag}.', per_line=1, tags=['sleep tight', 'close your eyes', 'stars so bright', 'sweet dreams'],
         outro='Goodnight! {L1} and {L2} say {s}.'),
     'boat': dict(
-        name='Vallam kali boat song', walk='vallamkali', words=(4, 5), chunks=(10500, 2500, 4500),
+        name='Vallam kali boat song', walk='vallamkali', words=(4, 4), chunks=(10500, 2500, 4500),
         look='a Kerala boat-race song: the letters ride a snake boat (chundan vallam) down a wide river and paddle on the beat, each word pops up in a white circle, left and right in turn',
         music=(["Kerala boat race song for children", "vanchipattu rowing rhythm", "chenda drum", "handclaps",
                 "a lead female singer sings each line and a group of children answers", "108 bpm",
@@ -64,7 +65,7 @@ STYLES = {
         chorus='{S}, {s}, {w}! Paddle, paddle!', per_line=1,
         outro='Paddle home! {L1} and {L2} say {s}!'),
     'chant': dict(
-        name='Call and response chant', walk='pooram', words=(4, 5), chunks=(10000, 2600, 4500),
+        name='Call and response chant', walk='pooram', words=(4, 4), chunks=(10000, 2600, 4500),
         look='a call-and-response chant on a festival stage: the teacher asks "Who says sh?", the children answer, each word slams into a spotlight in the middle, the letters bounce on the beat',
         music=(["kids call and response chant", "a female teacher calls and a group of children answers",
                 "steady hip hop beat for kids", "boom bap drums", "finger snaps", "96 bpm", "spoken-sung, clear and slow",
@@ -75,7 +76,7 @@ STYLES = {
         chorus='Who says {s}? {S}, {s}, {w}!', per_line=1,
         outro='{L1} and {L2} say {s}!'),
     'parade': dict(
-        name='Marching band', walk='onam', words=(4, 6), chunks=(10000, 2400, 4500),
+        name='Marching band', walk='onam', words=(4, 4), chunks=(10000, 2400, 4500),
         look='a festival parade: bunting over the street, the letters march with their knees up, each word passes on a parade rosette with ribbons',
         music=(["children's marching band song", "snare drum", "bass drum", "brass band", "trumpets", "glockenspiel",
                 "116 bpm march", "proud and happy", "Indian English female singer", "clear vocal",
@@ -86,7 +87,7 @@ STYLES = {
         chorus='Left, right, {s}, {s}, {w}!', per_line=1,
         outro='March along! {L1} and {L2} say {s}!'),
     'beach': dict(
-        name='Kovalam calypso', walk='kovalam', words=(4, 5), chunks=(10500, 2600, 4500),
+        name='Kovalam calypso', walk='kovalam', words=(4, 4), chunks=(10500, 2600, 4500),
         look='a sunny calypso on Kovalam beach: the letters put on sunglasses and sway, words ride in on the waves or pop up on the sand',
         music=(["calypso children's song", "steel drums", "ukulele", "shaker", "offbeat reggae rhythm", "100 bpm",
                 "sunny and relaxed", "Indian English female singer", "warm clear vocal", "every word easy to hear",
@@ -96,7 +97,7 @@ STYLES = {
         chorus='{S}, {s}, {w}, {tag}!', per_line=1, tags=['by the sea', 'in the sun', 'on the sand', 'having fun', 'sway with me'],
         outro='Sway along! {L1} and {L2} say {s}!'),
     'count': dict(
-        name='Counting song', walk='munnar', words=(4, 5), chunks=(10000, 2600, 4500),
+        name='Counting song', walk='munnar', words=(4, 4), chunks=(10000, 2600, 4500),
         look='a counting song: each word fills a numbered tile (1, 2, 3...) in a grid above the letters, the letters hop on every number',
         music=(["nursery counting song", "piano", "xylophone", "pizzicato strings", "104 bpm", "playful and clear",
                 "Indian English female singer", "sweet clear vocal", "every word easy to hear",
@@ -106,7 +107,7 @@ STYLES = {
         chorus='{S}, {s}, {w}! That is {n}!', per_line=1,
         outro='{L1} and {L2} say {s}!'),
     'carol': dict(
-        name='Christmas carol', walk='night', words=(4, 5), chunks=(11000, 2400, 5000), season=((12, 15), (1, 5)), settle=0.6,
+        name='Christmas carol', walk='night', words=(4, 4), chunks=(11000, 2400, 5000), season=((12, 15), (1, 5)), settle=0.6,
         look='a Christmas carol: fairy lights and a paper star lantern at night, each word pops out of a gift box in the middle',
         music=(["Christmas carol for children", "sleigh bells", "celesta", "warm strings",
                 "a soft children's choir on the chorus", "96 bpm", "joyful and cosy", "Indian English female singer",

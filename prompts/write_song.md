@@ -10,6 +10,9 @@ colours, worlds and gag:
 
 Change:
 - the picture words ({{nwords}} of them): only words from this list, with their exact "w", "emoji" and "ml" values.
+  Pick words a singer can sing clearly: one or two syllables first ("moon", "spoon", "boot"); a long word only when
+  the list has too few short ones ("thermometer" came back as "theether" on 9 Dec). Every take is heard back with
+  speech-to-text and a take where any picture word, letter name or line is not heard is never used.
   These are the app's words that have the sound and whose picture names the word at a glance for a 3 year old; the
   engine refuses any other word (no colours, numbers, faces, people, arrows or scenes: "green" would be a green
   ball, "teeth" one tooth, "queen" a princess):
@@ -32,7 +35,8 @@ How to write the lyrics (the music model sings every word you write, exactly):
   engine animates the gag (the letters grin, the bee loops round the tree); the lyrics only sing.
 - Sing every word the same way, the sound twice and then the word: "Ee, ee, bee! Ee, ee, tree! Ee, ee, sheep!
   Ee, ee, cheese!" Never shorten one ("Ee, cheese") or change the pattern.
-- Write the sound as the example spells it ("ee", "sh", "ay"); never put the letter's name where a word belongs
+- Write the sound exactly as the example spells it ("ee", "sh", "Ooh" for oo, the capital "A" for ai: a doubled "ay, ay"
+  was sung "aye aye" on 11 Dec); never put the letter's name where a word belongs
   ("E a bee" is wrong; "Ee! A bee in a tree" is right).
 - Every claim about letters and words is true letter for letter, and sung in whole words. Never sing a piece of a word
   or spell letters out ("du", "d-u", "sh-ip"): the singer sings "du" as "do", and do + ck spells dock, so "Put them after

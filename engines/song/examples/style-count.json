@@ -3,7 +3,7 @@
  "name": "ai-count",
  "sound": "ai",
  "soundId": "ai",
- "sing": "ay",
+ "sing": "A",
  "soundColor": "#FF3D5F",
  "letters": [
   {
@@ -120,7 +120,7 @@
   "model_id": "music_v2_5",
   "chunks": [
    {
-    "text": "[Verse]\nA and I, what do they say? Ay!\nHere comes the rain, a rainy day!\nDrip, drop, the rain on our roof says ay!\nA and I together say ay!",
+    "text": "[Verse]\nA and I, what do they say? A!\nHere comes the rain, a rainy day!\nDrip, drop, the rain on our roof says A!\nA and I together say A!",
     "duration_ms": 10000,
     "positive_styles": [
      "nursery counting song",
@@ -145,7 +145,7 @@
     ]
    },
    {
-    "text": "[Chorus]\nAy, ay, rain! That is one!\nAy, ay, snail! That is two!\nAy, ay, train! That is three!\nAy, ay, chain! That is four!\nAy, ay, paintbrush! That is five!",
+    "text": "[Chorus]\nA, A, rain! That is one!\nA, A, snail! That is two!\nA, A, train! That is three!\nA, A, chain! That is four!\nA, A, paintbrush! That is five!",
     "duration_ms": 13600,
     "positive_styles": [
      "same singer",
@@ -159,7 +159,7 @@
     ]
    },
    {
-    "text": "[Outro]\nA and I say ay!",
+    "text": "[Outro]\nA and I say A!",
     "duration_ms": 4500,
     "positive_styles": [
      "same singer",

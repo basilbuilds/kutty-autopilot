@@ -3,7 +3,7 @@
  "name": "oo-song",
  "sound": "oo",
  "soundId": "oo2",
- "sing": "oo",
+ "sing": "ooh",
  "soundColor": "#FF3D5F",
  "letters": [
   {
@@ -130,7 +130,7 @@
   "model_id": "music_v2_5",
   "chunks": [
    {
-    "text": "[Verse]\nO and O, what do they say? Oo!\nLook up high, the moon is on its way!\nRound and bright, we say ooo!\nO and O together say oo!",
+    "text": "[Verse]\nO and O, what do they say? Ooh!\nLook up high, the moon is on its way!\nRound and bright, we say ooh!\nO and O together say ooh!",
     "duration_ms": 11000,
     "positive_styles": [
      "cheerful children's nursery song",
@@ -157,7 +157,7 @@
     ]
    },
    {
-    "text": "[Chorus]\nOo, oo, moon! Oo, oo, spoon!\nOo, oo, boot! Oo, oo, broom!\nOo, oo, balloon! Oo, oo, scooter!",
+    "text": "[Chorus]\nOoh, ooh, moon! Ooh, ooh, spoon!\nOoh, ooh, boot! Ooh, ooh, broom!\nOoh, ooh, balloon! Ooh, ooh, scooter!",
     "duration_ms": 9000,
     "positive_styles": [
      "same singer",
@@ -171,7 +171,7 @@
     ]
    },
    {
-    "text": "[Outro]\nO and O say oo!",
+    "text": "[Outro]\nO and O say ooh!",
     "duration_ms": 5000,
     "positive_styles": [
      "soft ending",

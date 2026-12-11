@@ -209,12 +209,23 @@ def prepare(spec, out):
     else:
         plan = {'model_id': spec['song'].get('model_id', 'music_v2_5'), 'chunks': spec['song']['chunks']}
         json.dump(plan, open(os.path.join(work, 'song.plan.json'), 'w'), ensure_ascii=False)
+        # up to SONG_TAKES takes (pipeline/daily.py: 3 on a slot's first attempt, 2 on its second); each is heard back
+        # and judged against the lyrics, and only a clean one is used (pipeline/music.py judge)
         r = subprocess.run(['python3', os.path.join(ROOT, 'pipeline', 'music.py'), '--plan', os.path.join(work, 'song.plan.json'),
-                            '--out', os.path.join(work, 'song.mp3'), '--stt', os.path.join(work, 'song.stt.json'), '--takes', '2'])
+                            '--out', os.path.join(work, 'song.mp3'), '--stt', os.path.join(work, 'song.stt.json'),
+                            '--takes', os.environ.get('SONG_TAKES', '3'), '--spec', os.path.join(work, 'spec.json')])
         if r.returncode == 3:
             fail(3, 'out of music credits')
         if r.returncode:
-            fail(4, 'no clean song take')
+            # what each take got wrong goes into report.json: pipeline/daily.py gives it to the writer for the next attempt
+            takes_p = os.path.join(work, 'song.takes.json')
+            takes = json.load(open(takes_p)) if os.path.exists(takes_p) else []
+            warnings = [f'no clean take in {len(takes)} take(s) of these lyrics (each heard back with speech-to-text):']
+            for t in takes:
+                warnings.append(f'take {t["take"]}: ' + '; '.join(t['problems']))
+            json.dump({'kind': 'song', 'warnings': warnings, 'takes': takes}, open(os.path.join(out, 'report.json'), 'w'),
+                      ensure_ascii=False, indent=1)
+            fail(4, 'no clean song take: ' + ' | '.join(warnings[1:]))
     tl = cuesmod.build(work)
     return work, tl
 
@@ -288,7 +299,7 @@ def mix(work, silent, out_mp4, tl, spec):
         parts.append(f'[{i + 2}:a]volume={vol},adelay={ms}|{ms}[p{i}]')
     dur = tl['duration']
     fc = ';'.join(parts) + ';[1:a]' + ''.join(f'[p{i}]' for i in range(len(pops))) + \
-        f'amix=inputs={len(pops) + 1}:normalize=0,atrim=0:{dur},afade=t=out:st={dur - 0.6}:d=0.6,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]'
+        f'amix=inputs={len(pops) + 1}:normalize=0,apad=whole_dur={dur},atrim=0:{dur},afade=t=out:st={dur - 0.6}:d=0.6,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]'
     args += ['-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '17',
              '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', '-shortest', out_mp4]
     run(args)
@@ -319,6 +330,9 @@ def _pic_px(i):
 
 def _label(i):
     return (i.get('text') or i['name'])[:40]
+
+
+FADING_FX = {'zzz'}   # gag things that fade by design (the sleeping baby's zzz drifts up and fades)
 
 
 def probe_checks(work, spec=None):
@@ -421,8 +435,36 @@ def probe_checks(work, spec=None):
             seen[k] = t
         if gag_at is None and t < walk and (props or any(i['name'].startswith('gag:') for i in vis if i['role'] == 'mark')):
             gag_at = t
-    # the stills: every card and word picture in them fully shown (not fading, not mid-pop)
+    # the sky and the scenery (2026-12-11): see-through clouds drifting over the sun read as ghosted, oars ran off the
+    # frame at x 10 and 1030, a burst sat on the Kovalam lighthouse; render.mjs probes the sun, the clouds and the oars
+    # as role "sky"
+    sky_hits, oars_out, burst_decor = [], [], []
+    for f in frames:
+        t, items = f['t'], f['items']
+        shown = [i for i in items if i.get('alpha', 1) >= 0.15 and i.get('box')]
+        suns = [i for i in shown if i['role'] == 'sky' and i['name'] == 'sun']
+        for c in [i for i in shown if i['role'] == 'sky' and i['name'] == 'cloud']:
+            for sn in suns:
+                # the probe's sun box is its glow (1.6 times the disc): clouds pass under the glow's faint edge by design
+                x0, y0, x1, y1 = sn['box']; cx, cy, r = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2 / 1.6
+                if _hit(c['box'], [cx - r, cy - r, cx + r, cy + r], 0):
+                    sky_hits.append(f'a cloud over the sun at {t:.1f} s')
+        for o in [i for i in shown if i['role'] == 'sky' and i['name'] == 'oar']:
+            if o['box'][0] < 60 or o['box'][2] > 1020:
+                oars_out.append(f"oar at {t:.1f} s {[round(v) for v in o['box']]}")
+        marks = [i for i in shown if i['role'] == 'mark' and i['name'].startswith('burst:')]
+        for b in marks:
+            for d in [i for i in shown if i['role'] == 'decor' and i['name'] == 'lighthouse']:
+                if _hit(b['box'], d['box']):
+                    burst_decor.append(f"{b['name']} over the lighthouse at {t:.1f} s")
+    # the stills: every card and word picture in them fully shown (not fading, not mid-pop), and the gag's things
+    # (the coconut was a ghosted blob in the 11 Dec still)
     unsettled = []
+    for f in still_frames:
+        for i in f['items']:
+            if i.get('box') and i['role'] == 'prop' and i.get('group') == 'gag' and i['name'] not in FADING_FX \
+                    and 0.06 < i.get('alpha', 1) < 0.9:
+                unsettled.append(f"the gag's {i['name']} at {f['t']:.2f} s (alpha {i.get('alpha')})")
     for f in still_frames:
         for i in f['items']:
             if not i.get('box') or not (i['role'] == 'cardbox' or (i['role'] == 'prop' and (i.get('group') or '').startswith('word:'))):
@@ -452,6 +494,9 @@ def probe_checks(work, spec=None):
         'scenery_clear': {'ok': not decor_hits, 'overlaps': few(decor_hits)},
         'pictures_clear_of_letters': {'ok': not pic_letter, 'overlaps': few(pic_letter)},
         'stills_settled': {'ok': bool(still_frames) and not unsettled, 'unsettled': few(unsettled), 'stills': len(still_frames)},
+        'sky_clear': {'ok': not sky_hits, 'overlaps': few(sorted(set(sky_hits)))},
+        'oars_in_frame': {'ok': not oars_out, 'outside': few(oars_out)},
+        'bursts_clear_of_scenery': {'ok': not burst_decor, 'overlaps': few(burst_decor)},
     }
 
 

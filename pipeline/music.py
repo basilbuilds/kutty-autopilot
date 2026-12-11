@@ -3,22 +3,37 @@
 ElevenLabs speech-to-text, or Whisper on the runner when that is out too. Keys: ELEVENLABS_API_KEY, GEMINI_API_KEY
 (never printed).
 
-    python3 pipeline/music.py --plan song.json --out song.mp3 --stt song.stt.json [--takes 2]
+    python3 pipeline/music.py --plan song.json --out song.mp3 --stt song.stt.json [--takes 3] [--spec spec.json]
 
 song.json: {"model_id": "music_v2_5", "chunks": [{"text": "[Verse]\\n...", "duration_ms": 11000,
             "positive_styles": [...], "negative_styles": [...]}, ...]}  (ElevenLabs composition plan; for Lyria the same
             plan becomes a prompt with the styles and the lyrics under timestamps)
-Each take is transcribed (word times). A take containing a word children must never hear is thrown away and another
-is made (up to --takes). Prints what was heard and the lyric words that were not.
+Each take is transcribed (word times) and lined up with the lyrics (engines/song/cues.py, given --spec). A take is
+used only when it is clean (judge()): every cue line and picture word heard, every letter name of the "O and W"
+lines heard, no letter the song does not have ("O-N-W" for "O and W": the 11 Dec song was held for it), no word in
+another language ("började" in the 9 Dec march), at most MAX_EXTRA heard words that are not in the lyrics, and no word
+children must never hear. Until 2026-12-11 any take without a bad word was used, and every song of 8 to 11 Dec was
+held by the review for words the singer garbled or a line it dropped ("owl", "balloon"). Up to --takes takes are made;
+the first clean one is used. With none, exit 4 and work/song.takes.json says what each take got wrong (make.py puts
+it in report.json, so the writer hears it).
+Credits: a take costs about 320 ElevenLabs credits (Dec 2026). The voices of the games and stories need about
+VOICE_PER_DAY a day, so a take is made only when the credits left after it still cover them until the monthly reset.
 Lyria needs a paid Gemini API tier (the free tier allows 0 songs a day): until then a song out of ElevenLabs credits
 exits 3 and the pipeline makes a game instead.
 Exit codes: 0 ok, 3 no music engine available (out of credits), 4 no clean take.
 """
-import argparse, base64, json, os, re, string, subprocess, sys, urllib.error, urllib.request
+import argparse, base64, json, os, re, shutil, string, subprocess, sys, urllib.error, urllib.request
 
 API = 'https://api.elevenlabs.io/v1'
 NEVER = {'shit', 'shits', 'shitty', 'fuck', 'fucking', 'bitch', 'ass', 'damn', 'sex', 'sexy', 'kill', 'dick', 'crap', 'hell', 'piss', 'slut', 'whore'}
 NEED = 900   # credits for one take and its transcript, with room to spare (a 25 s take cost about 300 on 2026-11-27)
+VOICE_PER_DAY = 250   # credits a day the game and story voices need (Dec 2026: 44 to 200 a day), kept until the reset
+MAX_EXTRA = 3        # heard words that are in no lyric line (a garbled word, a line sung twice) a clean take may have
+# a sound sung as a letter's name is right only where the name is the sound: "Ee" heard as "E", "oh" as "O"; the oo
+# song of 10 Dec was sung "O and O, moon" for "Oo, oo, moon", which teaches the letter names instead of the sound
+NAME_IS_SOUND = {'ee': 'e', 'oa': 'o', 'ai': 'a', 'ck': 'k', 'oo': 'u', 'c': 'k', 'k': 'k'}
+FILLER = {'oh', 'ooh', 'ah', 'aah', 'yeah', 'hey', 'la', 'na', 'mm', 'hmm', 'woo', 'whoa', 'uh', 'yay', 'wow'}
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def key():
@@ -28,14 +43,27 @@ def key():
     return k
 
 
-def left():
-    """ElevenLabs credits left (0 when there is no key or the account cannot be read)"""
+def account():
+    """(credits left, days until the monthly reset); (0, 0) when there is no key or the account cannot be read"""
+    import time
     try:
         req = urllib.request.Request(API + '/user/subscription', headers={'xi-api-key': key()})
         d = json.loads(urllib.request.urlopen(req, timeout=30).read())
-        return d['character_limit'] - d['character_count']
-    except (Unavailable, urllib.error.URLError, KeyError, ValueError):
-        return 0
+        reset = d.get('next_character_count_reset_unix') or 0
+        return d['character_limit'] - d['character_count'], max(0, (reset - time.time()) / 86400)
+    except (Unavailable, urllib.error.URLError, KeyError, ValueError, TypeError):
+        return 0, 0
+
+
+def left():
+    """ElevenLabs credits left (0 when there is no key or the account cannot be read)"""
+    return account()[0]
+
+
+def spare():
+    """credits a song take may use: what is left after the voices' share until the reset (VOICE_PER_DAY a day)"""
+    n, days = account()
+    return n - int(VOICE_PER_DAY * days), n
 
 
 def compose(plan, out):
@@ -152,53 +180,145 @@ def lyric_words(plan):
     return [w for w in ws if w]
 
 
+def _cues():
+    sys.path.insert(0, os.path.join(ROOT, 'engines', 'song'))
+    import cues
+    return cues
+
+
+def judge(spec, stt):
+    """a take as heard, against the spec's lyrics: (problems, score). Any problem keeps the take out of a video (the
+    reviewer reads the same speech-to-text and fails it); the score (fewer problems, more lyric words heard, fewer
+    extra words) picks the least bad take for the report."""
+    C = _cues()
+    spec = dict(spec, song={'chunks': spec['song']['chunks']})
+    lyr, heard = C.lyric_tokens(spec), C.heard_tokens(stt)
+    # one lyric word heard as two ("Goodnight" as "Good night"): joined before the alignment
+    words = {t['n'] for t in lyr}
+    k = 0
+    while k < len(heard) - 1:
+        a, b = heard[k], heard[k + 1]
+        if a['n'] + b['n'] in words and a['n'] not in words and b['n'] not in words:
+            heard[k:k + 2] = [{'text': a['text'] + b['text'], 'n': a['n'] + b['n'], 'start': a['start'], 'end': b['end']}]
+        k += 1
+    pairs = C.align(lyr, heard, spec)
+    used = {j for j, _, _ in pairs.values()}
+    lines = {}
+    for t in lyr:
+        lines.setdefault(t['line'], []).append(t['text'])
+    line_of = lambda i: ' '.join(lines[lyr[i]['line']]).strip(' ,!?.')
+    probs = []
+    _, at, _ = C.locate(spec)
+    for name, phrase in C.plan_of(spec):
+        if name not in at:
+            continue
+        a, b = at[name]
+        if name.startswith('word:'):
+            # the picture word itself, not only the sound sung before it ("Ow, ow, owl" heard as "Ow, ow, ow")
+            w = C.norm(name[5:])
+            idx = [i for i in range(a, b + 1) if lyr[i]['n'] == w] or [b]
+            if any(i not in pairs for i in idx):
+                probs.append(f'the word "{name[5:]}" was not heard (line "{line_of(idx[0])}")')
+        elif a not in pairs:
+            probs.append(f'the {name} line was not heard ("{line_of(a)}")')
+    letters = {l['g'].lower() for l in spec.get('letters') or []}
+    ok_name = NAME_IS_SOUND.get(spec.get('sound'), '')
+    for i, (j, _, _) in pairs.items():
+        raw, got = lyr[i]['text'].strip(string.punctuation), heard[j]['text'].strip(string.punctuation)
+        if not (len(raw) == 1 and raw.isupper()) and C.is_sound(lyr[i]['n'], spec) and len(got) == 1 and got.isupper() \
+                and got.lower() != ok_name:
+            probs.append(f'the sound "{raw}" was sung as the letter name {got} (line "{line_of(i)}", at {heard[j]["start"]:.1f} s)')
+    for i, t in enumerate(lyr):
+        raw = t['text'].strip(string.punctuation)
+        if len(raw) == 1 and raw.isupper() and t['n'] in letters and i not in pairs:
+            probs.append(f'the letter {raw} in "{line_of(i)}" was not heard')
+    extra = []
+    for j, h in enumerate(heard):
+        raw = h['text'].strip(string.punctuation + '“”‘’')
+        if re.search(r'[^\x00-\x7f]', raw):
+            probs.append(f'"{raw}" was heard: not an English word (at {h["start"]:.1f} s)')
+            continue
+        if len(raw) == 1 and raw.isalpha() and raw.lower() not in ('a', 'i') and raw.lower() not in letters \
+                and not C.is_sound(raw.lower(), spec):
+            probs.append(f'the letter {raw.upper()} was heard, and the song has no {raw.upper()} (at {h["start"]:.1f} s: '
+                         f'"and" sung so fast it is heard as a letter)')
+            continue
+        if j not in used and h['n'] not in FILLER and not C.is_sound(h['n'], spec):
+            extra.append(raw)
+    if len(extra) > MAX_EXTRA:
+        probs.append(f'{len(extra)} heard words are in no lyric line: {", ".join(extra[:8])}')
+    heard_share = len(pairs) / max(1, len(lyr))
+    bad = sorted({h['n'] for h in heard} & NEVER)
+    if bad:
+        probs.insert(0, f'heard as {", ".join(bad)}')
+    return probs, (len(probs), -round(heard_share, 3), len(extra))
+
+
+def make_take(plan, out):
+    """one take into out: ElevenLabs Music, or Lyria when ElevenLabs cannot (out of credits or the voices' share)"""
+    try:
+        room, n = spare()
+        if room >= NEED:
+            try:
+                compose(plan, out)
+                return
+            except urllib.error.HTTPError as e:
+                if e.code not in (401, 402, 403, 429):
+                    raise
+                raise Unavailable(f'ElevenLabs HTTP {e.code}')
+        print(f'ElevenLabs credits kept for the voices ({n} left, {max(0, n - room)} kept for the game and story voices '
+              f'until the reset): trying Google Lyria', file=sys.stderr)
+        raise Unavailable('ElevenLabs credits')
+    except Unavailable as e:
+        try:
+            lyria(plan, out)
+        except Unavailable as g:
+            raise Unavailable(f'no music engine: {e}; {g}')
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--plan', required=True); a.add_argument('--out', required=True); a.add_argument('--stt', required=True)
-    a.add_argument('--takes', type=int, default=2)
+    a.add_argument('--takes', type=int, default=3)
+    a.add_argument('--spec', help='the song spec (letters, words, cues): each take is judged against its lyrics')
     o = a.parse_args()
     plan = json.load(open(o.plan))
+    spec = json.load(open(o.spec)) if o.spec else None
+    base, ext = os.path.splitext(o.out)
+    report = []
     for n in range(o.takes):
+        mp3, stt_path = f'{base}.take{n + 1}{ext}', f'{os.path.splitext(o.stt)[0]}.take{n + 1}.json'
         try:
-            credits = left()
-            if credits >= NEED:
-                try:
-                    compose(plan, o.out)
-                except urllib.error.HTTPError as e:
-                    if e.code not in (401, 402, 403, 429):
-                        raise
-                    raise Unavailable(f'ElevenLabs HTTP {e.code}')
-            else:
-                print(f'ElevenLabs credits too low for a song ({credits} left): trying Google Lyria', file=sys.stderr)
-                raise Unavailable('ElevenLabs credits')
+            make_take(plan, mp3)
         except Unavailable as e:
-            try:
-                lyria(plan, o.out)
-            except Unavailable as g:
-                print(f'no music engine: {e}; {g}', file=sys.stderr)
+            print(e, file=sys.stderr)
+            if not report:
                 sys.exit(3)
-            except (RuntimeError, urllib.error.URLError, subprocess.CalledProcessError) as g:
-                print(f'take {n + 1} failed: {g}', file=sys.stderr)
-                continue
-        except (urllib.error.URLError, RuntimeError) as e:
+            break   # no credits for another take: the takes made so far are judged below
+        except (urllib.error.URLError, RuntimeError, subprocess.CalledProcessError) as e:
             print(f'take {n + 1} failed: {e}', file=sys.stderr)
             continue
         try:
-            d = hear(o.out, o.stt)
+            d = hear(mp3, stt_path)
         except Exception as e:   # noqa: BLE001  (Whisper's install or model download)
             print(f'take {n + 1}: could not hear it back: {e}', file=sys.stderr)
             continue
-        words = [w for w in d.get('words', []) if w.get('type', 'word') == 'word']
-        heard = {re.sub(r'[^a-z]', '', w['text'].lower().split('-')[-1]) for w in words}
-        bad = sorted(heard & NEVER)
         print(f'take {n + 1} heard: {d.get("text", "")}')
-        missing = sorted({w for w in lyric_words(plan) if re.sub(r'[^a-z]', '', w) not in heard and not re.fullmatch(r's+h*|s+', w)})
-        if missing:
-            print('  not heard (sung words are often misheard):', ', '.join(missing))
-        if bad:
-            print(f'  thrown away: heard as {", ".join(bad)}', file=sys.stderr)
-            continue
+        if spec:
+            probs, score = judge(spec, d)
+        else:
+            heard = {re.sub(r'[^a-z]', '', w['text'].lower().split('-')[-1]) for w in d.get('words', []) if w.get('type', 'word') == 'word'}
+            probs, score = ([f'heard as {", ".join(sorted(heard & NEVER))}'] if heard & NEVER else []), (0,)
+        report.append({'take': n + 1, 'heard': d.get('text', ''), 'problems': probs, 'score': list(score)})
+        if not probs:
+            shutil.copy(mp3, o.out); shutil.copy(stt_path, o.stt)
+            print(f'take {n + 1} is clean: used')
+            break
+        print(f'  take {n + 1} not used:', *probs, sep='\n    ')
+    json.dump(report, open(base + '.takes.json', 'w'), ensure_ascii=False, indent=1)
+    if report and not report[-1]['problems']:
         sys.exit(0)
+    print(f'no clean take in {len(report)} take(s)', file=sys.stderr)
     sys.exit(4)
 
 
