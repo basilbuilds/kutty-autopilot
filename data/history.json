@@ -917,6 +917,10 @@
    "lang": "ml"
   },
   "status": "made",
-  "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with p, one does not: popcorn, purse, dog, pig: the odd one is dog (it starts with d); three pictures start with t, one does not: flute, tree, tent, tub: the odd one is flute (it starts with f)"
+  "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with p, one does not: popcorn, purse, dog, pig: the odd one is dog (it starts with d); three pictures start with t, one does not: flute, tree, tent, tub: the odd one is flute (it starts with f)",
+  "claim": {
+   "run": "48650455705",
+   "at": "2026-12-11T01:30:00Z"
+  }
  }
 ]
