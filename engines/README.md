@@ -4,7 +4,7 @@
 |---|---|---|
 | `game/` | a phonics sound game in five formats (first sound, odd one out, blend, which letter, ending sound), one a day, about 30 s | the app's pictures and letters, a teacher voice, a countdown, the answer |
 | `song/` | a letter-friends song for one sound (sh, ch, th...) in one of eight styles, about 25 s | two letters as characters, a gag, a walk past the app's words, a sung song |
-| `story/` | a 3D story for parents in one of eight formats, about 20 s | Ammu, Amma and Papa in a Kerala home, props from a library, the app on a phone |
+| `story/` | a 3D story for parents in one of eight formats, about 20 s | props, animals and picture cards from a library in a Kerala garden or on the sea (no people since 2026-12-11), the narrator and Ammu's voice, the app screen |
 
 ## The contract every engine keeps
 

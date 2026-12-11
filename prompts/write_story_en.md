@@ -40,6 +40,10 @@ captions are English only: no Malayalam letters anywhere except those sound-only
 Follow the format's shape and its shots (its example lines are Malayalam: write yours in English). Line numbers and
 counts there are a guide; keep its first shot, its order of events and its sets.
 
+No people on screen (Bazi 2026-12-11): never face_react, show_card, two_shot or an end_card at home, and no lines by
+Amma or Papa. The things, animals, picture cards and the app screen tell the story; the narrator speaks, and Ammu is a
+child's voice over the things. The porch is only for the Christmas story; use the garden, the sea or the night.
+
 ## Every story, whatever the format
 
 1. The hook (line 0 and the first shot): the headline (2 to 4 short English words a row) names ONLY things the first
@@ -59,7 +63,7 @@ counts there are a guide; keep its first shot, its order of events and its sets.
 
 ## Pictures match the words
 
-- Every app word a line names is on screen while that line plays: a show_card or compare_props card, a prop, or the
+- Every app word a line names is on screen while that line plays: a compare_props card, a prop or card standee, or the
   keyword on the app screen. Do not name a word you do not show.
 - Every prop, rider, vehicle and card on screen belongs to the line it plays over (or is the hook's subject). No
   decoration: no bus or boat unless the line is about it; a payoff rider is the story's own prop.
@@ -74,7 +78,7 @@ the same number of words as "say" (in English lines they are the same words; in 
 follow their structure, but write every line in English as above. Code checks the hook, the early sound, the
 sound-only lines, the claims, the teachers and the picture-word match before anything is rendered, and sends a broken
 spec back. Then the engine lays your spec out with silent voices and sends back what does not fit: a caption card
-that takes three rows (two at most), a prop, card or picture outside the safe area, text on a face or a prop.
+that takes three rows (two at most), a prop, card or picture outside the safe area, text on a prop or card.
 
 The engine (templates, props, sets, parameters): {{engine}}
 Schema: {{schema}}

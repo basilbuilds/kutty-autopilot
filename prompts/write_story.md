@@ -30,8 +30,10 @@ Never call the sound by its Malayalam letter ("the sound is ആ"): the bridge on
 {{format}}
 
 Follow the format's shape and its shots. Line numbers and counts there are a guide; keep its first shot, its order of
-events and its sets. Vary who acts (Ammu, Amma, Papa, the narrator, the things themselves as pictures) as the format
-says; Amma and Papa speak with the narrator's voice, so give them one short line at most.
+events and its sets. No people on screen (Bazi 2026-12-11: every story of 8 to 10 Dec was held for the 3D people's
+faces): never face_react, show_card, two_shot or an end_card at home, and no lines by Amma or Papa. The things, animals,
+picture cards and the app screen tell the story; the narrator speaks, and Ammu is a child's voice over the things (her
+lines show on a mango caption card). The porch is only for the Christmas story; use the garden, the sea or the night.
 
 ## Every story, whatever the format
 
@@ -56,7 +58,7 @@ says; Amma and Papa speak with the narrator's voice, so give them one short line
 ## Pictures match the words
 
 - Every app word a line names (in English in "show", or by its Malayalam name) is on screen while that line plays: a
-  show_card or compare_props card, a prop, or the keyword on the app screen. Do not name a word you do not show.
+  compare_props card, a prop or card standee, or the keyword on the app screen. Do not name a word you do not show.
 - Every prop, rider, vehicle and card on screen belongs to the line it plays over (or is the hook's subject). No
   decoration: no bus or boat unless the line is about it; a payoff rider is the story's own prop.
 - Cue each card shot on its word ("at": "L3@apple"), so the picture changes with the voice.
@@ -69,7 +71,7 @@ Words shown on cards must be app words (list below).
 English words in English letters, and must have the same number of words as "say". Code checks the hook, the early
 sound, the claims, the teachers and the picture-word match before anything is rendered, and sends a broken spec back.
 Then the engine lays your spec out with silent voices and sends back what does not fit: a caption card that takes
-three rows (two at most), a prop, card or picture outside the safe area, text on a face or a prop.
+three rows (two at most), a prop, card or picture outside the safe area, text on a prop or card.
 
 The engine (templates, props, sets, parameters): {{engine}}
 Schema: {{schema}}

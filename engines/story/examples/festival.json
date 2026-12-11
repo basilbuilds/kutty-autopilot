@@ -3,7 +3,7 @@
  "id": "festival-c",
  "lang": "ml",
  "format": "festival",
- "note": "The Christmas format (15 December to 5 January, the app's Christmas season): the porch at night with the star lantern up; cake and candle are app words with c. Amma gives the sound, Ammu says the greeting.",
+ "note": "The Christmas format (15 December to 5 January, the app's Christmas season): the porch at night with the star lantern up; cake and candle are app words with c. The narrator gives the sound, Ammu says the greeting. No people on screen.",
  "hook": {
   "lines": [
    "ക്രിസ്മസ്"
@@ -17,7 +17,7 @@
    "show": "അമ്മേ! ഒരു cake!"
   },
   {
-   "who": "amma",
+   "who": "narr",
    "say": "[warmly] ക്... ക്... കേൾക്കൂ.",
    "show": "ക്... ക്... കേൾക്കൂ."
   },
@@ -62,15 +62,6 @@
    }
   },
   {
-   "at": "L1",
-   "template": "face_react",
-   "params": {
-    "who": "amma",
-    "mood": "happy",
-    "set": "porch"
-   }
-  },
-  {
    "at": "L2",
    "template": "compare_props",
    "params": {
@@ -88,15 +79,6 @@
     },
     "left_card_at": "L2@cake-ഉം",
     "right_card_at": "L2@candle-ഉം,"
-   }
-  },
-  {
-   "at": "L3",
-   "template": "face_react",
-   "params": {
-    "who": "ammu",
-    "mood": "happy",
-    "set": "porch"
    }
   },
   {

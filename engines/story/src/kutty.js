@@ -105,11 +105,16 @@ function hills(g, w, y, amp, freq, phase, s, toBottom) {
   for (let x = 0; x <= w + 8; x += 8) g.lineTo(x, y - amp * (Math.sin(x / w * Math.PI * freq + phase + s) * 0.6 + Math.sin(x / w * Math.PI * freq * 2.3 + s) * 0.4));
   g.lineTo(w, toBottom ?? y + amp * 40); g.lineTo(0, toBottom ?? y + amp * 40); g.closePath(); g.fill();
 }
+// one path for the whole cloud, each puff its own sub-path, filled once: the base strip was a rounded rect with a radius
+// bigger than half its height (its corners curled into thin tails under the cloud), filled a second time over the
+// half-white puffs, so the clouds showed seams and "stray drips" (the reviewer, 2026-12-11)
 function cloud(g, x, y, r) {
-  g.beginPath(); g.arc(x, y, r, 0, 7); g.arc(x + r * 0.9, y + r * 0.2, r * 0.8, 0, 7); g.arc(x - r * 0.9, y + r * 0.25, r * 0.7, 0, 7); g.fill();
-  rrect(g, x - r * 1.5, y, r * 3.1, r * 0.85, r); g.fill();
+  const puff = (cx, cy, rr) => { g.moveTo(cx + rr, cy); g.arc(cx, cy, rr, 0, Math.PI * 2); };
+  g.beginPath(); puff(x, y, r); puff(x + r * 0.9, y + r * 0.2, r * 0.8); puff(x - r * 0.9, y + r * 0.25, r * 0.7);
+  g.roundRect(x - r * 1.5, y, r * 3.1, r * 0.85, r * 0.42);
+  g.fill('nonzero');
 }
-export function scenery(g, w, h, t = 0, { horizon = 0.58, water = 0.55, seed = 1, sunAt = null } = {}) {
+export function scenery(g, w, h, t = 0, { horizon = 0.58, water = 0.55, seed = 1, sunAt = null, cloudY = null } = {}) {
   const T = W1, v = t / 40;
   let gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, T.skyTop); gr.addColorStop(1, T.skyBottom); g.fillStyle = gr; g.fillRect(0, 0, w, h);
   const hy = h * horizon, unit = Math.min(w, h);
@@ -119,7 +124,9 @@ export function scenery(g, w, h, t = 0, { horizon = 0.58, water = 0.55, seed = 1
   circle(g, sun[0], sun[1], sr, '#FFD43B');
   }
   g.fillStyle = 'rgba(255,255,255,0.85)';
-  for (let k = 0; k < 4; k++) { const sp = 0.5 + k * 0.17; const x = (((v * sp + k * 0.29) % 1.3) - 0.15) * w; cloud(g, x, hy * (0.12 + 0.13 * k), unit * (0.05 + 0.012 * k)); }
+  // cloudY: the clouds' heights (px) when a screen needs them clear of its content (the app screen: above the game bar)
+  const ys = cloudY || [0, 1, 2, 3].map(k => hy * (0.12 + 0.13 * k));
+  ys.forEach((cy, k) => { const sp = 0.5 + k * 0.17; const x = (((v * sp + k * 0.29) % 1.3) - 0.15) * w; cloud(g, x, cy, unit * (0.05 + 0.012 * Math.min(k, 3))); });
   g.fillStyle = T.far; hills(g, w, hy, unit * 0.11, 2.2, 0.7, seed * 1.0);
   g.fillStyle = T.near; hills(g, w, hy + unit * 0.05, unit * 0.07, 3.1, 0.2, seed * 2.0);
   const wt = hy + unit * 0.06, wb = wt + (h - wt) * water;
@@ -175,13 +182,18 @@ function gameBar(g, W, progress = 0.1) {
 function heroCard(g, cx, cy, size, { scale = 1, rot = 0, glow = 0, text = 's', color = K.consonant } = {}) {
   g.save(); g.translate(cx, cy); g.rotate(rot); g.scale(scale, scale);
   if (text.length > 2) size *= 2 / text.length + 0.15;
-  g.font = LET(size); const tw = g.measureText(text).width;
-  const w = tw + size * 0.38, h = size * 1.05;
+  // the card fits the letters' own ink: "ai" (its dot) and tall letters (b, d, h, k, l, t) touched the card's top
+  // border with a fixed height (the hunt test of 2026-12-11); the ink is centred on the card
+  g.font = LET(size); g.textBaseline = 'alphabetic';
+  const m = g.measureText(text), tw = m.width;
+  const asc = m.actualBoundingBoxAscent || size * 0.7, desc = m.actualBoundingBoxDescent || 0;
+  const w = tw + size * 0.38, h = Math.max(size * 1.05, asc + desc + size * 0.32);
   shadowed(g, () => { g.fillStyle = '#fff'; rrect(g, -w / 2, -h / 2, w, h, size * 0.26); g.fill(); }, { blur: 20, y: 10, col: 'rgba(43,35,80,0.22)' });
   g.strokeStyle = color; g.lineWidth = size * 0.04; rrect(g, -w / 2, -h / 2, w, h, size * 0.26); g.stroke();
   if (glow) { g.strokeStyle = `rgba(255,194,60,${glow})`; g.lineWidth = size * 0.06; rrect(g, -w / 2 - 8, -h / 2 - 8, w + 16, h + 16, size * 0.3); g.stroke(); }
-  g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 0, -size * 0.06);
-  g.textBaseline = 'alphabetic'; g.restore();
+  g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(text, 0, (asc - desc) / 2);
+  g.restore();
+  return { w, h };
 }
 
 export const INTRO_ML = 'ഇതാ നമ്മുടെ പുതിയ കൂട്ടുകാരൻ, S എന്ന അക്ഷരം! ഇതിന്റെ ശബ്ദം കേട്ടോളൂ.';
@@ -813,7 +825,8 @@ export const APP_LAYOUT = { bar: 340, tile: 572, pill: 800, card: [884, 1094], t
 export function appLesson(g, W, H, { sound, word, parts, lt = 1, t = 0, en = false } = {}) {
   const k = W / 1080, L = APP_LAYOUT, CX = 540;   // the frame's middle (was 489, the safe area's middle, until 2026-12-01)
   g.save(); g.setTransform(k, 0, 0, k, 0, 0);
-  scenery(g, 1080, 1920, t, { horizon: 0.6, water: 0.5, sunAt: false });
+  // the clouds stay above the game bar: drifting behind the bar and the letter card they cluttered the screen (2026-12-11)
+  scenery(g, 1080, 1920, t, { horizon: 0.6, water: 0.5, sunAt: false, cloudY: [120, 215, 150] });
   const boxes = [];
   const pop = (a, d = 0.32) => { const x = clamp((lt - a) / d); return { s: x >= 1 ? 1 : 0.6 + 0.4 * elastic(x), o: clamp(x * 2.2), moving: x < 1 }; };
   // the game bar: close, progress with a star, the speaker (the app's GameFrame)
@@ -829,10 +842,10 @@ export function appLesson(g, W, H, { sound, word, parts, lt = 1, t = 0, en = fal
   const size = 250;
   g.font = LET(size * (SG.length > 2 ? 2 / SG.length + 0.15 : 1));
   const tw = g.measureText(SG).width, tsize = size * (SG.length > 2 ? 2 / SG.length + 0.15 : 1);
-  const cw = tw + tsize * 0.38 + 40, ch = 262;
   g.save(); g.globalAlpha = p1.o;
-  heroCard(g, CX, L.tile, size, { scale: p1.s, text: SG, color: SC });
+  const hc = heroCard(g, CX, L.tile, size, { scale: p1.s, text: SG, color: SC });
   g.restore();
+  const cw = tw + tsize * 0.38 + 40, ch = Math.max(262, hc.h + 12);
   boxes.push({ what: 'letter card', box: [CX - cw / 2, L.tile - ch / 2, CX + cw / 2, L.tile + ch / 2], opacity: p1.o, moving: p1.moving });
   // "In Malayalam" and the sound bridge
   const p2 = pop(0.08);

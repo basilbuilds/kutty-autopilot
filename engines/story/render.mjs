@@ -29,7 +29,10 @@ const port = server.address().port;
 
 const swift = process.env.GL ? process.env.GL === 'swiftshader' : os.platform() === 'linux';
 const lite = swift || process.env.LITE === '1';
-const args = swift ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : ['--enable-gpu', '--ignore-gpu-blocklist'];
+// on a Mac, newer headless Chromium (159) gives WebGL only through ANGLE on Metal: without it the page waits for a
+// context forever (2026-12-11)
+const args = swift ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
+  : ['--enable-gpu', '--ignore-gpu-blocklist', ...(os.platform() === 'darwin' ? ['--use-angle=metal'] : [])];
 const browser = await chromium.launch({ args });
 const page = await browser.newPage({ viewport: { width: 720, height: 1280 } });
 page.setDefaultTimeout(180000);
