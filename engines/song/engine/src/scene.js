@@ -59,23 +59,33 @@ export function paintWorld(ctx, world, t, scroll, seed = 3, opts = {}) {
       ctx.fillStyle = `rgba(255,255,255,${0.35 + 0.65 * tw})`; ctx.beginPath(); ctx.arc(x, y, 1.5 + rnd(k + 3) * 2.5, 0, Math.PI * 2); ctx.fill();
     }
   }
-  // sun with a soft glow
-  if (!w.night) {
-  // the sun and the clouds stay above the cards (y 300 to 660): nothing busy behind the text
-  const sx = W * 0.84, sy = 172, sr = unit * 0.075;
-  ctx.fillStyle = 'rgba(255,224,102,0.25)';
-  ctx.beginPath(); ctx.arc(sx, sy, sr * (1.9 + 0.08 * Math.sin(t * 2 * Math.PI * 0.4)), 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#FFD43B';
-  ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
-
+  // the sun and the clouds stay above the cards (y 300 to 660): nothing busy behind the text.
+  // The sun's glow is a warm white fading out: a flat yellow halo over the blue sky read as a muddy grey-teal disc
+  // (review 2026-12-09). The sun sits high (its glow ends at y 216) and the clouds, solid white, drift in one row
+  // under it (y 205 to 289): they pass below the sun and never over it (see-through clouds drifting over the sun
+  // looked ghosted, review 2026-12-10; clouds fading in beside it looked the same in a still).
+  // No sun where the style hangs something across the sky (the parade's bunting, Christmas lights) or makes it
+  // night (opts.noSun), and no clouds at night: faint night clouds read as leftover bars (review 2026-12-08).
+  const sx = W * 0.84, sy = 112, sr = unit * 0.06, glowR = sr * 1.6;
+  const sun = !w.night && !opts.noSun;
+  if (sun) {
+    const gl = ctx.createRadialGradient(sx, sy, sr * 0.9, sx, sy, glowR * (1 + 0.03 * Math.sin(t * 2 * Math.PI * 0.4)));
+    gl.addColorStop(0, 'rgba(255,248,214,0.75)'); gl.addColorStop(0.45, 'rgba(255,248,214,0.32)'); gl.addColorStop(1, 'rgba(255,248,214,0)');
+    ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(sx, sy, glowR * 1.03, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFD43B';
+    ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+    probeBox(ctx, 'sun', sx - glowR, sy - glowR, sx + glowR, sy + glowR, { role: 'sky' });
   }
-  // clouds drifting (and a little parallax with the walk)
-  ctx.fillStyle = w.night ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.9)';
-  for (let k = 0; k < 4; k++) {
-    const speed = 14 + k * 5;
-    const span = W * 1.4;
-    const x = ((k * 0.29 * span + t * speed + scroll * 0.06 * (k + 1)) % span);
-    cloud(ctx, W * 1.15 - x, k % 2 ? 214 : 118, unit * (0.045 + 0.008 * k));
+  if (!w.night && !opts.noClouds) {
+    // clouds drifting left (and a little parallax with the walk); a cloud reaches r above its middle and 0.85 r below
+    ctx.fillStyle = '#FFFFFF';
+    for (let k = 0; k < 4; k++) {
+      const r = unit * (0.033 + 0.003 * k), y = 250;
+      const span = W * 1.4, speed = 14 + k * 5;
+      const x = W * 1.15 - ((k * 0.29 * span + t * speed + scroll * 0.06 * (k + 1)) % span);
+      cloud(ctx, x, y, r);
+      probeBox(ctx, 'cloud', x - r * 1.6, y - r, x + r * 1.7, y + r * 0.85, { role: 'sky' });
+    }
   }
 
   // something behind the hills (a gag's moon rising)
@@ -84,7 +94,7 @@ export function paintWorld(ctx, world, t, scroll, seed = 3, opts = {}) {
   ctx.fillStyle = w.far; hills(ctx, HORIZON, unit * 0.11, 2.2, 0.7, seed, scroll * 0.15); ctx.fill();
   // short (its lamp stays under the cards) and far left (clear of the bursts left of the pair)
   // (only in a gag's world: after the gag the pictures come left of the pair, where it stands)
-  if (w.decor === 'kovalam' && opts.landmark) asRole('decor', null, () => lighthouse(ctx, 150 - scroll * 0.05, HORIZON + 10, 200));
+  if (w.decor === 'kovalam' && opts.landmark) asRole('decor', null, () => lighthouse(ctx, 104 - scroll * 0.05, HORIZON + 10, 200));
   ctx.fillStyle = w.near; hills(ctx, HORIZON + unit * 0.05, unit * 0.07, 3.1, 0.2, seed * 2, scroll * 0.3); ctx.fill();
 
   if (opts.river) {
@@ -129,6 +139,9 @@ export function paintWorld(ctx, world, t, scroll, seed = 3, opts = {}) {
     const span = W + 200;
     const x = ((rnd(k) * span - scroll) % span + span) % span - 100;
     const y = (w.water ? WATER_BOTTOM + 40 : GROUND_TOP + 60) + rnd(k + 50) * (H - 300 - (w.water ? WATER_BOTTOM : GROUND_TOP));
+    // none where the store badges come (from the recap on): a flower peeking out at a badge's edge read as a speck on
+    // it (review 2026-12-12)
+    if (x > 170 && x < 910 && y > 1455 && y < 1615) continue;
     if (sand) { ctx.fillStyle = 'rgba(160,110,40,0.18)'; ctx.beginPath(); ctx.ellipse(x, y, 7, 4, 0, 0, Math.PI * 2); ctx.fill(); }
     else {
       ctx.fillStyle = ['#FFF3A8', '#FFFFFF', '#FFB3C7'][k % 3];

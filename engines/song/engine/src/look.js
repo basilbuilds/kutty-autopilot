@@ -4,7 +4,7 @@
 //             still: the letters stay on their spots and dance; the words come to them
 //   present   how each word's picture appears while it is sung:
 //             disc     a white circle right of the pair (sky, sand, ground) or on the water left of it (sea, jump)
-//             rosette  a parade rosette with ribbons, planted on the street (it marches past with the ground)
+//             rosette  a parade rosette, planted on the street (it marches past with the ground)
 //             glow     a glowing bubble rising in the middle of the night sky, one at a time
 //             spot     slammed into a spotlight in the middle, rays turning on the beat, one at a time
 //             tiles    a numbered tile (1, 2, 3...) in a centred grid above the letters; the tiles stay
@@ -49,8 +49,11 @@ export function nightTint(ctx, W, H, horizon) {
 export function stars(ctx, t, W, horizon, n = 26) {
   // big soft four-point stars twinkling in the sky, away from the middle (the pictures) and the cards' centre
   ctx.save();
-  for (let k = 0; k < n; k++) {
+  for (let k = 0; k < n * 2; k++) {
     const x = 30 + rnd(k + 301) * (W - 60), y = 60 + rnd(k + 517) * (horizon - 140);
+    // only above the cards and at the sides: a star half hidden behind a card or the gag's sign read as a glitch
+    // (review 2026-12-08); twice the tries, so about as many stars show
+    if (y > 280 && x > 170 && x < 910) continue;
     const tw = 0.55 + 0.45 * Math.sin(t * (1.6 + rnd(k) * 1.4) + k * 1.7);
     const r = 5 + rnd(k + 77) * 9;
     ctx.fillStyle = `rgba(255,246,200,${0.35 + 0.6 * tw})`;
@@ -136,7 +139,7 @@ export function starLantern(ctx, t, x, y, R) {
 // standing in it. (x0, x1) the hull's ends, y its rail. Oars dip on `phase`.
 export function snakeBoat(ctx, t, x0, x1, y, bob) {
   ctx.save(); ctx.translate(0, bob);
-  const H = 92;
+  const H = 80;   // (92 touched the store badges under it from the recap on: review 2026-12-11)
   // hull
   ctx.beginPath();
   ctx.moveTo(x0 + 40, y);
@@ -166,11 +169,13 @@ export function snakeBoat(ctx, t, x0, x1, y, bob) {
   ctx.restore();
   probeBox(ctx, 'snake-boat', x0 - 70, y - 262 + bob, x1 + 70, y + H + bob, { role: 'decor' });
 }
-// an oar from a hand into the water beside the boat; phase 0..2pi is one stroke
-export function oar(ctx, hand, side, phase, waterY) {
+// an oar from a hand into the water beside the boat; phase 0..2pi is one stroke. The blade stays inside x 70 to 1010
+// (on a wide pair it reached x 10 and 1030, cut by the frame: review 2026-12-11), and the hand is drawn again over the
+// shaft (hr: its radius, the letter's hand size) so the letter holds the oar instead of the oar floating over its hand.
+export function oar(ctx, hand, side, phase, waterY, hr = 0) {
   if (!hand) return;
   const reach = Math.cos(phase), dip = Math.max(0, Math.sin(phase));
-  const bx = hand.x + side * (90 + 40 * reach), by = waterY + 20 + dip * 40;
+  const bx = clamp(hand.x + side * (90 + 40 * reach), 70 + 48, 1010 - 48), by = waterY + 20 + dip * 40;
   ctx.save();
   ctx.strokeStyle = '#8A5A2B'; ctx.lineWidth = 12; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(hand.x, hand.y); ctx.lineTo(bx, by); ctx.stroke();
@@ -178,6 +183,11 @@ export function oar(ctx, hand, side, phase, waterY) {
   ctx.translate(bx, by); ctx.rotate(a);
   ctx.fillStyle = '#A8743E'; ctx.beginPath(); ctx.ellipse(10, 0, 34, 15, 0, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
+  if (hr > 0) {
+    ctx.save(); ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = K.ink; ctx.lineWidth = hr * 0.22;
+    ctx.beginPath(); ctx.arc(hand.x, hand.y, hr, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
+  }
+  probeBox(ctx, 'oar', Math.min(hand.x, bx - 48), Math.min(hand.y, by - 20), Math.max(hand.x, bx + 48), by + 20, { role: 'sky' });
 }
 
 // ---------- chant: rays turning behind the spotlight, pulsing on the beat
@@ -236,13 +246,10 @@ export function disc(ctx, x, y, R, lip, a = 1) {
   ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 }
-// a parade rosette: a scalloped ring in two colours, ribbons hanging under it, a white middle
+// a parade rosette: a scalloped ring in two colours and a white middle. (Its ribbons hung mostly behind the ring, so
+// only their tips showed under it, a "stray yellow tail" in every word still: review 2026-12-09. They are gone.)
 export function rosette(ctx, x, y, R, c1, c2, t, a = 1) {
   ctx.save(); ctx.globalAlpha *= a;
-  for (const [dx, col] of [[-1, c1], [1, c2]]) {   // ribbons
-    ctx.fillStyle = col; ctx.save(); ctx.translate(x + dx * R * 0.28, y + R * 0.6); ctx.rotate(dx * 0.18 + Math.sin(t * 4 + dx) * 0.05);
-    ctx.beginPath(); ctx.moveTo(-R * 0.17, 0); ctx.lineTo(R * 0.17, 0); ctx.lineTo(R * 0.17, R * 0.5); ctx.lineTo(0, R * 0.38); ctx.lineTo(-R * 0.17, R * 0.5); ctx.closePath(); ctx.fill(); ctx.restore();
-  }
   const n = 18;
   ctx.fillStyle = c1; ctx.beginPath();
   for (let i = 0; i <= n * 2; i++) { const ang = i / (n * 2) * Math.PI * 2, rr = i % 2 ? R * 0.94 : R * 1.06; i ? ctx.lineTo(x + Math.cos(ang) * rr, y + Math.sin(ang) * rr) : ctx.moveTo(x + Math.cos(ang) * rr, y + Math.sin(ang) * rr); }

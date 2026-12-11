@@ -75,36 +75,56 @@ export function card(ctx, x, y, scale, lines, lip, opts = {}) {
   return { w: w * scale, h: h * scale };
 }
 
-// A comic starburst with a word in it ("sh!"), kept inside the safe area
+// A comic starburst with a word in it ("sh!"), kept inside the safe area. It is as big as its words need: a long word
+// gets a smaller font (down to 66 px) and a wider burst, so it never spills out ("drip drop!" ran past both ends of a
+// fixed-size burst, its "d" at x 55: review 2026-12-12). parts may also be a list of lines (each a list of parts):
+// two short lines read bigger than one long one.
 export function burst(ctx, x, y, s, parts, opts = {}) {
   if (s <= 0.01) return;
   const R = 120, spikes = 12;
-  const hw = (R * 1.25 + 8) * s, hh = (R + 8) * s;
+  // no sound bar under the letters in a burst: tilted with the burst it ran through the bottom of the word and read as
+  // a stray pink bar (review 2026-12-11)
+  const lines = (Array.isArray(parts[0]) ? parts : [parts]).map(l => l.map(p => ({ ...p, mark: false })));
+  const tw0 = Math.max(...lines.map(l => measureParts(ctx, l, '700 92px Andika')));
+  const fs = Math.round(clamp(92 * 300 / Math.max(1, tw0), 66, 92)), tw = tw0 * fs / 92, lh = fs * 1.02, n = lines.length;
+  // the words must fit inside the spikes' inner points (0.72 of the radii): one line at the height of its letters (0.93
+  // of the inner width there); a block of lines inside an inner ellipse 1.35 times its half height
+  let kx, ky = 1;
+  if (n === 1) kx = Math.max(1.25, (tw / 2 + 12) / 0.93 / (R * 0.72));
+  else {
+    const ryIn = (n * lh / 2) * 1.35 + 8, f = Math.sqrt(1 - Math.pow((n * lh / 2) / ryIn, 2));
+    ky = Math.max(1, ryIn / (R * 0.72)); kx = Math.max(1.25, (tw / 2 + 12) / f / (R * 0.72));
+  }
+  const hw = (R * kx + 8) * s, hh = (R * ky + 8) * s;
   x = clamp(x, SAFE.x0 + hw, SAFE.x1 - hw); y = clamp(y, SAFE.y0 + hh, SAFE.y1 - hh);
-  probeMark('burst:' + parts.map(p => p.text).join(''), Math.min(1, s * 2 - 0.6), { box: [x - hw, y - hh, x + hw, y + hh].map(Math.round) });
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(opts.rot ?? -0.12);
+  probeMark('burst:' + lines.map(l => l.map(p => p.text).join('')).join(' '), Math.min(1, s * 2 - 0.6), { box: [x - hw, y - hh, x + hw, y + hh].map(Math.round) });
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(opts.rot ?? (kx > 1.4 ? -0.06 : -0.12));
   ctx.beginPath();
   for (let i = 0; i <= spikes * 2; i++) {
     const a = i / (spikes * 2) * Math.PI * 2, rr = i % 2 ? R * 0.72 : R;
-    i ? ctx.lineTo(Math.cos(a) * rr * 1.25, Math.sin(a) * rr) : ctx.moveTo(Math.cos(a) * rr * 1.25, Math.sin(a) * rr);
+    i ? ctx.lineTo(Math.cos(a) * rr * kx, Math.sin(a) * rr * ky) : ctx.moveTo(Math.cos(a) * rr * kx, Math.sin(a) * rr * ky);
   }
   ctx.closePath();
   ctx.fillStyle = '#FFFFFF'; ctx.fill();
   ctx.lineWidth = 9; ctx.strokeStyle = opts.edge || K.hibiscus; ctx.lineJoin = 'round'; ctx.stroke();
-  drawParts(ctx, parts, 0, 30, '700 92px Andika');
+  // each line's baseline: the block centred on the burst (one line sits as it always did, baseline 30 at 92 px)
+  lines.forEach((l, i) => drawParts(ctx, l, 0, Math.round((i - (n - 1) / 2) * lh + 30 * fs / 92), `700 ${fs}px Andika`));
   ctx.restore();
 }
 
-// Little "sss" puffs floating out of a mouth
+// Little "sss" puffs floating out of a mouth. Big enough to read (76 px) and solid for most of their rise: `a` (0..1,
+// the puff's life) fades them only at its two ends and shrinks them a little, so a still never catches a pale,
+// see-through word (review 2026-12-12: small half-faded "sss", "ch" and "nnng" floating by)
 export function puff(ctx, x, y, text, color, a, s = 1) {
   if (a <= 0) return;
-  ctx.save(); ctx.font = '700 64px Andika';
-  const pw = ctx.measureText(text).width * s / 2 + 6 * s;
-  probeMark('fx:' + text, a, { box: [x - pw, y - 52 * s, x + pw, y + 18 * s].map(Math.round), kind: 'puff' });
+  const al = clamp(a * 3), sc = s * (0.78 + 0.22 * clamp(a));
+  ctx.save(); ctx.font = '700 76px Andika';
+  const pw = ctx.measureText(text).width * sc / 2 + 7 * sc;
+  probeMark('fx:' + text, al, { box: [x - pw, y - 62 * sc, x + pw, y + 20 * sc].map(Math.round), kind: 'puff' });
   ctx.restore();
-  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(s, s);
-  ctx.font = '700 64px Andika'; ctx.textAlign = 'center';
-  ctx.lineWidth = 12; ctx.lineJoin = 'round'; ctx.strokeStyle = '#FFFFFF'; ctx.strokeText(text, 0, 0);
+  ctx.save(); ctx.globalAlpha *= al; ctx.translate(x, y); ctx.scale(sc, sc);
+  ctx.font = '700 76px Andika'; ctx.textAlign = 'center';
+  ctx.lineWidth = 14; ctx.lineJoin = 'round'; ctx.strokeStyle = '#FFFFFF'; ctx.strokeText(text, 0, 0);
   ctx.fillStyle = color; ctx.fillText(text, 0, 0);
   ctx.restore();
 }
@@ -151,14 +171,24 @@ export function zzz(ctx, t, x, y, img, a = 1) {
 }
 
 // Little four-point stars bursting out of (x, y) from t0 (the answer appears)
-export function sparkles(ctx, x, y, t, t0, color = "#FFC23C", n = 9, R = 300) {
+export function sparkles(ctx, x, y, t, t0, color = "#FFC23C", n = 9, R = 300, clear = null) {
+  // four-point sparkles flying out sideways from (x, y). `clear` is the half size {hw, hh} of what they come out of (a
+  // card, a bubble): each starts just outside it, so none is ever half hidden behind it, and they fan to the left and
+  // right (never up into the sky's things or down onto the gag's). They stay solid and shrink away at the end: in the
+  // hook's still they were half faded and half hidden behind the title card, "stray ghosted bits" (review 2026-12-12).
   const u = range(t, t0, t0 + 0.7);
   if (u <= 0 || u >= 1) return;
-  probeMark('fx:sparkles', 1 - u);
-  ctx.save(); ctx.globalAlpha *= 1 - u * u;
+  probeMark('fx:sparkles', 1);
+  const hw = clear ? clear.hw : 0, hh = clear ? clear.hh : 0, m = Math.ceil(n / 2);
+  ctx.save();
   for (let k = 0; k < n; k++) {
-    const a = k / n * Math.PI * 2 + 0.3, d = easeOut(u) * R * (0.75 + 0.25 * ((k * 7) % 3) / 2), r = 26 * (1 - u * 0.6);
-    const px = x + Math.cos(a) * d * 1.25, py = y + Math.sin(a) * d * 0.55;
+    const side = k % 2 ? 1 : -1, j = Math.floor(k / 2);
+    const a = (m > 1 ? j / (m - 1) - 0.5 : 0) * 1.1, dx = Math.cos(a) * side, dy = Math.sin(a);
+    const r = 24 * (u < 0.75 ? 1 : 1 - (u - 0.75) / 0.25);
+    if (r <= 0.5) continue;
+    const start = clear ? Math.min(hw / Math.max(1e-6, Math.abs(dx)), hh / Math.max(1e-6, Math.abs(dy))) + r + 8 : 0;
+    const d = start + easeOut(u) * R * 0.3 * (0.8 + 0.2 * ((k * 7) % 3) / 2);
+    const px = clamp(x + dx * d, r + 12, 1080 - r - 12), py = y + dy * d;   // never cut by the frame's edge
     ctx.fillStyle = k % 2 ? color : '#FFFFFF'; ctx.strokeStyle = rgba(K.ink, 0.25); ctx.lineWidth = 3;
     ctx.beginPath();
     for (let i = 0; i < 8; i++) { const aa = i / 8 * Math.PI * 2, rr = i % 2 ? r * 0.35 : r; i ? ctx.lineTo(px + Math.cos(aa) * rr, py + Math.sin(aa) * rr) : ctx.moveTo(px + Math.cos(aa) * rr, py + Math.sin(aa) * rr); }
