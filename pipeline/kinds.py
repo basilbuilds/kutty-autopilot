@@ -653,6 +653,8 @@ def _shown(shot, sound, prop_word):
 
 # the shots that can carry the hook headline (they frame what they are about below it): the first shot is one of these
 HOOK_SHOTS = {'prop_in_world', 'riddle', 'hunt', 'magic', 'race', 'mystery'}
+_REVEAL = {'hunt', 'race', 'mystery', 'magic', 'riddle'}   # shots that end on their payoff (engines/story make.py REVEAL_SHOTS)
+PEOPLE_SHOTS = {'face_react', 'show_card', 'two_shot'}   # the templates that draw Amma, Papa or Ammu (none since 2026-12-11)
 # first shots that show more than the hook's one subject (the three hidden things, two racers, the word before and after)
 MULTI_SHOTS = {'hunt', 'magic', 'race'}
 
@@ -743,6 +745,18 @@ def fix_story(spec):
             if len(hit) >= 2 and hit[-1] > hit[0]:
                 l['cards'] = cards[:hit[0]] + [' '.join(cards[hit[0]:hit[-1] + 1])] + cards[hit[-1] + 1:]
     _lesson_word(spec)
+    # the payoff breathes: a reveal shot's last find (the hunt's third thing, the race's winner, the riddle's answer) came
+    # 0.9 s before the cut in the hunt test of 2026-12-11; the line it is said in gets a 0.7 s pause after it
+    shots = spec.get('shots') or []
+    if shots and isinstance(shots[0], dict) and shots[0].get('template') in _REVEAL:
+        p0 = shots[0].get('params') or {}
+        cues = [p0.get(k) for k in ('reveal_at', 'win_at', 'swap_at')] + [(it or {}).get('at') for it in p0.get('items') or []]
+        idx = [n for n in (_cue_line(c)[0] for c in cues if c) if n is not None]
+        lines = spec.get('lines') or []
+        if idx and max(idx) < len(lines) - 1:
+            l = lines[max(idx)]
+            if isinstance(l, dict) and float(l.get('gap') or 0) < 0.7:
+                l['gap'] = 0.7
     if isinstance(spec.get('hook'), dict):
         h = spec['hook']
         h['lines'] = [re.sub(r'\s*\u2014\s*', ', ', x) for x in h.get('lines', [])]
@@ -758,6 +772,23 @@ def check_story(spec, sound):
     hook = spec.get('hook') or {}
     hook_text = ' '.join((hook.get('lines') or []) + [hook.get('gold') or ''])
     err = []
+    # no people (Bazi 2026-12-11): every story of 8 to 10 Dec was held for the 3D people (half-shut eyes, a head on the
+    # body like a helmet, stiff tube arms, smeared clothes; visuals 4 to 5). The approved octopus riddle had none: the
+    # things, animals, picture cards and the app screen tell the story, and the narrator and Ammu speak over them.
+    # The night porch (dark, its pillar cut a card on 10 Dec) is only for the Christmas story with the star lantern.
+    for j, sh in enumerate(shots):
+        t, p = sh.get('template'), sh.get('params') or {}
+        if t in PEOPLE_SHOTS or (t == 'end_card' and p.get('set', 'home') == 'home'):
+            err.append(f'shot {j} ({t}{" at home" if t == "end_card" else ""}) shows people, and stories have no people: '
+                       'use prop_in_world (a prop can wave or tilt its head), compare_props, payoff, end_card outdoors or '
+                       'the format\'s own shot, and let the narrator or Ammu\'s voice say the line over it')
+        if p.get('set') == 'porch' and not p.get('festive'):
+            err.append(f'shot {j} ({t}) is on the porch: the porch is only for the Christmas story (festive true); use the '
+                       'garden, the sea or the night garden')
+    for i, l in enumerate(lines):
+        if l.get('who') not in (None, 'narr', 'ammu'):
+            err.append(f'line {i} is spoken by {l.get("who")}: with no people on screen only the narrator ("narr") and '
+                       'Ammu ("ammu", heard as a voice) speak')
     # every caption card fits two rows of the caption band
     for i, l in enumerate(lines):
         for c in l.get('cards') or []:
@@ -774,6 +805,10 @@ def check_story(spec, sound):
     for pat, why in STORY_CLAIMS:
         if re.search(pat, hook_text):
             err.append(f'the hook {why}')
+    # "ai ഉള്ള മൂന്നെണ്ണം എവിടെ?!" (the hunt test of 2026-12-11): a parent reads a bare "ai" as AI, next to the platforms'
+    # AI label. The hook asks about the things without the sound's letters (the counter and the voice give the sound)
+    if re.search(r'(?<![A-Za-z])[Aa][Ii](?![A-Za-z])', hook_text):
+        err.append('the hook writes "ai", which a parent reads as "AI": ask without the letters ("മൂന്നെണ്ണം എവിടെ?!", "ഇത് ആരാ?!")')
     # which lines each shot plays over (a shot that starts inside a line shares that line with the shot before)
     starts = [(0, False)] + [_cue_line(s.get('at')) for s in shots[1:]]
     cover = []
@@ -1030,9 +1065,8 @@ L1 the first clue is the sound on its own ("ഇതിന്റെ ശബ്ദ�
 app's picture (what it looks like: colour, shape, legs, where it lives). L3 Ammu guesses the word, happy ("octopus!").
 L4 the app line. L5 Ammu or the narrator says the sound and the word again ("ഓ... octopus!"). L6 the ask.
 Shots: riddle (first shot, the hook over it; params prop = the answer's 3D prop (or "card:<word>" when it has none), word, mark, clue_at = [the cue of L1, the
-cue of L2], reveal_at = the answer word in L3) covering L0 to L3; face_react who ammu, mood happy or proud, set garden or
-porch, at L3 after the reveal word or at L4's start if you prefer; app_lesson at L4; prop_in_world (the same prop, its
-own set, camera hero) at L5, under the end card. The riddle is told about the thing (third person): the thing never speaks.""",
+cue of L2], reveal_at = the answer word in L3) covering L0 to L3 (after the reveal the thing is in colour with its card); app_lesson at L4; prop_in_world (the same
+prop, its own set, camera hero, wave on its word) at L5, under the end card. No people: Ammu is a voice. The riddle is told about the thing (third person): the thing never speaks.""",
     'hunt': """TREASURE HUNT. Ammu finds three things that have the sound, hidden in bushes in the garden, one by one: each
 jumps out on its word and a counter at the top fills.
 Lines (6 or 7): L0 Ammu starts the hunt ("നിധി വേട്ട! ഈ ശബ്ദമുള്ള മൂന്ന് സാധനങ്ങൾ എവിടെ?") and the hook asks
@@ -1043,62 +1077,65 @@ cue of its word in L2, L3, L4) covering L0 to L4; app_lesson at L5; under the en
 three (camera wide). Use 3D props where the topic lists them, picture cards ("card:<word>") for the rest.""",
     'race': """RACE. Two things race toward us down the garden path (or across the sea); the one whose word has the sound
 wins a trophy. Exactly one racer's word has the sound; the other is the story's one other word.
-Lines (5 or 6): L0 the narrator or Papa announces the race ("bus-ഉം van-ഉം തമ്മിൽ ഓട്ടമത്സരം!"), the hook asks
+Lines (5 or 6): L0 the narrator announces the race ("bus-ഉം van-ഉം തമ്മിൽ ഓട്ടമത്സരം!"), the hook asks
 "ആര് ജയിക്കും?!". L1 the sound on its own and the rule ("ബ്... ബ്... ഈ ശബ്ദമുള്ളത് ജയിക്കും!"). L2 the winner: "<word>
-ജയിച്ചു! ബ്... <word>!" L3 Ammu cheers or Amma laughs (a short line). L4 the app line. L5 the ask.
+ജയിച്ചു! ബ്... <word>!" L3 Ammu cheers (a short line, her voice). L4 the app line. L5 the ask.
 Shots: race (first shot; params set garden, or sea for things that float, racers: [{prop, word, mark}, {prop, word}],
 winner = the index of the racer with the sound, go_at = L0 a little after its start ("L0~0.3"), win_at = the cue of
-"ജയിച്ചു!" in L2) covering L0 to L2; face_react (who ammu or amma, mood happy, set garden) at L3; app_lesson at L4;
+"ജയിച്ചു!" in L2) covering L0 to L3 (the trophy over the winner while Ammu cheers); app_lesson at L4;
 prop_in_world of the winner (camera hero) at L5 under the end card. Racers are 3D props (vehicles race on the path, ships
 and boats and fish on the sea).""",
     'mixup': """MIX-UP COMEDY. One wrong sound changes the word and something funny happens: Ammu asks for one thing with the
 wrong sound (or sees the wrong thing) and the other turns up; the right sound fixes it.
 Lines (6 or 7): L0 Ammu says the mixed-up word over the funny picture (the hook names that picture). L1 the sound on its
-own, clearly (Amma or the narrator). L2 the two words side by side: the wrong one turns into the right one on its word
-(compare_props morph). L3 Amma or Papa laughs, or Ammu says "അയ്യോ!" (one short line). L4 the app line. L5 Ammu says it
+own, clearly (the narrator). L2 the two words side by side: the wrong one turns into the right one on its word
+(compare_props morph). L3 Ammu says "അയ്യോ!" or laughs (one short line, her voice). L4 the app line. L5 Ammu says it
 right ("ഷ്... ship!"). L6 the ask.
-Shots: prop_in_world (the hook picture) at L0; compare_props (left = the wrong thing, right = the right one, morph_at on
-the right word, the cards on their words) at L1 or L2; face_react (amma or papa, mood happy, at home, in the garden or on
-the porch) at L3; app_lesson at L4; payoff or prop_in_world with the right thing at L5. One mix-up word only.""",
+Shots: prop_in_world (the hook picture, set garden or sea) at L0; compare_props (left = the wrong thing, right = the
+right one, morph_at on the right word, the cards on their words, set garden or sea) at L1 or L2, running on through L3;
+app_lesson at L4; payoff or prop_in_world with the right thing at L5. One mix-up word only.""",
     'mystery': """MYSTERY: WHO LEFT THESE PRINTS? Paw prints cross the garden to a bush; Ammu is the detective; the sound is
 the clue; who left them peeks over the bush, then hops out and its card pops up.
 Lines (5 or 6): L0 Ammu: "അമ്മേ! ഈ കാൽപ്പാടുകൾ ആരുടേതാ?" and the hook asks "ആരുടെ കാൽപ്പാടുകൾ?!" (it names no
 animal). L1 a sound from behind the bush, the sound on its own ("ഡ്... ഡ്...") as the clue. L2 the reveal: Ammu names it
-("dog! ഡ്... dog!"). L3 Amma or Papa, one short happy line (or skip it). L4 the app line. L5 the ask.
+("dog! ഡ്... dog!"). L3 Ammu, one short happy line (or skip it). L4 the app line. L5 the ask.
 Shots: mystery (first shot; params prop = an animal prop that walks, word, mark, set garden or night, prints_at = "L0~0.2",
-peek_at = the cue of L1, reveal_at = the animal's word in L2) covering L0 to L2; face_react (who ammu, mood proud, set
-garden) at L3; app_lesson at L4; prop_in_world (the same animal, camera hero) at L5.""",
+peek_at = the cue of L1, reveal_at = the animal's word in L2) covering L0 to L3 (the animal out
+in front with its card); app_lesson at L4; prop_in_world (the same animal, camera hero, wave on its word) at L5.""",
     'magic': """MAGIC LETTER. A magic letter flies into a word card: one letter changes, so the word and the thing change too
 (hat becomes cat). The new letter is today's sound. The first word is the story's one other word.
 Lines (6 or 7): L0 Ammu or the narrator names the first thing ("ഒരു hat!"), the hook asks "ഒരക്ഷരം മാറിയാൽ?!". L1 the
 magic letter comes: the sound on its own ("ക്... ക്... ഒരു മാജിക് അക്ഷരം!"). L2 the change: "h പോയി, c വന്നു: cat!"
 L3 Ammu laughs ("hat ഇപ്പോൾ cat!"). L4 the app line. L5 Ammu says the sound and the new word ("ക്... cat!"). L6 the ask.
 Shots: magic (first shot; params from = {prop, word}, to = {prop, word, mark}, swap_at = the cue of the new word in L2,
-letter = the new letter) covering L0 to L2; face_react (ammu, mood happy, set garden or porch) at L3; app_lesson at L4;
+letter = the new letter) covering L0 to L3 (the new thing and its card while Ammu laughs); app_lesson at L4;
 prop_in_world of the new thing at L5. Use a pair from the list below exactly.""",
-    'bedtime': """BEDTIME UNDER THE MOON. A calm night story: Amma tells it at bedtime; the things with the sound are asleep in
+    'bedtime': """BEDTIME UNDER THE MOON. A calm night story: the narrator tells it softly at bedtime; the things with the sound are asleep in
 the moonlit garden (eyes shut, a little zzz). Slow, soft and warm; no jokes.
-Lines (6 or 7): L0 Amma or the narrator, softly: who is asleep in the garden (the hook names that sleeping thing:
+Lines (6 or 7): L0 the narrator, softly: who is asleep in the garden (the hook names that sleeping thing:
 "<thing> ഉറങ്ങിയോ?!"). L1 the sound on its own, softly ("ഷ്... ഷ്..."). L2 the two sleeping words side by side. L3 Ammu,
 sleepy and happy (one short line). L4 the app line. L5 a good-night line with the sound and a word ("ശുഭരാത്രി, sheep!").
 L6 the ask.
-Shots: prop_in_world (set night, sleep true, the hook picture) at L0; face_react (who amma or ammu, mood happy or
-listening, at home) at L1 or L3; compare_props (set night, sleep true) at L2; app_lesson at L4; end_card (set night, the
+Shots: prop_in_world (set night, sleep true, the hook picture) covering L0 and L1; compare_props (set night, sleep
+true) at L2, running on through L3; app_lesson at L4; end_card (set night, the
 prop, sleep true) at L5 under the end card.""",
     'festival': """CHRISTMAS SEASON (the app has a Christmas season, 15 December to 5 January). A warm Christmas evening on
 the porch with the star lantern up; one of the app's Christmas words that has the sound is the star of the story.
 Lines (6 or 7): L0 Ammu sees the Christmas thing (the hook names it). L1 the sound on its own. L2 two words with the sound
-side by side (the Christmas word and one more). L3 Amma or Papa, one short happy line. L4 the app line. L5 Ammu says the
+side by side (the Christmas word and one more). L3 Ammu, one short happy line (her voice). L4 the app line. L5 Ammu says the
 sound and the Christmas word. L6 the ask.
-Shots: prop_in_world (set porch, festive true, the Christmas word as "card:<word>") at L0; face_react (ammu, mood happy,
-set porch) at L1; compare_props (set porch, festive true) at L2; app_lesson at L4; end_card (set porch, festive true) at L5.
+Shots: prop_in_world (set porch, festive true, the Christmas word as "card:<word>") covering L0 and L1; compare_props
+(set porch, festive true) at L2, running on through L3; app_lesson at L4; end_card (set porch, festive true) at L5.
 Say nothing about Christmas in the app beyond "Kutty Phonics-ൽ ഒരു Christmas season ഉണ്ട്" if you mention it at all.""",
 }
 
 
 def _format_brief(fmt, snd):
     """the day's format for the writer: its shape and shot list, and the words it can use"""
-    out = [f"Today's format: {FORMAT_NAMES[fmt]}.", FORMAT_SHAPES[fmt]]
+    out = [f"Today's format: {FORMAT_NAMES[fmt]}.", FORMAT_SHAPES[fmt],
+           'No people on screen (Bazi 2026-12-11): never face_react, show_card, two_shot or an end_card at home. The '
+           'things, animals, cards and the app screen carry the story; only the narrator ("narr") and Ammu ("ammu", '
+           'a voice over the things) speak. A prop can wave or tilt its head on a line.']
     pics, props = _pictured(snd), _props_for(snd)
     out.append(f"Pictured words with the sound: {', '.join(pics) or 'none'}. 3D props for them: {', '.join(props) or 'none (use card:<word>)'}.")
     if fmt == 'magic':

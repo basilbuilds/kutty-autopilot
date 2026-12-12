@@ -3,7 +3,7 @@
  "id": "magic-c",
  "lang": "ml",
  "format": "magic",
- "note": "The magic letter format: the letter c flies into the card: hat becomes cat, and the hat puffs into a cat. The narrator brings the magic; Ammu laughs.",
+ "note": "The magic letter format: the letter c flies into the card: hat becomes cat, and the hat puffs into a cat. The narrator brings the magic; Ammu laughs (her voice over the new cat). No people on screen.",
  "hook": {
   "lines": [
    "ഒരക്ഷരം"
@@ -67,15 +67,6 @@
     },
     "swap_at": "L2@c",
     "letter": "c"
-   }
-  },
-  {
-   "at": "L3",
-   "template": "face_react",
-   "params": {
-    "who": "ammu",
-    "mood": "happy",
-    "set": "garden"
    }
   },
   {

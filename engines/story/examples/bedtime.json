@@ -3,7 +3,7 @@
  "id": "bedtime-ee",
  "lang": "ml",
  "format": "bedtime",
- "note": "The bedtime format: a calm moonlit night; the sheep and the bee asleep in the garden (eyes shut, a little zzz); Amma tells it, Ammu says good night.",
+ "note": "The bedtime format: a calm moonlit night; the sheep and the bee asleep in the garden (eyes shut, a little zzz); the narrator tells it softly, Ammu says good night. No people on screen.",
  "hook": {
   "lines": [
    "എല്ലാവരും"
@@ -12,7 +12,7 @@
  },
  "lines": [
   {
-   "who": "amma",
+   "who": "narr",
    "say": "[softly] നിലാവുള്ള രാത്രി. ഷീപ്പ് ഉറങ്ങി.",
    "show": "നിലാവുള്ള രാത്രി. sheep ഉറങ്ങി."
   },
@@ -41,7 +41,7 @@
    ]
   },
   {
-   "who": "amma",
+   "who": "ammu",
    "say": "[softly] ഈ... ഷീപ്പ്. ശുഭരാത്രി!",
    "show": "ee... sheep. ശുഭരാത്രി!"
   },
@@ -59,14 +59,6 @@
     "prop": "sheep",
     "sleep": true,
     "camera": "hero"
-   }
-  },
-  {
-   "at": "L1",
-   "template": "face_react",
-   "params": {
-    "who": "ammu",
-    "mood": "listening"
    }
   },
   {

@@ -120,7 +120,8 @@ export class Letter {
       case 'hips': return { x: sh.x + side * F * 0.11, y: sh.y + F * 0.05 };
       case 'to': return { x: pose.x, y: pose.y };
       case 'tiptoe': return { x: sh.x + side * F * 0.13, y: sh.y - F * 0.02 };
-      case 'eyes': return { x: f.x + side * f.r * 0.5, y: f.y - f.r * 0.05 + F * 0.03 };      // hands over the eyes (shy)
+      case 'eyes': return { x: f.x + side * f.r * 0.5, y: f.y - f.r * 0.05 + F * 0.03 };      // hands over the eyes
+      case 'cheeks': return { x: f.x + side * f.r * 1.08, y: f.y + f.r * 0.3 };              // hands on its cheeks (shy, the face shows)
       case 'point': return { x: sh.x + side * F * 0.24, y: sh.y - F * 0.1 };               // pointing out and up
       case 'pull': return { x: sh.x + side * F * 0.05, y: sh.y - F * 0.24 + Math.max(0, Math.sin(s.t * 6)) * F * 0.08 };   // pulling a rope above
       case 'push': return { x: sh.x + side * F * 0.24, y: sh.y + F * 0.02 };               // pushing something at its side
@@ -218,7 +219,7 @@ export class Letter {
     const e1 = { x: sh.x + a1 * Math.cos(base + off), y: sh.y + a1 * Math.sin(base + off) };
     const e2 = { x: sh.x + a1 * Math.cos(base - off), y: sh.y + a1 * Math.sin(base - off) };
     const pose = spec?.to?.pose || spec?.to || spec?.pose || spec;
-    const E = (pose === 'mouth' || pose === 'eyes' || pose === 'head') ? (e1.y > e2.y ? e1 : e2) : (e1.x * side > e2.x * side ? e1 : e2);
+    const E = (pose === 'mouth' || pose === 'eyes' || pose === 'head' || pose === 'cheeks') ? (e1.y > e2.y ? e1 : e2) : (e1.x * side > e2.x * side ? e1 : e2);
     const hx = sh.x + dx, hy = sh.y + dy;
     ctx.strokeStyle = K.ink; ctx.lineWidth = F * 0.03; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath(); ctx.moveTo(sh.x, sh.y); ctx.quadraticCurveTo(E.x, E.y, hx, hy); ctx.stroke();

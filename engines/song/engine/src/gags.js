@@ -27,7 +27,7 @@
 // shush also uses "baby". Older specs call gagBSound "gagBSh" and mergeSound "mergeSh"; both work.
 import { K, clamp, lerp, range, easeOut, easeInOut, pop, window01, drawImg, asRole, probeMark } from './draw.js';
 import { puff, burst, cradle, zzz } from './props.js';
-import { toyTrain, rails, templeBell, waves, signBoard, rain, rainCloud, leafyTree, palmTree, umbrella, bee, stretched } from './props2.js';
+import { toyTrain, rails, templeBell, waves, signBoard, rain, rainCloud, leafyTree, palmTree, umbrella, bee, coconutNut } from './props2.js';
 import { FEET, W } from './scene.js';
 
 export const cueSound = (C) => C.mergeSound ?? C.mergeSh;
@@ -177,7 +177,8 @@ export const GAGS = {
           puff(ctx, G.CX + 84 + (k % 2 ? 16 : -6), Math.min(A.last.top, B.last.top) - 40 - u * 180, 'sss', G.spec.letters[0].color, Math.sin(u * Math.PI), 0.8 + u * 0.3);
         }
       }
-      if (B.last) burst(ctx, B.last.x + 40, B.last.top - 150, pop(t, cueBSound(C), 0.3) * (1 - range(t, C.together + 0.2, C.together + 0.5)), [{ text: 'shhh!', color: K.ink }], { edge: G.spec.letters[1].color });
+      // right of the cradle, over H (the burst is as wide as "shhh!" now: at full size it reached over Unni)
+      if (B.last) burst(ctx, 742, B.last.top - 150, pop(t, cueBSound(C), 0.3) * 0.72 * (1 - range(t, C.together + 0.2, C.together + 0.5)), [{ text: 'shhh!', color: K.ink }], { edge: G.spec.letters[1].color });
       mergeBurst(ctx, t, G);
     },
     outro(ctx, t, G) {
@@ -250,13 +251,15 @@ export const GAGS = {
       const { C } = G;
       const { sA, sB } = base(t, G);
       const peek = t >= cueBSound(C) + 0.3;
+      // shy: hands on its cheeks, eyes shut in a happy squeeze, looking down and turned a little away. (Its hands used
+      // to cover its eyes: two white circles on the face read as goggles, "uncanny and glitchy", 2026-12-09.)
       if (t >= 0.25 && t < C.together && !peek && !(t >= G.answerAt && t < G.answerAt + 0.75)) {
-        sA.armL = 'eyes'; sA.armR = 'eyes'; sA.rot = -0.06 + Math.sin(t * 3) * 0.02; sA.mouth = 'flat'; sA.eyes = 'closed';
+        sA.armL = 'cheeks'; sA.armR = 'cheeks'; sA.rot = -0.06 + Math.sin(t * 3) * 0.02; sA.mouth = 'smile'; sA.eyes = 'happy'; sA.lookY = 0.6;
         // on "T is shy" it turns away and hides even more
         if (t >= C.gagA) { const k = Math.sin(range(t, C.gagA, C.gagA + 0.5) * Math.PI / 2); sA.rot = lerp(sA.rot, -0.16, k); sA.hop = 14 * Math.sin(range(t, C.gagA, C.gagA + 0.3) * Math.PI); }
         probeMark('gag:shy');
       }
-      if (between(t, C.gagA, C.together) && peek) { sA.mouth = 'o'; sA.eyes = 'wide'; sA.look = 1; }
+      if (between(t, C.gagA, C.together) && peek) { sA.mouth = 'smile'; sA.eyes = 'open'; sA.look = 1; }   // it peeks at H, smiling
       if (between(t, C.gagB, C.together)) { sB.mouth = 'tongue'; sB.eyes = 'happy'; sB.armL = 'hips'; sB.armR = 'cheer'; probeMark('gag:tongue'); }
       together(t, G, sA, sB);
       singing(t, G, [sA, sB], C.together);
@@ -304,7 +307,7 @@ export const GAGS = {
       if (B.last && t >= cueBSound(C) && t < C.together + 0.3) {
         const u = range(t, cueBSound(C), C.together);
         // from above G's head (never over its face), rising inside the safe area
-        puff(ctx, Math.min(826, B.last.mouth.x + 90 + u * 60), B.last.top - 30 - u * 140, 'nnng', G.spec.soundColor || K.consonant, Math.sin(clamp(u * 1.2) * Math.PI), 1);
+        puff(ctx, Math.min(814, B.last.mouth.x + 90 + u * 60), B.last.top - 30 - u * 140, 'nnng', G.spec.soundColor || K.consonant, Math.sin(clamp(u * 1.2) * Math.PI), 1);   // (76 px "nnng" is 196 wide: x 814 keeps it inside the safe area)
       }
       mergeBurst(ctx, t, G);
     },
@@ -347,11 +350,14 @@ export const GAGS = {
   // ck: "C and K are holding hands; together they make one sound at the end of a word". A sign over them reads "du_";
   // C and K hold hands, jump, and the sign reads "duck".
   hands: {
-    spot: () => ({ x: 806, y: 800, s: 0.62 }),   // where the duck was, clear of the sign
+    spot: () => ({ x: 806, y: 812, s: 0.62 }),   // where the duck was, clear of the sign
     world(ctx, t, G) {
       const C = G.C, done = t >= cueBSound(C);
       const s = G.spec, graph = s.sound, word = (s.gagWord || 'duck'), stem = word.slice(0, word.length - graph.length);
+      // the sign stands on the far field behind them: its post ends on the ground line (y 1008), above their heads, so
+      // it never runs down between the letters or behind k's stem (review 2026-12-08: "a layering mistake")
       gagProps(() => {
+        ctx.fillStyle = 'rgba(30,40,30,0.22)'; ctx.beginPath(); ctx.ellipse(G.CX, 1008, 34, 8, 0, 0, Math.PI * 2); ctx.fill();
         signBoard(ctx, G.CX, 880, 300, 180, (x, y) => {
           ctx.font = '700 104px Andika'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
           const full = done ? word : stem + '_';
@@ -360,8 +366,9 @@ export const GAGS = {
           ctx.fillStyle = done ? (s.soundColor || K.consonant) : K.inkSoft; ctx.fillText(done ? graph : '_', cx, y);
           ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
           probeMark('gag:sign:' + full);
-        }, 560);
-        if (done && t < cueSound(C)) drawImg(ctx, G.img[s.gagEmoji || 'duck'], 805, 790, 170 * pop(t, cueBSound(C), 0.35) * (1 - range(t, cueSound(C) - 0.2, cueSound(C))));
+        }, 128);
+        // the duck comes beside the sign, as big as the other props and clear of the board's edge
+        if (done && t < cueSound(C)) drawImg(ctx, G.img[s.gagEmoji || 'duck'], 812, 812, 196 * pop(t, cueBSound(C), 0.35) * (1 - range(t, cueSound(C) - 0.2, cueSound(C))));
       });
     },
     intro(ctx, t, G) {
@@ -424,8 +431,9 @@ export const GAGS = {
     },
     fx(ctx, t, G) {
       const { B, C } = G;
-      const k = range(t, cueBSound(C), cueBSound(C) + 1.0), a = 1 - range(t, C.together, C.together + 0.4);
-      if (B.last && t >= cueBSound(C)) stretched(ctx, B.last.mouth.x + 60, B.last.mouth.y - 160, 'e', G.spec.soundColor || K.vowel, k, a);
+      // "a long eee!": the long sound in a burst at the free spot right of the tree (it was a row of small pale e's that
+      // a still caught as two or three dots, like the moon's o's: review 2026-12-12)
+      sayBurst(ctx, t, B, cueBSound(C), C.together, 'eee!', G.spec.soundColor || K.vowel, 0, GAGS.bee.spot(G, Math.min(G.A.last ? G.A.last.top : 980, B.last ? B.last.top : 980)));
       mergeBurst(ctx, t, G);
     },
     outro(ctx, t, G) {
@@ -436,20 +444,26 @@ export const GAGS = {
   },
 
   // oa: "O and A together say oh, like a boat on the water". O hops into a canoe; it wobbles; O says "oh!".
+  // the canoe floats out on the river (its emoji's own water inside the river, not on the grass), up and to the left
+  // of O, fully in view, and O cheers with its inner arm on the hook (the canoe stood half behind O with O's hand over
+  // it and its water on the grass: review 2026-12-12)
   boat: {
-    _boat(t, C) { return { x: 200, y: 1108 + Math.sin(t * 2) * 6, rot: Math.sin(t * 7) * 0.14 * window01(t, C.gagB, C.together, 0.2) }; },
+    _boat(t, C) { return { x: 152, y: 1036 + Math.sin(t * 2) * 5, rot: Math.sin(t * 7) * 0.14 * window01(t, C.gagB, C.together, 0.2) }; },
     world(ctx, t, G) {
       const b = GAGS.boat._boat(t, G.C);
-      gagProps(() => drawImg(ctx, G.img.canoe, b.x, b.y, 256, b.rot));
+      gagProps(() => drawImg(ctx, G.img.canoe, b.x, b.y, 184, b.rot));
       G._boatPos = b;
     },
     intro(ctx, t, G) {
-      const { C, pair, apart } = G;
+      const { C, pair } = G;
+      const { apart } = G;
       const { sA, sB } = base(t, G);
+      if (t >= G.answerAt && t < G.answerAt + 0.75) { sA.armL = 'down'; sA.armR = 'cheer'; }
       const b = G._boatPos || GAGS.boat._boat(t, C);
       const inn = range(t, C.gagA + 0.2, C.gagA + 0.9), out = range(t, C.together - 0.1, C.together + 0.6);
       const seat = { x: b.x + 10, y: b.y + 10 };
-      if (between(t, C.gagB, C.together)) { sA.mouth = 'o'; sA.eyes = 'wide'; sA.armL = 'cheer'; sA.armR = 'cheer'; sB.eyes = 'happy'; sB.look = -1; }
+      // in the canoe O waves one arm (both up made it reach past the frame's left edge)
+      if (between(t, C.gagB, C.together)) { sA.mouth = 'o'; sA.eyes = 'wide'; sA.armR = 'cheer'; sB.eyes = 'happy'; sB.look = -1; }
       together(t, G, sA, sB, { ax: pair.ax, bx: apart.bx });
       if (inn > 0 && out <= 0) { if (inn < 1) hopArc(sA, { x: apart.ax, y: FEET }, seat, inn, 1, 0.55); else ride(sA, seat.x, seat.y, 0.55); sA.rot = b.rot; sA.free = true; }
       else if (out > 0 && out < 1) { hopArc(sA, seat, { x: pair.ax, y: FEET }, out, 0.55, 1); }
@@ -461,10 +475,11 @@ export const GAGS = {
       // the boat's side over O while it sits in it
       if (b && t >= C.gagA + 0.5 && t < C.together + 0.1) gagProps(() => {
         ctx.save(); ctx.beginPath(); ctx.rect(0, b.y - 10, W, 400); ctx.clip();
-        drawImg(ctx, G.img.canoe, b.x, b.y, 256, b.rot); ctx.restore();
+        drawImg(ctx, G.img.canoe, b.x, b.y, 184, b.rot); ctx.restore();
       });
       // gone before O hops out of the canoe (it would hop up into it)
-      if (b) burst(ctx, b.x + 70, b.y - 340, pop(t, cueBSound(C), 0.3) * (1 - range(t, C.together - 0.4, C.together - 0.1)), [{ text: 'oh!', color: K.ink }], { edge: G.spec.letters[0].color });
+      // right of O in the canoe, over the open water (above it there is no room between the title card and O's face)
+      if (b) burst(ctx, b.x + 250, b.y - 100, pop(t, cueBSound(C), 0.3) * 0.85 * (1 - range(t, C.together - 0.4, C.together - 0.1)), [{ text: 'oh!', color: K.ink }], { edge: G.spec.letters[0].color });
       mergeBurst(ctx, t, G);
     },
     outro(ctx, t, G) { const { sA, sB, k } = outroBase(t, G); if (k > 0.5) { sA.mouth = sB.mouth = 'o'; } return { A: sA, B: sB }; },
@@ -473,20 +488,26 @@ export const GAGS = {
   // ai: "the sound in rain, like the rain on our roof". Rain from the first second; they look up; an umbrella opens over
   // both ("our roof") and the drops tap on it: drip drop.
   rain: {
-    spot: () => ({ x: 192, y: 890, s: 0.62 }),   // left of the umbrella, under the cloud
+    // left of the umbrella and under the left cloud, clear of it (the burst touched it at y 890: review 2026-12-12)
+    spot: () => ({ x: 192, y: 945, s: 0.52 }),   // ("drip / drop!" on two lines stays left of the umbrella, pop and all)
     _umb(t, G) {   // the umbrella: open from the second line until the walk
       const C = G.C;
       return pop(t, C.gagB, 0.35) * (1 - range(t, C.walk + 0.2, C.walk + 0.5));
     },
+    // the umbrella is held by both letters' inner hands, its shaft straight down the gap between them (between a's face
+    // and i's) and ending in their hands below both faces. (It used to float with a hooked handle hanging between them:
+    // in the pair the hook circled a's eye, review 2026-12-12.)
+    _gapX(G, xa, xb) { return ((xa + G.A.bodyW / 2) + (xb - G.B.bodyW / 2)) / 2; },
+    _gripY(G) { return Math.max(G.A.face.y + G.A.face.r, G.B.face.y + G.B.face.r) + G.F * 0.07; },   // body space, under both faces
     world(ctx, t, G) {
       const C = G.C;
       const r = Math.max(0.5 * range(t, 0, 0.4) * (1 - range(t, C.together + 0.6, C.together + 1.4)), window01(t, C.gagA, C.together + 0.8, 0.4));
       if (r > 0.3) probeMark('gag:rain', r);
-      const u = GAGS.rain._umb(t, G), rim = G._umbRim ?? 930;
-      // two rain clouds under the title card, the rain falling from them
-      const ca = clamp(0.35 + r);
-      gagProps(() => { rainCloud(ctx, 232 + Math.sin(t * 0.5) * 8, 718, 280, ca); rainCloud(ctx, 776 + Math.sin(t * 0.4 + 1) * 5, 708, 240, ca); });
-      rain(ctx, t, r, { x0: 90, x1: 920, y0: 770, y1: 1450, skip: u > 0.6 ? (x, y) => x > G.CX - 230 && x < G.CX + 230 && y > rim - 170 : null });
+      const u = GAGS.rain._umb(t, G), rim = G._umbRim ?? 930, ux = G._umbX ?? G.CX;
+      // two rain clouds under the title card, the rain falling from them; grey while it rains, white once it stops
+      const white = 1 - clamp(r * 1.6);
+      gagProps(() => { rainCloud(ctx, 232 + Math.sin(t * 0.5) * 8, 718, 280, 1, white); rainCloud(ctx, 776 + Math.sin(t * 0.4 + 1) * 5, 708, 240, 1, white); });
+      rain(ctx, t, r, { x0: 90, x1: 920, y0: 770, y1: 1450, skip: u > 0.6 ? (x, y) => x > ux - 235 && x < ux + 235 && y > rim - 170 : null });
     },
     intro(ctx, t, G) {
       const { C } = G;
@@ -495,6 +516,13 @@ export const GAGS = {
       // under the umbrella on the second line: they step together and smile
       together(t, G, sA, sB, G.apart, C.gagB);
       if (between(t, C.gagB, C.together)) { sA.eyes = sB.eyes = 'happy'; sA.lookY = sB.lookY = -0.7; sA.mouth = sB.mouth = 'open'; sA.mouthAmt = sB.mouthAmt = 0.5; }
+      // their inner hands go to the shaft as it opens, and hold it until it goes
+      const hold = range(t, C.gagB, C.gagB + 0.35) * (1 - range(t, C.walk + 0.1, C.walk + 0.4));
+      if (hold > 0) {
+        const gx = GAGS.rain._gapX(G, sA.x, sB.x), gy = GAGS.rain._gripY(G);
+        sA.armR = { pose: typeof sA.armR === 'string' ? sA.armR : 'down', to: { pose: 'to', x: gx - sA.x - G.F * 0.012, y: gy + G.F * 0.07 }, k: hold };
+        sB.armL = { pose: typeof sB.armL === 'string' ? sB.armL : 'down', to: { pose: 'to', x: gx - sB.x + G.F * 0.012, y: gy }, k: hold };
+      }
       singing(t, G, [sA, sB], C.together); mergeHop(t, G, sA, sB);
       return { A: sA, B: sB };
     },
@@ -502,25 +530,34 @@ export const GAGS = {
       const { A, B, C } = G;
       const u = GAGS.rain._umb(t, G);
       if (A.last && B.last && u > 0.01) {
-        const rim = Math.min(A.last.top, B.last.top) - 25;
-        G._umbRim = rim;
-        gagProps(() => umbrella(ctx, G.CX, rim, 420, u, { c1: K.hibiscus }));
+        const rim = Math.min(A.last.top, B.last.top) - 25, ux = (A.last.right + B.last.left) / 2;
+        const hA = A.last.hands && A.last.hands.R, hB = B.last.hands && B.last.hands.L;
+        const end = Math.max(hA ? hA.y : rim + 200, hB ? hB.y : rim + 200) + G.F * 0.03;
+        G._umbRim = rim; G._umbX = ux;
+        gagProps(() => umbrella(ctx, ux, rim, 440, u, { c1: K.hibiscus, grip: (end - rim) / Math.max(u, 0.01), hook: false }));
+        // the hands over the shaft, so they hold it (the umbrella is drawn over the letters)
+        for (const h of [hA, hB]) if (h) { ctx.save(); ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = K.ink; ctx.lineWidth = G.F * 0.008; ctx.beginPath(); ctx.arc(h.x, h.y, G.F * 0.036, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore(); }
       }
       const sp = GAGS.rain.spot();
-      burst(ctx, sp.x, sp.y, pop(t, cueBSound(C), 0.3) * 0.62 * (1 - range(t, C.together, C.together + 0.3)), [{ text: 'drip drop!', color: K.ink }], { edge: '#48B6FF' });
+      burst(ctx, sp.x, sp.y, pop(t, cueBSound(C), 0.3) * sp.s * (1 - range(t, C.together, C.together + 0.3)), [[{ text: 'drip', color: K.ink }], [{ text: 'drop!', color: K.ink }]], { edge: '#48B6FF' });
       mergeBurst(ctx, t, G);
     },
     outro(ctx, t, G) { const { sA, sB, k } = outroBase(t, G); if (k > 0.5) { sA.eyes = sB.eyes = 'happy'; } return { A: sA, B: sB }; },
   },
-
-  // oo (long): "like the moon". At night the moon rises from behind the hills; both look up: ooo.
   moon: {
     spot: (G, top) => ({ x: 330, y: top - 150, s: 0.85 }),   // clear of the moon and the faces
-    _y(t, C) { return lerp(905, 735, easeOut(range(t, 0, C.gagB + 0.4))); },
+    // the moon is up from the first frame (its top over the hills) and rises clear of them on "the moon is on its
+    // way"; it stops under the title card (its glow fades out before the card's edge). On "we say ooh" it swells and
+    // glows, and the letters' "ooh!" pops in a burst. (Before 2026-12-11: a flat halo disc cut by the hill and touching
+    // the card, and "ooo" as two 45 px pale o's that read as stray dots.)
+    _y(t, C) { return lerp(866, 722, easeOut(range(t, 0, C.gagA + 0.6))); },
+    _swell(t, C) { const b = cueBSound(C); return 1 + 0.14 * easeOut(range(t, b - 0.1, b + 0.25)) * (1 - 0.45 * range(t, b + 0.25, b + 0.7)) * (1 - range(t, C.together, C.together + 0.5)); },
     sky(ctx, t, G) {
-      const y = GAGS.moon._y(t, G.C), k = range(905 - y, 0, 170);
-      ctx.save(); ctx.fillStyle = `rgba(255,240,180,${0.12 + 0.18 * k})`; ctx.beginPath(); ctx.arc(775, y, 150, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-      gagProps(() => drawImg(ctx, G.img.crescent_moon, 775, y, 230, -0.2));
+      const y = GAGS.moon._y(t, G.C), sw = GAGS.moon._swell(t, G.C), R = 132 * sw;
+      const g = ctx.createRadialGradient(775, y, 40, 775, y, R);
+      g.addColorStop(0, `rgba(255,240,190,${0.42 + 0.3 * (sw - 1) / 0.14})`); g.addColorStop(1, 'rgba(255,240,190,0)');
+      ctx.save(); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(775, y, R, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      gagProps(() => drawImg(ctx, G.img.crescent_moon, 775, y, 212 * sw, -0.2));
     },
     world() {},
     intro(ctx, t, G) {
@@ -528,6 +565,7 @@ export const GAGS = {
       const { sA, sB } = base(t, G);
       if (between(t, C.gagA, C.together)) { sA.lookY = sB.lookY = -1; sA.look = sB.look = 1; sA.eyes = sB.eyes = 'wide'; sA.armR = 'point'; }
       if (between(t, C.gagB, C.together)) { sA.mouth = sB.mouth = 'o'; }
+      if (between(t, cueBSound(C), C.together)) { sA.eyes = sB.eyes = 'happy'; sB.armR = 'cheer'; }
       together(t, G, sA, sB);
       singing(t, G, [sA, sB], C.together); mergeHop(t, G, sA, sB);
       const m = cueSound(C); if (t >= m && t < m + 0.8) { sA.mouth = sB.mouth = 'o'; }
@@ -535,8 +573,8 @@ export const GAGS = {
     },
     fx(ctx, t, G) {
       const { B, C } = G;
-      const k = range(t, cueBSound(C), cueBSound(C) + 1.0), a = 1 - range(t, C.together, C.together + 0.4);
-      if (B.last && t >= cueBSound(C)) stretched(ctx, B.last.mouth.x + 60, B.last.mouth.y - 170, 'o', '#FFE680', k, a);
+      // the burst says the sound as the song sings it ("ooh!")
+      sayBurst(ctx, t, B, cueBSound(C), C.together, (G.spec.sing || 'ooo') + '!', '#FFC23C', 0, GAGS.moon.spot(G, Math.min(G.A.last ? G.A.last.top : 980, B.last ? B.last.top : 980)));
       mergeBurst(ctx, t, G);
     },
     outro(ctx, t, G) { const { sA, sB, k } = outroBase(t, G); sA.lookY = sB.lookY = -0.6; if (k > 0.5) { sA.mouth = sB.mouth = 'o'; } return { A: sA, B: sB }; },
@@ -544,7 +582,9 @@ export const GAGS = {
 
   // ow: "like when you bump your toe!". A palm leans over W; a coconut drops on it: "ow!". O helps.
   coconut: {
-    spot: (G, top) => ({ x: 300, y: top - 150, s: 0.8 }),   // clear of the palm, the coconut and the faces
+    // clear of the palm's crown, the coconut and the faces, and of the lighthouse (now further left: the merge burst sat
+    // on it, 2026-12-11)
+    spot: (G, top) => ({ x: 302, y: top - 150, s: 0.8 }),
     _fall(t, C) { return range(t, C.gagB - 0.5, C.gagB); },
     world(ctx, t, G) {
       gagProps(() => { G._palm = palmTree(ctx, 865, 1270, 560, t, { lean: -205, frondLen: 0.4 }); });
@@ -574,12 +614,19 @@ export const GAGS = {
       const { B, C } = G;
       const u = GAGS.coconut._fall(t, C);
       const crown = (G._palm && G._palm.crown) || { x: 660, y: 710 };
-      if (B.last && u > 0) gagProps(() => {
-        if (u < 1) drawImg(ctx, G.img.coconut, crown.x - 10, lerp(crown.y + 60, B.last.top - 10, u * u), 110, u * 6);
-        else if (t < C.together) drawImg(ctx, G.img.coconut, 760 + range(t, C.gagB, C.gagB + 0.6) * 60, 1480, 110, 2);
+      // a whole brown coconut (coconutNut): it drops from the crown onto W's head, bounces up and off to the right and
+      // lands on the sand in front of W's feet, where it stays, fully shown, until they take hands (the still of the
+      // gag is taken there). It used to jump from W's head to the ground in one frame, as the halved coconut emoji.
+      const R = 54, hitY = B.last ? B.last.top - R * 0.6 : 900, land = { x: 772, y: 1502 };
+      const v = range(t, C.gagB, C.gagB + 0.6), a = 1 - range(t, C.together, C.together + 0.3);
+      if (B.last && u > 0 && a > 0) gagProps(() => {
+        if (u < 1) coconutNut(ctx, crown.x - 10, lerp(crown.y + 60, hitY, u * u), R, u * 4);
+        else if (v < 1) coconutNut(ctx, lerp(crown.x - 10, land.x, easeOut(v)), lerp(hitY, land.y, v * v) - Math.sin(v * Math.PI) * 150, R, 4 + v * 5);
+        else coconutNut(ctx, land.x + range(t, C.gagB + 0.6, C.gagB + 0.9) * 14, land.y, R, 9 + easeOut(range(t, C.gagB + 0.6, C.gagB + 0.9)) * 0.5, a);
       });
-      // left of the trunk, under the crown, over W's side of the gap between them; bonk! is gone before ow! comes
-      const at = { x: 520, y: 955, s: 0.72 };
+      // left of the trunk, under the crown, between them and clear of the coconut as it hits W's head (the bursts are
+      // as wide as their words now: "bonk!" at x 520 reached it); bonk! is gone before ow! comes
+      const at = { x: 455, y: 960, s: 0.66 };
       sayBurst(ctx, t, B, C.gagB, cueBSound(C) - 0.35, 'bonk!', '#8A5A2B', 0, at);
       sayBurst(ctx, t, B, cueBSound(C), C.together, 'ow!', G.spec.letters[1].color, 0, at);
       mergeBurst(ctx, t, G);

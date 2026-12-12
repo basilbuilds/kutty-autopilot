@@ -53,11 +53,14 @@ const CX = W / 2;
 const HALF = Math.min(CX - SAFE.x0, SAFE.x1 - CX);
 const [la, lb] = spec.letters;
 const reach = (f) => f * 0.15;       // a hand out beyond the body (cheer, hips, wave)
+// the gap between the two bodies when together: each outline takes 0.014 F, so 0.03 F left them touching, and t's bar
+// or o's side ran into the other letter (review 2026-12-09, 2026-12-10); 0.07 F leaves a clear sliver
+const PAIR_GAP = 0.07;
 let F = spec.letterSize || LOOK.letterSize || 500;
 let A = new Letter(la.g, la.color, F, 1, 'A');
 let B = new Letter(lb.g, lb.color, F, 7, 'B');
 {
-  const need = (A.bodyW + B.bodyW + F * 0.03) / 2 + reach(F);
+  const need = (A.bodyW + B.bodyW + F * PAIR_GAP) / 2 + reach(F);
   if (need > HALF) {
     F = Math.floor(F * HALF / need);
     A = new Letter(la.g, la.color, F, 1, 'A'); B = new Letter(lb.g, lb.color, F, 7, 'B');
@@ -69,8 +72,8 @@ let B = new Letter(lb.g, lb.color, F, 7, 'B');
     A = new Letter(la.g, la.color, F, 1, 'A'); B = new Letter(lb.g, lb.color, F, 7, 'B');
   }
 }
-// together: B's left edge touching A's right edge, the two of them centred
-const gap = F * 0.03;
+// together: a small gap between A's right edge and B's left edge (their hands meet in it), the two of them centred
+const gap = F * PAIR_GAP;
 const span = A.bodyW + gap + B.bodyW;
 const pair = { ax: CX - span / 2 + A.bodyW / 2, bx: CX + span / 2 - B.bodyW / 2 };
 // apart (before "together"): a step apart, still centred, hands inside the safe area
@@ -205,17 +208,27 @@ function leaveAt(i) {
 }
 // the gift box comes 0.55 s before its word (after the word before it has gone)
 function giftIn(i) { return wordAt(i) - 0.04; }
-// the count's grid: rows of up to three tiles, centred over the letters
+// the count's grid: rows of up to three tiles, centred over the letters. A row is centred on the tiles it shows so
+// far: in the 0.3 s before a word the tiles already there slide over to make room, then its tile pops into the gap
+// (the third word of four sat alone at the left of its row, "an orphan chip", in its still: review 2026-12-10)
 const TGAP = 22, TILE = Math.min(176, Math.floor((ZONE.bottom - ZONE.top - 16 - TGAP) / 2));
-const tilePos = (() => {
+const tileRows = (() => {
   const n = spec.words.length, rows = Math.ceil(n / 3), per = Math.ceil(n / rows), out = [];
   const top = MIDP.y + 8 - (rows * TILE + (rows - 1) * TGAP) / 2;
-  for (let i = 0; i < n; i++) {
-    const r = Math.floor(i / per), inRow = Math.min(per, n - r * per), c = i - r * per;
-    out.push({ x: CX + (c - (inRow - 1) / 2) * (TILE + TGAP), y: top + r * (TILE + TGAP) + TILE / 2 });
-  }
+  for (let i = 0; i < n; i++) { const r = Math.floor(i / per); out.push({ i, r, c: i - r * per, y: top + r * (TILE + TGAP) + TILE / 2 }); }
   return out;
 })();
+const TILE_ROOM = 0.3;
+const tileX = (c, m) => CX + (c - (m - 1) / 2) * (TILE + TGAP);
+function tileAt(i, t) {
+  const p = tileRows[i], row = tileRows.filter(q => q.r === p.r);
+  const coming = row.filter(q => (wordAt(q.i) ?? 1e9) - TILE_ROOM <= t);
+  const m = Math.max(p.c + 1, coming.length);
+  const latest = Math.max(...coming.map(q => wordAt(q.i) ?? 1e9));
+  const before = Math.max(p.c + 1, m - 1);
+  const k = easeOut(range(t, latest - TILE_ROOM, latest));
+  return { x: lerp(tileX(p.c, before), tileX(p.c, m), m > before ? k : 1), y: p.y };
+}
 function present(t) {
   const out = [], sNow = scrollAt(t);
   spec.words.forEach((w, i) => {
@@ -243,7 +256,7 @@ function present(t) {
       const R = Math.min(142, MAXR);
       out.push({ i, w, kind: 'spot', x: MIDP.x, y: MIDP.y, size: R * 1.6 * Math.min(1, s), R, a: range(t, tw, tw + 0.08) * (1 - range(t, tOut - 0.15, tOut)), squash: s });
     } else if (p === 'tiles') {
-      const pos = tilePos[i], s = lerp(0.8, 1, backOut(range(t, tw, tw + 0.35), 1.4));
+      const pos = tileAt(i, t), s = lerp(0.8, 1, backOut(range(t, tw, tw + 0.35), 1.4));
       out.push({ i, w, kind: 'tile', x: pos.x, y: pos.y, size: TILE * 0.79 * s, R: TILE / 2 * s, a: range(t, tw, tw + 0.12) * (1 - range(t, tOut - 0.2, tOut)), num: i + 1 });
     } else {
       const spot = spotOf(w, i);
@@ -284,7 +297,7 @@ function claps(t) {
 function itemBox(it) {
   if (it.kind === 'claps') return [it.x - it.size / 2, it.y - it.size / 2, it.x + it.size / 2, it.y + it.size / 2];
   if (it.kind === 'water') return [it.x - it.size / 2, it.y - it.size / 2 - (it.jump ? 10 : 0), it.x + it.size / 2, it.y + it.size / 2];
-  if (it.kind === 'rosette') return [it.x - it.R * 1.06, it.y - it.R * 1.06, it.x + it.R * 1.06, it.y + it.R * 1.12];
+  if (it.kind === 'rosette') return [it.x - it.R * 1.06, it.y - it.R * 1.06, it.x + it.R * 1.06, it.y + it.R * 1.06];
   if (it.kind === 'gift') return [it.x - it.R * 1.25, it.y - it.R * 1.25, it.x + it.R * 1.25, Math.max(it.y + it.R * 1.25, it.box.y + 110)];
   if (it.kind === 'spot') return [it.x - it.R, it.y - it.R, it.x + it.R, it.y + it.R + 7];
   if (it.kind === 'glow') return [it.x - it.R * 1.25, it.y - it.R * 1.25, it.x + it.R * 1.25, it.y + it.R * 1.25];
@@ -315,7 +328,7 @@ function drawPresent(c, t) {
       if (it.box.a > 0.01) asRole('prop', g, () => drawImg(c, img.wrapped_gift, it.box.x, it.box.y, 200 * it.box.s, Math.sin(t * 30) * 0.08, it.box.a));
       if (it.a > 0.01) glowBubble(c, it.x, it.y, it.R, it.a * 0.9);
       if (it.a > 0.01) probeBox(c, 'bubble', it.x - it.R, it.y - it.R, it.x + it.R, it.y + it.R, { role: 'prop', group: g, alpha: it.a });
-      if (t >= wordAt(it.i) && t < wordAt(it.i) + 0.7) sparkles(c, it.x, it.y, t, wordAt(it.i), K.mango, 8, 170);
+      if (t >= wordAt(it.i) && t < wordAt(it.i) + 0.7) sparkles(c, it.x, it.y, t, wordAt(it.i), K.mango, 8, 170, { hw: it.R * 1.25 + 4, hh: it.R * 1.25 + 4 });
     }
     if (it.kind === 'water') { c.beginPath(); c.rect(0, 0, W, WATER_BOTTOM + (it.jump ? -10 : 10)); c.clip(); }
     if (it.a > 0.01) asRole('prop', g, () => drawImg(c, img['w:' + it.w.w], it.x, it.y, it.size, it.rot || 0, it.a));
@@ -356,6 +369,12 @@ function nightSky(c, name, t) {
   if (LOOK.night && !WORLDS[name].night) nightTint(c, W, H, HORIZON);
   if ((LOOK.night || WORLDS[name].night) && LOOK.ambient.includes('stars')) stars(c, t, W, HORIZON);
 }
+// no sun or clouds where the style hangs something across the sky (bunting, fairy lights) or makes it night: the
+// bunting ran across the sun and the clouds, and a moonlit sun under the moon read as a second, muddy moon. The
+// chant's stage (after the gag) dims the sky to dusk: under it the sun read as a muddy brown disc and the clouds grey
+// (review 2026-12-12), so it has neither.
+const CLEAR_SKY = !!LOOK.night || LOOK.ambient.some(a => ['bunting', 'lights'].includes(a));
+const clearSky = (intro) => CLEAR_SKY || (!intro && LOOK.ambient.includes('rays'));
 function ambientBack(c, name, t, intro) {
   if (LOOK.ambient.includes('moon') && !(intro && gag.sky)) moon(c, img, t);   // one moon (the moon gag has its own)
   if (LOOK.ambient.includes('lights')) fairyLights(c, t, W);
@@ -365,7 +384,8 @@ function ambientBack(c, name, t, intro) {
   if (LOOK.ambient.includes('rays') && !intro) stage(c, t, W, H, beatPulse(t));
 }
 function worldLayer(c, name, t, scroll, intro) {
-  paintWorld(c, name, t, scroll, 3, { sky: intro && gag.sky ? (cc) => gag.sky(cc, t, G) : null, river: !intro && LOOK.river, landmark: intro });
+  paintWorld(c, name, t, scroll, 3, { sky: intro && gag.sky ? (cc) => gag.sky(cc, t, G) : null, river: !intro && LOOK.river, landmark: intro,
+    noSun: clearSky(intro), noClouds: clearSky(intro) });
   nightSky(c, name, t);
   paintDecor(c, name, t, scroll, img, { none: intro, items: DECOR_ITEMS });
   if (intro) gag.world(c, t, G);
@@ -418,7 +438,8 @@ function cards(t) {
       const qm = { text: '?', color: K.hibiscus, scale: 1 + 0.38 * qb, rot: 0.25 * qb * (Math.floor((t - 0.45) / 0.7) % 2 ? 1 : -1) };
       const parts = [{ text: la.g, color: la.color }, plus, { text: lb.g, color: lb.color }, eq, answered ? { text: GRAPH, color: SOUND_COLOR, mark: true } : qm];
       const s = v.s * (1 + 0.12 * bump(t, ANSWER) + 0.1 * bump(t, cueSound(C)));
-      sparkles(ctx, CX, CARD_Y, t, ANSWER, SOUND_COLOR);   // behind the card: they never cover its letters
+      // (no sparkles round the answer: behind the card they were half hidden, and beside it there is no room inside the
+      // frame; in the hook's still they read as stray ghosted bits, review 2026-12-12. The card's bump and the hop mark it.)
       card(ctx, CX, CARD_Y, s, [{ parts, font: '700 140px Andika', lh: 160 }], lip(worlds.intro), { alpha: v.a });
     } else if (seg.kind === 'sound') {
       card(ctx, CX, CARD_Y, v.s, [{ parts: [{ text: GRAPH, color: SOUND_COLOR, mark: true }], font: '700 200px Andika', lh: 210 }], L, { minW: 380, alpha: v.a });
@@ -455,7 +476,8 @@ function cards(t) {
     }
   }
   // where to download it: under the letters from the recap to the end (fades in; never drawn tiny)
-  if (t >= C.recap + 0.3) storeBadges(ctx, CX, spec.badgesY || 1530, 104, gpBadge, asBadge, 1, range(t, C.recap + 0.3, C.recap + 0.55));
+  // (under the snake boat a little lower, clear of its hull)
+  if (t >= C.recap + 0.3) storeBadges(ctx, CX, spec.badgesY || (LOOK.river ? 1538 : 1530), 104, gpBadge, asBadge, 1, range(t, C.recap + 0.3, C.recap + 0.55));
 }
 
 // ---------- what a letter is doing, for the checks (a new pose is something new on screen)
@@ -490,7 +512,9 @@ function styleMotion(t, sA, sB) {
     if (t < C.recap) {
       for (const [st, L, side] of [[sA, A, -1], [sB, B, 1]]) {
         const sh = L.shoulders[side < 0 ? 0 : 1];
-        const to = { pose: 'to', x: sh.x + side * F * (0.11 + 0.065 * Math.cos(ph)), y: sh.y + F * (0.12 + 0.05 * Math.sin(ph)) };
+        // (the hand reaches at most 0.15 F out, the room the pair's layout keeps: 0.175 F put a wide pair's hand past
+        // the safe area once the letters stood 0.07 F apart)
+        const to = { pose: 'to', x: sh.x + side * F * (0.095 + 0.055 * Math.cos(ph)), y: sh.y + F * (0.12 + 0.05 * Math.sin(ph)) };
         if (side < 0) st.armL = to; else st.armR = to;
       }
       const lean = Math.sin(ph) * 0.03; sA.rot = (sA.rot || 0) + lean; sB.rot = (sB.rot || 0) + lean;
@@ -578,7 +602,7 @@ function renderAt(t) {
   if (boatOn(t)) {
     const a = toWalk * (1 - back);
     ctx.save(); ctx.globalAlpha = a; probe.alphaMul = a; probe.layer = 'walk';
-    if (t >= C.walk && t < C.recap) { const b = beatAt(t), ph = ((b.k + b.u) / 2) * Math.PI * 2; oar(ctx, A.last.hands.L, -1, ph, FEET + 10); oar(ctx, B.last.hands.R, 1, ph + 0.4, FEET + 10); }
+    if (t >= C.walk && t < C.recap) { const b = beatAt(t), ph = ((b.k + b.u) / 2) * Math.PI * 2; oar(ctx, A.last.hands.L, -1, ph, FEET + 10, F * 0.036); oar(ctx, B.last.hands.R, 1, ph + 0.4, FEET + 10, F * 0.036); }
     snakeBoat(ctx, t, 190, 860, FEET - 52, boatBob(t));
     ctx.restore(); probe.alphaMul = 1; probe.layer = null;
   }

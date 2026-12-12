@@ -291,9 +291,21 @@ def node(out, *args, lite=False, env=None):
     run(['node', os.path.join(HERE, 'render.mjs'), out, *map(str, args)], env=e)
 
 
+REVEAL_SHOTS = {'hunt', 'race', 'mystery', 'magic', 'riddle'}   # shots whose payoff comes at their end
+
+
 def still_times(edit, dur, fps):
-    """one still per shot at its middle, exactly on a video frame (n / fps, the same double the video renders)"""
-    return [round((s['start'] + min(s['end'], dur)) / 2 * fps) / fps for s in edit['SHOTS']]
+    """one still per shot, exactly on a video frame (n / fps, the same double the video renders): at its middle, or for
+    a shot that ends on its payoff (the hunt's three finds, the race's winner, the riddle's reveal) 0.3 s before its end
+    (pipeline/kinds.py fix_story leaves a 0.7 s pause after the line of the last find, so it has settled by then).
+    The reviewer judges the video by these: the hunt test of 2026-12-11 got its still at the middle, with only the first
+    of three things found, and the reviewer could not see the payoff."""
+    out = []
+    for s in edit['SHOTS']:
+        a, b = s['start'], min(s['end'], dur)
+        t = max((a + b) / 2, b - 0.3) if s.get('template') in REVEAL_SHOTS else (a + b) / 2
+        out.append(round(t * fps) / fps)
+    return out
 
 
 def part_ranges(edit, n, fps=30):

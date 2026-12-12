@@ -405,7 +405,10 @@ def build(work):
     if spec.get('returnToIntro', True):
         # back to the gag's world as the recap ends, so the recap cards never sit over the gag's things
         cues.setdefault('outroScene', over.get('outroScene', round(max(cues['recap'] + 1.15, cues['logo'] - 0.6), 3)))
-    duration = round(min(length, max(cues['logo'] + 1.8, min(sound_end + 0.3, cues['logo'] + END_HOLD))), 2)
+    # the end card stays at least 1.8 s even when the take ends sooner: the video runs on past the music (make.py mix pads
+    # the sound with quiet). The test song of 2026-12-11 ended 0.33 s after the end card came in, capped by the take's
+    # length, so the app and the store badges were barely on screen and the end still caught the card fading in
+    duration = round(max(cues['logo'] + 1.8, min(sound_end + 0.3, length, cues['logo'] + END_HOLD)), 2)
     # echo beats: something new at least every GAP_MAX seconds from the answer to the end card
     # (the outro line shows nothing new while the walk's world is still up: the gag's pose comes back with its world)
     # ("merge", the sung "say" before the sound, shows nothing either: the card pulses on the sound itself)

@@ -3,7 +3,7 @@
  "name": "oo-lullaby",
  "sound": "oo",
  "soundId": "oo2",
- "sing": "oo",
+ "sing": "ooh",
  "soundColor": "#FF3D5F",
  "letters": [
   {
@@ -110,7 +110,7 @@
   "model_id": "music_v2_5",
   "chunks": [
    {
-    "text": "[Verse]\nO and O, what do they say? Oo!\nLook up high, the moon is on its way!\nRound and bright, we say ooo!\nO and O together say oo!",
+    "text": "[Verse]\nO and O, what do they say? Ooh!\nLook up high, the moon is on its way!\nRound and bright, we say ooh!\nO and O together say ooh!",
     "duration_ms": 14000,
     "positive_styles": [
      "gentle lullaby for small children",
@@ -137,7 +137,7 @@
     ]
    },
    {
-    "text": "[Chorus]\nOo, oo, moon, sleep tight.\nOo, oo, spoon, close your eyes.\nOo, oo, boot, stars so bright.\nOo, oo, broom, sweet dreams.",
+    "text": "[Chorus]\nOoh, ooh, moon, sleep tight.\nOoh, ooh, spoon, close your eyes.\nOoh, ooh, boot, stars so bright.\nOoh, ooh, broom, sweet dreams.",
     "duration_ms": 13600,
     "positive_styles": [
      "same singer",
@@ -152,7 +152,7 @@
     ]
    },
    {
-    "text": "[Outro]\nGoodnight! O and O say oo.",
+    "text": "[Outro]\nGoodnight! O and O say ooh.",
     "duration_ms": 5000,
     "positive_styles": [
      "same singer",

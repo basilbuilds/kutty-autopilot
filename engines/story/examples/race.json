@@ -3,7 +3,7 @@
  "id": "race-v",
  "lang": "ml",
  "format": "race",
- "note": "The race format: a van and a bus race toward us down the garden path; the one with the sound v wins the trophy. Papa says one word.",
+ "note": "The race format: a van and a bus race toward us down the garden path; the one with the sound v wins the trophy. Ammu cheers. No people on screen.",
  "hook": {
   "lines": [
    "ആര്"
@@ -27,7 +27,7 @@
    "show": "van ജയിച്ചു! വ്... van!"
   },
   {
-   "who": "papa",
+   "who": "ammu",
    "say": "[proudly] കൊള്ളാം!",
    "show": "കൊള്ളാം!"
   },
@@ -65,15 +65,6 @@
     "winner": 0,
     "go_at": "L0~0.4",
     "win_at": "L2@ജയിച്ചു!"
-   }
-  },
-  {
-   "at": "L3",
-   "template": "face_react",
-   "params": {
-    "who": "papa",
-    "mood": "proud",
-    "set": "garden"
    }
   },
   {

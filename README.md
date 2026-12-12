@@ -6,8 +6,8 @@ posted to Instagram, Facebook, YouTube and Threads with no one in the loop:
 | Order | Video | How it is made |
 |---|---|---|
 | 1st | **Sound game**: a different game each day (first sound, odd one out, blend, which letter, ending sound) | planned from the app's own sounds, words and pictures; a teacher voice; a countdown |
-| 2nd | **Sound song**: two letters come alive and sing their sound (sh, ch, th...), in a different style each day (clap-along, lullaby, boat song, chant, parade, beach, counting; a carol at Christmas) | Claude writes the lyrics into a gag from the library; ElevenLabs Music sings; every word is heard back |
-| 3rd | **3D story** for parents, a different kind each day (riddle, hunt, race, mix-up, mystery, magic letter, bedtime; Christmas in the season) | Claude writes the story from a library of 3D shots, sets and props; Malayalam narration |
+| 2nd | **Sound song**: two letters come alive and sing their sound (sh, ch, th...), in a different style each day (clap-along, lullaby, boat song, chant, parade, beach, counting; a carol at Christmas) | Claude writes the lyrics into a gag from the library; ElevenLabs Music sings up to 3 takes; each is heard back and only a take where every line, letter and word comes through clearly is used |
+| 3rd | **3D story** for parents, a different kind each day (riddle, hunt, race, mix-up, mystery, magic letter, bedtime; Christmas in the season) | Claude writes the story from a library of 3D shots, sets and props (no people since 2026-12-11); Malayalam narration and Ammu's voice |
 
 The times change by weekday (Bazi 2026-12-01: post at the best times in India each day; brand/brand.json
 `times_by_weekday`, read by pipeline/slot.py; India time):

@@ -30,6 +30,30 @@ Scores are 1 to 10. Be strict: a pass means you would be proud to see it on the 
     half-shut eyes, a dim or sad face) fails visuals.
   - Nothing broken: missing textures, black frames, garbled letters, wrong-language glyph boxes.
   Name each problem with the still it is in.
+- The bar for visuals: frames from videos Bazi approved on 2026-12-01 ("all good, we can post"), at half size. Read them
+  first, in the same turn as the stills: {{references}}
+  A video as clean and finished as these scores visuals 8 or more. Score below 8 only for what is worse than them:
+  something broken, cut by the frame, overlapping, ghosted or half-faded, uncanny, muddy or unreadable, or a layout
+  that is clearly less balanced; name the still. Never mark a video down for the look it shares with them (the 3D
+  garden and sea sets, the toy props and picture cards, the bushes, the flat app screen, the cartoon letters and their
+  worlds). With "(none)" above, judge by the list above alone.
+- What is by design (Bazi approved it on 2026-12-01; never mark it down, judge only whether it is clean):
+  - The platforms' own buttons, caption and progress bar cover the frame above y 290 and below y 1600. Nothing the
+    video is about goes there, so sky, water, grass or floor in those bands is right, never "dead space" or "an empty
+    bottom". Judge the balance of what is between y 290 and y 1600.
+  - Scenery (palms, trees, hills, clouds, bunting, the sea) may run off the left and right edges. Only the characters,
+    the cards, the pictures and the text must be whole and inside the safe area.
+  - The official App Store and Google Play badges on the end card (and under a song's recap) are allowed artwork.
+  - A song: two flat cartoon letters with faces, the app's emoji pictures, and one card at a time at the top. Its hook
+    is the "x + y = ?" card from the first frame with the gag's things on screen, and the sung question answered with
+    the sound within 3 seconds (no headline: the card is the question). Each word gets its card (picture, word,
+    Malayalam meaning) and its picture in a round chip or circle in the world, so the picture shows twice on purpose;
+    the boat song keeps the last two words' circles left and right, the counting song fills numbered tiles. Judge the
+    hook by how clearly and quickly the card, the letters and the first sung line set up the question.
+  - Where a sound is a letter's name (ai is the A in "rain", ee is E, oa is O, the ck sound is K), the song sings that
+    letter's name and speech-to-text writes it as the letter: "A, A, rain!" sings the ai sound and is right.
+  - A story: since 2026-12-11 it has no people. The things, animals, picture cards and the app screen tell it; the
+    narrator and Ammu speak as voices over them (Ammu's lines on a mango caption card). Never ask to add a person.
 
 pass is true only if kid_safe >= 9, phonics >= 8, brand >= 8, visuals >= 8 and hook and clarity >= 7.
 

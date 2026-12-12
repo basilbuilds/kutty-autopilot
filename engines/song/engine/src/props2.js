@@ -1,7 +1,7 @@
 // Props for the gag library. Small things are the app's Fluent emoji, never drawn bigger than their own 256 px
 // (draw.js caps it). Anything bigger (palms, a leafy tree, an umbrella over two letters) is drawn here with canvas 2D
 // in the same soft 3D style, so it stays sharp at any size.
-import { K, clamp, lerp, rrect, ellipse, drawImg, rgba, darken, lighten, rnd, probeBox, probeMark } from './draw.js';
+import { K, clamp, lerp, rrect, ellipse, drawImg, rgba, darken, lighten, mix, rnd, probeBox, probeMark } from './draw.js';
 
 // A toy train going left: the locomotive in front, one railway car behind it. x is the locomotive's centre, y the rails.
 // Returns the car's centre and size (a letter can ride in it), the chimney, and the train's box.
@@ -210,7 +210,9 @@ export function leafyTree(ctx, x, y, h, w, t = 0, opts = {}) {
 }
 
 // A soft rain cloud (one fluffy shape, grey-blue, lighter on top) centred on (x, y), w across
-export function rainCloud(ctx, x, y, w, a = 1) {
+// white: 0 a grey rain cloud, 1 a white cloud (the rain gag's clouds turn white when the rain stops: a grey cloud made
+// see-through to look lighter read as half faded next to the white ones, review 2026-12-12). Always solid.
+export function rainCloud(ctx, x, y, w, a = 1, white = 0) {
   if (a <= 0) return;
   const h = w * 0.42;
   ctx.save(); ctx.globalAlpha *= a;
@@ -218,21 +220,26 @@ export function rainCloud(ctx, x, y, w, a = 1) {
   const path = () => { ctx.beginPath(); for (const [u, v, r] of balls) { ctx.moveTo(x + u * w + r * w, y + v * h * 2); ctx.arc(x + u * w, y + v * h * 2, r * w, 0, Math.PI * 2); } };
   ctx.fillStyle = 'rgba(43,35,80,0.12)'; ctx.save(); ctx.translate(6, 10); path(); ctx.fill(); ctx.restore();
   const g = ctx.createLinearGradient(0, y - h, 0, y + h * 0.7);
-  g.addColorStop(0, '#C9D3E8'); g.addColorStop(0.55, '#97A6C6'); g.addColorStop(1, '#7484A8');
+  const wv = clamp(white);
+  g.addColorStop(0, mix('#C9D3E8', '#FFFFFF', wv)); g.addColorStop(0.55, mix('#97A6C6', '#F4F7FB', wv)); g.addColorStop(1, mix('#7484A8', '#DDE4EF', wv));
   ctx.fillStyle = g; path(); ctx.fill();
   ctx.restore();
   probeBox(ctx, 'rain-cloud', x - w * 0.53, y - h * 0.9, x + w * 0.56, y + h * 0.72);
 }
 
 // An open umbrella over (x, y) = the middle of its rim, w across; stripes in two colours
+// opts.grip: how far below the rim the shaft ends (where the hands hold it; default w * 0.42); opts.hook false: no
+// hooked handle (a hook hanging between two letters circled one's eye like a monocle, review 2026-12-12)
 export function umbrella(ctx, x, y, w, s = 1, opts = {}) {
   if (s <= 0.01) return;
   const c1 = opts.c1 || K.hibiscus, c2 = opts.c2 || '#FFFFFF', ribs = 6;
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  const R = w / 2, H = w * 0.36;
+  const R = w / 2, H = w * 0.36, grip = opts.grip ?? w * 0.42;
   // shaft and handle
   ctx.strokeStyle = '#5D5683'; ctx.lineWidth = w * 0.018; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(0, -H); ctx.lineTo(0, w * 0.42); ctx.arc(-w * 0.05, w * 0.42, w * 0.05, 0, Math.PI); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, -H); ctx.lineTo(0, grip);
+  if (opts.hook !== false) ctx.arc(-w * 0.05, grip, w * 0.05, 0, Math.PI);
+  ctx.stroke();
   // canopy: a dome with a scalloped rim, panels in two colours
   for (let i = 0; i < ribs; i++) {
     const a0 = -R + (2 * R) * i / ribs, a1 = -R + (2 * R) * (i + 1) / ribs;
@@ -249,7 +256,7 @@ export function umbrella(ctx, x, y, w, s = 1, opts = {}) {
   ctx.strokeStyle = rgba(K.ink, 0.25); ctx.lineWidth = w * 0.006;
   for (let i = 1; i < ribs; i++) { const a = -R + (2 * R) * i / ribs; ctx.beginPath(); ctx.moveTo(0, -H); ctx.quadraticCurveTo(a * 0.92, -H * 0.85, a, 0); ctx.stroke(); }
   ctx.fillStyle = '#5D5683'; ctx.beginPath(); ctx.arc(0, -H - w * 0.012, w * 0.018, 0, Math.PI * 2); ctx.fill();
-  probeBox(ctx, 'umbrella', -R, -H - w * 0.03, R, w * 0.47, { group: opts.group });
+  probeBox(ctx, 'umbrella', -R, -H - w * 0.03, R, opts.hook === false ? 0 : w * 0.47, { group: opts.group });   // the canopy (the shaft is in the hands)
   ctx.restore();
 }
 
@@ -275,4 +282,29 @@ export function stretched(ctx, x, y, text, color, k, a = 1) {
     ctx.fillStyle = color; ctx.fillText(text, xx, yy);
   }
   ctx.restore();
+}
+
+// A whole brown coconut (the coconut gag): a round husk with fibres, three dark eyes and a highlight. Drawn as a shape:
+// the app's coconut emoji is a halved coconut, grey-lilac inside with a pink rim, and in the gag it read as a ghosted
+// blob (review 2026-12-11). (x, y) its centre, r its radius, rot its turn as it rolls.
+export function coconutNut(ctx, x, y, r, rot = 0, a = 1) {
+  if (a <= 0 || r <= 0) return;
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(rot);
+  const g = ctx.createRadialGradient(-r * 0.35, -r * 0.4, r * 0.1, 0, 0, r);
+  g.addColorStop(0, '#A8713F'); g.addColorStop(0.6, '#7A4A22'); g.addColorStop(1, '#4E2C12');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.94, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.lineWidth = Math.max(2, r * 0.06); ctx.strokeStyle = '#3B200C'; ctx.stroke();
+  // fibres: short light strokes following the round
+  ctx.strokeStyle = 'rgba(214,170,120,0.55)'; ctx.lineWidth = Math.max(1.5, r * 0.035); ctx.lineCap = 'round';
+  for (let k = 0; k < 9; k++) {
+    const a0 = k * 0.7 + 0.3, rr = r * (0.45 + 0.4 * ((k * 37) % 10) / 10);
+    ctx.beginPath(); ctx.arc(0, 0, rr, a0, a0 + 0.5); ctx.stroke();
+  }
+  // the three eyes at the top
+  ctx.fillStyle = '#2A1606';
+  for (const [ex, ey] of [[-0.2, -0.55], [0.2, -0.55], [0, -0.36]]) { ctx.beginPath(); ctx.ellipse(ex * r, ey * r, r * 0.1, r * 0.08, 0, 0, Math.PI * 2); ctx.fill(); }
+  // a soft highlight
+  ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.beginPath(); ctx.ellipse(-r * 0.38, -r * 0.42, r * 0.28, r * 0.16, -0.6, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  probeBox(ctx, 'coconut', x - r, y - r, x + r, y + r, { alpha: a });
 }

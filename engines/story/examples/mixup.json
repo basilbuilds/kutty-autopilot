@@ -3,7 +3,7 @@
  "id": "mixup-i",
  "lang": "ml",
  "format": "mixup",
- "note": "The mix-up format: a ship in the garden; Ammu says sheep instead of ship and the ship turns into a sheep, then back when she says it right. Papa gives the sound, Amma laughs.",
+ "note": "The mix-up format: a ship in the garden; Ammu says sheep instead of ship and the ship turns into a sheep, then back when she says it right. The narrator gives the sound. No people on screen.",
  "hook": {
   "lines": [
    "തോട്ടത്തിൽ"
@@ -17,7 +17,7 @@
    "show": "അമ്മേ! തോട്ടത്തിൽ കപ്പൽ!"
   },
   {
-   "who": "papa",
+   "who": "narr",
    "say": "ഇ... ഇ... ഇംഗ്ലീഷിൽ പറയൂ.",
    "show": "i... i... ഇംഗ്ലീഷിൽ പറയൂ."
   },
@@ -27,7 +27,7 @@
    "show": "sheep! അയ്യോ, ship!"
   },
   {
-   "who": "amma",
+   "who": "narr",
    "say": "[laughs] ചെറിയ ഇ, വലിയ മാറ്റം!",
    "show": "ചെറിയ i, വലിയ മാറ്റം!"
   },
@@ -61,15 +61,6 @@
    }
   },
   {
-   "at": "L1",
-   "template": "face_react",
-   "params": {
-    "who": "papa",
-    "mood": "happy",
-    "set": "garden"
-   }
-  },
-  {
    "at": "L2",
    "template": "compare_props",
    "params": {
@@ -87,15 +78,6 @@
     "right_card_at": "L2@sheep!",
     "morph_at": "L2@sheep!",
     "morph_back": "L2@ship!"
-   }
-  },
-  {
-   "at": "L3",
-   "template": "face_react",
-   "params": {
-    "who": "amma",
-    "mood": "happy",
-    "set": "garden"
    }
   },
   {

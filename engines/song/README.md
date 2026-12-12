@@ -26,11 +26,11 @@ is the same in every style: the hook line, the gag's two lines, "<L1> and <L2> t
 |---|---|---|---|
 | `clap` Clap-along pop | upbeat kids pop, 120 bpm, handclaps, ukulele, children join the chorus | "Sh, sh, ship! Sh, sh, shell!" then "Clap your hands and sing with me!" | the letters walk and hop through a sunny world; each picture in a white circle; clapping hands pop on every word; confetti on the recap |
 | `lullaby` Moonlight lullaby | gentle lullaby, 88 bpm, music box, soft piano, celesta | "Sh, sh, ship, sleep tight." one word a line | moonlit night (the gag's world tinted), stars, a moon; the letters sway slowly; each picture rises in a glowing bubble in the middle; sleepy eyes at the end |
-| `boat` Vallam kali boat song | Kerala boat-race song, vanchipattu rhythm, chenda, claps, children answer the lead | "Sh, sh, ship! Paddle, paddle!" | a wide river; the letters ride a snake boat (chundan vallam) and paddle on the beat; pictures in white circles left and right in turn |
-| `chant` Call and response | kids chant over a steady hip hop beat, 96 bpm, the teacher calls, the children answer | "Who says sh? Sh, sh, ship!" | a festival stage at dusk, spotlight and coloured beams: the "Who says sh?" card opens the chorus, each picture slams into a spotlight in the middle with rays turning on the beat; the letters bounce on the beat |
-| `parade` Marching band | marching band, 116 bpm, snare, bass drum, brass, glockenspiel | "Left, right, sh, sh, ship!" | bunting over the street; the letters march with their knees up; each picture passes on a parade rosette with ribbons |
+| `boat` Vallam kali boat song | Kerala boat-race song, vanchipattu rhythm, chenda, claps, children answer the lead | "Sh, sh, ship! Paddle, paddle!" | a wide river; the letters ride a snake boat (chundan vallam) and paddle on the beat, their outer hands on the oars (the blades stay inside x 70 to 1010); pictures in white circles left and right in turn; the store badges sit a little lower, clear of the hull |
+| `chant` Call and response | kids chant over a steady hip hop beat, 96 bpm, the teacher calls, the children answer | "Who says sh? Sh, sh, ship!" | a festival stage at dusk, spotlight and coloured beams: the "Who says sh?" card opens the chorus, each picture slams into a spotlight in the middle with rays turning on the beat; the letters bounce on the beat; no sun or clouds on the stage (the dusk dimmed them to a muddy disc and grey) |
+| `parade` Marching band | marching band, 116 bpm, snare, bass drum, brass, glockenspiel | "Left, right, sh, sh, ship!" | bunting over the street; the letters march with their knees up; each picture passes on a parade rosette; no sun or clouds (the bunting is the sky's decoration) |
 | `beach` Kovalam calypso | calypso, 100 bpm, steel drums, ukulele, shaker | "Sh, sh, ship, by the sea!" | Kovalam beach; sunglasses slide onto both letters and they sway; pictures bob on the water left of the pair (when there is room) or pop up in a circle on the right |
-| `count` Counting song | nursery counting song, 104 bpm, piano, xylophone | "Sh, sh, ship! That is one!" | each word fills a numbered tile (1, 2, 3...) in a centred grid above the letters; the letters hop on every number |
+| `count` Counting song | nursery counting song, 104 bpm, piano, xylophone | "Sh, sh, ship! That is one!" | each word fills a numbered tile (1, 2, 3...) in a centred grid above the letters (a row stays centred as it fills: the tiles there slide over to make room just before the next one pops in); the letters hop on every number |
 | `carol` Christmas carol (15 Dec to 5 Jan only, the app's Christmas season) | carol, 96 bpm, sleigh bells, celesta, children's choir | "Sh, sh, ship! Sh, sh, shell!" then "Ring the bells and sing with me!" | night, fairy lights and a paper star lantern; each picture pops out of a gift box in the middle |
 
 **How the day's style is picked** (`styles.pick`, called by `plan_song` in `pipeline/kinds.py`): the rotation
@@ -82,14 +82,14 @@ phrases. `spec.schema.json` describes every field. Daily runs never write code. 
 |---|---|---|---|
 | `shush` | sh | Unni the baby elephant sleeps in a cradle hanging from a palm above them; S hisses, H puts a finger on its lips: "shhh!" | backwaters |
 | `train` | ch | "like a train": a toy train rolls along the hill with H in its car, C points, the chimney puffs "ch, ch", H hops down | munnar |
-| `shy` | th | "a tongue-out sound, don't be shy": T hides its eyes from the start, H sticks its tongue out, then both do | vallamkali |
+| `shy` | th | "a tongue-out sound, don't be shy": T is shy from the start (hands on its cheeks, eyes squeezed shut in a smile, turned away), then peeks at H, H sticks its tongue out, then both do | vallamkali |
 | `bell` | ng | "a ringing sound": a temple bell hangs over them, N pulls its rope, G hums "nnng" with the bell | pooram |
-| `hands` | ck | "C and K are holding hands... at the end of a word": a sign over them reads "du_", they hold hands and jump, it reads "duck" | munnar |
-| `bee` | ee | "a long, happy sound, like a bee in a tree": a bee pops in and loops round the tree beside them, both grin "eee" | spice |
-| `boat` | oa | "like a boat on the water": O hops into a canoe, it wobbles, "oh!" | backwaters |
-| `rain` | ai | "the rain on our roof": rain from two clouds, they look up, an umbrella opens over both, "drip drop!" | munnar |
-| `moon` | oo (long) | "like the moon": at night the moon rises from behind the hills, both look up, "ooo" | night |
-| `coconut` | ow | "like when you bump your toe": they dance under a palm, a coconut drops on W ("bonk!"), "ow!", O helps | kovalam |
+| `hands` | ck | "C and K are holding hands... at the end of a word": a sign over them reads "du_" (it stands on the far field behind them: its post ends on the ground line above their heads), they hold hands and jump, it reads "duck" and a duck pops up beside it | munnar |
+| `bee` | ee | "a long, happy sound, like a bee in a tree": a bee pops in and loops round the tree beside them, both grin, "eee!" pops in a burst right of the tree | spice |
+| `boat` | oa | "like a boat on the water": a canoe floats out on the river, up and left of O and fully in view; O hops into it, it wobbles, "oh!" right of it | backwaters |
+| `rain` | ai | "the rain on our roof": rain from two clouds, they look up, an umbrella opens over both, "drip / drop!": they both hold it, its shaft straight down the gap between them and into their inner hands below both faces (no hooked handle); the clouds are grey while it rains and turn white when it stops | munnar |
+| `moon` | oo (long) | "like the moon": at night the moon rises clear of the hills (its glow fades out under the title card), both look up; on the sound it swells and glows and "ooh!" pops in a burst | night |
+| `coconut` | ow | "like when you bump your toe": they dance under a palm, a coconut drops on W ("bonk!"), bounces off and lands at W's feet, "ow!", O helps; the coconut is a whole brown one drawn as a shape (the app's coconut emoji is a halved one, grey-lilac inside, and read as a blob) | kovalam |
 | `friends` | qu | Q looks around alone, a duck swims by, U arrives, "quack!" (no example: the app has one qu picture that names its word, squid) | backwaters |
 
 The world after the gag comes from the style. Each gag's code is in `engine/src/gags.js` (world, intro, fx, outro), its
@@ -107,19 +107,29 @@ props in `engine/src/props2.js`. None copies another creator's gag.
   picture as it is sung (big, 200 to 220 px; a word's picture also shows in its card when the middle has room for
   more than one picture). Emoji are never drawn bigger than their own 256 px (`drawImg` caps it); bigger things (palms,
   the bee's tree, the umbrella, the snake boat) are drawn as shapes.
-- **The letters** stand centred on the frame (feet at y 1430; a pair too wide is drawn a little smaller, and so is a
+- **The letters** stand centred on the frame, 0.07 F apart when together (with 0.03 F their outlines touched and a t's
+  bar ran into the h), feet at y 1430; a pair too wide is drawn a little smaller, and so is a
   pair with a tall letter (h, k, t...), whose head stays under y 990 so the pictures above it keep their size; 400 px
-  letters in the counting song so the grid fits above them).
-- **The store badges**, y 1480 to 1580, from the recap on; they fade in at full size (the posted 30 Nov song showed
+  letters in the counting song so the grid fits above them.
+- **The store badges**, y 1480 to 1580 (1486 to 1598 under the snake boat), from the recap on; they fade in at full size (the posted 30 Nov song showed
   them as a tiny black bar while they grew).
 - **Scenery** (palms, trees) is planned, not scattered: `planDecor` in `main.js` tries spots for each piece and keeps
   only those where, at every moment of the walk, it is clear of every word picture, the clapping hands and the cards
-  (the posted 30 Nov song had palms behind the word circles). The sun and the clouds stay above the cards; the
+  (the posted 30 Nov song had palms behind the word circles). The sun and the clouds stay above the cards: the sun
+  high on the right with a soft warm-white glow, the clouds solid white in one row under it (y 205 to 289), so they
+  never cross it (see-through clouds over a flat yellow halo looked ghosted and muddy). No sun and no clouds under
+  the parade's bunting, the Christmas lights, on the chant's stage or at night; the night's stars stay above the cards
+  and at the sides. No ground flowers where the store badges come (one peeked out at a badge's edge as a speck). The
   Kovalam lighthouse stands only in a gag's world, short and far left (after the gag the water's pictures are there).
   At night (lullaby, carol) only the world is tinted moonlit blue: the gag's things and the pictures keep their
   colours. Scenery may bleed off the frame's edges; nothing the video is
   about does.
-- **Bursts** ("sh!", "bonk!") go above the heads, clear of every face (with room for a hop and the pop's overshoot),
+- **Bursts** ("sh!", "bonk!") are as big as their words: a long word gets a smaller font (down to 66 px) and a wider
+  burst, or two lines ("drip / drop!"), so no word spills out. They have no sound bar under their word (tilted with
+  the burst it read as a stray bar). **Puffs** ("sss", "ch", "nnng") are 76 px and solid for most of their rise (a
+  still caught small, half-faded ones). No sparkles round the title card's answer (half hidden behind it, they read
+  as stray bits); the carol's gift sparkles start clear of their bubble and fly sideways. Bursts
+  go above the heads, clear of every face (with room for a hop and the pop's overshoot),
   at a gag's own spot or, after the gag, on whichever side has no picture (none when both have one: the hop alone).
 
 ## Checks in report.json
@@ -140,10 +150,32 @@ exit 4 after the video and report are written, so the daily run holds it:
   `bursts_clear` (a burst over a card or the gag's subject).
 - `stills_settled`: in every still the reviewer sees, each card and word picture is fully shown, not fading or still
   growing.
+- `sky_clear` (no cloud over the sun's disc), `oars_in_frame` (the boat's oars inside x 60 to 1020),
+  `bursts_clear_of_scenery` (no burst on the Kovalam lighthouse), and in `stills_settled` the gag's things fully shown
+  (the 11 Dec coconut was a ghosted blob in its still; the sleeping baby's zzz fades by design). Added 2026-12-11.
 - Plus `loudness_ok`, `banned_words`, `cues_heard`, and `song_lead_cut_s` (the music cut before the first sung word).
 
 A palm or a tree is checked as its crown and the pieces of its trunk, the temple bell's arch as its beam and two
 posts: one box round a leaning palm is mostly sky. `SONG_CHECK_LIST=100` lists more than 4 findings per check.
+
+## Takes: only a clean one becomes the video (since 2026-12-11)
+
+Every song of 8 to 11 December was held by the review, mostly for what the singer did with the lyrics: "theft" and a
+Swedish word in the march, "thermometer" sung as "theether", the "owl" and "balloon" lines dropped, "O and W" heard as
+"O-N-W", "Oo, oo, moon" sung as the letter names "O and O". Until then `pipeline/music.py` used any take without a
+swear word. Now it makes up to `SONG_TAKES` takes (pipeline/daily.py: 3 on a slot's first attempt, 2 on its second),
+hears each back and lines it up with the lyrics (`judge`, using `cues.py`). A take is used only when:
+
+- every cue line (the hook, the gag's lines, the "together" line, the recap, the outro) and every picture word itself is
+  heard, and every capital letter name in a letter line ("O and W") is heard;
+- no single letter the song does not have is heard ("N" for a fast "and"), and the sound is never sung as a letter name
+  where the name is not the sound ("O" for "oo"; "E" for "ee", "O" for "oh", "A" for "ay" and "K" for "k" are fine);
+- no word in another language is heard, at most 3 heard words are in no lyric line, and no word children must never hear.
+
+With no clean take the engine stops with exit 4 and `report.json` lists what each take got wrong, which the next
+attempt's writer reads. Each take costs about 320 ElevenLabs credits (Dec 2026); a take is made only when the credits
+left after it still cover the game and story voices until the monthly reset (`VOICE_PER_DAY`, 250 a day). Every style
+sings 4 words (fewer lines to drop, a cheaper take, an even recap), and the oo song is written "Ooh, ooh, moon".
 
 ## Testing without credits
 

@@ -2,8 +2,15 @@
 
 A 15 to 35 s, 9:16 story about one sound with a curious hook, in a different format every day (a riddle, a treasure
 hunt, a race, a mix-up, a mystery, a magic letter, a bedtime story; see "Story formats"): toy-like props and picture
-cards on the sea, in a Kerala courtyard by day or night, on the porch or at home with Ammu, Amma and Papa, the Kutty
-Phonics lesson as an app screen, and the end card. The daily run writes only a spec (JSON): lines, a hook and a list
+cards on the sea or in a Kerala courtyard by day or night (the porch only at Christmas), the Kutty Phonics lesson as an
+app screen, and the end card. The narrator tells it and Ammu's voice joins in.
+
+**No people since 2026-12-11.** Every daily story of 8 to 10 December was held by the review for the 3D people (half-shut
+eyes, a head on the body like a helmet with no neck, stiff tube arms, smeared clothes: visuals 4 to 5 of 10), while the
+approved octopus riddle had none. The templates that draw people (face_react, show_card, two_shot, and end_card at home)
+stay in the engine for old specs and the samples, but pipeline/kinds.py `check_story` refuses them, refuses lines by
+Amma or Papa (only `narr` and `ammu`, heard as a voice over the things, speak) and keeps the dark porch for the Christmas
+story (its pillar cut a card on 10 December). The examples follow this. The daily run writes only a spec (JSON): lines, a hook and a list
 of shots built from the templates below. No code per story.
 
 ```
@@ -48,7 +55,9 @@ python3 engines/story/make.py --spec engines/story/examples/cat_kite.json --out 
    normalised to -14 LUFS.
 6. Frames (720x1280) are piped to ffmpeg; the join scales them to 1080x1920 and adds the sound.
 7. The stills: the `stills/` folder is emptied, one still per shot at its middle (snapped to a video frame), named after
-   its shot. The video render saves those frames and the cover as it goes (video-stills/), so no second page builds
+   its shot; a shot that ends on its payoff (hunt, race, mystery, magic, riddle) gets its still 0.3 s before its end, so
+   the reviewer sees the finds, the winner or the reveal (2026-12-11; kinds.py leaves a 0.7 s pause after the line of
+   the last find, so the payoff stays on screen long enough and has settled in the still). The video render saves those frames and the cover as it goes (video-stills/), so no second page builds
    every shot again; `--stills-only` renders them on a page of their own. Two checks guard them, because the reviewer judges the video by its stills:
    `stills_shots_ok` (the page drew the shot it was asked for) and `stills_match_video` (each still is the frame the
    video shows at that time: a mean grey difference under 14 at 72x128; the same frame scores about 0 to 2, another
@@ -465,16 +474,16 @@ cannot carry (`format_fits`) and any format a story used in the 4 days before, n
 topic (history shows `topic.format`), the writer gets its shape and shot list (`FORMAT_SHAPES`) and its own example
 (examples/<format>.json), and `check_format` holds a spec that does not follow it.
 
-| format | what the viewer sees | who acts | first shot | needs |
+| format | what the viewer sees | the voices | first shot | needs |
 |---|---|---|---|---|
 | `riddle` | a dark silhouette with a question mark, two clues (the sound, a picture clue), the reveal in colour | the narrator asks, Ammu guesses | riddle | a story word |
 | `hunt` | three bushes; each thing jumps out on its word, a counter at the top fills | Ammu | hunt | three pictured words |
-| `race` | two things run at us down the path (or across the sea); the one with the sound wins a trophy | the narrator, Papa cheers | race | a 3D prop |
-| `mixup` | the wrong sound turns the thing into another (ship into sheep) and back | Ammu, Papa, Amma | prop_in_world | any |
+| `race` | two things run at us down the path (or across the sea); the one with the sound wins a trophy | the narrator, Ammu cheers | race | a 3D prop |
+| `mixup` | the wrong sound turns the thing into another (ship into sheep) and back | Ammu, the narrator | prop_in_world | any |
 | `mystery` | paw prints to a bush; who left them peeks over it, then hops out | Ammu the detective | mystery | an animal that walks |
-| `magic` | a letter flies into the word card: hat becomes cat, and the thing changes | the magic letter | magic | a one-letter word pair |
-| `bedtime` | a moonlit garden, the things asleep (shut eyes, a zzz), soft and slow | Amma tells it | prop_in_world (night) | any |
-| `festival` | the porch with the Christmas star lantern, a Christmas word | Ammu, Amma or Papa | prop_in_world (porch) | 15 Dec to 5 Jan, a Christmas word |
+| `magic` | a letter flies into the word card: hat becomes cat, and the thing changes | the narrator, Ammu | magic | a one-letter word pair |
+| `bedtime` | a moonlit garden, the things asleep (shut eyes, a zzz), soft and slow | the narrator, Ammu sleepy | prop_in_world (night) | any |
+| `festival` | the porch with the Christmas star lantern, a Christmas word | Ammu, the narrator | prop_in_world (porch) | 15 Dec to 5 Jan, a Christmas word |
 
 ## Writing a good story spec
 
