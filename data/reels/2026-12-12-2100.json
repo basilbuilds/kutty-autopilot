@@ -1,0 +1,128 @@
+{
+ "id": "2026-12-12-2100",
+ "kind": "story",
+ "started": "2026-12-12T11:43:23Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "oi",
+    "lang": "ml",
+    "format": "magic"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 7,
+     "phonics": 7,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 5
+    },
+    "pass": false,
+    "problems": [
+     "visuals, shot_02_face_react.png: Ammu looks uncanny and doll-like. Her eyes are uneven and glancing sideways, and the head is tilted with a stiff smile. A translucent pink blob ghosts at the left cheek edge. The sleeves are rigid puffed tubes, and the body is a flat floral texture with no hands. This is the 'wooden doll' failure the brand has already archived once.",
+     "visuals, shot_02_face_react.png: the caption 'ഹായ്!' is a small yellow chip stuck on her chest, on top of the character. It is not in the caption band, and text should never overlap a body or face.",
+     "visuals, shot_02_face_react.png: the framing is a tight crop. The shoulders and sleeves run to the frame edges and the hands are cut off. It is also a long shot, about 3 seconds of 'ഹായ്! മാജിക്!', on an unnatural static face.",
+     "visuals, cover.jpg: the hook panel is slightly translucent and the palm trunk shows through it behind the text. The lower half of the frame is empty green and orange ground while everything sits in the top half. The magic 'i' tile and wand are small, and the only magic cue is easy to miss on a thumbnail.",
+     "visuals, shot_01_magic.png: the composition is top-heavy with a large empty grass and path area at the bottom. The 'i' tile and wand are tiny and sit on the brick wall, so the 'magic letter' idea is weak when viewed without sound. The 3D card, a sign on feet, is plain.",
+     "visuals, shot_03_app_lesson.png: the lower third is an empty green block. The 'Kutty Phonics-ൽ' caption sits on the water and hills, which is busy. The teacher avatars are tiny (about 90px) and cramped against the coin card, so there is little breathing room.",
+     "visuals, shot_04_prop_in_world.png: the end card is fine, but the blurred background shows a muddy red, green and brown mix. The legal line is tiny, and the card has large empty margins above and below.",
+     "phonics: the narrator says 'r പോയി, i വന്നു'. Spoken as letter names ('ar', 'ai'), this breaks the rule of teaching the sound and not the letter name. The line also never says the sound of the swapped letter. The sound a parent hears for 'i' ('ai') clashes with the ഒയ് sound being taught.",
+     "phonics: 'corn' (the 'or' sound) to 'coin' (the 'oi' sound) is a correct letter swap. But the video never says that corn is not the oi sound, so a child may blur 'or' and 'oi'. The 'oi' bridge ഒയ് is only shown, not spoken.",
+     "hook: 'ഒരക്ഷരം മാറിയാൽ?!' is a good question. But the first still is a quiet field with a small wooden card and a tiny tile, so there is nothing to look at in the first 2 seconds.",
+     "clarity: with the sound off, the swap r to i (corn to coin) is not shown on screen. The stills show the corn card and then the app screen, with no visible transformation."
+    ],
+    "fixes": [
+     "Re-render the Ammu shot with a front-facing, level head, open eyes and a clear natural smile. Remove the ghost cheek blob and give her visible hands waving or clapping. Use a medium shot so the shoulders are not cropped. Cut the shot to about 1.5 s. If the avatar cannot be fixed, replace the shot with the coin card, with sparkles around it.",
+     "Move all captions into the caption band (y about 1250 to 1500) and never onto the character. Make the hook panel fully opaque (or add a solid backing).",
+     "Recompose shots 1 and 3 to centre the subject. Enlarge the corn card and the 'i' tile. Add a visible swap: the 'r' tile flying away, the 'i' tile landing, and the card turning from corn to coin. Fill or crop the empty lower half of each shot.",
+     "Make the 'r പോയി, i വന്നു' line phonics-safe, for example 'corn... r മാറ്റി, i ഇട്ടാൽ coin!'. Better, show the letter tiles and say the sound only: 'oi, oi, coin'. Voice the 'ഒയ് ... oi' bridge once so the sound is heard as the app teaches it.",
+     "Strengthen the first frame. Show the 'corn' card and a big 'coin' card, or a big 'r' tile and an 'i' tile with sparkles, large and centred behind the hook text. Keep 'ഒരക്ഷരം മാറിയാൽ?!' as the headline.",
+     "Make the Naina Teacher and Arun Sir avatars larger on the lesson screen. Place 'Kutty Phonics-ൽ' in the caption band on a plain, high-contrast chip, and tighten the lower third so it is not empty."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "oi",
+    "lang": "ml",
+    "format": "magic"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 7,
+     "phonics": 8,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 4
+    },
+    "pass": false,
+    "problems": [
+     "shot_02_face_react: Ammu looks uncanny and doll-like. Her eyes are glassy and look off to the side, and the smile is tiny and lopsided. The head is a smooth helmet dome with no hair detail. A stray pale blob sits on her left cheek edge, at the face outline. The sleeves are stiff, tube-like cylinders. The shot is a flat close-up with no story content, so it fails the Characters check.",
+     "cover.jpg: the bottom 45 percent of the frame is empty grass and a flat tan path, while the corn card is small and sits mid-screen. The hook box is semi-transparent, so the palm trunk shows through it and the text sits on a busy backdrop. The tiny 'i' tile and wand sit on top of the brick wall and read as a stray chip, so the 'one letter changes' idea is not clear in the first two seconds.",
+     "shot_01_magic: the scene is cheap and flat, with a plain grass texture, a blank wall, and a card and tile that float with no connection to each other. The magic moment (corn becoming coin) is not shown. The caption sits close to the card's feet. The lower third is empty.",
+     "shot_03_app_lesson: the app screen is stretched onto a 9:16 frame with the content packed into the top two thirds. The bottom third is empty green. The 'Kutty Phonics-ൽ' pill floats over the water with the two teacher avatars crowded just above it. The caption is cut off from the sentence, which says 'ഈ oi പഠിക്കാം'.",
+     "shot_04_prop_in_world: the end card sits in the upper half and the bottom 40 percent is empty blurred grass. The disclaimer text is tiny, about 10 px. The blurred background is muddy.",
+     "Across the stills there is no real 'corn to coin' visual change. The core hook, 'what if one letter changes', is only told in words, so it is weak with the sound off."
+    ],
+    "fixes": [
+     "Replace the shot_02 close-up with a properly lit Ammu shot, or drop it. Use a template with open, centred eyes, a natural smile and visible hair detail, and remove the cheek artefact. Show the corn card and the coin card beside her instead of a blank reaction.",
+     "Rebuild the cover and shot 1 as a clear before-and-after: the corn card on the left and the coin card on the right, with the r tile turning into the i tile in between. Make the cards large and centred inside y 290-1600. Put the hook on a solid, opaque banner or a clean background with no tree trunk behind it.",
+     "Fill the frame. Scale the cards and the app screen up and centre them vertically, so no half of the screen is empty. Use a solid or lightly blurred branded backdrop instead of bare grass.",
+     "Show the full sentence caption 'Kutty Phonics-ൽ ഈ oi പഠിക്കാം' on the app shot. Give the teacher avatars space from the caption pill.",
+     "On the end card, move the card to the vertical centre and enlarge the store badges and the APP prompt. Keep the trademark line, but use a darker, clearer background behind it."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "fact": "oi",
+  "lang": "ml",
+  "format": "magic"
+ },
+ "summary": "3D story for parents (Malayalam, Magic letter) about the sound oi. Hook: {'lines': ['ഒരക്ഷരം'], 'gold': 'മാറിയാൽ?!'}. Lines: ഇതാ ഒരു corn. / oi... oi... മാജിക് അക്ഷരം! / corn മാറി, coin വന്നു! / ഹായ്! / Kutty Phonics-ൽ ഈ oi പഠിക്കാം. / oi... coin! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1982,
+   "cost_equiv_usd": 0.1685365,
+   "turns": 1
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1974,
+   "cost_equiv_usd": 0.1623974,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 33066,
+   "out": 3181,
+   "cost_equiv_usd": 0.10482860000000001,
+   "turns": 6
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1921,
+   "cost_equiv_usd": 0.1690674,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34834,
+   "out": 2422,
+   "cost_equiv_usd": 0.0902154,
+   "turns": 6
+  }
+ ],
+ "finished": "2026-12-12T11:58:41Z"
+}

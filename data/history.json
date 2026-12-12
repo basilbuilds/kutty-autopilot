@@ -989,5 +989,16 @@
   },
   "status": "held",
   "summary": "Sound song for ai (Call and response chant, gag rain): two letters sing their sound, then rain, snail, train, paintbrush."
+ },
+ {
+  "id": "2026-12-12-2100",
+  "kind": "story",
+  "topic": {
+   "fact": "oi",
+   "lang": "ml",
+   "format": "magic"
+  },
+  "status": "held",
+  "summary": "3D story for parents (Malayalam, Magic letter) about the sound oi. Hook: {'lines': ['ഒരക്ഷരം'], 'gold': 'മാറിയാൽ?!'}. Lines: ഇതാ ഒരു corn. / oi... oi... മാജിക് അക്ഷരം! / corn മാറി, coin വന്നു! / ഹായ്! / Kutty Phonics-ൽ ഈ oi പഠിക്കാം. / oi... coin! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
  }
 ]
