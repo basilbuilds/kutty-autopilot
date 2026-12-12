@@ -1000,5 +1000,23 @@
   },
   "status": "held",
   "summary": "3D story for parents (Malayalam, Magic letter) about the sound oi. Hook: {'lines': ['ഒരക്ഷരം'], 'gold': 'മാറിയാൽ?!'}. Lines: ഇതാ ഒരു corn. / oi... oi... മാജിക് അക്ഷരം! / corn മാറി, coin വന്നു! / ഹായ്! / Kutty Phonics-ൽ ഈ oi പഠിക്കാം. / oi... coin! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+ },
+ {
+  "id": "2026-12-13-1000",
+  "kind": "game",
+  "topic": {
+   "format": "which_letter",
+   "sounds": [
+    "t",
+    "b"
+   ],
+   "words": [
+    "train",
+    "book"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of train and the letter tiles t, g, b: train starts with t; a picture of book and the letter tiles b, g, c: book starts with b"
  }
 ]

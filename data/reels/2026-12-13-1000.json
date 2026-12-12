@@ -1,0 +1,83 @@
+{
+ "id": "2026-12-13-1000",
+ "kind": "game",
+ "started": "2026-12-12T23:33:11Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "which_letter",
+    "sounds": [
+     "t",
+     "b"
+    ],
+    "words": [
+     "train",
+     "book"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 9
+    },
+    "pass": true,
+    "problems": [
+     "The hook is a plain quiz card. 'Train!' is heard at 0.05s over a clean picture, so it is clear, but nothing is surprising or playful in the first 2 seconds (ask0).",
+     "Reveal lines say 'എന്നാൽ തീവണ്ടി.' and 'എന്നാൽ പുസ്തകം.' (reveal0, reveal1 captions). 'എന്നാൽ' reads as 'but' or 'however', which is odd Malayalam for 'that means train/book'. It is minor.",
+     "The same question line, 'ഇത് ഏത് അക്ഷരത്തിലാണ് തുടങ്ങുന്നത്?', repeats in both rounds with the 'ആദ്യത്തെ അക്ഷരം ഏതാണ്?' headline, so the video is a little repetitive."
+    ],
+    "fixes": [
+     "Make the hook line more playful, for example a spoken 'Train! Can you beat 3 seconds?' (in Malayalam) with the 3-second badge already ticking in the first frame.",
+     "Replace 'എന്നാൽ തീവണ്ടി.' with 'തീവണ്ടി എന്നാൽ train' or just 'തീവണ്ടി!', and do the same for പുസ്തകം, so the Malayalam meaning sounds natural.",
+     "Optional: shorten the second round's question so it does not repeat the full line."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nTrain-ന്റെയും Book-ന്റെയും picture കാണിച്ച് കുട്ടിയോട് ചോദിക്കൂ: ഇത് ഏത് sound-ൽ തുടങ്ങുന്നു? t, g, b ഇവയിൽ ഏത്? b, g, c ഇവയിൽ ഏത്? ഉത്തരം video-യിൽ ഉണ്ട്.\nടീച്ചർ മലയാളത്തിൽ അർത്ഥവും പറഞ്ഞുതരും. 🚂\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nTrain-ന്റെയും Book-ന്റെയും picture കാണിച്ച് കുട്ടിയോട് ചോദിക്കൂ: ഇത് ഏത് sound-ൽ തുടങ്ങുന്നു? t, g, b ഇവയിൽ ഏത്? b, g, c ഇവയിൽ ഏത്? ഉത്തരം video-യിൽ ഉണ്ട്.\nടീച്ചർ മലയാളത്തിൽ അർത്ഥവും പറഞ്ഞുതരും. 🚂\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nTrain, Book: ഇത് ഏത് sound-ൽ തുടങ്ങുന്നു? t, g, b ഇവയിൽ ഏത്? b, g, c ഇവയിൽ ഏത്? കുട്ടിയോടൊപ്പം കളിച്ചു നോക്കൂ. ഉത്തരം video-യിൽ ഉണ്ട്.\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Which Sound Does It Start With? Train and Book Phonics Game | Kutty Phonics",
+  "youtube_description": "A phonics sound game for kids: see a picture, hear the word, and pick the letter sound it starts with.\nPlay along: say the word, then choose from t, g, b for Train and b, g, c for Book. The answers are in the video.\nകുട്ടിയോടൊപ്പം ഇരുന്ന് ഈ sound game കളിച്ചു നോക്കൂ, ടീച്ചർ മലയാളത്തിൽ അർത്ഥവും പറഞ്ഞുതരും.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "which_letter",
+  "sounds": [
+   "t",
+   "b"
+  ],
+  "words": [
+   "train",
+   "book"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of train and the letter tiles t, g, b: train starts with t; a picture of book and the letter tiles b, g, c: book starts with b",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 34045,
+   "out": 1752,
+   "cost_equiv_usd": 0.1408645,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1737,
+   "cost_equiv_usd": 0.0489385,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-12T23:35:10Z"
+}
