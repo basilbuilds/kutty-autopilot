@@ -1,0 +1,84 @@
+{
+ "id": "2026-12-12-1100",
+ "kind": "game",
+ "started": "2026-12-12T00:32:39Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "blend",
+    "sounds": [
+     "sh",
+     "b"
+    ],
+    "words": [
+     "ship",
+     "bag"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 9
+    },
+    "pass": true,
+    "problems": [
+     "Hook: the cover (ask0) is clean and clear. The '3 സെക്കൻഡ് ചലഞ്ച്!' pill and the sh-i-p beads promise a game, but the first line is only the bare sound 'sh'. It doesn't invite the child to join in until the question at 3.2s.",
+     "The two 'ask' stills (ask0, ask1) are near-identical. The second round (bag) feels like a repeat, with no new visual hook.",
+     "The 'Ship' picture is a cruise-liner emoji, not a small boat. It is acceptable, but it is not the Kerala boat the app's world might suggest.",
+     "The end card's trademark disclaimer (end.png) is small text. It is legal fine print and stays inside the safe area, so it is only a minor note."
+    ],
+    "fixes": [
+     "Open with a spoken hook before the first sound, for example 'ശ്രദ്ധിക്കൂ! ഈ വാക്ക് പറയാമോ?' in the first 1.5 seconds, or have the first beads pop in with a bounce so the first second has motion.",
+     "Make round two feel different: change the pill to '2-ാം ചലഞ്ച്' or use a different sky or background tint.",
+     "Keep the end card as is. If the picture set allows, use a boat picture that looks closer to the app's own ship card."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nശബ്ദങ്ങൾ ഒന്നൊന്നായി കേട്ട്, ചേർത്തു പറഞ്ഞാൽ ഏത് വാക്കാണ്? ഇത് ഒരു blending game ആണ്. രണ്ട് mystery വാക്കുകൾ ഉണ്ട്, കുട്ടിയോടൊപ്പം പറഞ്ഞു നോക്കൂ. ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\nKutty Phonics app ഫ്രീ ആയി ഡൗൺലോഡ് ചെയ്യാം, ads ഇല്ല.\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nശബ്ദങ്ങൾ ഒന്നൊന്നായി കേട്ട്, ചേർത്തു പറഞ്ഞാൽ ഏത് വാക്കാണ്? ഇത് ഒരു blending game ആണ്. രണ്ട് mystery വാക്കുകൾ ഉണ്ട്, കുട്ടിയോടൊപ്പം പറഞ്ഞു നോക്കൂ. ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\nKutty Phonics app ഫ്രീ ആയി ഡൗൺലോഡ് ചെയ്യാം, ads ഇല്ല.\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nശബ്ദങ്ങൾ ഒന്നൊന്നായി കേട്ട്, ചേർത്തു പറഞ്ഞാൽ ഏത് വാക്കാണ്? രണ്ട് mystery വാക്കുകൾ, കുട്ടിയോടൊപ്പം പറഞ്ഞു നോക്കൂ. ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Blend Sounds into Words: Phonics Sound Game for Kids | Kutty Phonics",
+  "youtube_description": "Listen to the sounds one by one, then blend them together. Which word is it?\nSay each mystery word along with the teacher, then watch the card turn over to check.\nശബ്ദങ്ങൾ ചേർത്തു പറഞ്ഞാൽ ഏത് വാക്കാണ്? കുട്ടിയോടൊപ്പം പറഞ്ഞു നോക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "blend",
+  "sounds": [
+   "sh",
+   "b"
+  ],
+  "words": [
+   "ship",
+   "bag"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says sh... i... p... sound by sound (beads), then faster; the child says the word; the answer is ship (the mystery card turns over); the teacher says b... a... g... sound by sound (beads), then faster; the child says the word; the answer is bag (the mystery card turns over)",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 33448,
+   "out": 1615,
+   "cost_equiv_usd": 0.1370468,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1760,
+   "cost_equiv_usd": 0.085588,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-12T00:34:36Z"
+}

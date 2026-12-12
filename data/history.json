@@ -950,5 +950,23 @@
   },
   "status": "held",
   "summary": "3D story for parents (Malayalam, Treasure hunt) about the sound ai. Hook: {'lines': ['മൂന്നെണ്ണം'], 'gold': 'എവിടെ?!'}. Lines: നിധി വേട്ട! ഈ ശബ്ദമുള്ള മൂന്ന് സാധനങ്ങൾ എവിടെ? / ai... ai... ഈ ശബ്ദം. / ഒന്ന്: snail! / രണ്ട്: train! / മൂന്ന്: rain! / Kutty Phonics-ൽ ഈ ai പഠിക്കാം. / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+ },
+ {
+  "id": "2026-12-12-1100",
+  "kind": "game",
+  "topic": {
+   "format": "blend",
+   "sounds": [
+    "sh",
+    "b"
+   ],
+   "words": [
+    "ship",
+    "bag"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says sh... i... p... sound by sound (beads), then faster; the child says the word; the answer is ship (the mystery card turns over); the teacher says b... a... g... sound by sound (beads), then faster; the child says the word; the answer is bag (the mystery card turns over)"
  }
 ]
