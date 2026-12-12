@@ -1,0 +1,124 @@
+{
+ "id": "2026-12-12-1900",
+ "kind": "song",
+ "started": "2026-12-12T08:52:02Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "ai",
+    "gag": "rain",
+    "format": "chant"
+   },
+   "review": {
+    "scores": {
+     "hook": 5,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "0-hook (cover): there is no hook headline or question. It shows only the 'a + i = ai' formula card over two smiling letters. A parent scrolling gets no reason to need the next second, and with the sound off nothing says what this is about.",
+     "2-gag: the 'drip drop!' starburst is broken. The text is wider than the burst, so the burst outline cuts through 'drip' and the 'p' and '!' hang outside it. The burst also sits at x≈55 to 330, partly outside the safe area (x from 60).",
+     "2-gag and 3-merge: the umbrella handle hooks right across the face of the 'a' character, sitting on its eye and mouth. The face is covered, and in 3-merge the handle crosses the open eyes.",
+     "3-merge: the burst is left-edge crowded (x≈95) and tiny next to the large empty green area below. The 'ai!' burst is rotated and small, a weak payoff for the key sound moment.",
+     "4-word1-rain, 4-word3-train, 4-word4-chain, 4-word5-paintbrush: the sunset-red background is muddy and dark. It has a brown-purple vignette and a washed-out, ghosted sun and clouds, with clouds overlapping the sun in a half-faded way (a stray, doubled look). It clashes with the bright blue-green scenes before and after it.",
+     "4-word4-chain: the chain emoji renders as two blurry, grey-purple, smeared columns that are hard to read as a chain, and the cropped chain links look broken. Weak, low-contrast picture.",
+     "Word stills: the lower third of the frame (below the characters) is a large empty dark band, while the card, picture and characters are crowded into the top two thirds. Composition feels unbalanced.",
+     "Characters across stills: the 'a' and 'i' hands clump into two white blobs at the centre where they hold hands. The 'i' waves one arm while 'a' hangs lifeless, and the faces swap between startled open-mouth looks (3-merge, train, chain, paintbrush) and smiles. The surprised faces read as worried rather than joyful.",
+     "7-end: the store badges are real brand logos (Google Play, Apple). This is needed for the app per the rules, so it is acceptable, but there is no 'free' line or any download call to action beside them."
+    ],
+    "fixes": [
+     "Put a hook headline on the first frame, for example 'A + I = ? മഴ പെയ്യുന്നു!' or 'Two letters, one sound! A + I = ay'. The headline must be in the first 2 seconds and visible on the cover, large and above the formula card or in place of it. Better: open with a big question mark over the a and i characters.",
+     "Redo the 'drip drop!' burst. Make the burst large enough to contain the text with padding, centre it inside x 60 to 918, and keep it clear of the umbrella and faces.",
+     "Reposition the umbrella so the handle goes behind or beside the characters, or hold it above the 'a' without crossing the face. Keep both faces fully clear.",
+     "Rework the word-scene background. Use the bright Kerala backwater or Munnar palette from the first scenes (or a clean, brighter sunset) instead of the muddy red with a ghosted sun. Remove the cloud-over-sun overlap, and fill or centre the composition so the bottom is not an empty dark band.",
+     "Replace the chain emoji with a crisper, higher-contrast chain from the app's emoji set (or enlarge it and place it on a flat colour), and check it is recognisable at phone size.",
+     "Give the characters consistent happy faces (open eyes, smile) on the word stills. Avoid the shocked mouth on every word, and separate the clasped hands so they read as clean arms.",
+     "Make the 'ai!' payoff burst large and centred in the merge shot."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "ai",
+    "gag": "rain",
+    "format": "chant"
+   },
+   "review": {
+    "scores": {
+     "hook": 5,
+     "clarity": 5,
+     "phonics": 5,
+     "kid_safe": 9,
+     "brand": 8,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "phonics: The chant is built on letter names. The words \"A and I, what do they say? A.\" and \"Who says A?\" are sung as a letter name. The \"I, I, rain / I, I, snail / I, I, train\" lines make the letter name I sound like an answer, so the child hears \"I\" (eye) next to words that have no /ī/ sound. That teaches the wrong thing. The ai sound is never clearly given as a sound, and the Malayalam sound bridge is not used.",
+     "clarity: The gag is confusing. \"Who says A? I, I, rain\" has no visible reason for the repeated \"I, I\". With the sound off, the call and response does not read. The \"A. A and I say A.\" ending is also unclear.",
+     "hook: The cover (0-hook.png) shows only the equation card a + i = ai. It has no hook headline, no question and no surprise. Both characters stand still in a calm scene, so there is little to make a parent stop scrolling.",
+     "visuals, 2-gag.png: the \"drip drop!\" burst sits at the left edge (x about 55, outside the safe area) and overlaps a cloud and rain streaks. The burst's spiky outline cuts through the letters \"drip\", so the text collides with its own shape. The umbrella pole and hook run straight through the red a's face, over its eye and mouth.",
+     "visuals, 3-merge.png: the umbrella hook again crosses the a's eyes. The \"ai!\" burst hugs the left edge at x about 95. The clouds look washed out and ghosted. The characters' hands are bunched into an awkward pair of overlapping white circles.",
+     "visuals, 4-word1-rain, 4-word2-snail, 4-word3-train, 4-word4-paintbrush: the dark red and brown sunset backdrop is muddy. The faded grey clouds on it look dirty and half-faded. The lower half of every frame (y about 1450 to 1920) is empty while the content sits in the top 75%, so the layout is unbalanced. In 4-word4-paintbrush.png the word card is wider than the others and nearly touches the safe-area edges.",
+     "visuals, characters in 3-merge and all four 4-word stills: the a and i have wide, startled eyes and small \"o\" mouths. They look alarmed or shocked instead of friendly, and the stiff repeated pose across the four word shots feels cheap.",
+     "visuals, 1-intro.png: the i's arm is drawn across its own body and chin in an odd pose, and the a's arm is drawn across its own face. The gesture is unclear."
+    ],
+    "fixes": [
+     "Rework the lyric to teach the sound, not letter names. Make the hook line a question such as \"Which two letters say ai together?\" Have the singer give the app's ai sound and its Malayalam bridge, then sing each word as \"rain, ai, ai, rain\" (and the same for snail, train and paintbrush). Remove every \"I, I\".",
+     "Remove the confusing \"I, I\" call and response. Use one repeated line, for example \"ai says ai!\", sung while the highlighted ai in the word pulses on the card.",
+     "Give the first still a real hook: a big headline such as \"a + i = ?\", with the a and i looking surprised or cheerful and the rain starting. Reveal \"ai\" only after 2 seconds.",
+     "Move the drip drop and ai! bursts inside x 60 to 918 and away from clouds and characters. Draw the burst behind the text so its outline never cuts a letter. Raise the umbrella or shift the characters so the pole does not cross the a's face.",
+     "Replace the muddy dark sunset on the word shots with the bright sky and meadow scene used in the intro and end. Use clean white clouds, not faded grey ones.",
+     "Rebalance the word shots. Centre the card, picture and characters between y 290 and 1600, make the picture bigger, and move the characters lower or larger so the bottom half is not empty.",
+     "Redraw the characters with smiling faces, soft open eyes and a warm light on the word shots. Vary the poses between shots, for example a bounce or a point at the picture, and fix the arm that crosses the face in 1-intro.png."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "sound": "ai",
+  "gag": "rain",
+  "format": "chant"
+ },
+ "summary": "Sound song for ai (Call and response chant, gag rain): two letters sing their sound, then rain, snail, train, paintbrush.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1404,
+   "cost_equiv_usd": 0.0661765,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 33202,
+   "out": 3019,
+   "cost_equiv_usd": 0.18391020000000002,
+   "turns": 11
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1417,
+   "cost_equiv_usd": 0.0665674,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 35089,
+   "out": 3141,
+   "cost_equiv_usd": 0.1785949,
+   "turns": 11
+  }
+ ],
+ "finished": "2026-12-12T09:03:41Z"
+}

@@ -978,5 +978,16 @@
    "youtube": "https://youtube.com/shorts/1SNWUclNVYI",
    "threads": "https://www.threads.com/@kuttyphonics/post/Dg1j0abtwW3"
   }
+ },
+ {
+  "id": "2026-12-12-1900",
+  "kind": "song",
+  "topic": {
+   "sound": "ai",
+   "gag": "rain",
+   "format": "chant"
+  },
+  "status": "held",
+  "summary": "Sound song for ai (Call and response chant, gag rain): two letters sing their sound, then rain, snail, train, paintbrush."
  }
 ]
