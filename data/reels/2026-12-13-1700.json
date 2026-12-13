@@ -1,0 +1,84 @@
+{
+ "id": "2026-12-13-1700",
+ "kind": "song",
+ "started": "2026-12-13T07:05:24Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "oa",
+    "gag": "boat",
+    "format": "beach"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": false,
+    "problems": [
+     "0-hook (the cover): the card already reads 'o + a = oa', so the answer is shown and the 'o + a = ?' question is gone. The letters are already smiling with arms raised, as in a celebration frame, and the boat gag is not visible (the boat is a tiny, empty prop at the far left). The cover does not make anyone need the next second. The approved hook frames show '= ?', worried faces and the gag's things in play.",
+     "1-intro: the card still says '= oa' while the sung line is still asking 'what do they say?', so the question is spoiled on screen. The one circle sits right of centre with nothing balancing it on the left, so the layout looks lopsided.",
+     "4-word2-goat, 4-word3-coat, 4-word4-soap: each shows a single picture circle at the right, centred on x~768, with the previous word's circle missing. The reference boat-song frame keeps two circles left and right, so these are less balanced than the approved frames. Not broken, but it looks unfinished.",
+     "2-gag and 3-merge: the hard-edged blue water rectangle under the boat emoji looks like a pasted cut-out against the real lake. The approved reference frames share this look, so it is only a minor note."
+    ],
+    "fixes": [
+     "Make the first frame and the cover a frame from about 0 to 1.2 s. It should show 'o + a = ?' with worried or curious letter faces and the gag already on screen: O standing in the boat, or the boat clearly beside the letters. Keep the 'oa' reveal for the moment the sung 'oh' lands (~2.2 s), not before.",
+     "In the intro still, keep the '?' on the card until the answer is sung, then flip it to 'oa'.",
+     "On word cards 2 to 4, keep the previous word's circle on the left and the current word's on the right, as in the boat reference, or centre the single circle under the card, so the composition is balanced.",
+     "Leave the phonics, lyrics, Malayalam meanings and end card as they are. oa = 'oh', boat, goat, coat and soap, the meanings വള്ളം, ആട്, കോട്ട്, സോപ്പ്, and both store badges are all correct and clean."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "oa",
+    "gag": "boat",
+    "format": "beach"
+   },
+   "render": "exit 4",
+   "reasons": [
+    "no clean take in 2 take(s) of these lyrics (each heard back with speech-to-text):",
+    "take 1: the answer line was not heard (\"O and A, what do they say? Oh\")",
+    "take 2: the answer line was not heard (\"O and A, what do they say? Oh\"); the recap line was not heard (\"Sway along! O and A say oh\"); the outro line was not heard (\"Sway along! O and A say oh\"); the letter O in \"Sway along! O and A say oh\" was not heard; the letter A in \"Sway along! O and A say oh\" was not heard"
+   ]
+  }
+ ],
+ "topic": {
+  "sound": "oa",
+  "gag": "boat",
+  "format": "beach"
+ },
+ "summary": "Sound song for oa (Kovalam calypso, gag boat): two letters sing their sound, then boat, goat, coat, soap.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1191,
+   "cost_equiv_usd": 0.099942,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34365,
+   "out": 3849,
+   "cost_equiv_usd": 0.2100225,
+   "turns": 15
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1158,
+   "cost_equiv_usd": 0.061493400000000004,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-13T07:08:24Z"
+}

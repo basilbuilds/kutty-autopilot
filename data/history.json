@@ -1028,5 +1028,16 @@
    "youtube": "https://youtube.com/shorts/T0wA3zEI-aQ",
    "threads": "https://www.threads.com/@kuttyphonics/post/Dg4BvqZMAKv"
   }
+ },
+ {
+  "id": "2026-12-13-1700",
+  "kind": "song",
+  "topic": {
+   "sound": "oa",
+   "gag": "boat",
+   "format": "beach"
+  },
+  "status": "held",
+  "summary": "Sound song for oa (Kovalam calypso, gag boat): two letters sing their sound, then boat, goat, coat, soap."
  }
 ]
