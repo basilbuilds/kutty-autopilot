@@ -1,0 +1,123 @@
+{
+ "id": "2026-12-13-2100",
+ "kind": "story",
+ "started": "2026-12-13T10:31:24Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "u",
+    "lang": "ml",
+    "format": "riddle"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 7,
+     "phonics": 7,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": false,
+    "problems": [
+     "The second clue is false. The line says 'ഇതിന് എട്ട് നിറങ്ങൾ!' (it has eight colours), but the umbrella in shot_03 shows only four colours (green, pink, yellow, blue) on its panels. Eight is the number of panels, not colours. The app's own umbrella on shot_02 is a single purple colour. A wrong fact in a phonics riddle for children fails the video.",
+     "The clue makes children count colours, not hear the sound. The only phonics clue is the first one, 'u... u...'.",
+     "The hook needs more help (cover, shot_01). The dark umbrella silhouette is small and sits low-centre in a large, mostly empty green field. Its shadow lies detached to the right of the pole, so the object reads as floating. The headline card sits on the brick wall and palm trunk, which is busier than the plain-water hook in the approved octopus reference.",
+     "In shot_01 the opening line says 'തോട്ടത്തിൽ ഒരു നിഴൽ' (a shadow in the garden), but the object is a flat dark umbrella with a question mark, not clearly a shadow. The first 2 seconds do not give children a quick, strong reason to keep watching.",
+     "In shot_02 the caption 'Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും' is cut off mid-sentence. It ends at 'ഇംഗ്ലീഷിലും' while the spoken line goes on, so it reads as unfinished with the sound off."
+    ],
+    "fixes": [
+     "Rewrite clue 2 so it is true and visual, for example 'രണ്ടാമത്തെ സൂചന: ഇത് മഴയത്ത് നമ്മളെ നനയാതെ കാക്കും!' (It keeps us dry in the rain!). Or replace it with 'ഇതിന് പല നിറങ്ങൾ!' (many colours), which matches the four-colour umbrella. Do not state a number.",
+     "Make the first-image object bigger and more central. Use a clearer dark silhouette with a shadow that sits directly under it, and consider a plain background such as the sea or sky so the hook card is cleaner.",
+     "Show the umbrella with its colours during clue 2 so the picture proves the clue.",
+     "Make the shot_02 caption complete: 'Naina Teacher മലയാളത്തിലും, Arun Sir ഇംഗ്ലീഷിലും പഠിപ്പിക്കും' (teach in Malayalam / English). Or split it over two caption beats so the full sentence shows."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "u",
+    "lang": "ml",
+    "format": "riddle"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "shot_01_riddle: the green check tile sits right under the word card, almost touching it. It also sits off to the right of the umbrella, so the cluster of card, tile and umbrella looks a little crowded and the umbrella is small.",
+     "shot_02_app_lesson: the Malayalam meaning 'കുട' sits tight on the bottom border of the word card. The teacher avatar circles also touch the card's lower edge, so spacing is cramped.",
+     "cover: the umbrella is small in the frame, with a large empty blue area below it. This is in the platform-covered band, so it is acceptable, but the hook image has little to look at beyond the question mark."
+    ],
+    "fixes": [
+     "shot_01: move the check tile a little further from the word card and closer to the umbrella, or centre the card, umbrella and tile on one axis. Make the umbrella larger.",
+     "shot_02: add about 12 px of padding under 'കുട' inside the word card. Add a small gap between the card and the teacher avatars.",
+     "cover: scale the silhouette umbrella up about 20% so the hook image is bolder."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nകടലിൽ ഒരു നിഴൽ! ഇത് എന്താണ്? u sound-ന്റെ ഒരു ചെറിയ riddle ആണ് ഇത്.\nരണ്ട് സൂചന കേട്ട ശേഷം കുട്ടിയോട് ഉത്തരം ചോദിച്ചുനോക്കൂ. ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\nKutty Phonics-ൽ Naina Teacher-ഉം Arun Sir-ഉം u sound പറഞ്ഞുതരും.\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nകടലിൽ ഒരു നിഴൽ! ഇത് എന്താണ്? u sound-ന്റെ ഒരു ചെറിയ riddle ആണ് ഇത്.\nരണ്ട് സൂചന കേട്ട ശേഷം കുട്ടിയോട് ഉത്തരം ചോദിച്ചുനോക്കൂ. ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\nKutty Phonics-ൽ Naina Teacher-ഉം Arun Sir-ഉം u sound പറഞ്ഞുതരും.\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nകടലിൽ ഒരു നിഴൽ! ഇത് എന്താണ്? u sound-ന്റെ ഒരു ചെറിയ riddle. രണ്ട് സൂചന കേട്ട് കുട്ടിയോട് ഉത്തരം ചോദിക്കൂ. ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Learn the u sound with a fun riddle for kids | Kutty Phonics",
+  "youtube_description": "A little riddle about the sound u: what is the shadow in the sea? Listen to the two clues and the sound u... u...\nPlay along: ask your child to guess before the answer comes, then say the sound and the word together.\nകുട്ടിയോടൊപ്പം u sound riddle കേട്ട് ഉത്തരം പറഞ്ഞുനോക്കൂ. Kutty Phonics-ൽ Naina Teacher-ഉം Arun Sir-ഉം പഠിപ്പിക്കും.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "fact": "u",
+  "lang": "ml",
+  "format": "riddle"
+ },
+ "summary": "3D story for parents (Malayalam, Riddle: what is it?) about the sound u. Hook: {'lines': ['ഇത്'], 'gold': 'എന്താ?!'}. Lines: കടലിൽ ഒരു നിഴൽ! ഇത് എന്താണ്? / ആദ്യത്തെ സൂചന: u... u... / രണ്ടാമത്തെ സൂചന: ഇതിന് പല നിറങ്ങൾ! / umbrella! കുട! / Kutty Phonics-ൽ Naina Teacher-ഉം Arun Sir-ഉം ഈ u പറഞ്ഞുതരും. / u... umbrella! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1968,
+   "cost_equiv_usd": 0.1717765,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34263,
+   "out": 2873,
+   "cost_equiv_usd": 0.11446830000000001,
+   "turns": 9
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 2314,
+   "cost_equiv_usd": 0.1736934,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 35992,
+   "out": 2173,
+   "cost_equiv_usd": 0.10028519999999999,
+   "turns": 9
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1510,
+   "cost_equiv_usd": 0.041253399999999996,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-13T10:56:20Z"
+}
