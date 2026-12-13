@@ -1017,6 +1017,10 @@
    "lang": "ml"
   },
   "status": "made",
-  "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of train and the letter tiles t, g, b: train starts with t; a picture of book and the letter tiles b, g, c: book starts with b"
+  "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of train and the letter tiles t, g, b: train starts with t; a picture of book and the letter tiles b, g, c: book starts with b",
+  "claim": {
+   "run": "49040673681",
+   "at": "2026-12-13T04:30:00Z"
+  }
  }
 ]
