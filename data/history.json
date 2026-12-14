@@ -1103,5 +1103,16 @@
   },
   "status": "held",
   "summary": "Sound song for ch (Clap-along pop, gag train): two letters sing their sound, then chair, cheese, cherry, chick."
+ },
+ {
+  "id": "2026-12-14-2100",
+  "kind": "story",
+  "topic": {
+   "fact": "f",
+   "lang": "ml",
+   "format": "bedtime"
+  },
+  "status": "held",
+  "summary": "3D story for parents (Malayalam, Bedtime under the moon) about the sound f. Hook: {'lines': ['മീൻ'], 'gold': 'ഉറങ്ങിയോ?!', 'until': 'L0!end'}. Lines: നിലാവുള്ള രാത്രി. fish ഉറങ്ങി. / f... f..., കാറ്റ് പോലെ. / fish-ലും frog-ലും ഒരേ f. / ഹായ്, ഉറക്കം വരുന്നു. / Kutty Phonics-ൽ ഈ f പഠിക്കാം. / f... fish. ശുഭരാത്രി! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
  }
 ]

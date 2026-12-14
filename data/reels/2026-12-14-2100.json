@@ -1,0 +1,111 @@
+{
+ "id": "2026-12-14-2100",
+ "kind": "story",
+ "started": "2026-12-14T11:59:15Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "f",
+    "lang": "ml",
+    "format": "bedtime"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "shot_01_prop_in_world: the hook headline 'മീൻ ഉറങ്ങിയോ?!' is still on screen but half-faded and ghosted (dim box, washed-out text) over the brick wall. This is the exact 'half-faded, ghosted' finish fault. It is also meant to be gone by the middle of the shot.",
+     "shot_01_prop_in_world: the whole scene is very dark. The night grass and the muddy maroon wall give low contrast. The fish has a single blank white eye and no smile, so it reads as dim and lifeless rather than a friendly sleeping character. It also looks like a rocket or football lying on grass, not a fish. The approved references are bright and clean, and this is clearly muddier.",
+     "cover.jpg: the fish is dark and murky. It is lying on a lawn with a dead-looking eye, so the cover is less inviting than the bright reference covers. The headline card itself is clean and readable.",
+     "shot_02_compare_props: the fish faces away with a blank, face-on view and no readable eyes or smile. The scene is dark and muddy. The 'f...' caption and the two word labels are fine.",
+     "shot_03_app_lesson: the layout is clean. There is nothing wrong here beyond the usual empty lower band, which is by design.",
+     "Phonics, brand and kid-safe: no problems found. The sound f is taught as a sound, fish and frog both start with f, and both teachers are named."
+    ],
+    "fixes": [
+     "Make the first shot's headline fully gone, or fully opaque, by the middle of the shot, with no semi-transparent leftover. Fix the fade-out timing or cut the headline box cleanly.",
+     "Light the night scene brighter, with a moon glow, a lighter sky and lighter grass, so the colours match the bright reference look. Keep the night mood without the muddy maroon wall.",
+     "Give the fish a friendly face: a closed, smiling sleepy eye or a clear smile, and a fish shape that reads as a fish. Better, set it on water or sand instead of a lawn.",
+     "In shot 2, turn the fish to face the camera with a visible friendly eye, and keep the contrast high."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "f",
+    "lang": "ml",
+    "format": "bedtime"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "shot_01_prop_in_world.png: the hook headline \"മീൻ ഉറങ്ങിയോ?!\" is still on screen as a faint, ghosted copy at the top. It sits over the palm trunk and the wall, and its panel edge is visible. The brief says the headline should be gone by the middle of the shot, so this fade-out is unfinished, and the approved reference stills have nothing like it.",
+     "shot_01 and cover.jpg: the night scene is very dark. The dark-red wall and the maroon path look muddy, and the dark-green lawn has low contrast. The reference stills are bright and clean, so this reads as a cheaper look. The shot_02 and shot_01 backgrounds are the same dim, murky tone.",
+     "shot_01 and shot_02: the lower half of the frame is mostly empty dark lawn, and the cards and chips sit in the upper-middle. The balance is weaker than the reference stills.",
+     "cover.jpg: the palm trunk runs straight up behind the headline panel. It is a small clutter point, but it competes with the hook text."
+    ],
+    "fixes": [
+     "Make the headline leave fully before the middle of shot 1: a hard cut, or a fade that ends by about 1.5s. Re-render and check that shot_01 has no ghost panel or text.",
+     "Light the night scene more: a lighter blue sky, a visible moon, and brighter green and path colours. Keep the night mood, but give the card and the grass clear contrast, like the reference stills.",
+     "Move the camera or the prop slightly lower, or centre the cards between y 450 and 1400, so the composition fills the safe area more evenly.",
+     "Move the palm trunk out from behind the hook panel, or shift the camera so the area behind the headline is clean."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "fact": "f",
+  "lang": "ml",
+  "format": "bedtime"
+ },
+ "summary": "3D story for parents (Malayalam, Bedtime under the moon) about the sound f. Hook: {'lines': ['മീൻ'], 'gold': 'ഉറങ്ങിയോ?!', 'until': 'L0!end'}. Lines: നിലാവുള്ള രാത്രി. fish ഉറങ്ങി. / f... f..., കാറ്റ് പോലെ. / fish-ലും frog-ലും ഒരേ f. / ഹായ്, ഉറക്കം വരുന്നു. / Kutty Phonics-ൽ ഈ f പഠിക്കാം. / f... fish. ശുഭരാത്രി! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 2486,
+   "cost_equiv_usd": 0.1763845,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34215,
+   "out": 2309,
+   "cost_equiv_usd": 0.1139195,
+   "turns": 10
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 2214,
+   "cost_equiv_usd": 0.17128140000000003,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 36006,
+   "out": 2065,
+   "cost_equiv_usd": 0.1045506,
+   "turns": 10
+  }
+ ],
+ "finished": "2026-12-14T12:19:19Z"
+}
