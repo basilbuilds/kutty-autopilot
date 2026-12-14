@@ -1082,5 +1082,16 @@
   },
   "status": "made",
   "summary": "Sound game (Naina Teacher's Malayalam voice), ending sound: which one ends with g? flag, ox, ant: the answer is flag (f-l-a-g); which one ends with t? plug, boat, whale: the answer is boat (b-oa-t)"
+ },
+ {
+  "id": "2026-12-14-1900",
+  "kind": "song",
+  "topic": {
+   "sound": "ch",
+   "gag": "train",
+   "format": "clap"
+  },
+  "status": "held",
+  "summary": "Sound song for ch (Clap-along pop, gag train): two letters sing their sound, then chair, cheese, cherry, chick."
  }
 ]

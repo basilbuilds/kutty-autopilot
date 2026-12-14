@@ -1,0 +1,112 @@
+{
+ "id": "2026-12-14-1900",
+ "kind": "song",
+ "started": "2026-12-14T09:41:44Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "ch",
+    "gag": "train",
+    "format": "clap"
+   },
+   "review": {
+    "scores": {
+     "hook": 4,
+     "clarity": 7,
+     "phonics": 6,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": false,
+    "problems": [
+     "hook, 0-hook.png: the card already reads 'c + h = ch' on the first frame, so the answer is shown before the question is asked. The approved song hooks show 'x + y = ?'. The sung line 'C and H, what do they say?' then has nothing to ask, and the 'ch' answer at 1.93 s adds nothing new. The same answered card sits unchanged in 1-intro, 2-gag and 3-merge.",
+     "phonics, transcript line 1: it ends 'C and H together say H.' That is the letter name H, not the ch sound. If the singer really sang it, it is a wrong phonics fact and fails the video. If it is speech-to-text mishearing 'ch', the take is still unverifiable and should be redone until it reads 'ch'.",
+     "clarity / phonics, gag: the lyric says 'H is the driver', but in 0-hook, 1-intro and 2-gag the h stands in the passenger carriage, not in the locomotive's cab. The picture does not match the line. The lone c on the grass is also never shown 'seeing' the train in a way that sets up the gag.",
+     "visuals, 2-gag.png: a small floating 'ch' word sits at the left (x about 215 to 300, y about 690) with no clear link to the speaker. It reads as a stray chip. The 'ch' is also already on the card above it.",
+     "visuals, 4-word1..4: the clapping-hands emoji floats beside the picture circle in every word still. It is a prop the approved references do not have, and it makes the area under the card slightly crowded. It does not overlap anything, so this is minor.",
+     "visuals, 3-merge.png: the card is the only thing in the top 60% and the letters are low, leaving a wide empty gap between them. It is acceptable but less balanced than the references."
+    ],
+    "fixes": [
+     "Show 'c + h = ?' on 0-hook through 2-gag, with the question mark in the answer slot. Reveal 'ch' and the underline only in 3-merge, when the letters join and the answer is sung.",
+     "Rewrite and re-record line 1's ending as 'C and H together say ch!', or 'C and H together, ch, ch!'. Run speech-to-text again and reject any take that hears the letter name H.",
+     "Move the h letter into the locomotive's cab, or change the lyric to 'H rides the train, ch, ch, ch'. Alternatively keep it as the driver but seat it visibly at the front.",
+     "Remove the floating 'ch' chip in 2-gag, or tie it to the sung line with a sound burst clear of the train and the card.",
+     "Drop the clap emoji from the word stills, or keep it for the clap line only, to match the approved songs."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "ch",
+    "gag": "train",
+    "format": "clap"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": false,
+    "problems": [
+     "0-hook.png (the cover): the card already reads 'c + h = ch' with the answer showing and underlined. The approved song hooks (song-hook.jpg, song-boat-hook.jpg) show 'x + y = ?' from the first frame, so the card is the question. Here the card gives the answer away before the sung line 'what do they ch?' is answered, so there is nothing to wonder about in the first 2 seconds.",
+     "0-hook.png: the 'h' is small and sits in a train carriage in the background. Its eyes are closed and it is hard to read as a character. The 'c' has closed eyes and an open mouth. The two letters do not read as a pair setting up a question, unlike the two letters side by side in the reference hooks.",
+     "2-gag.png: a lone 'ch' chip floats at the left (about x 210-300, y 650-720), apart from the card, the train and the letters. It reads as a stray element rather than a deliberate burst.",
+     "The clapping-hands emoji in the four word stills is dark and muddy brown at that size, and it sits between the card and the picture circle without a clear purpose. It is not broken, but it is the weakest-looking element."
+    ],
+    "fixes": [
+     "Make the hook card 'c + h = ?' from frame 0, with a purple 'c', a yellow 'h' and a red '?', the way the reference songs do. Reveal 'ch' only when the singer answers at about 1.87 s, and use the pre-reveal frame as the cover.",
+     "In the hook, put both letters in clear view with open eyes and friendly faces. Show the 'h' large, either on the train or beside the 'c', so a child sees two letters and a question at once. Keep the train as the gag, but at a size where it supports the letters.",
+     "Remove the floating 'ch' chip in the gag shot, or anchor it as a burst next to the 'h' where the sound is sung.",
+     "Drop the clap emoji or replace it with a lighter, brighter clap burst that is clearly clear of the picture circle."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "sound": "ch",
+  "gag": "train",
+  "format": "clap"
+ },
+ "summary": "Sound song for ch (Clap-along pop, gag train): two letters sing their sound, then chair, cheese, cherry, chick.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1238,
+   "cost_equiv_usd": 0.10120399999999999,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34385,
+   "out": 3007,
+   "cost_equiv_usd": 0.20176049999999998,
+   "turns": 15
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1373,
+   "cost_equiv_usd": 0.0652874,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 36168,
+   "out": 3139,
+   "cost_equiv_usd": 0.19605080000000003,
+   "turns": 15
+  }
+ ],
+ "finished": "2026-12-14T09:47:22Z"
+}
