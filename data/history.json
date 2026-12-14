@@ -1060,5 +1060,27 @@
    "youtube": "https://youtube.com/shorts/e3ky8cu4mp0",
    "threads": "https://www.threads.com/@kuttyphonics/post/Dg5NUIAtCDv"
   }
+ },
+ {
+  "id": "2026-12-14-1700",
+  "kind": "game",
+  "topic": {
+   "format": "end_sound",
+   "sounds": [
+    "g",
+    "t"
+   ],
+   "words": [
+    "flag",
+    "ox",
+    "ant",
+    "plug",
+    "boat",
+    "whale"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), ending sound: which one ends with g? flag, ox, ant: the answer is flag (f-l-a-g); which one ends with t? plug, boat, whale: the answer is boat (b-oa-t)"
  }
 ]

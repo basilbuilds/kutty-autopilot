@@ -1,0 +1,92 @@
+{
+ "id": "2026-12-14-1700",
+ "kind": "game",
+ "started": "2026-12-14T06:41:17Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "end_sound",
+    "sounds": [
+     "g",
+     "t"
+    ],
+    "words": [
+     "flag",
+     "ox",
+     "ant",
+     "plug",
+     "boat",
+     "whale"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "Hook (ask0): the opening is a plain quiz card with a Malayalam headline, a purple pill and three emoji rows. It is clear but not surprising. The 3-second timer only shows in count0, after the first 2 seconds.",
+     "ask0 and ask1: the white caption band at y 1435 to 1565 repeats the headline above it word for word, so the same question shows twice at once.",
+     "ask0: the ox emoji looks like a bull or cow. A child may say 'cow' or 'bull', and the video never shows the word 'ox' on screen. This is a small risk, not a phonics error.",
+     "Pacing: there is a gap of about 3.5 seconds between the question (ends 4.44) and the answer (starts 7.94). It is covered by the countdown, so it is acceptable."
+    ],
+    "fixes": [
+     "Strengthen the hook: speak or flash the timer ('3 സെക്കൻഡ്!') in the first second, or start the countdown ring on the very first frame so a parent sees a challenge straight away.",
+     "Drop the repeated question caption while the headline is on screen, or use that band for the countdown from frame 0 so it carries new information.",
+     "Show the word 'ox' under the picture in the reveal, or swap in a clearer picture such as the 'ox' emoji with a yoke, so children do not read it as 'cow' or 'bull'."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nവാക്കിന്റെ അവസാനത്തെ ശബ്ദം കേട്ടുപിടിക്കാമോ? ഇന്നത്തെ sound game-ൽ ടീച്ചർ ചോദിക്കുന്നു: flag, ox, ant ഇവയിൽ ഏതാണ് g യിൽ അവസാനിക്കുന്നത്? plug, boat, whale ഇവയിൽ ഏതാണ് t യിൽ അവസാനിക്കുന്നത്?\nകുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ, ഉത്തരം വീഡിയോയിലുണ്ട്.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nവാക്കിന്റെ അവസാനത്തെ ശബ്ദം കേട്ടുപിടിക്കാമോ? ഇന്നത്തെ sound game-ൽ ടീച്ചർ ചോദിക്കുന്നു: flag, ox, ant ഇവയിൽ ഏതാണ് g യിൽ അവസാനിക്കുന്നത്? plug, boat, whale ഇവയിൽ ഏതാണ് t യിൽ അവസാനിക്കുന്നത്?\nകുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ, ഉത്തരം വീഡിയോയിലുണ്ട്.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nവാക്കിന്റെ അവസാനത്തെ ശബ്ദം കേട്ടുപിടിക്കാമോ? flag, ox, ant ഇവയിൽ ഏതാണ് g യിൽ അവസാനിക്കുന്നത്? plug, boat, whale ഇവയിൽ t യിൽ? കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Which Word Ends with g or t? Ending Sounds Game | Kutty Phonics",
+  "youtube_description": "A phonics sound game about ending sounds: which one ends with g (flag, ox, ant), and which one ends with t (plug, boat, whale)?\nPlay along: say each word out loud with your child, listen for the last sound, then pick. The answers are in the video.\nഅവസാനത്തെ ശബ്ദം കേട്ടുപിടിക്കാൻ കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "end_sound",
+  "sounds": [
+   "g",
+   "t"
+  ],
+  "words": [
+   "flag",
+   "ox",
+   "ant",
+   "plug",
+   "boat",
+   "whale"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), ending sound: which one ends with g? flag, ox, ant: the answer is flag (f-l-a-g); which one ends with t? plug, boat, whale: the answer is boat (b-oa-t)",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 34068,
+   "out": 2185,
+   "cost_equiv_usd": 0.1452888,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1738,
+   "cost_equiv_usd": 0.08509599999999999,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-14T06:42:49Z"
+}
