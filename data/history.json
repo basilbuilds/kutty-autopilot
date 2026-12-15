@@ -1166,5 +1166,29 @@
    "youtube": "https://youtube.com/shorts/JnYSzfUZuNo",
    "threads": "https://www.threads.com/@kuttyphonics/post/Dg9tshQKUHQ"
   }
+ },
+ {
+  "id": "2026-12-16-0800",
+  "kind": "game",
+  "topic": {
+   "format": "odd_one_out",
+   "sounds": [
+    "s",
+    "f"
+   ],
+   "words": [
+    "sun",
+    "snake",
+    "sock",
+    "thumb",
+    "clock",
+    "fish",
+    "frog",
+    "fox"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with s, one does not: sun, snake, sock, thumb: the odd one is thumb (it starts with th); three pictures start with f, one does not: clock, fish, frog, fox: the odd one is clock (it starts with c)"
  }
 ]

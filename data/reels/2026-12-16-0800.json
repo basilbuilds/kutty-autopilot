@@ -1,0 +1,94 @@
+{
+ "id": "2026-12-16-0800",
+ "kind": "game",
+ "started": "2026-12-15T21:47:38Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "odd_one_out",
+    "sounds": [
+     "s",
+     "f"
+    ],
+    "words": [
+     "sun",
+     "snake",
+     "sock",
+     "thumb",
+     "clock",
+     "fish",
+     "frog",
+     "fox"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 9
+    },
+    "pass": true,
+    "problems": [
+     "Minor: the answer chips show the letter ('c' on clock, 's', 'f') where the game is about sounds. The app's own sound chips work the same way, so this is acceptable.",
+     "Minor: the reveal stills (reveal0, reveal1) show no Malayalam sound bridge or sound cue for 'th' or 'c', so the teaching lands only through the voice.",
+     "Minor: the 3-second countdown (count0, count1) is followed by a gap of about 3.5 s of silence before the answer, which is fine for a game but slightly slow."
+    ],
+    "fixes": [
+     "Optional: on the reveal chip for 'th', add a short 'thhh' sound label so parents hear the digraph sound and not just the letters.",
+     "Optional: trim the silence after the countdown by about 0.5 s to tighten the pacing."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഇന്നത്തെ sound game: ഒരെണ്ണം വേറെയാണ്! sss sound: sun, snake, sock, thumb. fff sound: clock, fish, frog, fox. ഇതിൽ ഏതാണ് വേറെ? കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ, ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\n\nNaina Teacher (Malayalam), Arun Sir (English) എന്നിവർ app ൽ പഠിപ്പിക്കുന്നു.\n\n#phonics #malayaliparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഇന്നത്തെ sound game: ഒരെണ്ണം വേറെയാണ്! sss sound: sun, snake, sock, thumb. fff sound: clock, fish, frog, fox. ഇതിൽ ഏതാണ് വേറെ? കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ, ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\n\nNaina Teacher (Malayalam), Arun Sir (English) എന്നിവർ app ൽ പഠിപ്പിക്കുന്നു.\n\n#phonics #malayaliparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nഇന്നത്തെ sound game: ഒരെണ്ണം വേറെയാണ്! sss: sun, snake, sock, thumb. fff: clock, fish, frog, fox. ഇതിൽ ഏതാണ് വേറെ? കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ, ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #englishforkids",
+  "youtube_title": "Odd One Out Sound Game: sss and fff for Kids | Kutty Phonics",
+  "youtube_description": "A phonics sound game for children: listen to the sound, look at four pictures and find the one that starts differently.\nTwo rounds, sss and fff. Say each picture word out loud and play along with your child.\nഒരെണ്ണം മാത്രം വേറെയാണ്, ഏതാണെന്ന് കുട്ടിയോടൊപ്പം കണ്ടുപിടിക്കൂ. Naina Teacher (Malayalam), Arun Sir (English).\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "odd_one_out",
+  "sounds": [
+   "s",
+   "f"
+  ],
+  "words": [
+   "sun",
+   "snake",
+   "sock",
+   "thumb",
+   "clock",
+   "fish",
+   "frog",
+   "fox"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with s, one does not: sun, snake, sock, thumb: the odd one is thumb (it starts with th); three pictures start with f, one does not: clock, fish, frog, fox: the odd one is clock (it starts with c)",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 33985,
+   "out": 1864,
+   "cost_equiv_usd": 0.1417945,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1701,
+   "cost_equiv_usd": 0.0487465,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-15T21:49:14Z"
+}
