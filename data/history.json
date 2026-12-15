@@ -689,12 +689,18 @@
    "gag": "bell",
    "format": "carol"
   },
-  "status": "ready",
+  "status": "posted",
   "summary": "Sound song for ng (Christmas carol, gag bell): two letters sing their sound, then wing, ring, kangaroo, mango, flamingo.",
   "note": "approved by Bazi 2026-12-01 from kutty-review/song (carol); video on the media branch",
   "claim": {
    "run": "49497212799",
    "at": "2026-12-15T11:30:00Z"
+  },
+  "posted": {
+   "instagram": "https://www.instagram.com/reel/Dg97MIHAZuL/",
+   "facebook": "https://www.facebook.com/reel/1197829626102448/",
+   "youtube": "https://youtube.com/shorts/OjGsg9w6H1M",
+   "threads": "https://www.threads.com/@kuttyphonics/post/Dg97eh-obji"
   }
  },
  {
