@@ -1135,6 +1135,10 @@
    "lang": "ml"
   },
   "status": "made",
-  "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with l? leaf, bee, skate: the answer is leaf; which one starts with v? violin, coconut, rabbit: the answer is violin"
+  "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with l? leaf, bee, skate: the answer is leaf; which one starts with v? violin, coconut, rabbit: the answer is violin",
+  "claim": {
+   "run": "49473614152",
+   "at": "2026-12-15T09:30:00Z"
+  }
  }
 ]
