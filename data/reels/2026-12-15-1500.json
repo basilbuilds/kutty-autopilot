@@ -1,0 +1,90 @@
+{
+ "id": "2026-12-15-1500",
+ "kind": "game",
+ "started": "2026-12-15T05:46:51Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "first_sound",
+    "sounds": [
+     "l",
+     "v"
+    ],
+    "words": [
+     "leaf",
+     "bee",
+     "skate",
+     "violin",
+     "coconut",
+     "rabbit"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 9
+    },
+    "pass": true,
+    "problems": [
+     "Minor: the leaf picture is the fluttering-leaves emoji, so it shows two leaves. It still reads clearly as leaf. (ask0.png)",
+     "Minor: the 'skate' picture is a roller skate. The word is 'skate' and it starts with s, so it is correct, but a child might say 'roller skate' (ask0.png).",
+     "Minor: the video runs about 32 s for two simple questions, with a long silent gap (about 4 s to 7.8 s) while the 3-second countdown plays. The gap is by design, but it makes the pace slow."
+    ],
+    "fixes": [
+     "Optional: trim the silent gap before the answer by about 1 s so the pace holds for the YouTube and Threads audience.",
+     "Optional: if the app has a plain single-leaf picture for 'leaf', use it for a cleaner read."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഒരു ചെറിയ phonics sound game കുട്ടികളോടൊപ്പം കളിക്കാം 🎧\nlll കേട്ടാൽ: leaf, bee, skate ഇവയിൽ ഏതാണ് l ൽ തുടങ്ങുന്നത്?\nvvv കേട്ടാൽ: violin, coconut, rabbit ഇവയിൽ ഏതാണ് v ൽ തുടങ്ങുന്നത്?\nഉത്തരം വീഡിയോയിലുണ്ട്. Naina Teacher (മലയാളത്തിൽ), Arun Sir (English ൽ) എന്നിവർ ആപ്പിൽ പഠിപ്പിക്കും.\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഒരു ചെറിയ phonics sound game കുട്ടികളോടൊപ്പം കളിക്കാം 🎧\nlll കേട്ടാൽ: leaf, bee, skate ഇവയിൽ ഏതാണ് l ൽ തുടങ്ങുന്നത്?\nvvv കേട്ടാൽ: violin, coconut, rabbit ഇവയിൽ ഏതാണ് v ൽ തുടങ്ങുന്നത്?\nഉത്തരം വീഡിയോയിലുണ്ട്. Naina Teacher (മലയാളത്തിൽ), Arun Sir (English ൽ) എന്നിവർ ആപ്പിൽ പഠിപ്പിക്കും.\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nphonics sound game കുട്ടികളോടൊപ്പം കളിക്കാം.\nlll: leaf, bee, skate ഇവയിൽ ഏത്?\nvvv: violin, coconut, rabbit ഇവയിൽ ഏത്?\nഉത്തരം വീഡിയോയിലുണ്ട്.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Which Picture Starts With L and V? Phonics Sound Game | Kutty Phonics",
+  "youtube_description": "A phonics sound game for kids: listen to the sound lll, then to vvv, and pick the picture that starts with it.\nPlay along with your child: pause, say the sound, and guess which word starts with it. The answers are in the video.\nകുട്ടികളോടൊപ്പം കളിച്ച് English sounds പഠിക്കാൻ Kutty Phonics ആപ്പ് ഡൗൺലോഡ് ചെയ്യൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "first_sound",
+  "sounds": [
+   "l",
+   "v"
+  ],
+  "words": [
+   "leaf",
+   "bee",
+   "skate",
+   "violin",
+   "coconut",
+   "rabbit"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with l? leaf, bee, skate: the answer is leaf; which one starts with v? violin, coconut, rabbit: the answer is violin",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 34070,
+   "out": 1547,
+   "cost_equiv_usd": 0.138917,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1725,
+   "cost_equiv_usd": 0.048918500000000004,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-15T05:48:53Z"
+}

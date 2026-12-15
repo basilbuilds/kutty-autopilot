@@ -1114,5 +1114,27 @@
   },
   "status": "held",
   "summary": "3D story for parents (Malayalam, Bedtime under the moon) about the sound f. Hook: {'lines': ['മീൻ'], 'gold': 'ഉറങ്ങിയോ?!', 'until': 'L0!end'}. Lines: നിലാവുള്ള രാത്രി. fish ഉറങ്ങി. / f... f..., കാറ്റ് പോലെ. / fish-ലും frog-ലും ഒരേ f. / ഹായ്, ഉറക്കം വരുന്നു. / Kutty Phonics-ൽ ഈ f പഠിക്കാം. / f... fish. ശുഭരാത്രി! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+ },
+ {
+  "id": "2026-12-15-1500",
+  "kind": "game",
+  "topic": {
+   "format": "first_sound",
+   "sounds": [
+    "l",
+    "v"
+   ],
+   "words": [
+    "leaf",
+    "bee",
+    "skate",
+    "violin",
+    "coconut",
+    "rabbit"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with l? leaf, bee, skate: the answer is leaf; which one starts with v? violin, coconut, rabbit: the answer is violin"
  }
 ]
