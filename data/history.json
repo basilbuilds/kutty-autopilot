@@ -1189,7 +1189,11 @@
    "lang": "ml"
   },
   "status": "made",
-  "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with s, one does not: sun, snake, sock, thumb: the odd one is thumb (it starts with th); three pictures start with f, one does not: clock, fish, frog, fox: the odd one is clock (it starts with c)"
+  "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with s, one does not: sun, snake, sock, thumb: the odd one is thumb (it starts with th); three pictures start with f, one does not: clock, fish, frog, fox: the odd one is clock (it starts with c)",
+  "claim": {
+   "run": "49655304238",
+   "at": "2026-12-16T02:30:00Z"
+  }
  },
  {
   "id": "2026-12-16-1200",
