@@ -1,0 +1,88 @@
+{
+ "id": "2026-12-17-0900",
+ "kind": "game",
+ "started": "2026-12-16T22:38:57Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "blend",
+    "sounds": [
+     "sh",
+     "c"
+    ],
+    "words": [
+     "shell",
+     "cap"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 9
+    },
+    "pass": true,
+    "problems": [
+     "Minor: the cover (ask0) opens on a Malayalam headline and a '?' card. A short spoken 'Can you guess?' in the first second would pull the child in even faster.",
+     "Minor: there is a quiet gap of about 3.5 seconds (9.96 to 13.46 s) while the child answers. The 3-2-1 timer on screen covers it, so it reads as part of the game, not dead air."
+    ],
+    "fixes": [
+     "Optional: add a quick 'ഏത് വാക്ക്?' (which word?) cue at 0.0 to 0.7 s, before the first sound.",
+     "Optional: add a light tick or a small cheer on each timer number so the wait sounds playful."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nടീച്ചർ ഓരോ sound ആയി പറയും: sh... e... ll... പിന്നെ c... a... p... \nഈ sounds ചേർത്തു പറഞ്ഞാൽ ഏത് word ആകും? കുട്ടിയോടൊപ്പം പറഞ്ഞു നോക്കൂ.\nഉത്തരം video യിൽ ഉണ്ട്. Free to download, ads ഇല്ല.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nടീച്ചർ ഓരോ sound ആയി പറയും: sh... e... ll... പിന്നെ c... a... p... \nഈ sounds ചേർത്തു പറഞ്ഞാൽ ഏത് word ആകും? കുട്ടിയോടൊപ്പം പറഞ്ഞു നോക്കൂ.\nഉത്തരം video യിൽ ഉണ്ട്. Free to download, ads ഇല്ല.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nടീച്ചർ sound ആയി പറയും: sh... e... ll... പിന്നെ c... a... p... \nഏത് word ആകും? കുട്ടിയോടൊപ്പം പറഞ്ഞു നോക്കൂ. ഉത്തരം video യിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #englishforkids",
+  "youtube_title": "Blend Sounds into Words: sh-e-ll and c-a-p Sound Game | Kutty Phonics",
+  "youtube_description": "Children listen to the teacher say sounds one by one (sh, e, ll and c, a, p), then faster, and blend them into a word.\nPlay along: say the word with your child before the mystery card turns over.\nടീച്ചർ പറയുന്ന sounds ചേർത്തു പറഞ്ഞ് word കണ്ടുപിടിക്കാം, കുട്ടിയോടൊപ്പം കളിക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "blend",
+  "sounds": [
+   "sh",
+   "c"
+  ],
+  "words": [
+   "shell",
+   "cap"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says sh... e... ll... sound by sound (beads), then faster; the child says the word; the answer is shell (the mystery card turns over); the teacher says c... a... p... sound by sound (beads), then faster; the child says the word; the answer is cap (the mystery card turns over)",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 34339,
+   "out": 1481,
+   "cost_equiv_usd": 0.1393599,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1661,
+   "cost_equiv_usd": 0.084594,
+   "turns": 1
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1577,
+   "cost_equiv_usd": 0.041359400000000004,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-16T22:41:14Z"
+}

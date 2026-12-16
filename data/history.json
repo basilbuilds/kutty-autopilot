@@ -1232,5 +1232,23 @@
    "youtube": "https://youtube.com/shorts/o9ziF_75EK4",
    "threads": "https://www.threads.com/@kuttyphonics/post/DhAqlEBM8Eg"
   }
+ },
+ {
+  "id": "2026-12-17-0900",
+  "kind": "game",
+  "topic": {
+   "format": "blend",
+   "sounds": [
+    "sh",
+    "c"
+   ],
+   "words": [
+    "shell",
+    "cap"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says sh... e... ll... sound by sound (beads), then faster; the child says the word; the answer is shell (the mystery card turns over); the teacher says c... a... p... sound by sound (beads), then faster; the child says the word; the answer is cap (the mystery card turns over)"
  }
 ]
