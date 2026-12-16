@@ -1,0 +1,89 @@
+{
+ "id": "2026-12-16-1200",
+ "kind": "song",
+ "started": "2026-12-16T02:00:48Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "sh",
+    "gag": "shush",
+    "format": "lullaby"
+   },
+   "review": {
+    "scores": {
+     "hook": 5,
+     "clarity": 7,
+     "phonics": 5,
+     "kid_safe": 9,
+     "brand": 8,
+     "visuals": 8
+    },
+    "pass": false,
+    "problems": [
+     "Phonics: the lyric 'Baby sleeping, H says shh.' teaches that the letter H alone makes the shh sound. H says /h/. Only S and H together say sh. This is one wrong phonics fact, which fails the video by itself. It is also the line under 2-gag and the gesture there, where H alone shows the shush finger.",
+     "Phonics: 'S goes sss, sss, all the day' is fine. But with the line above, the song gives each letter a sound that does not match the app (S = sss, H = h, S+H = sh), so the intro idea is muddled.",
+     "Hook (0-hook.png): the first card already reads 's + h = sh'. The question is spoiled before it is sung. The approved song hooks show 'x + y = ?' from the first frame, so the card should ask, not answer. The first image also has no pull: two sleeping letters with closed eyes, and the elephant is the only gag.",
+     "Hook: the sung question 'S and H, what do they say?' is answered at 2.78 s, but the card on screen has shown the answer since frame 0, so there is nothing to wait for.",
+     "Clarity (1-intro.png): the 'sss' bubbles float in mid-air with no clear owner. They sit nearer the palm and the H than the S, and the H shows a flat, bored face while the S sings.",
+     "Visuals (0-hook.png, 1-intro.png, 2-gag.png): the elephant in the hammock overlaps the palm fronds, which makes a busy, slightly muddy cluster. The faint 'zzz' marks are half-faded, ghosted, and hard to read against the leaves.",
+     "Visuals (2-gag.png, 7-end.png): a lone white glove with a stiff upright stub at the mouth. It reads ambiguously, and could be taken as a thumbs-up or a rude finger. It is not clearly a 'shh' gesture.",
+     "Visuals (word stills 4-word1 to 4-word4): S and H overlap at the hands and the H's left edge covers part of the S. This is acceptable, but tighter than the approved references."
+    ],
+    "fixes": [
+     "Rewrite 'Baby sleeping, H says shh.' to 'Baby sleeping, S and H say shh.' or 'Baby sleeping, shh, shh, shh.' Do not give H the sound alone. Keep 'S goes sss' only if H gets 'H goes h, h, hat' or is left out of the solo verse.",
+     "Make the first frame the question card 's + h = ?' (red '?' like the approved song hooks) and reveal 'sh' only when the answer is sung at about 2.8 s. Keep the sleeping elephant as the gag object, and have the letters visibly look at it or lift a finger to their lips.",
+     "In 1-intro, put the 'sss' bubbles right beside the singing S, and give H a neutral or smiling face while S sings.",
+     "Move the elephant and hammock clear of the palm fronds, or darken or shrink the fronds behind it, so the gag object has a clean background. Drop or strengthen the 'zzz' so it is not ghosted.",
+     "Replace the single-glove 'shh' stub with a clear finger-to-lips pose, or remove it. Use the 'shhh!' burst alone."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "sh",
+    "gag": "shush",
+    "format": "lullaby"
+   },
+   "render": "exit 4",
+   "reasons": [
+    "no clean take in 2 take(s) of these lyrics (each heard back with speech-to-text):",
+    "take 1: the merge line was not heard (\"S and H together say sh\"); the mergeSound line was not heard (\"S and H together say sh\"); the word \"ship\" was not heard (line \"Sh, sh, ship, sleep tight\"); the word \"shell\" was not heard (line \"Sh, sh, shell, close your eyes\"); the word \"shoe\" was not heard (line \"Sh, sh, shoe, stars so bright\"); the letter H in \"S and H tiptoe in the moonlight\" was not heard; 11 heard words are in no lyric line: trail, love, sleep, until, All, peace, soon, forget",
+    "take 2: the word \"shell\" was not heard (line \"Sh, sh, shell, close your eyes\"); the word \"shoe\" was not heard (line \"Sh, sh, shoe, stars so bright\"); the word \"sheep\" was not heard (line \"Sh, sh, sheep, sweet dreams\")"
+   ]
+  }
+ ],
+ "topic": {
+  "sound": "sh",
+  "gag": "shush",
+  "format": "lullaby"
+ },
+ "summary": "Sound song for sh (Moonlight lullaby, gag shush): two letters sing their sound, then ship, shell, shoe, sheep.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1488,
+   "cost_equiv_usd": 0.0681285,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34646,
+   "out": 3218,
+   "cost_equiv_usd": 0.20487260000000002,
+   "turns": 15
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 2552,
+   "cost_equiv_usd": 0.0785574,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-16T02:05:21Z"
+}

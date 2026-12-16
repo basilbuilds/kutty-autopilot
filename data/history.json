@@ -1190,5 +1190,16 @@
   },
   "status": "made",
   "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with s, one does not: sun, snake, sock, thumb: the odd one is thumb (it starts with th); three pictures start with f, one does not: clock, fish, frog, fox: the odd one is clock (it starts with c)"
+ },
+ {
+  "id": "2026-12-16-1200",
+  "kind": "song",
+  "topic": {
+   "sound": "sh",
+   "gag": "shush",
+   "format": "lullaby"
+  },
+  "status": "held",
+  "summary": "Sound song for sh (Moonlight lullaby, gag shush): two letters sing their sound, then ship, shell, shoe, sheep."
  }
 ]
