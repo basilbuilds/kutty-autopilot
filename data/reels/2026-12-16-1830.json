@@ -1,0 +1,121 @@
+{
+ "id": "2026-12-16-1830",
+ "kind": "story",
+ "started": "2026-12-16T08:58:34Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "w",
+    "lang": "ml",
+    "format": "hunt"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 7
+    },
+    "pass": false,
+    "problems": [
+     "visuals, shot_01_hunt (the scene with watch, watermelon and whale): the three props are bunched into the left-centre. The whale's tail runs into the watermelon's left edge. The 'whale' word label sits on that join, touching both the tail and the watermelon. Next to the approved stills, where each word label sits clear above its own object, this reads as overlapping and crowded. The right half of the frame is empty path.",
+     "visuals, shot_01_hunt: the watch card is small and its Malayalam line under 'watch' is tiny and hard to read. The watermelon label is small as well. The caption 'whale!' is clean.",
+     "hook, cover: the headline 'മൂന്നെണ്ണം എവിടെ?!' over three bare bushes works, the same pattern as the approved hunt hook. But nothing on the cover says what is hidden or that it is a sound. It is a plain curiosity hook and no stronger than the reference.",
+     "visuals, shot_02_app_lesson: the app screen is clean and nothing is cut. The 'Kutty Phonics-ൽ' caption pill sits over the water just under the teacher avatars. It is close to the 'Arun Sir' chip, but they do not overlap."
+    ],
+    "fixes": [
+     "Re-stage the find shot so the watch card, watermelon and whale each stand apart: the whale clear of the watermelon, with every label above its own object and not touching another. Spread them across the width, for example watch card left, watermelon right, whale centre-front. Or show one object per shot.",
+     "Make the watch card and watermelon label larger, or drop the tiny Malayalam line on the card.",
+     "Strengthen the cover headline a little, for example 'w ശബ്ദമുള്ള മൂന്നെണ്ണം എവിടെ?!', so the first frame shows there is a sound to hunt. Keep the bushes.",
+     "Add a little more space between the 'Kutty Phonics-ൽ' caption pill and the teacher chips on the app screen."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "w",
+    "lang": "ml",
+    "format": "hunt"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "Cover: the headline box is dense, with three lines in a dark panel. It sits inside the safe area and does not overlap the bushes, so it is acceptable.",
+     "Hunt still: the 'watch' label sits close to the watermelon label and the whale, but nothing overlaps. It is a little tight, no worse than the approved 'pen' reference.",
+     "Cover: the three bushes are all the first frame shows, so the hook rests on the headline alone. This matches the approved 'hunt hook' reference."
+    ],
+    "fixes": [
+     "Optional: add a little more space between the 'watch' and 'watermelon' labels in the found-items shot.",
+     "Optional: show a small clue in the first frame, such as a peeking ear or a tail, to make the cover more curious."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nനിധി വേട്ട! w... w... ഈ ശബ്ദമുള്ള മൂന്ന് സാധനങ്ങൾ എവിടെ?\nകുട്ടിയോടൊപ്പം കണ്ടുപിടിച്ചു നോക്കൂ, ഉത്തരം വീഡിയോയിലുണ്ട്.\nKutty Phonics-ൽ ഈ w sound പഠിക്കാം. ഡൗൺലോഡ് ഫ്രീ ആണ്.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nനിധി വേട്ട! w... w... ഈ ശബ്ദമുള്ള മൂന്ന് സാധനങ്ങൾ എവിടെ?\nകുട്ടിയോടൊപ്പം കണ്ടുപിടിച്ചു നോക്കൂ, ഉത്തരം വീഡിയോയിലുണ്ട്.\nKutty Phonics-ൽ ഈ w sound പഠിക്കാം. ഡൗൺലോഡ് ഫ്രീ ആണ്.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nനിധി വേട്ട! w... w... ഈ ശബ്ദമുള്ള മൂന്ന് സാധനങ്ങൾ എവിടെ?\nകുട്ടിയോടൊപ്പം കണ്ടുപിടിച്ചു നോക്കൂ, ഉത്തരം വീഡിയോയിലുണ്ട്.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Learn the W Sound: Treasure Hunt Story for Kids | Kutty Phonics",
+  "youtube_description": "A treasure hunt story that teaches the w sound, as in w... w... Can you find three things that start with it?\nPlay along with your child: listen for the w sound and spot the three things. The answer is in the video.\nKutty Phonics-ൽ w sound പഠിക്കാം, ഡൗൺലോഡ് ഫ്രീ ആണ്.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "fact": "w",
+  "lang": "ml",
+  "format": "hunt"
+ },
+ "summary": "3D story for parents (Malayalam, Treasure hunt) about the sound w. Hook: {'lines': ['w ശബ്ദമുള്ള', 'മൂന്നെണ്ണം'], 'gold': 'എവിടെ?!'}. Lines: നിധി വേട്ട! ഈ ശബ്ദമുള്ള മൂന്ന് സാധനങ്ങൾ എവിടെ? / w... w... ഈ ശബ്ദം. / ഒന്ന്: whale! / രണ്ട്: watermelon! / മൂന്ന്: watch! / Kutty Phonics-ൽ ഈ w പഠിക്കാം. / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1724,
+   "cost_equiv_usd": 0.1679125,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34158,
+   "out": 2982,
+   "cost_equiv_usd": 0.1151278,
+   "turns": 9
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 2104,
+   "cost_equiv_usd": 0.1690974,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 35959,
+   "out": 1728,
+   "cost_equiv_usd": 0.0956999,
+   "turns": 9
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1505,
+   "cost_equiv_usd": 0.0410634,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-16T09:21:38Z"
+}

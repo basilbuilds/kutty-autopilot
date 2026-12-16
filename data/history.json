@@ -1211,5 +1211,16 @@
   },
   "status": "held",
   "summary": "Sound song for sh (Moonlight lullaby, gag shush): two letters sing their sound, then ship, shell, shoe, sheep."
+ },
+ {
+  "id": "2026-12-16-1830",
+  "kind": "story",
+  "topic": {
+   "fact": "w",
+   "lang": "ml",
+   "format": "hunt"
+  },
+  "status": "made",
+  "summary": "3D story for parents (Malayalam, Treasure hunt) about the sound w. Hook: {'lines': ['w ശബ്ദമുള്ള', 'മൂന്നെണ്ണം'], 'gold': 'എവിടെ?!'}. Lines: നിധി വേട്ട! ഈ ശബ്ദമുള്ള മൂന്ന് സാധനങ്ങൾ എവിടെ? / w... w... ഈ ശബ്ദം. / ഒന്ന്: whale! / രണ്ട്: watermelon! / മൂന്ന്: watch! / Kutty Phonics-ൽ ഈ w പഠിക്കാം. / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
  }
 ]
