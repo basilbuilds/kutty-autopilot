@@ -1249,7 +1249,11 @@
    "lang": "ml"
   },
   "status": "made",
-  "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says sh... e... ll... sound by sound (beads), then faster; the child says the word; the answer is shell (the mystery card turns over); the teacher says c... a... p... sound by sound (beads), then faster; the child says the word; the answer is cap (the mystery card turns over)"
+  "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says sh... e... ll... sound by sound (beads), then faster; the child says the word; the answer is shell (the mystery card turns over); the teacher says c... a... p... sound by sound (beads), then faster; the child says the word; the answer is cap (the mystery card turns over)",
+  "claim": {
+   "run": "49922816626",
+   "at": "2026-12-17T03:30:00Z"
+  }
  },
  {
   "id": "2026-12-17-1300",
