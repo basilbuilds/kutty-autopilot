@@ -1250,5 +1250,16 @@
   },
   "status": "made",
   "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says sh... e... ll... sound by sound (beads), then faster; the child says the word; the answer is shell (the mystery card turns over); the teacher says c... a... p... sound by sound (beads), then faster; the child says the word; the answer is cap (the mystery card turns over)"
+ },
+ {
+  "id": "2026-12-17-1300",
+  "kind": "song",
+  "topic": {
+   "sound": "ee",
+   "gag": "bee",
+   "format": "parade"
+  },
+  "status": "held",
+  "summary": "Sound song for ee (Marching band, gag bee): two letters sing their sound, then bee, tree, sheep, cheese."
  }
 ]

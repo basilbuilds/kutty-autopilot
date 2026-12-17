@@ -1,0 +1,87 @@
+{
+ "id": "2026-12-17-1300",
+ "kind": "song",
+ "started": "2026-12-17T03:19:19Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "ee",
+    "gag": "bee",
+    "format": "parade"
+   },
+   "render": "exit 4",
+   "reasons": [
+    "no clean take in 3 take(s) of these lyrics (each heard back with speech-to-text):",
+    "take 1: the gagB line was not heard (\"We smile so big and sing a long eee\"); the word \"sheep\" was not heard (line \"Left, right, ee, ee, sheep\")",
+    "take 2: the title line was not heard (\"E and E, what do they say? Ee\"); the gagBSound line was not heard (\"We smile so big and sing a long eee\"); the recap line was not heard (\"March along! E and E say ee\"); the letter E in \"E and E, what do they say? Ee\" was not heard; the letter E in \"March along! E and E say ee\" was not heard; the letter B was heard, and the song has no B (at 1.6 s: \"and\" sung so fast it is heard as a letter); the letter B was heard, and the song has no B (at 7.9 s: \"and\" sung so fast it is heard as a letter); the letter B was heard, and the song has no B (at 21.8 s: \"and\" sung so fast it is heard as a letter)",
+    "take 3: 5 heard words are in no lyric line: and, what, do, they, say"
+   ]
+  },
+  {
+   "kind": "song",
+   "topic": {
+    "sound": "ee",
+    "gag": "bee",
+    "format": "parade"
+   },
+   "review": {
+    "scores": {
+     "hook": 5,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": false,
+    "problems": [
+     "0-hook.png and 1-intro.png: the card already reads 'e + e = ee'. The song's hook is the 'x + y = ?' card from the first frame, and the sung line 'E and E, what do they say?' answers it. The first still shows the answer before the question is sung, so a parent or child has no reason to wait for the next second. The approved references (song-boat-hook, song-hook) both show a red '?'.",
+     "0-hook.png: the first frame is static and calm. Both letters have closed, smiling eyes and raised arms, so they look like they are already celebrating. Nothing in the frame asks a question or looks puzzled, unlike the references, where the letters look curious. The bee on the tree is the only gag object, and it sits small, off to the left.",
+     "The hook and 2-gag.png show the answer card before the question has been sung. That repeats the same card for about 8 seconds and leaves nothing for the 'eee!' burst to reveal.",
+     "Minor: in 4-word2-tree.png and 4-word1-bee.png the yellow letter's legs cross or overlap while it dances. This is not broken, but it reads slightly awkward next to the clean poses in 7-end.png.",
+     "Minor: 'a bee is buzzing a tree' is an odd gag line. A bee buzzes around a tree or flower, not 'a tree'."
+    ],
+    "fixes": [
+     "Make the card in 0-hook.png and 1-intro.png read 'e + e = ?' with the same red '?' as the references. Switch to 'e + e = ee' (with the underline) on the merge, when 'E and E together say E' is sung and the 'ee!' burst appears.",
+     "Put the letters in a puzzled or curious pose with open eyes and a small open mouth for the first 2 seconds, as in the reference hooks. Move to the smiling closed-eye pose only after the answer, at 2-gag or 3-merge.",
+     "Enlarge the bee, or move it toward the centre of the tree, so the gag object is clear in the first frame.",
+     "Reword the gag line to 'E, a bee is buzzing by the tree' (or 'around a tree'). Keep the sung answer 'E' within 3 seconds.",
+     "Keep the remaining stills, the word cards, the recap and the end card as they are. They are clean and match the approved references."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "sound": "ee",
+  "gag": "bee",
+  "format": "parade"
+ },
+ "summary": "Sound song for ee (Marching band, gag bee): two letters sing their sound, then bee, tree, sheep, cheese.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1011,
+   "cost_equiv_usd": 0.0620665,
+   "turns": 1
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1495,
+   "cost_equiv_usd": 0.0625674,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34342,
+   "out": 2925,
+   "cost_equiv_usd": 0.2006962,
+   "turns": 15
+  }
+ ],
+ "finished": "2026-12-17T03:22:31Z"
+}
