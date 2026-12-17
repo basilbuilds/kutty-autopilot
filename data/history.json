@@ -1271,5 +1271,16 @@
   },
   "status": "held",
   "summary": "Sound song for ee (Marching band, gag bee): two letters sing their sound, then bee, tree, sheep, cheese."
+ },
+ {
+  "id": "2026-12-17-1930",
+  "kind": "story",
+  "topic": {
+   "fact": "z",
+   "lang": "ml",
+   "format": "race"
+  },
+  "status": "made",
+  "summary": "3D story for parents (Malayalam, Race) about the sound z. Hook: {'lines': ['ആര്'], 'gold': 'ജയിക്കും?!'}. Lines: zebra-യും bus-ഉം തമ്മിൽ ഓട്ടമത്സരം! / z... z... ഈ ശബ്ദമുള്ളത് ജയിക്കും! / zebra ജയിച്ചു! z... zebra! / കൊള്ളാം! / Kutty Phonics-ൽ ഈ z പഠിക്കാം. / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
  }
 ]
