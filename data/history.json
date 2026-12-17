@@ -1292,5 +1292,23 @@
    "youtube": "https://youtube.com/shorts/LLydhNTgxNs",
    "threads": "https://www.threads.com/@kuttyphonics/post/DhDWLBPh2r4"
   }
+ },
+ {
+  "id": "2026-12-18-0700",
+  "kind": "game",
+  "topic": {
+   "format": "which_letter",
+   "sounds": [
+    "n",
+    "c"
+   ],
+   "words": [
+    "nose",
+    "crown"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of nose and the letter tiles n, r, sh: nose starts with n; a picture of crown and the letter tiles p, t, c: crown starts with c"
  }
 ]

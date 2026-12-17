@@ -1,0 +1,82 @@
+{
+ "id": "2026-12-18-0700",
+ "kind": "game",
+ "started": "2026-12-17T20:42:45Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "which_letter",
+    "sounds": [
+     "n",
+     "c"
+    ],
+    "words": [
+     "nose",
+     "crown"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "reveal0.png and ask0.png: the nose emoji is a detached, dark-brown nose. It reads a little oddly, though it is the app's own picture and is not broken.",
+     "Both rounds say the word twice before the countdown ('Nose!' at 0.05 and again at 3.71). That is a little repetitive but harmless, because the second one is the countdown cue.",
+     "count0.png and count1.png: the lower caption band switches from the question to the countdown chip with 'ഉത്തരം പറയൂ!'. This is clean, and the chip and ring sit well inside the safe area."
+    ],
+    "fixes": [
+     "Optional: add a short pause or a gentle chime before the first 'Nose!' so the opening line lands as the 3-second challenge hook.",
+     "Optional: drop the second 'Nose!' before the countdown and go straight to the ring."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഇന്നത്തെ sound game: Nose, Crown. Nose ന് n, r, sh. Crown ന് p, t, c. ഏത് sound ലാണ് തുടങ്ങുന്നത്? കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ, ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\nഓരോ ചിത്രത്തിന്റെയും മലയാളം അർത്ഥം Kutty Phonics ൽ കേൾക്കാം.\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഇന്നത്തെ sound game: Nose, Crown. Nose ന് n, r, sh. Crown ന് p, t, c. ഏത് sound ലാണ് തുടങ്ങുന്നത്? കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ, ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\nഓരോ ചിത്രത്തിന്റെയും മലയാളം അർത്ഥം Kutty Phonics ൽ കേൾക്കാം.\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nഇന്നത്തെ sound game: Nose, Crown. Nose ന് n, r, sh. Crown ന് p, t, c. ഏത് sound ലാണ് തുടങ്ങുന്നത്? കുട്ടിയോടൊപ്പം കളിക്കൂ, ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Phonics Sound Game: Nose and Crown, Which Sound Starts It? | Kutty Phonics",
+  "youtube_description": "A fun phonics sound game for kids: look at the picture of a nose and a crown and pick the letter sound each word starts with.\nPlay along with your child: say the word, listen for the first sound, then choose from the letter tiles.\nകുട്ടിയോടൊപ്പം കളിക്കൂ: ഓരോ ചിത്രവും ഏത് sound ൽ തുടങ്ങുന്നു എന്ന് കണ്ടുപിടിക്കാമോ?\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "which_letter",
+  "sounds": [
+   "n",
+   "c"
+  ],
+  "words": [
+   "nose",
+   "crown"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of nose and the letter tiles n, r, sh: nose starts with n; a picture of crown and the letter tiles p, t, c: crown starts with c",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 34041,
+   "out": 2002,
+   "cost_equiv_usd": 0.14340409999999998,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1559,
+   "cost_equiv_usd": 0.0471425,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-17T20:44:50Z"
+}
