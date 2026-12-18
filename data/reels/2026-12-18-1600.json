@@ -1,0 +1,28 @@
+{
+ "id": "2026-12-18-1600",
+ "kind": "song",
+ "started": "2026-12-18T05:45:24Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "render": "no credits"
+  }
+ ],
+ "topic": {
+  "sound": "ck",
+  "gag": "hands",
+  "format": "count"
+ },
+ "summary": "Sound song for ck (Counting song, gag hands): two letters sing their sound, then sock, clock, rock, lock.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1135,
+   "cost_equiv_usd": 0.0635785,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-18T05:45:33Z"
+}

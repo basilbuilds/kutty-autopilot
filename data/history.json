@@ -1320,5 +1320,16 @@
    "youtube": "https://youtube.com/shorts/8RKwYncBuzI",
    "threads": "https://www.threads.com/@kuttyphonics/post/DhElHRWTofc"
   }
+ },
+ {
+  "id": "2026-12-18-1600",
+  "kind": "song",
+  "topic": {
+   "sound": "ck",
+   "gag": "hands",
+   "format": "count"
+  },
+  "status": "held",
+  "summary": "Sound song for ck (Counting song, gag hands): two letters sing their sound, then sock, clock, rock, lock."
  }
 ]
