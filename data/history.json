@@ -1331,5 +1331,16 @@
   },
   "status": "held",
   "summary": "Sound song for ck (Counting song, gag hands): two letters sing their sound, then sock, clock, rock, lock."
+ },
+ {
+  "id": "2026-12-18-2100",
+  "kind": "story",
+  "topic": {
+   "fact": "a",
+   "lang": "ml",
+   "format": "mixup"
+  },
+  "status": "held",
+  "summary": "3D story for parents (Malayalam, Mix-up comedy) about the sound a. Hook: {'lines': ['ഇത് ant-ഓ'], 'gold': 'apple-ഓ?!'}. Lines: അമ്മേ! ഇതാ ഒരു ant! / a... a... ഈ ശബ്ദം കേൾക്കൂ. / ഇല്ല, ഇല്ല! ant അല്ല, apple! / ഓഹോ! രണ്ടിനും ഒരേ ശബ്ദം! / Kutty Phonics-ൽ ഈ a പഠിക്കാം. / a... ant! a... apple! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
  }
 ]

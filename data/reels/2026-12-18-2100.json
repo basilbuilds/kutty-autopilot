@@ -1,0 +1,120 @@
+{
+ "id": "2026-12-18-2100",
+ "kind": "story",
+ "started": "2026-12-18T10:46:32Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "a",
+    "lang": "ml",
+    "format": "mixup"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 6,
+     "phonics": 8,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "visuals, shot_01_prop_in_world: a faint ghost of the headline text is still on the brick wall, about y 240 of 1280 (about y 360 of 1920). This is half-faded stray text. The still is from mid-shot, after the headline should be gone, so it fails the clean-finish bar.",
+     "clarity, whole story: the joke does not land. Ammu says 'ant അല്ല, apple!', but ant and apple both start with the a sound, and ant is a correct a word. A parent hears a correction where none is needed. Shot 2 shows the ant and the apple side by side without showing what the mix-up was.",
+     "clarity, lines 3 and 4: 'അയ്യോ!' is a dead beat with no payoff. It is not clear who mixed up what, or what the child should learn.",
+     "clarity, line 2: the narrator's 'a... a... ഇംഗ്ലീഷിൽ പറയൂ.' sounds like an instruction, not a reaction. The sound is sung twice before any word shows what it is for.",
+     "hook, cover: the hook 'തോട്ടത്തിൽ ant-ഓ?!' is a headline with no tension. The ant looks mildly worried and the garden is plain. It is clean and readable but not a must-watch second.",
+     "visuals, shot_02_compare_props: the puff of smoke behind the ant reads like a pair of white wings. The ant is small next to the apple, and the 'apple' label is very small, so the comparison is hard to read with the sound off."
+    ],
+    "fixes": [
+     "Re-render shot_01 so the headline is fully removed once it ends. There must be no leftover glyphs on the wall.",
+     "Rewrite the joke so the mix-up is real. Option: Ammu says 'തോട്ടത്തിൽ ഒരു ant!' while the picture shows a red apple. The narrator says 'ഇല്ല, ഇല്ല! ഇത് ant അല്ല, apple!', then 'ant-ഉം apple-ഉം തുടങ്ങുന്നത് ഒരേ a sound-ൽ.' Then Ammu says 'a... ant! a... apple!'. This keeps both words correct and makes the shared sound the lesson.",
+     "Replace the bare 'അയ്യോ!' with a short reaction that sets up the app line, for example 'ഓഹോ, രണ്ടും a-യിൽ തുടങ്ങും!'.",
+     "Strengthen the hook line and the first still. Put the ant and the apple together in the first frame, with a headline such as 'ഇത് ant ആണോ?!' or 'ant-ഓ apple-ഓ?!', so the question is visible from the first second.",
+     "In shot_02, make the ant and apple the same size and enlarge both word labels. Drop the wing-like puff or move it so it does not sit behind the ant's head."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "a",
+    "lang": "ml",
+    "format": "mixup"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 6,
+     "phonics": 8,
+     "kid_safe": 8,
+     "brand": 9,
+     "visuals": 7
+    },
+    "pass": false,
+    "problems": [
+     "Cover and shot_01: the ant is drawn with 8 thin legs, a wide purple mouth and big stare eyes. It reads as a spider, not an ant (an ant has 6 legs). A child may be frightened by it, and 'ant' is taught wrongly by the picture. This is doubtful for kid_safe and a visual flaw next to the approved references.",
+     "Story logic is muddled (clarity). The cover and shot_01 show an ant, and the first line says 'ഇതാ ഒരു ant!'. Then the narrator says 'ഇല്ല, ഇല്ല! ant അല്ല, apple!' over shot_02, which shows two apples and no ant. A viewer with the sound off, or a child, can't tell what is being corrected. The payoff 'both have the same a sound' is only said afterwards.",
+     "The first 5 seconds teach the wrong thing. The line says the creature is not an ant and is an apple. That undercuts the 'a' idea, because the ant really is an ant.",
+     "Shot_02: the two apples are each labelled 'apple' with the same pink 'a', but nothing shows ant and apple together. The 'same sound' comparison is not visible. The lower half of the frame is empty grass while both apples sit high.",
+     "Shot_03: the two teacher avatars nearly touch the bottom edge of the apple word card, and the 'ആപ്പിൾ' text sits right above them. This is tight and slightly cramped. The caption 'Kutty Phonics-ൽ' is fine."
+    ],
+    "fixes": [
+     "Redraw or re-pose the ant with 6 legs and a friendly small smile, a clearly ant-like body (three segments) and no wide stare. Do not ship the 8-legged version.",
+     "Fix the story beat so it makes sense. Show the ant and the apple side by side with the a... sound on both. For example: Ammu: 'അമ്മേ! ഇതാ ഒരു ant!' Narrator: 'ഇതാ ഒരു apple-ഉം!' Narrator: 'ആഹാ! രണ്ടിന്റെയും ആദ്യ ശബ്ദം a... a...!' Remove 'ant അല്ല, apple'.",
+     "Make shot_02 show the ant and the apple together, each with its word label and the a highlighted in the same colour, so the shared sound is clear with the sound off.",
+     "Add a little more space between the teacher avatars and the apple card in the app screen shot, or move the avatars down slightly."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "fact": "a",
+  "lang": "ml",
+  "format": "mixup"
+ },
+ "summary": "3D story for parents (Malayalam, Mix-up comedy) about the sound a. Hook: {'lines': ['ഇത് ant-ഓ'], 'gold': 'apple-ഓ?!'}. Lines: അമ്മേ! ഇതാ ഒരു ant! / a... a... ഈ ശബ്ദം കേൾക്കൂ. / ഇല്ല, ഇല്ല! ant അല്ല, apple! / ഓഹോ! രണ്ടിനും ഒരേ ശബ്ദം! / Kutty Phonics-ൽ ഈ a പഠിക്കാം. / a... ant! a... apple! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 4109,
+   "cost_equiv_usd": 0.1924145,
+   "turns": 1
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1924,
+   "cost_equiv_usd": 0.1644014,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34154,
+   "out": 2864,
+   "cost_equiv_usd": 0.11923140000000002,
+   "turns": 10
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 3497,
+   "cost_equiv_usd": 0.1847154,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 36020,
+   "out": 3091,
+   "cost_equiv_usd": 0.11488,
+   "turns": 10
+  }
+ ],
+ "finished": "2026-12-18T11:04:26Z"
+}
