@@ -1396,5 +1396,27 @@
   },
   "status": "held",
   "summary": "3D story for parents (Malayalam, Bedtime under the moon) about the sound o. Hook: {'lines': ['ഓറഞ്ച്'], 'gold': 'ഉറങ്ങിയോ?!'}. Lines: നിലാവുള്ള രാത്രി. orange ഉറങ്ങി. / o... o... വായ വട്ടത്തിൽ. / orange-ലും octopus-ലും ഒരേ o. / ഹായ്, ഉറക്കം വരുന്നു. / Kutty Phonics-ൽ ഈ o പഠിക്കാം. / o... orange. ശുഭരാത്രി! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+ },
+ {
+  "id": "2026-12-20-1000",
+  "kind": "game",
+  "topic": {
+   "format": "first_sound",
+   "sounds": [
+    "z",
+    "th"
+   ],
+   "words": [
+    "sheep",
+    "hat",
+    "zebra",
+    "moon",
+    "thread",
+    "orange"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with z? sheep, hat, zebra: the answer is zebra; which one starts with th? moon, thread, orange: the answer is thread"
  }
 ]

@@ -1,0 +1,89 @@
+{
+ "id": "2026-12-20-1000",
+ "kind": "game",
+ "started": "2026-12-19T23:31:51Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "first_sound",
+    "sounds": [
+     "z",
+     "th"
+    ],
+    "words": [
+     "sheep",
+     "hat",
+     "zebra",
+     "moon",
+     "thread",
+     "orange"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 9
+    },
+    "pass": true,
+    "problems": [
+     "Minor: the end card's trademark disclaimer is small, but it is legally needed and sits inside the safe area.",
+     "Minor: the 'th' round is a harder sound for a 3-year-old than 'zzz'. The pictures (moon, thread, orange) are all clear, so this is not a fault."
+    ],
+    "fixes": [
+     "Optional: show 'zzz' or 'th' large and highlighted on the very first frame, so a viewer with the sound off gets the question sooner.",
+     "Optional: swap the 'APP എന്ന് കമന്റ് ചെയ്യൂ' pill for a link line only if the comment-DM flow is not live."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nzzz, th എന്ന രണ്ട് sounds കേട്ടിട്ട് ഏത് ചിത്രമാണ് ആ sound-ൽ തുടങ്ങുന്നത് എന്ന് കുട്ടിയോട് ചോദിച്ചുനോക്കൂ.\nzzz: sheep, hat, zebra. th: moon, thread, orange.\nഉത്തരം video-യിൽ ഉണ്ട്. കുട്ടിയോടൊപ്പം ഇരുന്ന് കളിക്കൂ. Naina Teacher (Malayalam), Arun Sir (English) Kutty Phonics-ൽ പഠിപ്പിക്കുന്നു.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nzzz, th എന്ന രണ്ട് sounds കേട്ടിട്ട് ഏത് ചിത്രമാണ് ആ sound-ൽ തുടങ്ങുന്നത് എന്ന് കുട്ടിയോട് ചോദിച്ചുനോക്കൂ.\nzzz: sheep, hat, zebra. th: moon, thread, orange.\nഉത്തരം video-യിൽ ഉണ്ട്. കുട്ടിയോടൊപ്പം ഇരുന്ന് കളിക്കൂ. Naina Teacher (Malayalam), Arun Sir (English) Kutty Phonics-ൽ പഠിപ്പിക്കുന്നു.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nzzz, th എന്ന sounds കേട്ടിട്ട് ഏത് ചിത്രമാണ് ആ sound-ൽ തുടങ്ങുന്നത് എന്ന് കുട്ടിയോട് ചോദിക്കൂ.\nzzz: sheep, hat, zebra. th: moon, thread, orange.\nഉത്തരം video-യിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #englishforkids",
+  "youtube_title": "Sound Game: Which Picture Starts With z or th? | Kutty Phonics",
+  "youtube_description": "A phonics sound game for children. Listen to the sounds zzz and th, then pick the picture that starts with that sound.\nPlay along: pause after each sound and let your child choose from the three pictures. The answers are in the video.\nകുട്ടിയോടൊപ്പം ഇരുന്ന് sound കേട്ട് ശരിയായ ചിത്രം കണ്ടുപിടിക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "first_sound",
+  "sounds": [
+   "z",
+   "th"
+  ],
+  "words": [
+   "sheep",
+   "hat",
+   "zebra",
+   "moon",
+   "thread",
+   "orange"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with z? sheep, hat, zebra: the answer is zebra; which one starts with th? moon, thread, orange: the answer is thread",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 34070,
+   "out": 1393,
+   "cost_equiv_usd": 0.137377,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 2068,
+   "cost_equiv_usd": 0.0523285,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-19T23:33:39Z"
+}
