@@ -1342,5 +1342,27 @@
   },
   "status": "held",
   "summary": "3D story for parents (Malayalam, Mix-up comedy) about the sound a. Hook: {'lines': ['ഇത് ant-ഓ'], 'gold': 'apple-ഓ?!'}. Lines: അമ്മേ! ഇതാ ഒരു ant! / a... a... ഈ ശബ്ദം കേൾക്കൂ. / ഇല്ല, ഇല്ല! ant അല്ല, apple! / ഓഹോ! രണ്ടിനും ഒരേ ശബ്ദം! / Kutty Phonics-ൽ ഈ a പഠിക്കാം. / a... ant! a... apple! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+ },
+ {
+  "id": "2026-12-19-1100",
+  "kind": "game",
+  "topic": {
+   "format": "end_sound",
+   "sounds": [
+    "sh",
+    "d"
+   ],
+   "words": [
+    "yarn",
+    "bell",
+    "brush",
+    "bird",
+    "bus",
+    "coin"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), ending sound: which one ends with sh? yarn, bell, brush: the answer is brush (b-r-u-sh); which one ends with d? bird, bus, coin: the answer is bird (b-ir-d)"
  }
 ]

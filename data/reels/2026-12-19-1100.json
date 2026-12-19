@@ -1,0 +1,92 @@
+{
+ "id": "2026-12-19-1100",
+ "kind": "game",
+ "started": "2026-12-19T00:59:19Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "end_sound",
+    "sounds": [
+     "sh",
+     "d"
+    ],
+    "words": [
+     "yarn",
+     "bell",
+     "brush",
+     "bird",
+     "bus",
+     "coin"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "reveal0.png and reveal1.png: the faint light rays behind the greyed-out cards make the area between the cards a little muddy. It is clean enough, but it is the weakest part of the visuals.",
+     "ask0.png: the spoken line (3 seconds) and the on-screen caption repeat the same question as the headline. It is clear, but the hook headline already does the work, so the caption band adds nothing for sound-off viewers.",
+     "reveal0.png: the Malayalam caption 'എന്നാൽ ബ്രഷ്.' (roughly 'so, brush') reads slightly oddly. It is acceptable, since 'brush' is a loanword.",
+     "The yarn picture (ask0.png) with its knitting needles could be read as 'wool' or 'knitting' by a 3-year-old. The answer still stays clear, because the correct word is the only one that ends in sh."
+    ],
+    "fixes": [
+     "Optional: drop the repeated caption band on the ask stills, or keep only the countdown there, so the screen stays calmer.",
+     "Optional: lower the ray opacity behind the greyed-out cards on the reveal stills, or move the rays so they sit behind the winning card only.",
+     "Optional: change the Malayalam reveal line to 'ബ്രഷ്, ശരിയാണ്!' to match the style of the second round."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഇന്നത്തെ Sound game: sh എന്ന sound-ൽ അവസാനിക്കുന്നത് ഏത്? yarn, bell, brush. d എന്ന sound-ൽ അവസാനിക്കുന്നത് ഏത്? bird, bus, coin.\nകുട്ടിയോടൊപ്പം കളിച്ചു നോക്കൂ. ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഇന്നത്തെ Sound game: sh എന്ന sound-ൽ അവസാനിക്കുന്നത് ഏത്? yarn, bell, brush. d എന്ന sound-ൽ അവസാനിക്കുന്നത് ഏത്? bird, bus, coin.\nകുട്ടിയോടൊപ്പം കളിച്ചു നോക്കൂ. ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nഇന്നത്തെ Sound game: sh എന്ന sound-ൽ അവസാനിക്കുന്നത് ഏത്? yarn, bell, brush. d എന്ന sound-ൽ അവസാനിക്കുന്നത് ഏത്? bird, bus, coin.\nകുട്ടിയോടൊപ്പം കളിച്ചു നോക്കൂ.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Ending Sounds Game: Which Word Ends with sh or d? | Kutty Phonics",
+  "youtube_description": "A phonics sound game about ending sounds: which word ends with sh, and which word ends with d?\nListen to the sound, look at the three pictures, and say your answer before the teacher does. Play along with your child.\nകുട്ടിയോടൊപ്പം ഈ sound game കളിച്ചു നോക്കൂ, ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "end_sound",
+  "sounds": [
+   "sh",
+   "d"
+  ],
+  "words": [
+   "yarn",
+   "bell",
+   "brush",
+   "bird",
+   "bus",
+   "coin"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), ending sound: which one ends with sh? yarn, bell, brush: the answer is brush (b-r-u-sh); which one ends with d? bird, bus, coin: the answer is bird (b-ir-d)",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 34088,
+   "out": 1964,
+   "cost_equiv_usd": 0.1431608,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1537,
+   "cost_equiv_usd": 0.0471105,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-19T01:00:51Z"
+}
