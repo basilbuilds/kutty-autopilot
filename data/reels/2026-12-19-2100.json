@@ -1,0 +1,114 @@
+{
+ "id": "2026-12-19-2100",
+ "kind": "story",
+ "started": "2026-12-19T10:36:25Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "o",
+    "lang": "ml",
+    "format": "bedtime"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 7
+    },
+    "pass": false,
+    "problems": [
+     "visuals, cover and shot_01: the night grade is dark and muddy. The grass is near-black green, the brick wall is a murky maroon, and the path is a dull brown. The approved references are bright and clean, so this reads dimmer and less finished.",
+     "visuals, cover and shot_01: the sleeping octopus has wide, pale, pupil-less eyes. They look blank and slightly uncanny rather than closed or sleepy, and open eyes contradict 'ഉറങ്ങി' and the zzz. The face does not look friendly.",
+     "visuals, shot_02: the orange has the same blank pale eyes and no mouth, so it looks odd. The octopus tentacles touch or clip into the orange on the right.",
+     "visuals, cover and shot_01: a sea animal sits on garden grass and a path at night with no sea. That is the shared garden set, but the mismatch is noticeable here.",
+     "visuals, shot_03: the lower third of the app-screen still is empty green. This is allowed as the safe-area band, so it is only a minor balance note."
+    ],
+    "fixes": [
+     "Brighten the moonlit grade: a lighter blue-teal sky, a clearly lit grass and path, and a visible moon glow. Keep it calm but not dark enough to dim the characters.",
+     "Give the octopus closed, curved sleeping eyelids (happy-arc eyes) or small dark pupils with half lids, and a soft smile, so it reads as asleep and friendly. Use the same fix for the orange: dark round eyes and a smile, as in the references.",
+     "Move the orange a little right or lower so the tentacles do not intersect it, and keep clear space between the two word labels.",
+     "Put the octopus in the sea set (the reference mystery-reveal set) under the moon, or add a visible sea or water patch, so the animal sits in its own world."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "o",
+    "lang": "ml",
+    "format": "bedtime"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 8,
+     "phonics": 8,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "visuals, shot_01_prop_in_world: the hook headline 'ഓറഞ്ച് ഉറങ്ങിയോ?!' is caught half-faded and ghosted. It is a translucent panel with washed-out text over the brick wall, and it sits right behind the 'orange ഉറങ്ങി.' caption moment. The approved references have no half-faded elements.",
+     "visuals, cover and shot_01: the night grass is dark and muddy, with a dim blue/green and brown palette. The sleeping orange has two blank white eyes and no mouth or smile, so it looks flat and a little uncanny rather than friendly and in good light. The approved references are bright and clean.",
+     "visuals, cover: the composition is bottom-heavy. The headline plate sits on a dark red wall, and the large empty dark grass and path fill the middle and lower area. It reads as dim and low-contrast compared with the reference stills.",
+     "visuals, shot_02_compare_props: the same dark, murky ground, and the orange (dim eyes, no smile) sits small and in shadow beside a bright purple octopus. The lighting is uneven, and the 'ഒരേ ഒ.' caption is fine but the scene is gloomy.",
+     "hook: the first line 'ഓറഞ്ച് ഉറങ്ങിയോ?!' is cute, but the first still is a dark, motionless orange with nothing to wonder about. The question is not strong enough to make a parent need the next second.",
+     "phonics, minor: the hook spells the orange as 'ഓറഞ്ച്' with a long ഓ, while the lesson bridge is the short ഒ shown in shot_03. The audio and picture use o for both words correctly, but the long and short vowels are mixed in the same video."
+    ],
+    "fixes": [
+     "Brighten the night scene: use a lighter moonlit blue sky, a warm moon glow, and lighter green grass and path, so it stays a bedtime look but is as clean and bright as the reference stills.",
+     "Give the orange a gentle closed-eye smile or a small curved mouth, so it reads as a happy sleeper and not a blank face. Keep the zZz.",
+     "Fix the headline fade-out so it is either fully solid or fully gone by the time shot_01's mid-frame is taken. No translucent, ghosted panel should be visible; make the exit fast or end it before the middle of the shot.",
+     "Frame the orange larger and centred in shot_01 and shot_02, so the area between y 290 and 1600 is balanced and not mostly empty dark ground.",
+     "Strengthen the hook: for example 'ഓറഞ്ച് ഉറങ്ങിയോ?!' over a bright, moonlit orange with big zZz, or a headline like 'ആരാ ഉറങ്ങുന്നത്?!'. Put a clear visual in the first still, such as the orange glowing in moonlight, so the question has something to look at.",
+     "Use the short ഒ spelling consistently in the Malayalam headline and captions, or keep ഓറഞ്ച് only as the plain Malayalam word, so it does not clash with the 'In Malayalam ഒ' bridge."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "fact": "o",
+  "lang": "ml",
+  "format": "bedtime"
+ },
+ "summary": "3D story for parents (Malayalam, Bedtime under the moon) about the sound o. Hook: {'lines': ['ഓറഞ്ച്'], 'gold': 'ഉറങ്ങിയോ?!'}. Lines: നിലാവുള്ള രാത്രി. orange ഉറങ്ങി. / o... o... വായ വട്ടത്തിൽ. / orange-ലും octopus-ലും ഒരേ o. / ഹായ്, ഉറക്കം വരുന്നു. / Kutty Phonics-ൽ ഈ o പഠിക്കാം. / o... orange. ശുഭരാത്രി! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 2209,
+   "cost_equiv_usd": 0.209222,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34236,
+   "out": 2496,
+   "cost_equiv_usd": 0.1158756,
+   "turns": 10
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 2432,
+   "cost_equiv_usd": 0.1725774,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 35996,
+   "out": 3073,
+   "cost_equiv_usd": 0.1145896,
+   "turns": 10
+  }
+ ],
+ "finished": "2026-12-19T11:02:49Z"
+}
