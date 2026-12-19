@@ -1363,6 +1363,10 @@
    "lang": "ml"
   },
   "status": "made",
-  "summary": "Sound game (Naina Teacher's Malayalam voice), ending sound: which one ends with sh? yarn, bell, brush: the answer is brush (b-r-u-sh); which one ends with d? bird, bus, coin: the answer is bird (b-ir-d)"
+  "summary": "Sound game (Naina Teacher's Malayalam voice), ending sound: which one ends with sh? yarn, bell, brush: the answer is brush (b-r-u-sh); which one ends with d? bird, bus, coin: the answer is bird (b-ir-d)",
+  "claim": {
+   "run": "50421878900",
+   "at": "2026-12-19T05:30:00Z"
+  }
  }
 ]
