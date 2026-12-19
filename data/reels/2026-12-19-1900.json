@@ -1,0 +1,28 @@
+{
+ "id": "2026-12-19-1900",
+ "kind": "song",
+ "started": "2026-12-19T08:41:51Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "render": "no credits"
+  }
+ ],
+ "topic": {
+  "sound": "th",
+  "gag": "shy",
+  "format": "boat"
+ },
+ "summary": "Sound song for th (Vallam kali boat song, gag shy): two letters sing their sound, then thumb, thread, feather, thermometer.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1444,
+   "cost_equiv_usd": 0.0666365,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-19T08:42:02Z"
+}
