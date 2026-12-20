@@ -1439,5 +1439,16 @@
   },
   "status": "held",
   "summary": "Sound song for oo (Christmas carol, gag moon): two letters sing their sound, then moon, balloon, scooter, school."
+ },
+ {
+  "id": "2026-12-20-2100",
+  "kind": "story",
+  "topic": {
+   "fact": "r",
+   "lang": "ml",
+   "format": "magic"
+  },
+  "status": "held",
+  "summary": "3D story for parents (Malayalam, Magic letter) about the sound r. Hook: {'lines': ['ഒരക്ഷരം'], 'gold': 'മാറിയാൽ?!'}. Lines: ഇതാ ഒരു nose. / r... r... മാജിക് അക്ഷരം! / n പോയി, r വന്നു: rose! / ഹായ്! nose ഇപ്പോൾ rose! / Kutty Phonics-ൽ ഈ r പഠിക്കാം. / r... rose! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
  }
 ]

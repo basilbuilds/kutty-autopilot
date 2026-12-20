@@ -1,0 +1,28 @@
+{
+ "id": "2026-12-20-2100",
+ "kind": "story",
+ "started": "2026-12-20T10:36:51Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "render": "no credits"
+  }
+ ],
+ "topic": {
+  "fact": "r",
+  "lang": "ml",
+  "format": "magic"
+ },
+ "summary": "3D story for parents (Malayalam, Magic letter) about the sound r. Hook: {'lines': ['ഒരക്ഷരം'], 'gold': 'മാറിയാൽ?!'}. Lines: ഇതാ ഒരു nose. / r... r... മാജിക് അക്ഷരം! / n പോയി, r വന്നു: rose! / ഹായ്! nose ഇപ്പോൾ rose! / Kutty Phonics-ൽ ഈ r പഠിക്കാം. / r... rose! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1731,
+   "cost_equiv_usd": 0.205126,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-20T10:37:32Z"
+}
