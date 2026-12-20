@@ -1,0 +1,28 @@
+{
+ "id": "2026-12-20-1700",
+ "kind": "song",
+ "started": "2026-12-20T06:53:41Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "render": "no credits"
+  }
+ ],
+ "topic": {
+  "sound": "oo",
+  "gag": "moon",
+  "format": "carol"
+ },
+ "summary": "Sound song for oo (Christmas carol, gag moon): two letters sing their sound, then moon, balloon, scooter, school.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1609,
+   "cost_equiv_usd": 0.104934,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-20T06:53:54Z"
+}

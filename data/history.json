@@ -1428,5 +1428,16 @@
    "youtube": "https://youtube.com/shorts/tqwl7uym2-s",
    "threads": "https://www.threads.com/@kuttyphonics/post/DhKDWx6v2T_"
   }
+ },
+ {
+  "id": "2026-12-20-1700",
+  "kind": "song",
+  "topic": {
+   "sound": "oo",
+   "gag": "moon",
+   "format": "carol"
+  },
+  "status": "held",
+  "summary": "Sound song for oo (Christmas carol, gag moon): two letters sing their sound, then moon, balloon, scooter, school."
  }
 ]
