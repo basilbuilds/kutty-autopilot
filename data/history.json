@@ -1417,6 +1417,10 @@
    "lang": "ml"
   },
   "status": "made",
-  "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with z? sheep, hat, zebra: the answer is zebra; which one starts with th? moon, thread, orange: the answer is thread"
+  "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with z? sheep, hat, zebra: the answer is zebra; which one starts with th? moon, thread, orange: the answer is thread",
+  "claim": {
+   "run": "50554040228",
+   "at": "2026-12-20T04:30:00Z"
+  }
  }
 ]
