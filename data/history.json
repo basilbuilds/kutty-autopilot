@@ -1474,5 +1474,16 @@
   },
   "status": "made",
   "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with b, one does not: bed, broom, boot, school: the odd one is school (it starts with s); three pictures start with c, one does not: cat, cake, ring, cow: the odd one is ring (it starts with r)"
+ },
+ {
+  "id": "2026-12-21-1900",
+  "kind": "song",
+  "topic": {
+   "sound": "ow",
+   "gag": "coconut",
+   "format": "beach"
+  },
+  "status": "held",
+  "summary": "Sound song for ow (Kovalam calypso, gag coconut): two letters sing their sound, then cow, owl, crown, flower."
  }
 ]

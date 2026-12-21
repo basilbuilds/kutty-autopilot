@@ -1,0 +1,28 @@
+{
+ "id": "2026-12-21-1900",
+ "kind": "song",
+ "started": "2026-12-21T08:41:00Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "render": "no credits"
+  }
+ ],
+ "topic": {
+  "sound": "ow",
+  "gag": "coconut",
+  "format": "beach"
+ },
+ "summary": "Sound song for ow (Kovalam calypso, gag coconut): two letters sing their sound, then cow, owl, crown, flower.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 979,
+   "cost_equiv_usd": 0.0616625,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-21T08:41:08Z"
+}
