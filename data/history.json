@@ -1450,5 +1450,29 @@
   },
   "status": "held",
   "summary": "3D story for parents (Malayalam, Magic letter) about the sound r. Hook: {'lines': ['ഒരക്ഷരം'], 'gold': 'മാറിയാൽ?!'}. Lines: ഇതാ ഒരു nose. / r... r... മാജിക് അക്ഷരം! / n പോയി, r വന്നു: rose! / ഹായ്! nose ഇപ്പോൾ rose! / Kutty Phonics-ൽ ഈ r പഠിക്കാം. / r... rose! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+ },
+ {
+  "id": "2026-12-21-1700",
+  "kind": "game",
+  "topic": {
+   "format": "odd_one_out",
+   "sounds": [
+    "b",
+    "c"
+   ],
+   "words": [
+    "bed",
+    "broom",
+    "boot",
+    "school",
+    "cat",
+    "cake",
+    "ring",
+    "cow"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with b, one does not: bed, broom, boot, school: the odd one is school (it starts with s); three pictures start with c, one does not: cat, cake, ring, cow: the odd one is ring (it starts with r)"
  }
 ]

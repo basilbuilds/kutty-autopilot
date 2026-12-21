@@ -1,0 +1,96 @@
+{
+ "id": "2026-12-21-1700",
+ "kind": "game",
+ "started": "2026-12-21T07:23:28Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "odd_one_out",
+    "sounds": [
+     "b",
+     "c"
+    ],
+    "words": [
+     "bed",
+     "broom",
+     "boot",
+     "school",
+     "cat",
+     "cake",
+     "ring",
+     "cow"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 9
+    },
+    "pass": true,
+    "problems": [
+     "Hook (ask0): the first still is a plain, calm quiz card. The '3 സെക്കൻഡ് ചലഞ്ച്!' pill and the first line '(b, the sound)' are mild. Nothing makes a parent need the next second.",
+     "Round 2 (count1, ask1): the line 'മൂന്നെണ്ണം ഈ ശബ്ദത്തിൽ തുടങ്ങുന്നു' is spoken only in round 1. Round 2 goes straight from '(c, the sound)' to the question, so the two rounds are slightly uneven.",
+     "School reveal (reveal0): the s chip under school is right, because it begins with the sound s. The spelling 'sch' may puzzle a child who sees it after the b chips. The headline highlights only the S, which helps.",
+     "The pause from 6.12s to 9.62s, and from 17.17s to 20.67s, is the 3-second think time. It is clear on screen from the countdown circle, but the audio is silent for 3.5s each time."
+    ],
+    "fixes": [
+     "Strengthen the first line, for example Naina Teacher saying 'കണ്ടുപിടിക്കാമോ? ഒരാൾ വേറെയാണ്!' over the first still. Or start the countdown ring in the first frame, so the 3-second challenge feels live from the start.",
+     "Say the 'മൂന്നെണ്ണം ഈ ശബ്ദത്തിൽ തുടങ്ങുന്നു' line in round 2 as well, so both rounds follow the same rhythm.",
+     "Optional: add a soft tick sound, or have Naina Teacher count '3, 2, 1' quietly, during the pause so it doesn't feel like dead air."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nb, c sound വെച്ച് ഒരു കുഞ്ഞു quiz! മൂന്ന് ചിത്രങ്ങൾ ഒരേ sound ൽ തുടങ്ങും, ഒരെണ്ണം മാത്രം വേറെയാണ്. ഏതാണ് ആ ഒരെണ്ണം? കുട്ടിയോടൊപ്പം ഇരുന്ന് കളിച്ചുനോക്കൂ. ഉത്തരം വീഡിയോയിൽ ഉണ്ട്. 🙂\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nb, c sound വെച്ച് ഒരു കുഞ്ഞു quiz! മൂന്ന് ചിത്രങ്ങൾ ഒരേ sound ൽ തുടങ്ങും, ഒരെണ്ണം മാത്രം വേറെയാണ്. ഏതാണ് ആ ഒരെണ്ണം? കുട്ടിയോടൊപ്പം ഇരുന്ന് കളിച്ചുനോക്കൂ. ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nb, c sound വെച്ച് ഒരു കുഞ്ഞു quiz! മൂന്ന് ചിത്രങ്ങൾ ഒരേ sound ൽ തുടങ്ങും, ഒരെണ്ണം മാത്രം വേറെ. ഏതാണ് ആ ഒരെണ്ണം? കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Odd One Out: Find the Different Starting Sound, b and c | Kutty Phonics",
+  "youtube_description": "A phonics sound game for kids: three pictures start with the same sound, one does not. Can you spot the odd one out for the b sound and the c sound?\nPlay along: say each picture word out loud, listen for the first sound, and pick the different one before the teacher tells you.\nകുട്ടിയോടൊപ്പം ഇരുന്ന് ഈ sound game കളിച്ചുനോക്കൂ, ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "odd_one_out",
+  "sounds": [
+   "b",
+   "c"
+  ],
+  "words": [
+   "bed",
+   "broom",
+   "boot",
+   "school",
+   "cat",
+   "cake",
+   "ring",
+   "cow"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with b, one does not: bed, broom, boot, school: the odd one is school (it starts with s); three pictures start with c, one does not: cat, cake, ring, cow: the odd one is ring (it starts with r)",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 33981,
+   "out": 2207,
+   "cost_equiv_usd": 0.1451521,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1614,
+   "cost_equiv_usd": 0.0478405,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-21T07:25:17Z"
+}
