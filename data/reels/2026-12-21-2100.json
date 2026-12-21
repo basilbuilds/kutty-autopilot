@@ -1,0 +1,28 @@
+{
+ "id": "2026-12-21-2100",
+ "kind": "story",
+ "started": "2026-12-21T10:55:52Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "render": "no credits"
+  }
+ ],
+ "topic": {
+  "fact": "v",
+  "lang": "ml",
+  "format": "riddle"
+ },
+ "summary": "3D story for parents (Malayalam, Riddle: what is it?) about the sound v. Hook: {'lines': ['ഇത്'], 'gold': 'എന്താ?!'}. Lines: തോട്ടത്തിൽ ഒരു നിഴൽ! ഇത് എന്താണ്? / ആദ്യത്തെ സൂചന: v... v... / രണ്ടാമത്തെ സൂചന: ഇതിന് ചക്രങ്ങളും ജനലുകളും! / van! / Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ v പറഞ്ഞുതരും. / v... van! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 2352,
+   "cost_equiv_usd": 0.17534850000000002,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-21T10:56:49Z"
+}
