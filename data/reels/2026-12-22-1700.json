@@ -1,0 +1,28 @@
+{
+ "id": "2026-12-22-1700",
+ "kind": "song",
+ "started": "2026-12-22T07:02:35Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "render": "no credits"
+  }
+ ],
+ "topic": {
+  "sound": "ai",
+  "gag": "rain",
+  "format": "clap"
+ },
+ "summary": "Sound song for ai (Clap-along pop, gag rain): two letters sing their sound, then rain, snail, train, chain.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1374,
+   "cost_equiv_usd": 0.06589249999999999,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-22T07:02:46Z"
+}
