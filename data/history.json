@@ -1535,5 +1535,16 @@
   },
   "status": "held",
   "summary": "Sound song for ai (Clap-along pop, gag rain): two letters sing their sound, then rain, snail, train, chain."
+ },
+ {
+  "id": "2026-12-22-1930",
+  "kind": "story",
+  "topic": {
+   "fact": "ee",
+   "lang": "ml",
+   "format": "festival"
+  },
+  "status": "held",
+  "summary": "3D story for parents (Malayalam, Christmas season) about the sound ee. Hook: {'lines': ['ഒരു മരം'], 'gold': 'കണ്ടോ?!'}. Lines: അമ്മേ! ഒരു tree! / ee... ee... കേൾക്കൂ. / tree-ഉം bee-ഉം, രണ്ടിലും ee. / ക്രിസ്മസ് ആശംസകൾ! / Kutty Phonics-ൽ ഈ ee പഠിക്കാം. / ee... tree! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
  }
 ]

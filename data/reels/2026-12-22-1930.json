@@ -1,0 +1,116 @@
+{
+ "id": "2026-12-22-1930",
+ "kind": "story",
+ "started": "2026-12-22T09:23:57Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "ee",
+    "lang": "ml",
+    "format": "festival"
+   },
+   "review": {
+    "scores": {
+     "hook": 5,
+     "clarity": 7,
+     "phonics": 9,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 4
+    },
+    "pass": false,
+    "problems": [
+     "cover.jpg and shot_01_prop_in_world.png: the star ornament is a broken, pixelated, glitchy object. It has jagged red fragments, looks corrupted, and sits next to the card. This is a broken texture, worse than any approved reference.",
+     "shot_02_compare_props.png: the same glitchy star and red fragments sit right behind the 'tree' label, so the label and the artifact overlap. The bee's wings are translucent and ghosted, and the card is tilted and sits low-contrast against the dark wood.",
+     "cover.jpg and shot_01: the whole scene is dark, brown and muddy (dark wardrobe, dim red floor, a heavy black band at the top). It does not match the bright, clean approved references. The garland dots float with no string, and a big dark empty floor fills the lower half.",
+     "cover.jpg: the hook says 'ഒരു ക്രിസ്മസ് മരം കണ്ടോ?!' (a Christmas tree, did you see?), but the picture is a small tree emoji card with no Christmas tree. The promise is not shown, so the first still is weak and a bit misleading. The small card is also lost in the dark scene.",
+     "cover.jpg and shot_01: the hook card covers the star and garland area, and the focal card is small and low in the frame. The balance is poor.",
+     "shot_04_end_card.png: the end card is clean, but the blurred, dark background behind it looks muddy. This is minor."
+    ],
+    "fixes": [
+     "Remove or re-render the star ornament, or replace it with a clean 3D star or a Christmas-tree prop with proper textures. No glitchy or fragmented geometry may show in any shot.",
+     "Brighten the set: warm, well-lit Christmas colours, a clear background, and no black band at the top. Match the clean look of the approved references.",
+     "Show a real, recognisable Christmas tree (a green tree with lights and a star) in shot 1, so the hook line is visually true. Put it large and centred in y 290-1600, with the 'tree' card next to it.",
+     "Make the bee opaque (solid wings). Give the labels a clean background and keep them clear of any ornament. Keep the card upright and larger.",
+     "Move the hook card so it does not sit over the main prop, and make sure the first still shows the thing the headline is about."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "ee",
+    "lang": "ml",
+    "format": "festival"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 5
+    },
+    "pass": false,
+    "problems": [
+     "cover.jpg and shot_01: the Christmas star and red ribbon on the left of the wardrobe are broken. The edges are jagged and pixelated, with blocky red fragments, and they look like a missing or garbled texture. This is the first frame, so it hurts the hook as well.",
+     "cover.jpg and shot_01: the room is very dark and muddy. The wardrobe is a dark brown with a busy wood-grain texture, and the floor is a dull maroon. The tiny dots of the fairy lights are weak. The approved references are bright and clean, and this looks murky and cheap next to them.",
+     "cover.jpg: the headline box sits over the top of the wardrobe and its edge cuts across the wardrobe's vertical seam. The small tree card sits low and far from the headline, so the composition feels disconnected, with a large dark empty floor in the middle.",
+     "shot_02_compare_props: the 'tree' word chip sits on top of the broken star and ribbon, so the glitch is partly hidden and partly overlapped by text. The two cards sit at different heights and sizes, so the pair looks unbalanced. The caption chip 'രണ്ടിലും ee.' is fine, but the scene behind it is still dark and muddy.",
+     "Hook: 'ഒരു മരം കണ്ടോ?!' with a plain card on a dark set gives no mystery or surprise. Nothing makes a parent need the next second. The word 'tree' also shows only as a green emoji tree, not a Christmas tree, so the Christmas link is weak until the spoken line at 5.8s.",
+     "Christmas link: 'ക്രിസ്മസ് ആശംസകൾ!' comes in the middle with no visual change, and it interrupts the ee idea. It reads as a separate, unrelated line."
+    ],
+    "fixes": [
+     "Re-render or remove the star and ribbon ornament. Use a clean, fully textured star or a simple glowing star with smooth edges. Check that no blocky red fragments remain in cover, shot_01 or shot_02.",
+     "Brighten the set to match the approved references. Raise the exposure and use a cleaner, lighter wall and floor so the card, chips and text sit on a clean background. Replace the busy wood-grain wardrobe with a plain or softly blurred background.",
+     "Rebuild the cover. Put the tree card larger and centred right under the headline, with equal margins. Keep the headline clear of the wardrobe seam. Add a small cheerful Christmas element (a decorated toy tree prop with the card) so the first frame says Christmas and tree at once.",
+     "Make the hook a curiosity beat, for example 'ഈ മരത്തിൽ ഒരു ശബ്ദം ഒളിച്ചിരിപ്പുണ്ട്!' with the ee in tree highlighted. Alternatively open on the card with the ee glowing and the line 'ee... tree!'.",
+     "In shot_02, align the two cards at the same height and size. Keep the word chips clear of any scenery, and move the star out from behind the 'tree' chip.",
+     "Move 'ക്രിസ്മസ് ആശംസകൾ!' to the end, or pair it with a festive visual such as lights twinkling or the tree card wearing a Santa hat. The ee lesson then stays continuous."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "fact": "ee",
+  "lang": "ml",
+  "format": "festival"
+ },
+ "summary": "3D story for parents (Malayalam, Christmas season) about the sound ee. Hook: {'lines': ['ഒരു മരം'], 'gold': 'കണ്ടോ?!'}. Lines: അമ്മേ! ഒരു tree! / ee... ee... കേൾക്കൂ. / tree-ഉം bee-ഉം, രണ്ടിലും ee. / ക്രിസ്മസ് ആശംസകൾ! / Kutty Phonics-ൽ ഈ ee പഠിക്കാം. / ee... tree! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 2364,
+   "cost_equiv_usd": 0.17461649999999998,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34161,
+   "out": 2058,
+   "cost_equiv_usd": 0.11118810000000001,
+   "turns": 10
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1990,
+   "cost_equiv_usd": 0.1685774,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 35933,
+   "out": 2551,
+   "cost_equiv_usd": 0.1091113,
+   "turns": 10
+  }
+ ],
+ "finished": "2026-12-22T09:48:58Z"
+}
