@@ -1,13 +1,55 @@
 {
  "id": "2026-12-22-1500",
  "kind": "game",
- "started": "2026-12-22T04:53:42Z",
+ "started": "2026-12-22T12:02:11Z",
  "attempts": [
   {
    "kind": "game",
-   "render": "no credits"
+   "topic": {
+    "format": "blend",
+    "sounds": [
+     "f",
+     "d"
+    ],
+    "words": [
+     "fan",
+     "duck"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "Hook is a clear challenge, but the first frame is a static '?' card with no motion or reward cue, so it is not a strong pull (ask0).",
+     "The first still shows the letters f, a, n as plain circles. A bit more energy, such as a highlighted bead matching the sound being said, would help; in ask1 only the 'u' bead is highlighted.",
+     "The second round (duck) has no caption in the lower band while the first round does, which is a small inconsistency (ask1 vs ask0).",
+     "The end card sits fairly close to the left and right limits and has a lot of small text, including the trademark line. This is allowed and clean, but busy compared with the rest."
+    ],
+    "fixes": [
+     "Pulse each bead in time with its sound in both rounds, and add a short caption in the lower band on the duck round too.",
+     "Make the first line more of a hook, for example a bold on-screen 'ഇത് ഏത് വാക്ക്?' with the bead highlight from the first frame.",
+     "Optionally cut the end-card text to the free line, the two badges and the one comment prompt."
+    ],
+    "pass_final": true
+   }
   }
  ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nടീച്ചർ ഓരോ sound ആയി പറയും, പിന്നെ വേഗത്തിൽ. കുട്ടി അത് ചേർത്തു പറഞ്ഞ് ഏത് word ആണെന്ന് കണ്ടുപിടിക്കണം. രണ്ട് mystery card ഉണ്ട്. ഉത്തരം വീഡിയോയിൽ ഉണ്ട്, കുട്ടിയോടൊപ്പം കളിച്ചു നോക്കൂ 🙂\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nടീച്ചർ ഓരോ sound ആയി പറയും, പിന്നെ വേഗത്തിൽ. കുട്ടി അത് ചേർത്തു പറഞ്ഞ് ഏത് word ആണെന്ന് കണ്ടുപിടിക്കണം. രണ്ട് mystery card ഉണ്ട്. ഉത്തരം വീഡിയോയിൽ ഉണ്ട്, കുട്ടിയോടൊപ്പം കളിച്ചു നോക്കൂ 🙂\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nടീച്ചർ ഓരോ sound ആയി പറയും, പിന്നെ വേഗത്തിൽ. കുട്ടി അത് ചേർത്തു പറഞ്ഞ് ഏത് word ആണെന്ന് കണ്ടുപിടിക്കണം. ഉത്തരം വീഡിയോയിൽ ഉണ്ട് 🙂\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Blend Sounds into Words: Phonics Mystery Card Game | Kutty Phonics",
+  "youtube_description": "The teacher says each sound slowly, then faster, and your child blends the sounds to guess the mystery word.\nPlay along: say the word out loud before the card turns over. The answer is in the video.\nടീച്ചർ പറയുന്ന sounds ചേർത്തു പറഞ്ഞ് word കണ്ടുപിടിക്കാൻ കുട്ടിയോടൊപ്പം കളിക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
  "topic": {
   "format": "blend",
   "sounds": [
@@ -21,7 +63,22 @@
   "lang": "ml"
  },
  "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says f... a... n... sound by sound (beads), then faster; the child says the word; the answer is fan (the mystery card turns over); the teacher says d... u... ck... sound by sound (beads), then faster; the child says the word; the answer is duck (the mystery card turns over)",
- "held": true,
- "claude_usage": [],
- "finished": "2026-12-22T04:53:52Z"
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 34348,
+   "out": 1534,
+   "cost_equiv_usd": 0.13992680000000002,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1560,
+   "cost_equiv_usd": 0.0475445,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-22T12:04:14Z"
 }
