@@ -22,10 +22,11 @@ Sets the GitHub outputs held (true/false) and kind.
 import argparse, collections, json, os, re, shutil, subprocess, sys, threading, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import claude, kinds  # noqa: E402
+import claude, kinds, voice  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRAND = json.load(open(os.path.join(ROOT, 'brand', 'brand.json')))
+SONG_CREDITS = 2600   # one song: up to 3 takes of about 320, on top of what music.py keeps back for the voices
 
 
 def out(name, value):
@@ -37,6 +38,15 @@ def out(name, value):
 def history():
     p = os.path.join(ROOT, 'data', 'history.json')
     return json.load(open(p)) if os.path.exists(p) else []
+
+
+def stand_in(kind, sid):
+    """True when a sound game may take this song slot: only on days up to brand.json song_stand_in_until (Bazi
+    2026-12-23: a second game instead of an empty song slot until ElevenLabs resets on 28 December). Any other day keeps
+    the rule of one game a day, and the slot is held."""
+    until = BRAND.get('song_stand_in_until', '')
+    day = time.strftime('%Y-%m-%d', time.gmtime(time.time() + 19800)) if sid.startswith('test-') else sid[:10]
+    return kind == 'song' and bool(until) and day <= until
 
 
 def render(kind, spec_path, odir):
@@ -206,6 +216,11 @@ def main():
     record = {'id': sid, 'kind': kind, 'started': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'attempts': []}
     feedback, retry, held, verdict, summary, topic, why = None, None, True, None, '', None, ''
     attempt = 0
+    if stand_in(kind, sid):
+        left = voice.el_credits_left()
+        if left is not None and left < SONG_CREDITS:   # do not have a song written that cannot be sung
+            print(f'song: {left} ElevenLabs credits, about {SONG_CREDITS} needed; a second sound game takes this slot')
+            record['stood_in_for'], kind = kind, 'game'
     while attempt < 2:
         attempt += 1
         spec, summary, topic = kinds.plan(kind, sid, hist, feedback, retry)
@@ -221,6 +236,12 @@ def main():
         if rc == 3:
             # out of voice or music credits: the slot is held and an issue says so. No game stands in any more: one game
             # a day (Bazi 2026-11-29, after the 17:00 song of 2026-11-28 became a second game)
+            if stand_in(kind, sid):
+                print('song: out of music credits, a second sound game takes this slot')
+                record['attempts'].append({'kind': kind, 'render': 'no credits'})
+                record['stood_in_for'], kind = kind, 'game'
+                feedback, retry, attempt = None, None, 0
+                continue
             why = 'out of voice or music credits'
             print(f'{kind}: {why}, the slot is held (no other kind stands in: one game a day)')
             record['attempts'].append({'kind': kind, 'render': 'no credits'})
