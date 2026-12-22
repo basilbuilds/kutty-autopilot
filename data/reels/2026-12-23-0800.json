@@ -1,0 +1,82 @@
+{
+ "id": "2026-12-23-0800",
+ "kind": "game",
+ "started": "2026-12-22T21:39:57Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "which_letter",
+    "sounds": [
+     "sh",
+     "m"
+    ],
+    "words": [
+     "shirt",
+     "milk"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "Hook is moderate. The first frame is a clear picture, a question and a '3 സെക്കൻഡ് ചലഞ്ച്!' pill, but nothing happens that makes a viewer need the next second. The challenge only starts after the question has been asked.",
+     "About 3.5 seconds of silence (4.2s to 7.7s) while the countdown runs. The ticking number on screen carries it, but the pace dips if the sound is on.",
+     "The question says 'ആദ്യത്തെ അക്ഷരം' (first letter) while the voice asks for the sound. This is the app's own wording and the voice gives the sound (shhh, mmm), so it is acceptable."
+    ],
+    "fixes": [
+     "Optional: start the countdown ring and the 'ഉത്തരം പറയൂ!' prompt sooner, or add a soft tick sound in the silent gap, so the 3 seconds feel like a real challenge.",
+     "Optional: make the first line more of a dare, for example 'Shirt! ആദ്യത്തെ ശബ്ദം പറയാമോ?', so the hook lands in the first 2 seconds."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nShirt, Milk. ഈ വാക്കുകൾ ഏത് sound-ൽ തുടങ്ങുന്നു? കുട്ടിയോട് ചോദിച്ചു നോക്കൂ.\nShirt-ന് sh, w, m. Milk-ന് s, m, f. ഓരോന്നിലും ഏതാണ് ശരി?\nടീച്ചർ മലയാളത്തിൽ പറഞ്ഞുതരും, ഉത്തരം വീഡിയോയിൽ ഉണ്ട് 🙂\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nShirt, Milk. ഈ വാക്കുകൾ ഏത് sound-ൽ തുടങ്ങുന്നു? കുട്ടിയോട് ചോദിച്ചു നോക്കൂ.\nShirt-ന് sh, w, m. Milk-ന് s, m, f. ഓരോന്നിലും ഏതാണ് ശരി?\nടീച്ചർ മലയാളത്തിൽ പറഞ്ഞുതരും, ഉത്തരം വീഡിയോയിൽ ഉണ്ട് 🙂\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nShirt, Milk. ഈ വാക്കുകൾ ഏത് sound-ൽ തുടങ്ങുന്നു? കുട്ടിയോട് ചോദിച്ചു നോക്കൂ.\nShirt-ന് sh, w, m. Milk-ന് s, m, f. ഏതാണ് ശരി?\nഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Sound Game: Which Letter Starts Shirt and Milk? | Kutty Phonics",
+  "youtube_description": "A phonics sound game for kids: which sound does each picture word start with? The words are shirt and milk.\nPlay along: look at the picture, listen, and pick the first sound from the letter tiles. The answer is in the video.\nഷർട്ട്, പാൽ: ഏത് അക്ഷരത്തിലാണ് തുടങ്ങുന്നത്? കുട്ടിയോടൊപ്പം കളിച്ചു നോക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "which_letter",
+  "sounds": [
+   "sh",
+   "m"
+  ],
+  "words": [
+   "shirt",
+   "milk"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of shirt and the letter tiles sh, w, m: shirt starts with sh; a picture of milk and the letter tiles s, m, f: milk starts with m",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 34060,
+   "out": 1763,
+   "cost_equiv_usd": 0.141036,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1526,
+   "cost_equiv_usd": 0.082924,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-22T21:42:00Z"
+}
