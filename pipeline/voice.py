@@ -16,7 +16,7 @@ Writes the audio and, with --align, the words with their start and end in second
 ElevenLabs gives real word times; Gemini gives none, so they are spread over the line by word length.
 Exit code 0 ok, 2 bad input, 4 both engines failed.
 """
-import argparse, base64, json, os, struct, subprocess, sys, time, urllib.error, urllib.request
+import argparse, base64, json, os, struct, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 ROLES = {
     'narr_ml': {'el': 'QddF6FE7j4ZjMcrHQ2BK', 'lang': 'ml', 'stab': 0.45, 'g': 'Kore'},
@@ -28,6 +28,12 @@ ROLES = {
 }
 EL = 'https://api.elevenlabs.io'
 GM = 'https://generativelanguage.googleapis.com/v1beta/interactions'
+# Google's free tier counts requests per day PER MODEL (10 for gemini-3.8-flash-tts), every line of a video is one request,
+# and Pizazoo's own reels share this key: on 2026-12-22 the first model was used up and a game was held. So when a model's
+# day is over the next one speaks, with the same voice name. All four read Malayalam and English lines correctly
+# (transcribed 2026-12-22). Only the 3.8 models take a speaking style.
+GM_MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts']
+GM_SPENT = os.path.join(tempfile.gettempdir(), 'kutty-gemini-spent.json')   # models found used up in this run
 
 
 class Fail(Exception):
@@ -104,6 +110,36 @@ def elevenlabs(role, text, out, tag):
     return {'engine': 'elevenlabs', 'words': words_from_alignment(al) if al else []}
 
 
+def _gemini_request(text, style, voice, key):
+    """The line from the first Gemini voice model that still has requests left today."""
+    try:
+        spent = set(json.load(open(GM_SPENT)))
+    except (OSError, ValueError):
+        spent = set()
+    last = None
+    for model in [m for m in GM_MODELS if m not in spent] or GM_MODELS[-1:]:
+        content = {'type': 'text', 'text': text}
+        if model.startswith('gemini-3.8'):
+            content['annotations'] = [{'type': 'speech_metadata', 'style': style}]
+        body = {'model': model, 'input': [{'type': 'user_input', 'content': [content]}], 'response_format': {'type': 'audio'},
+                'generation_config': {'speech_config': [{'voice': voice}]}}
+        for wait in (0, 25):   # a per-minute limit passes by itself; a per-day one does not
+            time.sleep(wait)
+            try:
+                return _http(GM, body, {'x-goog-api-key': key})
+            except Fail as e:
+                last = e
+                if 'HTTP 429' not in str(e):
+                    raise
+                if 'per day' in str(e):
+                    break
+        spent.add(model)
+        with open(GM_SPENT, 'w') as f:
+            json.dump(sorted(spent), f)
+        print(f'gemini: {model} is used up for today, trying the next voice model', file=sys.stderr)
+    raise last
+
+
 def gemini(role, text, out, tag):
     key = os.environ.get('GEMINI_API_KEY')
     if not key:
@@ -114,11 +150,7 @@ def gemini(role, text, out, tag):
         style = 'a cheerful little girl from Kerala, speaking Malayalam'
     if tag:
         style += f', {tag}'
-    body = {'model': 'gemini-3.8-flash-tts',
-            'input': [{'type': 'user_input', 'content': [{'type': 'text', 'text': text,
-                                                          'annotations': [{'type': 'speech_metadata', 'style': style}]}]}],
-            'response_format': {'type': 'audio'}, 'generation_config': {'speech_config': [{'voice': r['g']}]}}
-    d = _http(GM, body, {'x-goog-api-key': key})
+    d = _gemini_request(text, style, r['g'], key)
     data = None
     for st in d.get('steps', []):
         if st.get('type') == 'model_output':
