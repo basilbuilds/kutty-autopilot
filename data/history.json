@@ -1506,5 +1506,23 @@
   },
   "status": "held",
   "summary": "3D story for parents (Malayalam, Riddle: what is it?) about the sound v. Hook: {'lines': ['ഇത്'], 'gold': 'എന്താ?!'}. Lines: തോട്ടത്തിൽ ഒരു നിഴൽ! ഇത് എന്താണ്? / ആദ്യത്തെ സൂചന: v... v... / രണ്ടാമത്തെ സൂചന: ഇതിന് ചക്രങ്ങളും ജനലുകളും! / van! / Kutty Phonics-ൽ Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും ഈ v പറഞ്ഞുതരും. / v... van! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+ },
+ {
+  "id": "2026-12-22-1500",
+  "kind": "game",
+  "topic": {
+   "format": "blend",
+   "sounds": [
+    "f",
+    "d"
+   ],
+   "words": [
+    "fan",
+    "duck"
+   ],
+   "lang": "ml"
+  },
+  "status": "held",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says f... a... n... sound by sound (beads), then faster; the child says the word; the answer is fan (the mystery card turns over); the teacher says d... u... ck... sound by sound (beads), then faster; the child says the word; the answer is duck (the mystery card turns over)"
  }
 ]

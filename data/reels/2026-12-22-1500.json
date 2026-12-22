@@ -1,0 +1,27 @@
+{
+ "id": "2026-12-22-1500",
+ "kind": "game",
+ "started": "2026-12-22T04:53:42Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "render": "no credits"
+  }
+ ],
+ "topic": {
+  "format": "blend",
+  "sounds": [
+   "f",
+   "d"
+  ],
+  "words": [
+   "fan",
+   "duck"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says f... a... n... sound by sound (beads), then faster; the child says the word; the answer is fan (the mystery card turns over); the teacher says d... u... ck... sound by sound (beads), then faster; the child says the word; the answer is duck (the mystery card turns over)",
+ "held": true,
+ "claude_usage": [],
+ "finished": "2026-12-22T04:53:52Z"
+}
