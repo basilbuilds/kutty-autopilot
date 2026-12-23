@@ -1574,5 +1574,23 @@
   },
   "status": "made",
   "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of shirt and the letter tiles sh, w, m: shirt starts with sh; a picture of milk and the letter tiles s, m, f: milk starts with m"
+ },
+ {
+  "id": "2026-12-23-1200",
+  "kind": "game",
+  "topic": {
+   "format": "which_letter",
+   "sounds": [
+    "s",
+    "h"
+   ],
+   "words": [
+    "spoon",
+    "horse"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of spoon and the letter tiles w, s, b: spoon starts with s; a picture of horse and the letter tiles j, h, w: horse starts with h"
  }
 ]

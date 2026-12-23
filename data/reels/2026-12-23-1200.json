@@ -1,0 +1,133 @@
+{
+ "id": "2026-12-23-1200",
+ "kind": "game",
+ "started": "2026-12-23T02:02:11Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "which_letter",
+    "sounds": [
+     "s",
+     "h"
+    ],
+    "words": [
+     "spoon",
+     "horse"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 8,
+     "phonics": 7,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 7
+    },
+    "pass": false,
+    "problems": [
+     "phonics, audio: the 'hhh' sound for horse is only 0.15 s long (21.58 to 21.73) against 0.83 s for 'sss'. A child cannot hear it, and the answer sound for the second round is effectively lost. The 'sss' and 'hhh' takes are also not matched in length.",
+     "phonics, reveal0 and reveal1 captions: 'എന്നാൽ സ്പൂൺ.' and 'എന്നാൽ കുതിര.' use 'എന്നാൽ', which means 'but' or 'however'. That is the wrong sense here, and it makes both reveals read as broken Malayalam. Naina Teacher should give the plain Malayalam meaning of the picture word (കുതിര), and the line should say that the word starts with the sound.",
+     "phonics, reveal: after the sound, the voice never links sound to word as 'S for Spoon' or 'sss, Spoon'. It just repeats the word, so the lesson is thin.",
+     "visuals, ask1, count1 and reveal1: the horse emoji has a thin, closed or half-shut eye on a dark, dim head. It looks sleepy and a little dull next to the bright set, and half-shut eyes fail the Characters check.",
+     "visuals, ask0, count0 and reveal0: the spoon is a pale grey-lilac shape on a white card, low in contrast and hard to read as a spoon at a glance.",
+     "hook, ask0: the first line is just the word 'Spoon!' with no stakes. The first still has a clear '3 സെക്കൻഡ് ചലഞ്ച്!' pill, but the sound-off pull is moderate.",
+     "clarity, ask0 and ask1: the headline and the bottom caption say the same question twice, and the bottom caption sits next to a gap with the timer. It is slightly redundant but not confusing."
+    ],
+    "fixes": [
+     "Re-generate the 'hhh' take so it lasts about 0.8 s like 'sss', and check it with speech-to-text. Give the round 2 sound the same room as round 1 (a gap of about 3 s, then the sound).",
+     "Reveal lines: 'സ്പൂൺ, S ഫോർ... sss, Spoon!' and 'കുതിര. hhh, Horse!', or at least 'ശരിയാണ്! sss, Spoon.' Drop 'എന്നാൽ'. Change the reveal captions to match, for example 'സ്പൂൺ = sss' and 'കുതിര = hhh'.",
+     "Use a brighter, higher-contrast spoon picture, such as a warmer yellow or orange one if the app has it. For the horse, use a version with open eyes, or the app's nearest picture with a lighter, friendlier look.",
+     "Strengthen the first 2 seconds with a sharper hook line, for example 'Spoon! sss... എന്ത് അക്ഷരം?', so the child needs the next second.",
+     "Keep the end card as it is. It is clean, has both store badges, and says only true things."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "game",
+   "topic": {
+    "format": "which_letter",
+    "sounds": [
+     "s",
+     "h"
+    ],
+    "words": [
+     "spoon",
+     "horse"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 9
+    },
+    "pass": true,
+    "problems": [
+     "Minor: the question line says 'ആദ്യത്തെ അക്ഷരം' (first letter) where the app teaches the sound. The reveal does say 'sss, the sound' and 'hhh, the sound', and Naina Teacher says the words and sounds correctly, so this is acceptable.",
+     "Minor: the spoon emoji is a plain grey-lilac shape and reads a little weakly at first glance. Its meaning is still clear from the word 'Spoon!' spoken first.",
+     "Minor: the first still (ask0) is already dense (badge, headline, card, tiles and a caption box), so the 'Spoon!' hook relies on the audio."
+    ],
+    "fixes": [
+     "Optional: change the headline to 'ആദ്യത്തെ ശബ്ദം ഏതാണ്?' (which is the first sound) to match the app's sound-first teaching.",
+     "Optional: use a more colourful spoon picture if the app has one, so the first still stands out in the feed."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "stood_in_for": "song",
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഇന്നത്തെ sound game! Spoon ഏത് അക്ഷരത്തിലാണ് തുടങ്ങുന്നത്: w, s, b? Horse ഏത് അക്ഷരത്തിലാണ്: j, h, w? കുട്ടിയോടൊപ്പം കളിച്ചു നോക്കൂ, ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\nFree ആയി download ചെയ്യാം, ads ഇല്ല.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഇന്നത്തെ sound game! Spoon ഏത് അക്ഷരത്തിലാണ് തുടങ്ങുന്നത്: w, s, b? Horse ഏത് അക്ഷരത്തിലാണ്: j, h, w? കുട്ടിയോടൊപ്പം കളിച്ചു നോക്കൂ, ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\nFree ആയി download ചെയ്യാം, ads ഇല്ല.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nഇന്നത്തെ sound game! Spoon ഏത് അക്ഷരത്തിലാണ് തുടങ്ങുന്നത്: w, s, b? Horse ഏത് അക്ഷരത്തിലാണ്: j, h, w? കുട്ടിയോടൊപ്പം കളിച്ചു നോക്കൂ.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Sound Game: Which Letter Do Spoon and Horse Start With? | Kutty Phonics",
+  "youtube_description": "A phonics sound game for children. Look at each picture, listen to the sound and pick the letter it starts with.\nPlay along: say the word, pause the video, and let your child choose from the letters. The answer is in the video.\nകുട്ടിയോടൊപ്പം ഇരുന്ന് ഈ sound game കളിച്ചു നോക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "which_letter",
+  "sounds": [
+   "s",
+   "h"
+  ],
+  "words": [
+   "spoon",
+   "horse"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of spoon and the letter tiles w, s, b: spoon starts with s; a picture of horse and the letter tiles j, h, w: horse starts with h",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 34053,
+   "out": 2502,
+   "cost_equiv_usd": 0.1483973,
+   "turns": 8
+  },
+  {
+   "in": 4,
+   "cache_read": 35837,
+   "out": 1723,
+   "cost_equiv_usd": 0.13364969999999998,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1583,
+   "cost_equiv_usd": 0.0474105,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-23T02:05:39Z"
+}
