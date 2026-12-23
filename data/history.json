@@ -1633,5 +1633,27 @@
    "youtube": "https://youtube.com/shorts/_3rJOJG1uFQ",
    "threads": "https://www.threads.com/@kuttyphonics/post/DhSsFaYhe1s"
   }
+ },
+ {
+  "id": "2026-12-24-0900",
+  "kind": "game",
+  "topic": {
+   "format": "end_sound",
+   "sounds": [
+    "p",
+    "n"
+   ],
+   "words": [
+    "soap",
+    "snail",
+    "corn",
+    "hammer",
+    "cloud",
+    "pen"
+   ],
+   "lang": "ml"
+  },
+  "status": "held",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), ending sound: which one ends with p? soap, snail, corn: the answer is soap (s-oa-p); which one ends with n? hammer, cloud, pen: the answer is pen (p-e-n)"
  }
 ]
