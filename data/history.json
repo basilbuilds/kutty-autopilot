@@ -1573,7 +1573,11 @@
    "lang": "ml"
   },
   "status": "made",
-  "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of shirt and the letter tiles sh, w, m: shirt starts with sh; a picture of milk and the letter tiles s, m, f: milk starts with m"
+  "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of shirt and the letter tiles sh, w, m: shirt starts with sh; a picture of milk and the letter tiles s, m, f: milk starts with m",
+  "claim": {
+   "run": "51176606200",
+   "at": "2026-12-23T02:30:00Z"
+  }
  },
  {
   "id": "2026-12-23-1200",
