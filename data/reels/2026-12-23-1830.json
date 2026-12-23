@@ -1,0 +1,74 @@
+{
+ "id": "2026-12-23-1830",
+ "kind": "story",
+ "started": "2026-12-23T08:11:45Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "p",
+    "lang": "ml",
+    "format": "hunt"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 9
+    },
+    "pass": true,
+    "problems": [
+     "Minor: in shot_01_hunt the 'panda' name tag sits very close to the top of the panda card. It does not overlap, but it is tight.",
+     "Minor: the hook 'മൂന്നെണ്ണം എവിടെ?!' sits over three plain bushes, so the first still shows no animal or clue. The spoken line explains the hunt, but the picture alone is a little bare."
+    ],
+    "fixes": [
+     "Optional: add a little more space between the name tag and the card top for the 'panda' tag in shot_01_hunt.",
+     "Optional: let a tail, an ear or a paw peek out of one bush in the first 2 seconds, as the approved hunt-hook reference allows, so the hook has a visual clue."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഒരു കുഞ്ഞ് നിധി വേട്ട! പ്... പ്... ഈ ശബ്ദമുള്ള മൂന്ന് സാധനങ്ങൾ എവിടെ?\nവീഡിയോ കുട്ടിയോടൊപ്പം കണ്ട്, ഓരോന്നും കണ്ടുപിടിക്കാൻ നോക്കൂ. ഉത്തരം വീഡിയോയിലുണ്ട്.\nKutty Phonics-ൽ ഈ p sound പഠിക്കാം. ഡൗൺലോഡ് free ആണ്.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഒരു കുഞ്ഞ് നിധി വേട്ട! പ്... പ്... ഈ ശബ്ദമുള്ള മൂന്ന് സാധനങ്ങൾ എവിടെ?\nവീഡിയോ കുട്ടിയോടൊപ്പം കണ്ട്, ഓരോന്നും കണ്ടുപിടിക്കാൻ നോക്കൂ. ഉത്തരം വീഡിയോയിലുണ്ട്.\nKutty Phonics-ൽ ഈ p sound പഠിക്കാം. ഡൗൺലോഡ് free ആണ്.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nഒരു കുഞ്ഞ് നിധി വേട്ട! പ്... പ്... ഈ ശബ്ദമുള്ള മൂന്ന് സാധനങ്ങൾ എവിടെ?\nകുട്ടിയോടൊപ്പം കണ്ട് കണ്ടുപിടിക്കൂ. ഉത്തരം വീഡിയോയിലുണ്ട്.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Learn the p Sound: Phonics Treasure Hunt for Kids | Kutty Phonics",
+  "youtube_description": "A little treasure hunt for the sound p: can you find three things that start with p? The answer is in the video.\nWatch with your child, say the sound p together, and point to each one as it appears.\nKutty Phonics-ൽ p sound കുട്ടിയോടൊപ്പം രസകരമായി പഠിക്കാം.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "fact": "p",
+  "lang": "ml",
+  "format": "hunt"
+ },
+ "summary": "3D story for parents (Malayalam, Treasure hunt) about the sound p. Hook: {'lines': ['മൂന്നെണ്ണം'], 'gold': 'എവിടെ?!'}. Lines: നിധി വേട്ട! ഈ ശബ്ദമുള്ള മൂന്ന് സാധനങ്ങൾ എവിടെ? / പ്... പ്... ഈ ശബ്ദം. / ഒന്ന്: pig! / രണ്ട്: parrot! / മൂന്ന്: panda! / Kutty Phonics-ൽ ഈ p പഠിക്കാം. / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1670,
+   "cost_equiv_usd": 0.204016,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34143,
+   "out": 1605,
+   "cost_equiv_usd": 0.1012963,
+   "turns": 9
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1647,
+   "cost_equiv_usd": 0.0424394,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-23T08:20:51Z"
+}
