@@ -1,0 +1,94 @@
+{
+ "id": "2026-12-25-0700",
+ "kind": "game",
+ "started": "2026-12-24T20:43:02Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "first_sound",
+    "sounds": [
+     "s",
+     "m"
+    ],
+    "words": [
+     "flute",
+     "watch",
+     "star",
+     "monkey",
+     "tiger",
+     "window"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "Hook: the first still is a clean quiz, but nothing is surprising. The '3 സെക്കൻഡ് ചലഞ്ച്!' pill and the spoken 'sss' do create a challenge, but the first line is the same generic prompt the later round repeats.",
+     "Clarity and pacing: each round has a silent gap of about 3.5 s (4.7 s to 8.2 s) for the countdown. It is bridged by the timer ring, but a child watching with the sound off could read it as a stall.",
+     "Visuals (reveal0 against ask0 and count0): the cards shift slightly on the reveal. The flute card moves from y 642 to 654 and the two lower cards move inward. The change is small and clean, but a little uneven.",
+     "Visuals (ask0): the caption card sits on the hill band, partly over the grass edge. It is readable and inside the safe area, but it is the busiest spot on the screen.",
+     "Phonics: 'star' and 'monkey' are correct s and m starts. The distractors (flute, watch, tiger, window) do not start with s or m, so the answers are unambiguous. The voice says the sounds 'sss' and 'mmm', not the letter names.",
+     "The Malayalam 'Star! എന്നാൽ നക്ഷത്രം' reads as 'star means nakshatram', which is acceptable. The end card states only true facts: free to download, worlds 1 and 2 free, Premium for the rest."
+    ],
+    "fixes": [
+     "Optional: open round one with a more playful first line, such as 'sss എന്ന ശബ്ദം കേട്ടോ? ചിത്രം കണ്ടുപിടിക്കൂ!'. This would raise the hook.",
+     "Optional: cut the silent countdown gap to about 3 s, so each round runs closer to 12 s.",
+     "Optional: keep the card positions identical between the question and reveal frames, so the cards do not shift."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഇന്നത്തെ Sound game: sss എന്ന sound-ൽ തുടങ്ങുന്നത് flute, watch, star ഇവയിൽ ഏതാണ്? mmm എന്ന sound-ൽ തുടങ്ങുന്നത് monkey, tiger, window ഇവയിൽ ഏതാണ്?\nകുട്ടിയോടൊപ്പം ഇരുന്ന് കളിച്ചുനോക്കൂ. ഉത്തരം video-യിൽ ഉണ്ട് 🙂\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഇന്നത്തെ Sound game: sss എന്ന sound-ൽ തുടങ്ങുന്നത് flute, watch, star ഇവയിൽ ഏതാണ്? mmm എന്ന sound-ൽ തുടങ്ങുന്നത് monkey, tiger, window ഇവയിൽ ഏതാണ്?\nകുട്ടിയോടൊപ്പം ഇരുന്ന് കളിച്ചുനോക്കൂ. ഉത്തരം video-യിൽ ഉണ്ട് 🙂\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nSound game: sss എന്ന sound-ൽ തുടങ്ങുന്നത് flute, watch, star ഇവയിൽ ഏതാണ്? mmm-ന് monkey, tiger, window ഇവയിൽ ഏതാണ്? ഉത്തരം video-യിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Sound Game: Which Picture Starts with s and m? | Kutty Phonics",
+  "youtube_description": "A phonics sound game for kids: listen to the sounds sss and mmm and pick the picture that starts with each sound.\nPlay along: pause before the teacher answers and let your child choose. The answers are in the video.\nകുട്ടിയോടൊപ്പം ഇരുന്ന് ഈ sound game കളിച്ചുനോക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "first_sound",
+  "sounds": [
+   "s",
+   "m"
+  ],
+  "words": [
+   "flute",
+   "watch",
+   "star",
+   "monkey",
+   "tiger",
+   "window"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with s? flute, watch, star: the answer is star; which one starts with m? monkey, tiger, window: the answer is monkey",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 34075,
+   "out": 2059,
+   "cost_equiv_usd": 0.1440575,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1547,
+   "cost_equiv_usd": 0.083194,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-24T20:45:04Z"
+}

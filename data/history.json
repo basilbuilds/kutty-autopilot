@@ -1708,5 +1708,27 @@
    "youtube": "https://youtube.com/shorts/Mhs6BQN3ojs",
    "threads": "https://www.threads.com/@kuttyphonics/post/DhVXzM_B_-N"
   }
+ },
+ {
+  "id": "2026-12-25-0700",
+  "kind": "game",
+  "topic": {
+   "format": "first_sound",
+   "sounds": [
+    "s",
+    "m"
+   ],
+   "words": [
+    "flute",
+    "watch",
+    "star",
+    "monkey",
+    "tiger",
+    "window"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with s? flute, watch, star: the answer is star; which one starts with m? monkey, tiger, window: the answer is monkey"
  }
 ]
