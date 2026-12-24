@@ -1655,5 +1655,27 @@
   },
   "status": "held",
   "summary": "Sound game (Naina Teacher's Malayalam voice), ending sound: which one ends with p? soap, snail, corn: the answer is soap (s-oa-p); which one ends with n? hammer, cloud, pen: the answer is pen (p-e-n)"
+ },
+ {
+  "id": "2026-12-24-1300",
+  "kind": "game",
+  "topic": {
+   "format": "end_sound",
+   "sounds": [
+    "s",
+    "l"
+   ],
+   "words": [
+    "shorts",
+    "egg",
+    "owl",
+    "dog",
+    "plane",
+    "turtle"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), ending sound: which one ends with s? shorts, egg, owl: the answer is shorts (sh-or-t-s); which one ends with l? dog, plane, turtle: the answer is turtle (t-ur-t-le)"
  }
 ]
