@@ -1676,6 +1676,10 @@
    "lang": "ml"
   },
   "status": "made",
-  "summary": "Sound game (Naina Teacher's Malayalam voice), ending sound: which one ends with s? shorts, egg, owl: the answer is shorts (sh-or-t-s); which one ends with l? dog, plane, turtle: the answer is turtle (t-ur-t-le)"
+  "summary": "Sound game (Naina Teacher's Malayalam voice), ending sound: which one ends with s? shorts, egg, owl: the answer is shorts (sh-or-t-s); which one ends with l? dog, plane, turtle: the answer is turtle (t-ur-t-le)",
+  "claim": {
+   "run": "51495330504",
+   "at": "2026-12-24T07:30:00Z"
+  }
  }
 ]
