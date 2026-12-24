@@ -1,0 +1,78 @@
+{
+ "id": "2026-12-24-1930",
+ "kind": "story",
+ "started": "2026-12-24T09:25:12Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "i",
+    "lang": "ml",
+    "format": "race"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "Cover: the headline card is slightly see-through, so the palm trunk shows faintly as a darker band behind 'ജയിക്കും?!' on the right. It is minor and reads as the same card style as the approved hook stills.",
+     "Cover: pig and bus are small and sit high on the path, so the lower half of the safe area is mostly plain path with only the finish line. It is balanced enough but not strong.",
+     "App lesson still: the two teacher chips sit very close under the pig card, almost touching it. It is clean and both teachers are named, but tight.",
+     "The sound rule 'the one with this sound wins' is a little arbitrary. It works because pig has i and bus has u, and Ammu says 'i... pig!' to close it."
+    ],
+    "fixes": [
+     "Make the hook card fully opaque, or move the headline so it does not sit over the palm trunk.",
+     "Move the pig and bus a little lower and larger on the cover, so they sit nearer the middle of the safe area (y 290 to 1600).",
+     "Add about 12 to 16 px of space between the pig card and the teacher chips on the app screen.",
+     "Optional: let the narrator say 'bus-ൽ i ഇല്ല' (bus does not have i) before the pig wins, so the rule is clearer."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\npig-ഉം bus-ഉം തമ്മിൽ ഓട്ടമത്സരം! ആര് ജയിക്കും?\ni... i... ഈ ശബ്ദമുള്ളത് ജയിക്കും. pig ജയിച്ചു! i... pig!\nKutty Phonics-ൽ ഈ i sound കുട്ടിക്കൊപ്പം പഠിക്കാം.\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\npig-ഉം bus-ഉം തമ്മിൽ ഓട്ടമത്സരം! ആര് ജയിക്കും?\ni... i... ഈ ശബ്ദമുള്ളത് ജയിക്കും. pig ജയിച്ചു! i... pig!\nKutty Phonics-ൽ ഈ i sound കുട്ടിക്കൊപ്പം പഠിക്കാം.\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\npig-ഉം bus-ഉം തമ്മിൽ ഓട്ടമത്സരം! ആര് ജയിക്കും?\ni... i... ഈ ശബ്ദമുള്ളത് ജയിക്കും. pig ജയിച്ചു! i... pig!\nKutty Phonics-ൽ ഈ i sound കുട്ടിക്കൊപ്പം പഠിക്കാം.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Learn the Sound i with a Pig and Bus Race | Kutty Phonics",
+  "youtube_description": "A pig and a bus race, and the one with the sound i wins! Kids learn the short i sound with the word pig.\nPlay along: say i... i... with your child, then say pig together.\nKutty Phonics-ൽ ഈ i sound കുട്ടിക്കൊപ്പം പഠിക്കാം.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "fact": "i",
+  "lang": "ml",
+  "format": "race"
+ },
+ "summary": "3D story for parents (Malayalam, Race) about the sound i. Hook: {'lines': ['ആര്'], 'gold': 'ജയിക്കും?!'}. Lines: pig-ഉം bus-ഉം തമ്മിൽ ഓട്ടമത്സരം! / i... i... ഈ ശബ്ദമുള്ളത് ജയിക്കും! / pig ജയിച്ചു! i... pig! / കൊള്ളാം! / Kutty Phonics-ൽ ഈ i പഠിക്കാം. / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1713,
+   "cost_equiv_usd": 0.16841050000000002,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34061,
+   "out": 2820,
+   "cost_equiv_usd": 0.11310209999999998,
+   "turns": 9
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1276,
+   "cost_equiv_usd": 0.0385534,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-24T09:33:31Z"
+}
