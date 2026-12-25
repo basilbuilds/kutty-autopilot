@@ -1,0 +1,91 @@
+{
+ "id": "2026-12-25-1600",
+ "kind": "game",
+ "started": "2026-12-25T05:55:37Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "first_sound",
+    "sounds": [
+     "sh",
+     "n"
+    ],
+    "words": [
+     "mirror",
+     "ship",
+     "ant",
+     "scooter",
+     "jar",
+     "nest"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 9
+    },
+    "pass": true,
+    "problems": [
+     "ask0: the first frame is dense (pill, two-line headline, three cards and a caption box) and the first sound is a bare 'shhh', so the hook is only moderate.",
+     "ask1: the jar picture is a pale, empty glass jar and is not instantly readable for a small child."
+    ],
+    "fixes": [
+     "Optional: open with a shorter spoken line before the sound, such as 'കേൾക്കൂ!' (listen!), so 'shhh' reads as a game and not as 'be quiet'.",
+     "Optional: drop the caption box from the first frame so the headline and cards stand out more.",
+     "Optional: use a clearer jar picture, or swap the word for one with a more obvious picture."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "stood_in_for": "song",
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഇന്ന് ഒരു sound game കളിക്കാം! ടീച്ചർ sh sound പറയും. mirror, ship, ant ഇതിൽ ഏതാണ് ആ sound ൽ തുടങ്ങുന്നത്?\nപിന്നെ n sound: scooter, jar, nest. ഏതാണ് ശരി? ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\nകുട്ടിയുടെ കൂടെ ഇരുന്ന് കളിച്ചു നോക്കൂ 🙂\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഇന്ന് ഒരു sound game കളിക്കാം! ടീച്ചർ sh sound പറയും. mirror, ship, ant ഇതിൽ ഏതാണ് ആ sound ൽ തുടങ്ങുന്നത്?\nപിന്നെ n sound: scooter, jar, nest. ഏതാണ് ശരി? ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\nകുട്ടിയുടെ കൂടെ ഇരുന്ന് കളിച്ചു നോക്കൂ\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nഇന്ന് ഒരു sound game! sh sound: mirror, ship, ant ഇതിൽ ഏതാണ് ശരി? n sound: scooter, jar, nest. ഉത്തരം വീഡിയോയിൽ ഉണ്ട്. കുട്ടിയുടെ കൂടെ കളിച്ചു നോക്കൂ.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Sound Game: Which Picture Starts With sh and n? | Kutty Phonics",
+  "youtube_description": "A phonics sound game for kids. Listen to the sound, then pick the picture that starts with it: sh (mirror, ship, ant) and n (scooter, jar, nest).\nPlay along: say the sound with your child, point to the picture, and check the answer in the video.\nകുട്ടിയോടൊപ്പം ഇരുന്ന് sound കേട്ട് ശരിയായ ചിത്രം കണ്ടുപിടിക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "first_sound",
+  "sounds": [
+   "sh",
+   "n"
+  ],
+  "words": [
+   "mirror",
+   "ship",
+   "ant",
+   "scooter",
+   "jar",
+   "nest"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with sh? mirror, ship, ant: the answer is ship; which one starts with n? scooter, jar, nest: the answer is nest",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 6,
+   "cache_read": 75957,
+   "out": 1852,
+   "cost_equiv_usd": 0.1499477,
+   "turns": 9
+  },
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1712,
+   "cost_equiv_usd": 0.048800500000000004,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-25T05:57:23Z"
+}

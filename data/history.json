@@ -1740,5 +1740,27 @@
    "youtube": "https://youtube.com/shorts/0_eqzdaUTbU",
    "threads": "https://www.threads.com/@kuttyphonics/post/DhWms4MBsiz"
   }
+ },
+ {
+  "id": "2026-12-25-1600",
+  "kind": "game",
+  "topic": {
+   "format": "first_sound",
+   "sounds": [
+    "sh",
+    "n"
+   ],
+   "words": [
+    "mirror",
+    "ship",
+    "ant",
+    "scooter",
+    "jar",
+    "nest"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with sh? mirror, ship, ant: the answer is ship; which one starts with n? scooter, jar, nest: the answer is nest"
  }
 ]
