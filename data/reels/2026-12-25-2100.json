@@ -1,0 +1,35 @@
+{
+ "id": "2026-12-25-2100",
+ "kind": "story",
+ "started": "2026-12-25T11:17:44Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "render": "no credits"
+  }
+ ],
+ "topic": {
+  "fact": "ng",
+  "lang": "ml",
+  "format": "mixup"
+ },
+ "summary": "3D story for parents (Malayalam, Mix-up comedy) about the sound ng. Hook: {'lines': ['ഇത്'], 'gold': 'ആരാ?!'}. Lines: അമ്മേ! ഇതാ king! / ng... ng... മണി മുഴങ്ങുന്നതുപോലെ. / ring! അല്ല, king! / അയ്യോ! / Kutty Phonics-ൽ ഈ ng പഠിക്കാം. / ng... ring! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 2275,
+   "cost_equiv_usd": 0.1736945,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 57801,
+   "out": 2915,
+   "cost_equiv_usd": 0.18683010000000003,
+   "turns": 2
+  }
+ ],
+ "finished": "2026-12-25T11:18:40Z"
+}
