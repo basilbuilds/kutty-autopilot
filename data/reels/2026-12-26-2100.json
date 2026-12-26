@@ -1,0 +1,126 @@
+{
+ "id": "2026-12-26-2100",
+ "kind": "story",
+ "started": "2026-12-26T10:38:07Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "th",
+    "lang": "ml",
+    "format": "bedtime"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "Loudness: the engine measured -12.5 LUFS, but the rule is -14 LUFS. This is 1.5 dB too loud. Peak is -1.5 dB, which is inside the limit.",
+     "cover.jpg and shot_01: the night scene is dark and dim next to the bright approved references. The single small word card leaves a lot of empty grass and path between y 700 and 1600. It is clean and readable, not broken. The night is the story's theme.",
+     "cover.jpg and shot_01: the script says 'നിലാവുള്ള രാത്രി' (a moonlit night), but no moon shows in any still. Only the dark sky and the zZz hint at night.",
+     "shot_03_app_lesson: the Naina Teacher and Arun Sir avatars sit very tight under the thumb word card, almost touching its bottom edge. The 'Kutty Phonics-ൽ' caption sits right under them. The stack is crowded compared with the open top of the screen.",
+     "Hook: 'തള്ളവിരൽ ഉറങ്ങിയോ?!' is curious and gentle. It does not promise or tease any payoff, so the first 2 seconds are only mildly gripping. The first spoken line is a flat statement, 'thumb ഉറങ്ങി.'",
+     "engine checks failed: loudness_ok"
+    ],
+    "fixes": [
+     "Re-master the audio to -14 LUFS (about 1.5 dB quieter) and keep the true peak under -1 dB.",
+     "Add a visible moon or a brighter moonlit glow to the sky in the shot 1 and shot 2 sets, so the night looks warm and moonlit instead of murky.",
+     "In the app-lesson shot, add 20 to 30 px of space between the word card and the teacher avatars, or move the avatars and caption down a little. Keep everything inside y 290 to 1600.",
+     "Optional hook tweak: open the first spoken line as a question that matches the headline, for example 'തള്ളവിരൽ ഉറങ്ങിയോ? ശ്ശ്... thumb ഉറങ്ങി.'"
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "th",
+    "lang": "ml",
+    "format": "bedtime"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "shot_01_prop_in_world: the zzz above the thumb card is faint and ghosted in the middle of the shot, so it reads as half-faded. It is bright and clear on the cover.",
+     "shot_01 and shot_02: the night set is dark and a little muddy, with dark green grass and a dim mauve path. The text on the cards and labels is still readable, but it is noticeably duller than the bright approved references.",
+     "shot_02_compare_props: the two cards are small, with a lot of empty grass around them. The layout is balanced but not strong.",
+     "Hook: the thumb-asleep question is gentle but not very urgent. The first line is the Malayalam word for thumb followed by 'ഉറങ്ങിയോ?!', and a parent may not see at once that this is a phonics video."
+    ],
+    "fixes": [
+     "Keep the zzz at full opacity for the whole of shot 1, or take it off the card once it fades.",
+     "Lift the night grass and path brightness a little, or add a soft moonlight glow on the cards, so the shots are not so murky.",
+     "Make the thumb and thread cards about 20% larger and centre them in the y 290 to 1600 band.",
+     "Optional: sharpen the hook with a line such as 'തള്ളവിരൽ ഉറങ്ങിയോ?! ഒരു ശബ്ദം കേൾക്കൂ', so the sound promise shows in the first seconds."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nതള്ളവിരൽ ഉറങ്ങിയോ? ശ്ശ്, ഉറങ്ങി 🌙\nthumb, thread: രണ്ടിന്റെയും ആദ്യ ശബ്ദം ഒന്നുതന്നെ, th!\nഉറങ്ങും മുൻപ് കുഞ്ഞിനോടൊപ്പം ഒരു ചെറിയ phonics നിമിഷം. Kutty Phonics-ൽ ഈ th പഠിക്കാം.\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nതള്ളവിരൽ ഉറങ്ങിയോ? ശ്ശ്, ഉറങ്ങി 🌙\nthumb, thread: രണ്ടിന്റെയും ആദ്യ ശബ്ദം ഒന്നുതന്നെ, th!\nഉറങ്ങും മുൻപ് കുഞ്ഞിനോടൊപ്പം ഒരു ചെറിയ phonics നിമിഷം. Kutty Phonics-ൽ ഈ th പഠിക്കാം.\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nതള്ളവിരൽ ഉറങ്ങിയോ? ശ്ശ്, ഉറങ്ങി 🌙\nthumb, thread: രണ്ടിന്റെയും ആദ്യ ശബ്ദം th!\nKutty Phonics-ൽ ഈ th പഠിക്കാം.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Learn the th sound: thumb and thread bedtime story | Kutty Phonics",
+  "youtube_description": "A calm bedtime story under the moon that teaches the th sound with thumb and thread.\nSay th... th... softly along with the video, then try finding other th words together.\nതള്ളവിരലിന്റെ ഉറക്കക്കഥയിലൂടെ th ശബ്ദം കുഞ്ഞിനോടൊപ്പം പഠിക്കാം.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "fact": "th",
+  "lang": "ml",
+  "format": "bedtime"
+ },
+ "summary": "3D story for parents (Malayalam, Bedtime under the moon) about the sound th. Hook: {'lines': ['തള്ളവിരൽ'], 'gold': 'ഉറങ്ങിയോ?!'}. Lines: thumb ഉറങ്ങിയോ? ശ്ശ്, ഉറങ്ങി. / th... th... / thumb, thread: രണ്ടിന്റെയും ആദ്യ ശബ്ദം ഒന്ന്: th! / th... thumb... ഹായ്! / Kutty Phonics-ൽ ഈ th പഠിക്കാം. / th... ശുഭരാത്രി, thumb! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 2587,
+   "cost_equiv_usd": 0.212758,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34229,
+   "out": 2364,
+   "cost_equiv_usd": 0.11452690000000001,
+   "turns": 10
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 2547,
+   "cost_equiv_usd": 0.17384339999999998,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 36001,
+   "out": 2243,
+   "cost_equiv_usd": 0.1063101,
+   "turns": 10
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1417,
+   "cost_equiv_usd": 0.0402314,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-26T11:03:47Z"
+}

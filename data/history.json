@@ -1841,5 +1841,16 @@
   },
   "status": "made",
   "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with t, one does not: toolbox, train, grapes, tent: the odd one is grapes (it starts with g); three pictures start with s, one does not: squid, feather, sun, sock: the odd one is feather (it starts with f)"
+ },
+ {
+  "id": "2026-12-26-2100",
+  "kind": "story",
+  "topic": {
+   "fact": "th",
+   "lang": "ml",
+   "format": "bedtime"
+  },
+  "status": "made",
+  "summary": "3D story for parents (Malayalam, Bedtime under the moon) about the sound th. Hook: {'lines': ['തള്ളവിരൽ'], 'gold': 'ഉറങ്ങിയോ?!'}. Lines: thumb ഉറങ്ങിയോ? ശ്ശ്, ഉറങ്ങി. / th... th... / thumb, thread: രണ്ടിന്റെയും ആദ്യ ശബ്ദം ഒന്ന്: th! / th... thumb... ഹായ്! / Kutty Phonics-ൽ ഈ th പഠിക്കാം. / th... ശുഭരാത്രി, thumb! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
  }
 ]
