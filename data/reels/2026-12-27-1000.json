@@ -1,0 +1,85 @@
+{
+ "id": "2026-12-27-1000",
+ "kind": "game",
+ "started": "2026-12-26T23:36:56Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "blend",
+    "sounds": [
+     "f",
+     "sh"
+    ],
+    "words": [
+     "fox",
+     "shell"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 9
+    },
+    "pass": true,
+    "problems": [
+     "Hook (ask0): the first still is a clean question card, but the first spoken sound only starts at 0.8s and the first 2 seconds are a single quiet 'f'. The purple '3 സെക്കൻഡ് ചലഞ്ച്!' pill and the big '?' card promise the game, but nothing in the first 2 seconds is surprising.",
+     "The second round (shell) skips the 'ഇനി വേഗത്തിൽ!' cue, so the repeat of sh, e, ll comes without the 'faster' prompt that the fox round has. This is a minor inconsistency.",
+     "Silence-to-answer gap: about 3.4s between the last blended sounds and 'Fox!' (and 'Shell!') is the countdown. It is intended, but the 'വാക്ക് പറയൂ!' band appears only in the count stills, so a muted viewer sees the question text drop away.",
+     "End card: the 'APP എന്ന് കമന്റ് ചെയ്യൂ' pill is a comment prompt, not a download link. This is allowed, but it is the weakest call to action. Consider also showing kuttyphonics.com/get."
+    ],
+    "fixes": [
+     "Open the first 0.8s with a sound or a visual pop. For example, start the 'f' at 0.2s, or pulse the first bead circle as the sound plays, so the first 2 seconds have motion and audio.",
+     "Add the 'ഇനി വേഗത്തിൽ!' cue before the second shell blend so both rounds follow the same pattern.",
+     "Keep a small 'വാക്ക് പറയൂ!' prompt or a clock on screen for the whole countdown in both rounds, so the game reads with the sound off.",
+     "Optionally add the kuttyphonics.com/get short link text under the store badges on the end card."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nടീച്ചർ ഓരോ sound ആയി പറയും, പിന്നെ കുറച്ചു വേഗത്തിൽ. ഈ sounds ചേർത്താൽ ഏത് word ആകും? 🎯\nരണ്ട് mystery cards ഉണ്ട്. കുട്ടിയോടൊപ്പം പറഞ്ഞു നോക്കൂ, ഉത്തരം video യിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nടീച്ചർ ഓരോ sound ആയി പറയും, പിന്നെ കുറച്ചു വേഗത്തിൽ. ഈ sounds ചേർത്താൽ ഏത് word ആകും? 🎯\nരണ്ട് mystery cards ഉണ്ട്. കുട്ടിയോടൊപ്പം പറഞ്ഞു നോക്കൂ, ഉത്തരം video യിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nടീച്ചർ ഓരോ sound ആയി പറയും, പിന്നെ വേഗത്തിൽ. ഈ sounds ചേർത്താൽ ഏത് word ആകും? 🎯\nകുട്ടിയോടൊപ്പം പറഞ്ഞു നോക്കൂ, ഉത്തരം video യിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Blend Sounds Into Words: Phonics Sound Game for Kids | Kutty Phonics",
+  "youtube_description": "Children hear the sounds one by one, then a little faster, and blend them to guess the word on a mystery card.\nPlay along: say the word with your child, then watch the card turn over to check.\nകുട്ടിയോടൊപ്പം ഓരോ sound ഉം പറഞ്ഞു word കണ്ടുപിടിക്കൂ. ഉത്തരം video യിൽ ഉണ്ട്.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "blend",
+  "sounds": [
+   "f",
+   "sh"
+  ],
+  "words": [
+   "fox",
+   "shell"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says f... o... x... sound by sound (beads), then faster; the child says the word; the answer is fox (the mystery card turns over); the teacher says sh... e... ll... sound by sound (beads), then faster; the child says the word; the answer is shell (the mystery card turns over)",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 34344,
+   "out": 1949,
+   "cost_equiv_usd": 0.1440604,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1516,
+   "cost_equiv_usd": 0.0470885,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-26T23:38:43Z"
+}
