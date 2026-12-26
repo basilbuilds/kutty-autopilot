@@ -1783,5 +1783,29 @@
   },
   "status": "held",
   "summary": "3D story for parents (Malayalam, Mix-up comedy) about the sound ng. Hook: {'lines': ['ഇത്'], 'gold': 'ആരാ?!'}. Lines: അമ്മേ! ഇതാ king! / ng... ng... മണി മുഴങ്ങുന്നതുപോലെ. / ring! അല്ല, king! / അയ്യോ! / Kutty Phonics-ൽ ഈ ng പഠിക്കാം. / ng... ring! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+ },
+ {
+  "id": "2026-12-26-1100",
+  "kind": "game",
+  "topic": {
+   "format": "odd_one_out",
+   "sounds": [
+    "p",
+    "h"
+   ],
+   "words": [
+    "unicorn",
+    "paintbrush",
+    "pig",
+    "popcorn",
+    "snake",
+    "house",
+    "hen",
+    "hut"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with p, one does not: unicorn, paintbrush, pig, popcorn: the odd one is unicorn (it starts with u_e); three pictures start with h, one does not: snake, house, hen, hut: the odd one is snake (it starts with s)"
  }
 ]

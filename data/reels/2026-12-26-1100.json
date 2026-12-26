@@ -1,0 +1,94 @@
+{
+ "id": "2026-12-26-1100",
+ "kind": "game",
+ "started": "2026-12-26T01:01:04Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "odd_one_out",
+    "sounds": [
+     "p",
+     "h"
+    ],
+    "words": [
+     "unicorn",
+     "paintbrush",
+     "pig",
+     "popcorn",
+     "snake",
+     "house",
+     "hen",
+     "hut"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 9
+    },
+    "pass": true,
+    "problems": [
+     "Minor: the 'hen' picture (a white chicken head) is a little ghost-like at small size, but it is readable next to the red comb and yellow beak (ask1, count1, reveal1).",
+     "Minor: unicorn starts with the 'yoo' sound, so the 'u' chip is a harder odd one for 3-year-olds than snake. It is correct and matches the app's u_e teaching.",
+     "Minor: the p headline shows a lone 'p' while the second shows 'hhh', which is a slight inconsistency. It is still clear and matches how the voice says the sound."
+    ],
+    "fixes": [
+     "Optional: use a clearer hen picture, or swap hen for another h word such as hat or horse, if the app has one.",
+     "Optional: make the sound shown in the headline consistent (p/ppp or h/hhh) across both rounds."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഇന്നത്തെ phonics game: മൂന്ന് pictures ഒരേ sound-ൽ തുടങ്ങും, ഒരെണ്ണം മാത്രം വേറെ.\np sound: unicorn, paintbrush, pig, popcorn.\nh sound: snake, house, hen, hut.\nഏതാണ് വേറെ? കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ, ഉത്തരം video-യിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഇന്നത്തെ phonics game: മൂന്ന് pictures ഒരേ sound-ൽ തുടങ്ങും, ഒരെണ്ണം മാത്രം വേറെ.\np sound: unicorn, paintbrush, pig, popcorn.\nh sound: snake, house, hen, hut.\nഏതാണ് വേറെ? കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ, ഉത്തരം video-യിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nഇന്നത്തെ phonics game: മൂന്ന് pictures ഒരേ sound-ൽ തുടങ്ങും, ഒരെണ്ണം വേറെ.\np sound: unicorn, paintbrush, pig, popcorn.\nh sound: snake, house, hen, hut.\nഏതാണ് വേറെ? കുട്ടിയോടൊപ്പം കളിക്കൂ.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Odd One Out Sound Game: p and h Sounds for Kids | Kutty Phonics",
+  "youtube_description": "A sound game for kids: three pictures start with the same sound and one does not. This time the sounds are p and h.\nPlay along: say the sound, look at the four pictures, and ask your child which one is the odd one out.\nകുട്ടിയോടൊപ്പം ഈ sound game കളിച്ചുനോക്കൂ, ഉത്തരം video-യിൽ ഉണ്ട്.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "odd_one_out",
+  "sounds": [
+   "p",
+   "h"
+  ],
+  "words": [
+   "unicorn",
+   "paintbrush",
+   "pig",
+   "popcorn",
+   "snake",
+   "house",
+   "hen",
+   "hut"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with p, one does not: unicorn, paintbrush, pig, popcorn: the odd one is unicorn (it starts with u_e); three pictures start with h, one does not: snake, house, hen, hut: the odd one is snake (it starts with s)",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 34002,
+   "out": 1550,
+   "cost_equiv_usd": 0.1386682,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1632,
+   "cost_equiv_usd": 0.08416,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-26T01:03:26Z"
+}
