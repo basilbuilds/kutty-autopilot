@@ -1,0 +1,98 @@
+{
+ "id": "2026-12-26-1900",
+ "kind": "game",
+ "started": "2026-12-26T08:45:48Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "odd_one_out",
+    "sounds": [
+     "t",
+     "s"
+    ],
+    "words": [
+     "toolbox",
+     "train",
+     "grapes",
+     "tent",
+     "squid",
+     "feather",
+     "sun",
+     "sock"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "Hook (ask0): the first 2 seconds are a static question card. The voice only says a short 't' sound, and the Malayalam line starts at 0.72s. It works, but it is not gripping. The '3 സെക്കൻഡ് ചലഞ്ച്!' pill and the four pictures do help.",
+     "Picture ambiguity (ask0, reveal0): the toolbox emoji is a red box with a handle. A child might call it 'bag' or 'box'. The reveal still shows only the 't' chip, so the word is never shown for it. This only hurts if a child says 'box' and expects it to be the odd one out.",
+     "Picture ambiguity (ask1, reveal1): the squid emoji is a pink octopus-like animal. A child might say 'octopus', which starts with o. It could confuse the answer, but the correct answer (feather) is still clear.",
+     "Visuals are clean across all seven stills. Nothing overlaps, the pictures are whole, text is high-contrast and the timer ring sits inside the safe area. Nothing to fix.",
+     "Round 2 skips the 'മൂന്നെണ്ണം ഈ ശബ്ദത്തിൽ തുടങ്ങുന്നു' line that round 1 has. This is minor, because the headline and the sss sound carry it."
+    ],
+    "fixes": [
+     "Optional hook: open with the sound and a short Malayalam prompt before 0.7s, or make the '3 സെക്കൻഡ് ചലഞ്ച്!' pill pop in on the first frame.",
+     "Optional: say the picture word for the toolbox and squid in the reveal ('Toolbox, train, tent... Grapes!') so the words are fixed even when the emoji is ambiguous.",
+     "Optional: repeat 'മൂന്നെണ്ണം ഈ ശബ്ദത്തിൽ തുടങ്ങുന്നു' in round 2 so both rounds follow the same pattern."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "stood_in_for": "song",
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഇന്നത്തെ sound game: t sound-ൽ തുടങ്ങുന്ന മൂന്ന് pictures, ഒരെണ്ണം മാത്രം വേറെ. പിന്നെ s sound-ലും അങ്ങനെ തന്നെ.\nഏതാണ് odd one out? കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ, ഉത്തരം video-യിൽ ഉണ്ട്. 🎯\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഇന്നത്തെ sound game: t sound-ൽ തുടങ്ങുന്ന മൂന്ന് pictures, ഒരെണ്ണം മാത്രം വേറെ. പിന്നെ s sound-ലും അങ്ങനെ തന്നെ.\nഏതാണ് odd one out? കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ, ഉത്തരം video-യിൽ ഉണ്ട്. 🎯\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nഇന്നത്തെ sound game: t sound-ൽ തുടങ്ങുന്ന മൂന്ന് pictures, ഒരെണ്ണം മാത്രം വേറെ. പിന്നെ s sound-ലും.\nഏതാണ് odd one out? കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ. 🎯\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Odd One Out Sound Game: Listen for the T and S Sounds | Kutty Phonics",
+  "youtube_description": "A phonics sound game for kids: three pictures start with the same sound and one does not. This video plays the t sound and the s sound.\nPause before the answer, ask your child which picture is the odd one out, then play along together.\nകുട്ടിയോടൊപ്പം കളിക്കൂ: ഏതാണ് വേറെ ശബ്ദത്തിൽ തുടങ്ങുന്നത്?\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "odd_one_out",
+  "sounds": [
+   "t",
+   "s"
+  ],
+  "words": [
+   "toolbox",
+   "train",
+   "grapes",
+   "tent",
+   "squid",
+   "feather",
+   "sun",
+   "sock"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with t, one does not: toolbox, train, grapes, tent: the odd one is grapes (it starts with g); three pictures start with s, one does not: squid, feather, sun, sock: the odd one is feather (it starts with f)",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 33987,
+   "out": 2514,
+   "cost_equiv_usd": 0.1482467,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1761,
+   "cost_equiv_usd": 0.08539000000000001,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-26T08:47:48Z"
+}

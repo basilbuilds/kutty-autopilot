@@ -1817,5 +1817,29 @@
    "youtube": "https://youtube.com/shorts/vjP39ry6aT0",
    "threads": "https://www.threads.com/@kuttyphonics/post/DhZm7O7o-fZ"
   }
+ },
+ {
+  "id": "2026-12-26-1900",
+  "kind": "game",
+  "topic": {
+   "format": "odd_one_out",
+   "sounds": [
+    "t",
+    "s"
+   ],
+   "words": [
+    "toolbox",
+    "train",
+    "grapes",
+    "tent",
+    "squid",
+    "feather",
+    "sun",
+    "sock"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with t, one does not: toolbox, train, grapes, tent: the odd one is grapes (it starts with g); three pictures start with s, one does not: squid, feather, sun, sock: the odd one is feather (it starts with f)"
  }
 ]
