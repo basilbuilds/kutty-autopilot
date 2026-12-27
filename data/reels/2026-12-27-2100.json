@@ -1,0 +1,116 @@
+{
+ "id": "2026-12-27-2100",
+ "kind": "story",
+ "started": "2026-12-27T12:52:21Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "thv",
+    "lang": "ml",
+    "format": "mixup"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 5,
+     "phonics": 8,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "shot_02_compare_props: the narrator says 'that-ഉം this-ഉം, രണ്ടിലും th', but both cards show 'this' with the same pointing hand and the same 'this ഇത്' label. 'that' is not on screen, so the compare beat contradicts the audio and sound-off viewers get no comparison.",
+     "cover.jpg: the hook box is see-through at the first frame. The palm trunk shows through its top-left corner as a dark ghost stripe behind 'ഇത്'. This is a half-faded, ghosted look, and the reference hook boxes are clean and opaque.",
+     "cover.jpg: the box sits right on the red wall and the palm trunk, so the background behind the headline is busy. The reference hooks put the box over plain grass or water.",
+     "shot_02_compare_props: the two floating 'this' word chips are staggered at different heights. The right chip is close to the card edge and the path colour, and it looks unbalanced.",
+     "shot_03_app_lesson: the caption 'Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും' only holds the first half of the sentence, so it reads as cut off. The lower fifth of the screen is empty green.",
+     "shot_04_prop_in_world: the end card is fine and the badges are allowed. The blurred background is a faint wall and trunk, which is acceptable.",
+     "Hook: the Malayalam hook ('ഇത് ഏതാ?!') and the first spoken line 'അമ്മേ! ഇത് that!' do not tell a parent what the puzzle is. The cover shows two cards, but 'this' and 'that' mean little to a parent until the second beat."
+    ],
+    "fixes": [
+     "Redraw shot_02 with one 'this' card (pointing down, ഇത്) and one 'that' card (pointing across, അത്), each with its own 'th' highlighted chip: 'this' on the left and 'that' on the right, level with each other. Show 'that' for the line 'that-ഉം' and 'this' for 'this-ഉം', so the picture matches the narration.",
+     "Make the hook box fully opaque from frame 1 (no fade or transparency on the cover frame), or move it so it does not sit over the palm trunk. Shift the trunk or box so nothing shows through it, and use a plain grass or sky backdrop behind it.",
+     "Keep the two chips in shot_02 at the same height and the same distance from their cards, with the same size and spacing.",
+     "Show the caption in shot_03 as two clean lines, or split it into two beats ('Naina Teacher മലയാളത്തിലും' then 'Arun Sir ഇംഗ്ലീഷിലും'). Centre the app screen vertically in the safe area so the bottom is not empty.",
+     "Sharpen the hook line: open with Ammu pointing at the 'that' card and saying 'ഇത് that!' while the headline reads 'ഇത് ഏതാ?!'. The first 2 seconds will then show both cards and the mix-up gag."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "thv",
+    "lang": "ml",
+    "format": "mixup"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 5,
+     "phonics": 7,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "shot_02_compare_props (middle of the 'this, that: രണ്ടിന്റെയും ആദ്യ ശബ്ദം ഒന്ന്: th!' shot): both cards read 'that', with two 'th' highlighted 'that' labels. There is no 'this' card, yet the narrator says 'this, that'. A wrong word on screen against the audio is a phonics fact error, and it breaks the one idea of the video (this and that begin with the same sound). The still shows the shot 3 file, but it is the compare shot.",
+     "Hook (cover.jpg): 'ഈ കാർഡ് ഏതാ?!' asks which card, but the two cards are tiny (about 140 px wide) in the middle of a big empty path. Nothing makes a parent need the next second. The question is also never answered: Ammu says 'ഇത് that!', which is just the two words from the cards.",
+     "Clarity: the mix-up gag is not readable. Ammu's 'ഇത് that!' and 'അയ്യോ!' (10.3s) have no visible cause and no reaction on screen, so with the sound off there is no joke and no story. 'ഇത്' also means 'this', so the sentence reads as a Malayalam/English tangle with no visible mix-up.",
+     "Layout: in the cover and the shot_01-style frames the cards sit small in the upper middle, and the whole lower half (y 1000-1600) is bare path. The subject is too small for the frame. The reference frames show the subject bigger and the caption closer to it.",
+     "Phonics: 'th... th... ഇത് പറയുമ്പോൾ തൊണ്ട മൂളും' (the throat hums) is not among the given facts. It is acceptable only if it matches the app's mouth tip for th in data/sounds.json. The app screen shows the bridge ത് and the word 'this' correctly, so the rest is fine.",
+     "Shot_03_app_lesson: the caption 'Kutty Phonics-ൽ' sits over the water on the flat app screen, and the sentence is cut off ('ഈ th പഠിക്കാം' is missing), so the frame reads as a fragment. This is a minor point."
+    ],
+    "fixes": [
+     "Fix the compare shot so the left card is 'this' (ഇത്) and the right card is 'that' (അത്), each with 'th' highlighted, matching the narration. Re-render and check that the still shows both words.",
+     "Rewrite the hook so the first frame has a visible question and gag, for example a big 'this' card and a 'that' card swapped. Headline: 'this ഏത്? that ഏത്?'. Move the cards closer and enlarge them so they fill the middle band between y 400 and y 1300.",
+     "Make the mix-up visible and answered quickly: Ammu points at the 'this' card and says 'ഇത് that!', the cards swap places, then the narrator says 'അല്ല! this, that: രണ്ടിനും th!'. Drop the unexplained 'അയ്യോ!' or tie it to the swap on screen.",
+     "Confirm that the line 'th... th... ഇത് പറയുമ്പോൾ തൊണ്ട മൂളും' matches the sounds.json tip for th. If it does not, replace it with the app's own tip wording.",
+     "Keep the caption near the cards instead of far down on an empty path, and show the full caption 'Kutty Phonics-ൽ ഈ th പഠിക്കാം' on the app screen."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "fact": "thv",
+  "lang": "ml",
+  "format": "mixup"
+ },
+ "summary": "3D story for parents (Malayalam, Mix-up comedy) about the sound th. Hook: {'lines': ['ഈ കാർഡ്'], 'gold': 'ഏതാ?!'}. Lines: അമ്മേ! ഇത് that! / th... th... ഇത് പറയുമ്പോൾ തൊണ്ട മൂളും. / this, that: രണ്ടിന്റെയും ആദ്യ ശബ്ദം ഒന്ന്: th! / അയ്യോ! / Kutty Phonics-ൽ ഈ th പഠിക്കാം. / th... this! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 3633,
+   "cost_equiv_usd": 0.1805394,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34227,
+   "out": 2656,
+   "cost_equiv_usd": 0.11745069999999999,
+   "turns": 10
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 3683,
+   "cost_equiv_usd": 0.1863514,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 35967,
+   "out": 3235,
+   "cost_equiv_usd": 0.11610269999999999,
+   "turns": 10
+  }
+ ],
+ "finished": "2026-12-27T13:09:04Z"
+}
