@@ -1,0 +1,84 @@
+{
+ "id": "2026-12-27-1700",
+ "kind": "game",
+ "started": "2026-12-27T06:55:51Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "blend",
+    "sounds": [
+     "b",
+     "f"
+    ],
+    "words": [
+     "bell",
+     "fish"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "Hook (ask0): the first still is a clean question card with the beads. The first spoken sound only starts at 0.8s. The 3 second challenge pill is the only urgency cue, and it is small.",
+     "Visuals (reveal0, reveal1): the three beads slide together until their white rims touch. This looks intentional, but it is slightly tight next to the open spacing in the ask and count stills.",
+     "Visuals (end): the trademark disclaimer is small, dense text. It is inside the safe area (above y 1600) and readable, but it is a bit busy beside the comment-APP pill."
+    ],
+    "fixes": [
+     "Optional: begin the first sound at about 0.4s, or add a short spoken or sung cue such as 'Ready?' so the first second has more pull.",
+     "Optional: leave about 8 px of gap between the beads in the reveal stills so the rims do not touch.",
+     "Optional: put a little more space between the 'APP എന്ന് കമന്റ് ചെയ്യൂ' pill and the disclaimer box on the end card."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "stood_in_for": "song",
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nടീച്ചർ ഓരോ sound ആയി പറയും, പിന്നെ കുറച്ചു വേഗത്തിൽ. ചേർത്തു പറഞ്ഞാൽ ഏത് word ആണെന്ന് നിങ്ങളുടെ കുട്ടിക്ക് പറയാമോ?\nരണ്ടു വാക്കുകൾ ഉണ്ട്. ഉത്തരം വീഡിയോയിലുണ്ട്, കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nടീച്ചർ ഓരോ sound ആയി പറയും, പിന്നെ കുറച്ചു വേഗത്തിൽ. ചേർത്തു പറഞ്ഞാൽ ഏത് word ആണെന്ന് നിങ്ങളുടെ കുട്ടിക്ക് പറയാമോ?\nരണ്ടു വാക്കുകൾ ഉണ്ട്. ഉത്തരം വീഡിയോയിലുണ്ട്, കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nടീച്ചർ ഓരോ sound ആയി പറയും, പിന്നെ വേഗത്തിൽ. ചേർത്തു പറഞ്ഞാൽ ഏത് word? ഉത്തരം വീഡിയോയിലുണ്ട്, കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Blend the Sounds Into a Word: Phonics Sound Game | Kutty Phonics",
+  "youtube_description": "A phonics sound game where the teacher says a word sound by sound, then faster, and children blend the sounds to say the word.\nPlay along: listen closely, say the word out loud, then watch the mystery card turn over.\nമലയാളം: ടീച്ചർ പറയുന്ന sounds ചേർത്തു പറഞ്ഞ് ഏത് word ആണെന്ന് കണ്ടുപിടിക്കൂ, കുട്ടിയോടൊപ്പം കളിക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "blend",
+  "sounds": [
+   "b",
+   "f"
+  ],
+  "words": [
+   "bell",
+   "fish"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says b... e... ll... sound by sound (beads), then faster; the child says the word; the answer is bell (the mystery card turns over); the teacher says f... i... sh... sound by sound (beads), then faster; the child says the word; the answer is fish (the mystery card turns over)",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 34337,
+   "out": 1597,
+   "cost_equiv_usd": 0.14051170000000002,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1556,
+   "cost_equiv_usd": 0.083516,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-27T06:57:48Z"
+}

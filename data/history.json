@@ -1900,5 +1900,23 @@
    "youtube": "https://youtube.com/shorts/djIH9tkwIes",
    "threads": "https://www.threads.com/@kuttyphonics/post/DhcE34iKCLw"
   }
+ },
+ {
+  "id": "2026-12-27-1700",
+  "kind": "game",
+  "topic": {
+   "format": "blend",
+   "sounds": [
+    "b",
+    "f"
+   ],
+   "words": [
+    "bell",
+    "fish"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says b... e... ll... sound by sound (beads), then faster; the child says the word; the answer is bell (the mystery card turns over); the teacher says f... i... sh... sound by sound (beads), then faster; the child says the word; the answer is fish (the mystery card turns over)"
  }
 ]
