@@ -1956,6 +1956,10 @@
    "lang": "ml"
   },
   "status": "made",
-  "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of boat and the letter tiles r, b, f: boat starts with b; a picture of door and the letter tiles n, g, d: door starts with d"
+  "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of boat and the letter tiles r, b, f: boat starts with b; a picture of door and the letter tiles n, g, d: door starts with d",
+  "claim": {
+   "run": "52282863700",
+   "at": "2026-12-28T11:30:00Z"
+  }
  }
 ]
