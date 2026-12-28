@@ -1,0 +1,81 @@
+{
+ "id": "2026-12-28-1700",
+ "kind": "game",
+ "started": "2026-12-28T11:13:15Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "which_letter",
+    "sounds": [
+     "b",
+     "d"
+    ],
+    "words": [
+     "boat",
+     "door"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 9
+    },
+    "pass": true,
+    "problems": [
+     "Minor: in ask0 and reveal0 the boat picture sits a little low in its white card, with the water block close to the bottom edge. This comes from the emoji artwork, so it is not a layout fault.",
+     "Minor: there is a long gap (about 4.4 to 7.9 s, and again 17.4 to 20.5 s) between the repeated word and the sound. The count0 and count1 stills show the 3-2 countdown ring filling it, which fits the '3 second challenge' idea."
+    ],
+    "fixes": [
+     "Optional: tighten the countdown gap a little so the sound answer arrives sooner for short-attention viewers.",
+     "Optional: nudge the emoji up about 15 px inside the picture card so the picture is centred."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഇന്നത്തെ phonics game: boat, door. ഏത് അക്ഷരത്തിലാണ് തുടങ്ങുന്നത്?\nBoat-ന് r, b, f. Door-ന് n, g, d. കുട്ടിയോടൊപ്പം കളിച്ച് നോക്കൂ, ഉത്തരം video-യിലുണ്ട്.\nഓരോ word-ന്റെയും Malayalam meaning-ഉം കേൾക്കാം.\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഇന്നത്തെ phonics game: boat, door. ഏത് അക്ഷരത്തിലാണ് തുടങ്ങുന്നത്?\nBoat-ന് r, b, f. Door-ന് n, g, d. കുട്ടിയോടൊപ്പം കളിച്ച് നോക്കൂ, ഉത്തരം video-യിലുണ്ട്.\nഓരോ word-ന്റെയും Malayalam meaning-ഉം കേൾക്കാം.\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nഇന്നത്തെ phonics game: boat, door. ഏത് അക്ഷരത്തിലാണ് തുടങ്ങുന്നത്?\nBoat-ന് r, b, f. Door-ന് n, g, d. ഉത്തരം video-യിലുണ്ട്.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Beginning Sounds Game: Boat and Door, Which Letter? | Kutty Phonics",
+  "youtube_description": "A beginning sound game for children. See a picture of a boat and a door and listen for the first sound of each word.\nPause the video, ask your child which letter tile matches the sound, then play on to hear the answer.\nകുട്ടിയോടൊപ്പം കളിക്കൂ: ഓരോ ചിത്രവും ഏത് അക്ഷരത്തിലാണ് തുടങ്ങുന്നത്?\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "which_letter",
+  "sounds": [
+   "b",
+   "d"
+  ],
+  "words": [
+   "boat",
+   "door"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of boat and the letter tiles r, b, f: boat starts with b; a picture of door and the letter tiles n, g, d: door starts with d",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 34040,
+   "out": 1402,
+   "cost_equiv_usd": 0.137344,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1628,
+   "cost_equiv_usd": 0.047808500000000004,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-28T11:14:57Z"
+}

@@ -1939,5 +1939,23 @@
   },
   "status": "held",
   "summary": "3D story for parents (Malayalam, Mix-up comedy) about the sound th. Hook: {'lines': ['ഈ കാർഡ്'], 'gold': 'ഏതാ?!'}. Lines: അമ്മേ! ഇത് that! / th... th... ഇത് പറയുമ്പോൾ തൊണ്ട മൂളും. / this, that: രണ്ടിന്റെയും ആദ്യ ശബ്ദം ഒന്ന്: th! / അയ്യോ! / Kutty Phonics-ൽ ഈ th പഠിക്കാം. / th... this! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+ },
+ {
+  "id": "2026-12-28-1700",
+  "kind": "game",
+  "topic": {
+   "format": "which_letter",
+   "sounds": [
+    "b",
+    "d"
+   ],
+   "words": [
+    "boat",
+    "door"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of boat and the letter tiles r, b, f: boat starts with b; a picture of door and the letter tiles n, g, d: door starts with d"
  }
 ]
