@@ -1,0 +1,115 @@
+{
+ "id": "2026-12-29-1930",
+ "kind": "story",
+ "started": "2026-12-29T13:01:01Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "ai",
+    "lang": "ml",
+    "format": "festival"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 5,
+     "phonics": 4,
+     "kid_safe": 10,
+     "brand": 8,
+     "visuals": 5
+    },
+    "pass": false,
+    "problems": [
+     "Phonics: the video says cake and train both have the ai sound ('cake-ഉം train-ഉം, രണ്ടിലും ai'). Shot 02 shows 'cake' plain and 'train' with a highlighted 'ai'. The spelling ai is only in train. Cake is spelled a-e, and I can't see that it is an ai word in the app's list. Pairing it with the 'ai' spelling teaches a wrong spelling fact. The closing line 'ai... cake!' repeats it. This alone fails the video.",
+     "Visuals, cover and shot_01/shot_02: the Christmas star ornament on the left is broken. It has a jagged, pixelated red tail and a ghosted, washed-out star. This is a rendering glitch. In shot_02 the 'cake' label sits right on top of it.",
+     "Visuals, all story shots: the room is very dark, dim and muddy (dark wood, deep maroon floor, black bands). The approved references are bright and clean. The cake card is small, and a large dark empty block fills the lower third of the cover and shot_01. The scene looks cheap and gloomy for a children's brand.",
+     "Visuals, shot_02: the 'train' label sits over the cake-side background and the red and star glitch, and the toy train's smoke puffs are dark. The composition is crowded on the left. The caption 'രണ്ടിലും ai.' is fine.",
+     "Clarity: 'ക്രിസ്മസ് ആശംസകൾ!' runs about 2.4 s (6.7 to 9.1 s) while shot_02 and shot_03 are on screen. It is off-topic against the single ai idea and dilutes the lesson. The Christmas cue is only a dim star and light string.",
+     "Clarity, shot_03: the app screen is shown with only 'Kutty Phonics-ൽ' as the caption. Its train and ai content is fine and matches the app, but the cake word is gone, so the cake and ai link is never explained."
+    ],
+    "fixes": [
+     "Replace cake with a real ai word from the app's list (words.json) that shows the ai spelling, such as train, rain or tail. Use a Christmas-friendly prop that is a real ai word if one exists, for example a toy train under the tree. Make the hook, the lines and the closing line use only ai-spelled words. For example: 'അമ്മേ! ഒരു train!' / 'ai... ai... കേൾക്കൂ.' / 'train-ലും rain-ലും ai.' / 'ai... train!'",
+     "Fix or remove the broken star ornament. Re-render it as a clean, solid star with no pixelated tails, and keep labels off it.",
+     "Brighten the set. Use warm, even light and a lighter floor and wall. Enlarge the prop card and word cards, centre them in y 290 to 1600, and remove the big dark empty block.",
+     "Shorten the Christmas line to one short beat, or fold it into the hook visual, so the lesson stays on ai. Show the ai word card (with the ai letters highlighted) in shot_03 as well as the app screen.",
+     "Keep the 'In Malayalam എയ്' pill and the Naina Teacher and Arun Sir pairing as they are. They are right."
+    ],
+    "pass_final": false
+   }
+  },
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "ai",
+    "lang": "ml",
+    "format": "festival"
+   },
+   "review": {
+    "scores": {
+     "hook": 6,
+     "clarity": 7,
+     "phonics": 9,
+     "kid_safe": 9,
+     "brand": 9,
+     "visuals": 6
+    },
+    "pass": false,
+    "problems": [
+     "visuals, cover.jpg and shot_01: a pale, half-faded star sits behind the train cab with a stray red fragment beside it. It looks like a ghosted leftover prop, not a clean Christmas decoration. This is the 'ghosted or half-faded, stray chips' failure.",
+     "visuals, shot_02_compare_props: the same ghosted star and red fragment show at the left of the train. A thin vertical wardrobe seam runs down through the floor behind the train and the rain card. The train's smoke curl pokes into the bottom of the 'train' word label, so they overlap.",
+     "visuals, all three scene stills: the set is dark, brown and muddy, with a large black band at the bottom and a grey slab in the foreground. The approved references are bright, clean and saturated, so this is clearly less finished. The train looks like a plain block toy, and the floating smoke bubbles look odd.",
+     "visuals, shot_02_compare_props: the train and the rain card are small and pushed into the upper middle of the frame, with a lot of dark empty space around them. The word labels are small for the screen.",
+     "hook: the first still shows a single toy train in a dim room with a generic question headline. 'ഒരു തീവണ്ടി കണ്ടോ?!' ('Did you see a train?') gives no reason to wait for the next second. It does not promise a sound, a surprise or a puzzle the way the approved hooks do. There is also little Christmas cue beyond the odd star.",
+     "clarity: 'ഹായ്, എന്ത് രസം!' runs about 3 seconds (6.6 to 9.8 s) over the two word cards with no new information. The lesson idea (train and rain share the sound ai) is clear, but this stretch is filler."
+    ],
+    "fixes": [
+     "Remove or properly light the star and the red fragment: delete the ghosted star prop, or replace it with a solid, fully visible Christmas star or tree placed clear of the train. Make sure no half-transparent or stray pieces remain.",
+     "Move the 'train' and 'rain' labels so the smoke does not touch them. Remove the wardrobe seam running through the floor, or move the camera so it is not behind the props.",
+     "Light the scene brighter and warmer, with a clear floor, and crop out the black bottom band and grey slab. Make the train and the rain card larger and centred between y 400 and 1500. Aim for the brightness and cleanliness of the approved reference frames.",
+     "Rewrite the hook so the sound is the question. For example the headline 'train-ലും rain-ലും ഒരേ ശബ്ദം!' or 'ഒളിച്ചിരിക്കുന്ന ശബ്ദം കേട്ടോ?!', with the train shown big and bright in the first frame.",
+     "Shorten 'ഹായ്, എന്ത് രസം!', or replace it with a line that teaches, for example 'tr-ai-n, r-ai-n: ai!', so every second of the video carries the lesson."
+    ],
+    "pass_final": false
+   }
+  }
+ ],
+ "topic": {
+  "fact": "ai",
+  "lang": "ml",
+  "format": "festival"
+ },
+ "summary": "3D story for parents (Malayalam, Christmas season) about the sound ai. Hook: {'lines': ['ഒരു തീവണ്ടി'], 'gold': 'കണ്ടോ?!'}. Lines: അമ്മേ! ഒരു train! / ai... ai... കേൾക്കൂ. / train-ഉം rain-ഉം, രണ്ടിലും ai. / ഹായ്, എന്ത് രസം! / Kutty Phonics-ൽ ഈ ai പഠിക്കാം. / ai... train! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 2161,
+   "cost_equiv_usd": 0.17257450000000002,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34145,
+   "out": 2586,
+   "cost_equiv_usd": 0.1164025,
+   "turns": 10
+  },
+  {
+   "in": 6,
+   "cache_read": 58986,
+   "out": 2449,
+   "cost_equiv_usd": 0.18611660000000002,
+   "turns": 2
+  },
+  {
+   "in": 4,
+   "cache_read": 35921,
+   "out": 2813,
+   "cost_equiv_usd": 0.1116821,
+   "turns": 10
+  }
+ ],
+ "finished": "2026-12-29T13:20:41Z"
+}
