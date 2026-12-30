@@ -1978,5 +1978,27 @@
   },
   "status": "held",
   "summary": "3D story for parents (Malayalam, Christmas season) about the sound ai. Hook: {'lines': ['ഒരു തീവണ്ടി'], 'gold': 'കണ്ടോ?!'}. Lines: അമ്മേ! ഒരു train! / ai... ai... കേൾക്കൂ. / train-ഉം rain-ഉം, രണ്ടിലും ai. / ഹായ്, എന്ത് രസം! / Kutty Phonics-ൽ ഈ ai പഠിക്കാം. / ai... train! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
+ },
+ {
+  "id": "2026-12-30-0800",
+  "kind": "game",
+  "topic": {
+   "format": "first_sound",
+   "sounds": [
+    "f",
+    "l"
+   ],
+   "words": [
+    "worm",
+    "lion",
+    "frog",
+    "thread",
+    "octopus",
+    "leaf"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with f? worm, lion, frog: the answer is frog; which one starts with l? thread, octopus, leaf: the answer is leaf"
  }
 ]

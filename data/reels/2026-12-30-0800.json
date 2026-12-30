@@ -1,0 +1,93 @@
+{
+ "id": "2026-12-30-0800",
+ "kind": "game",
+ "started": "2026-12-30T01:51:22Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "first_sound",
+    "sounds": [
+     "f",
+     "l"
+    ],
+    "words": [
+     "worm",
+     "lion",
+     "frog",
+     "thread",
+     "octopus",
+     "leaf"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "ask1 and count1: the headline \"lll-ൽ\" is three plain vertical bars. It reads like capital I's or a barcode, so a parent watching with the sound off may not see it as the l sound. The \"fff\" headline reads fine.",
+     "The hook is a quiz card with a timer pill. It is clear and bright, but it gives no emotional pull in the first 2 seconds. The opening is just the sound, then the question.",
+     "ask1: the octopus emoji looks like a pink-orange blob or flower, and the thread emoji is a spool with a needle, so a child may call it \"needle\". Neither is the answer, so the game still works. It is a small clarity risk.",
+     "There is a long silent gap, 4.3 s to 7.8 s and 17.1 s to 20.6 s, while the countdown runs. It suits a 3-second challenge, but it is slow for the first question.",
+     "reveal0 and reveal1: the cards shrink and shift slightly from the ask stills. This is clean and not a fault."
+    ],
+    "fixes": [
+     "Show the l sound in the headline in a rounder, serif or lowercase-looking style, for example \"l\" with a small tail, or \"lll\" in the app's sound-pill font. If that is not possible, add the word \"l\" (as in \"leaf\") in small text under the headline.",
+     "Optional: start the hook line with the first question on screen, and speak a short line like \"3 സെക്കൻഡ് ചലഞ്ച്!\" at 0.0 s before the sound, so the first second carries energy.",
+     "Optional: trim the countdown silence by about 0.5 s, or add a soft tick sound, so it does not feel dead."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഒരു കുഞ്ഞു sound game! ആദ്യം fff: worm, lion, frog ഇതിൽ ഏതാണ് ആ ശബ്ദത്തിൽ തുടങ്ങുന്നത്? പിന്നെ lll: thread, octopus, leaf ഇതിൽ ഏതാണ്?\nകുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ. ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഒരു കുഞ്ഞു sound game! ആദ്യം fff: worm, lion, frog ഇതിൽ ഏതാണ് ആ ശബ്ദത്തിൽ തുടങ്ങുന്നത്? പിന്നെ lll: thread, octopus, leaf ഇതിൽ ഏതാണ്?\nകുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ. ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nഒരു കുഞ്ഞു sound game! fff: worm, lion, frog ഇതിൽ ഏതാണ് ആ ശബ്ദത്തിൽ തുടങ്ങുന്നത്? പിന്നെ lll: thread, octopus, leaf. കുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ. ഉത്തരം വീഡിയോയിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Phonics Sound Game for Kids: Which Starts with F and L? | Kutty Phonics",
+  "youtube_description": "A fun phonics sound game for children. Listen to the f sound and the l sound, then pick the picture that starts with it.\nPlay along: say each picture word out loud with your child and guess before the video tells you.\nകുട്ടികൾക്കൊപ്പം ഇരുന്ന് കളിക്കൂ, ശബ്ദം കേട്ട് ശരിയായ ചിത്രം കണ്ടുപിടിക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "first_sound",
+  "sounds": [
+   "f",
+   "l"
+  ],
+  "words": [
+   "worm",
+   "lion",
+   "frog",
+   "thread",
+   "octopus",
+   "leaf"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), first sound: which one starts with f? worm, lion, frog: the answer is frog; which one starts with l? thread, octopus, leaf: the answer is leaf",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 34068,
+   "out": 2201,
+   "cost_equiv_usd": 0.1454488,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1674,
+   "cost_equiv_usd": 0.04838049999999999,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-30T01:53:30Z"
+}
