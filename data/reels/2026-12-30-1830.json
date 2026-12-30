@@ -1,0 +1,76 @@
+{
+ "id": "2026-12-30-1830",
+ "kind": "story",
+ "started": "2026-12-30T09:14:40Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "oi",
+    "lang": "ml",
+    "format": "magic"
+   },
+   "review": {
+    "scores": {
+     "hook": 8,
+     "clarity": 8,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "cover.jpg: the headline card sits over the palm trunk, and the trunk shows faintly through the card's top edge. This is minor.",
+     "cover.jpg: the magic 'i' tile and wand are small and sit on the brick wall, so the key prop is easy to miss. It is still readable.",
+     "The opening line 'ഇതാ ഒരു corn.' is flat. The visual headline carries the hook on its own."
+    ],
+    "fixes": [
+     "Make the headline card fully opaque, or move it so it does not cross the palm trunk.",
+     "Enlarge the 'i' tile and wand about 1.5x and place them on the grass beside the corn card, not on the brick wall.",
+     "Optionally open with the question: 'corn... ഒരക്ഷരം മാറിയാൽ എന്താകും?'"
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഒരക്ഷരം മാറിയാൽ?! Corn-ൽ നിന്ന് r പോയി, i വന്നപ്പോൾ coin ആയി.\nഇങ്ങനെ oi എന്ന sound കുട്ടികൾക്ക് രസമായി പഠിക്കാം, Kutty Phonics-ൽ.\nകുട്ടിയോടൊപ്പം പറഞ്ഞുനോക്കൂ: oi... coin!\n\n#phonics #malayaliparents #keralaparents",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഒരക്ഷരം മാറിയാൽ?! Corn-ൽ നിന്ന് r പോയി, i വന്നപ്പോൾ coin ആയി.\nഇങ്ങനെ oi എന്ന sound കുട്ടികൾക്ക് രസമായി പഠിക്കാം, Kutty Phonics-ൽ.\nകുട്ടിയോടൊപ്പം പറഞ്ഞുനോക്കൂ: oi... coin!\n\n#phonics #malayaliparents #keralaparents",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nഒരക്ഷരം മാറിയാൽ?! Corn-ൽ നിന്ന് r പോയി, i വന്നപ്പോൾ coin ആയി.\nഇങ്ങനെ oi sound കുട്ടികൾക്ക് രസമായി പഠിക്കാം, Kutty Phonics-ൽ.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Learn the oi sound: corn becomes coin | Kutty Phonics",
+  "youtube_description": "A magic letter story that teaches the oi sound: take r out of corn, add i, and it becomes coin.\nSay it along with the video: oi... oi... coin!\nഒരക്ഷരം മാറിയാൽ corn coin ആകും! oi sound കുട്ടിയോടൊപ്പം പറഞ്ഞു പഠിക്കാം.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "fact": "oi",
+  "lang": "ml",
+  "format": "magic"
+ },
+ "summary": "3D story for parents (Malayalam, Magic letter) about the sound oi. Hook: {'lines': ['ഒരക്ഷരം'], 'gold': 'മാറിയാൽ?!'}. Lines: ഇതാ ഒരു corn. / oi... oi... മാജിക് അക്ഷരം! / r പോയി, i വന്നു: coin! / ഹായ്! corn ഇപ്പോൾ coin! / Kutty Phonics-ൽ ഈ oi പഠിക്കാം. / oi... coin! / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 2115,
+   "cost_equiv_usd": 0.1716465,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34079,
+   "out": 1952,
+   "cost_equiv_usd": 0.1044999,
+   "turns": 9
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1377,
+   "cost_equiv_usd": 0.039491399999999996,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-30T09:25:04Z"
+}
