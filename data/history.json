@@ -2076,5 +2076,16 @@
   },
   "status": "held",
   "summary": "Sound song for oa (Christmas carol, gag boat): two letters sing their sound, then boat, goat, coat, soap."
+ },
+ {
+  "id": "2026-12-31-1930",
+  "kind": "story",
+  "topic": {
+   "fact": "u",
+   "lang": "ml",
+   "format": "race"
+  },
+  "status": "made",
+  "summary": "3D story for parents (Malayalam, Race) about the sound u. Hook: {'lines': ['ആര്'], 'gold': 'ജയിക്കും?!'}. Lines: umbrella-ഉം van-ഉം തമ്മിൽ ഓട്ടമത്സരം! / u... u... ഈ ശബ്ദമുള്ളത് ജയിക്കും! / umbrella ജയിച്ചു! u... umbrella! / കൊള്ളാം! / Kutty Phonics-ൽ ഈ u പഠിക്കാം. / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ."
  }
 ]

@@ -1,0 +1,76 @@
+{
+ "id": "2026-12-31-1930",
+ "kind": "story",
+ "started": "2026-12-31T12:10:52Z",
+ "attempts": [
+  {
+   "kind": "story",
+   "topic": {
+    "fact": "u",
+    "lang": "ml",
+    "format": "race"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "cover.jpg: the umbrella and van are small in the frame, and the lower half of the screen is bare path. The hook headline carries the frame, but the first image is not very eye-catching.",
+     "shot_03_prop_in_world.png: the right-hand finish flag is partly hidden behind the van, which is a small overlap. The finish line and the trophy do not make clear who is ahead.",
+     "The hook is a single plain question (ആര് ജയിക്കും?!). It has no clue that the race is decided by a sound, so the curiosity is mild."
+    ],
+    "fixes": [
+     "Move the camera closer, or scale up the umbrella and van, so the racers fill the middle of the cover.",
+     "In shot 3, move the van and the flag apart, or place the winner clearly over the finish line.",
+     "Optional: change the hook to something like 'umbrella-ഓ van-ഓ?' with the gold line ജയിക്കും?!, so the two racers are named in the first second."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\numbrella-ഉം van-ഉം തമ്മിൽ ഓട്ടമത്സരം! ആര് ജയിക്കും?\nu... u... ഈ ശബ്ദമുള്ളത് ജയിക്കും! കുട്ടിയോടൊപ്പം കണ്ടുനോക്കൂ, u sound പഠിക്കാം 🏁\nKutty Phonics-ൽ ഈ u പഠിക്കാം.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\numbrella-ഉം van-ഉം തമ്മിൽ ഓട്ടമത്സരം! ആര് ജയിക്കും?\nu... u... ഈ ശബ്ദമുള്ളത് ജയിക്കും! കുട്ടിയോടൊപ്പം കണ്ടുനോക്കൂ, u sound പഠിക്കാം 🏁\nKutty Phonics-ൽ ഈ u പഠിക്കാം.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\numbrella-ഉം van-ഉം തമ്മിൽ ഓട്ടമത്സരം! ആര് ജയിക്കും?\nu... u... ഈ ശബ്ദമുള്ളത് ജയിക്കും! കുട്ടിയോടൊപ്പം കണ്ടുനോക്കൂ 🏁\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Learn the u Sound: Umbrella vs Van Race Story for Kids | Kutty Phonics",
+  "youtube_description": "A fun race story that teaches the short u sound, as in umbrella.\nWatch with your child and say u... u... along with the story.\nകുട്ടിയോടൊപ്പം കണ്ടുനോക്കൂ, Kutty Phonics-ൽ u sound പഠിക്കാം.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "fact": "u",
+  "lang": "ml",
+  "format": "race"
+ },
+ "summary": "3D story for parents (Malayalam, Race) about the sound u. Hook: {'lines': ['ആര്'], 'gold': 'ജയിക്കും?!'}. Lines: umbrella-ഉം van-ഉം തമ്മിൽ ഓട്ടമത്സരം! / u... u... ഈ ശബ്ദമുള്ളത് ജയിക്കും! / umbrella ജയിച്ചു! u... umbrella! / കൊള്ളാം! / Kutty Phonics-ൽ ഈ u പഠിക്കാം. / ആപ്പിന്റെ ലിങ്ക് വേണമെങ്കിൽ, APP എന്ന് കമന്റ് ചെയ്യൂ.",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1636,
+   "cost_equiv_usd": 0.1667285,
+   "turns": 1
+  },
+  {
+   "in": 4,
+   "cache_read": 34073,
+   "out": 1892,
+   "cost_equiv_usd": 0.1038713,
+   "turns": 9
+  },
+  {
+   "in": 2,
+   "cache_read": 10894,
+   "out": 1285,
+   "cost_equiv_usd": 0.0386914,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-31T12:17:48Z"
+}
