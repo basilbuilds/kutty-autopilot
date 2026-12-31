@@ -2054,6 +2054,10 @@
    "lang": "ml"
   },
   "status": "made",
-  "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with f, one does not: flamingo, flag, broom, fork: the odd one is broom (it starts with b); three pictures start with b, one does not: bus, bag, crown, bird: the odd one is crown (it starts with c)"
+  "summary": "Sound game (Naina Teacher's Malayalam voice), odd one out: three pictures start with f, one does not: flamingo, flag, broom, fork: the odd one is broom (it starts with b); three pictures start with b, one does not: bus, bag, crown, bird: the odd one is crown (it starts with c)",
+  "claim": {
+   "run": "52857201500",
+   "at": "2026-12-31T03:30:00Z"
+  }
  }
 ]
