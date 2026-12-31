@@ -1,0 +1,28 @@
+{
+ "id": "2026-12-31-1300",
+ "kind": "song",
+ "started": "2026-12-31T03:39:28Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "render": "no credits"
+  }
+ ],
+ "topic": {
+  "sound": "oa",
+  "gag": "boat",
+  "format": "carol"
+ },
+ "summary": "Sound song for oa (Christmas carol, gag boat): two letters sing their sound, then boat, goat, coat, soap.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 9245,
+   "out": 1456,
+   "cost_equiv_usd": 0.0664765,
+   "turns": 1
+  }
+ ],
+ "finished": "2026-12-31T03:39:41Z"
+}
