@@ -12,7 +12,8 @@ Use only these. If a claim is not here, do not make it.
 - Games include Balloon Pop, Missing Sound, Memory Match, Word Train, Coconut Catch, Fish Sort and Boat Race.
 - Rewards are coins, stickers and a dress-up shop; coins are earned by learning, never bought with money.
 - Festival seasons in the app: Kerala Piravi, Children's Day, Christmas, Eid, Vishu and Onam.
-- Free to download; worlds 1 and 2 are free for as long as a family likes; Premium (yearly, monthly or forever) unlocks
-  everything. No ads, no accounts. Works offline.
+- Completely free for everyone since app 1.0.9 (January 2027): every world, story, festival game and teacher tool.
+  Nothing to buy in the app, no ads, no accounts. Works offline. Never say "free forever" and never mention Premium,
+  prices or plans.
 - iPhone and iPad (iOS 15 or later) and Android (7.0 or later). App Store and Google Play.
 - Download link that picks the right store: https://kuttyphonics.com/get

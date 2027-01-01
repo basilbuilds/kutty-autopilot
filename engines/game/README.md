@@ -19,8 +19,8 @@ a 3-2-1 countdown with its label beside it ("ഉത്തരം പറയൂ!" /
 pause, then the answer lit green with a burst of light rays and confetti from BEHIND its card, the word, its
 Malayalam meaning (Malayalam days), the sound (not in a blend or an odd one out, whose cards show it), a word of praise.
 Two rounds: about 30 s (a blend about 34 s: every sound is said twice). It closes on the end card, three
-groups centred in the safe area: the app (icon, Kutty Phonics, കുട്ടി ഫോണിക്സ്), the offer (Free to download and Premium for
-the rest in one mango block, the App Store and Google Play badges), the ask ("APP എന്ന് കമന്റ് ചെയ്യൂ") and the trademark lines
+groups centred in the safe area: the app (icon, Kutty Phonics, കുട്ടി ഫോണിക്സ്), the offer (Free to download and "Everything free, no ads"
+in one mango block, the App Store and Google Play badges), the ask ("APP എന്ന് കമന്റ് ചെയ്യൂ") and the trademark lines
 (22 px on white); the end card stays up to the last frame.
 
 ## Which game on which day

@@ -103,7 +103,7 @@ check below holds a video where one does).
   caption. The hook starts at y 290 of 1920, so the cover reads in the 4:5 crop of its middle.
 - `end_at`: when the end card comes in (default: the last line). As large as the game's end card: the story blurs and
   dims behind a cream panel (x 96 to 882, y 354 to about 1400) with the app icon, "Kutty Phonics" and "കുട്ടി
-  ഫോണിക്സ്", "free to download" and the Premium line, the App Store and Google Play badges (assets/badges, never
+  ഫോണിക്സ്", "free to download" and "everything free, no ads", the App Store and Google Play badges (assets/badges, never
   redrawn), the ask "APP എന്ന് കമന്റ് ചെയ്യൂ" and the trademark lines. Captions step aside while it shows, so the last
   line should be the ask itself.
 

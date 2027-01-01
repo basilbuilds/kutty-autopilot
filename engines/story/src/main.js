@@ -139,7 +139,7 @@ const hud = document.getElementById('hud');
 if (EDIT.LANG === 'en') {
   endEl.querySelector('.ask').innerHTML = 'Comment <b style="margin:0 6px">APP</b> for the link';
   endEl.querySelector('.free').textContent = 'Free to download';
-  endEl.querySelector('.premium').textContent = 'Worlds 1 and 2 free, Premium unlocks the rest';
+  endEl.querySelector('.premium').textContent = 'Everything free, no ads';
 }
 const esc = (x) => x.replace(/[<>&]/g, '');
 if (HOOK) hookEl.innerHTML = `<div class="plate"><div class="head">${(HOOK.lines || []).map(esc).join('<br>')}${HOOK.gold ? `<b>${esc(HOOK.gold)}</b>` : ''}</div></div>`;

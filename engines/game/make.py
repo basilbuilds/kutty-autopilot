@@ -64,7 +64,7 @@ WORLD_THEME = {'backwaters': 'sky', 'spice': 'sky', 'vallamkali': 'sky', 'munnar
 TXT = {
     'en': {'praise': ['Well done!', 'Great listening!'], 'mean': None, 'free': 'Free to download',
            'dare': '3-second challenge!', 'say_it': 'Say your answer!', 'say_word': 'Say the word!',
-           'premium': 'Worlds 1 and 2 free, Premium unlocks the rest',
+           'all_free': 'Everything free, no ads',
            'first_sound': {'head': 'Which one starts<br>with {d}?', 'ask': ['Which picture starts with this sound?']},
            'odd_one_out': {'head': 'Which one does not<br>start with {d}?',
                            'ask': ['Three of them start with this sound.', 'One is different. Which one?']},
@@ -73,7 +73,7 @@ TXT = {
            'end_sound': {'head': 'Which one ends<br>with {d}?', 'ask': ['Which picture ends with this sound?']}},
     'ml': {'praise': ['വളരെ നന്നായി!', 'സൂപ്പർ! ശരിയാണ്.'], 'mean': 'എന്നാൽ {ml}.', 'free': 'സൗജന്യമായി ഡൗൺലോഡ് ചെയ്യാം',
            'dare': '3 സെക്കൻഡ് ചലഞ്ച്!', 'say_it': 'ഉത്തരം പറയൂ!', 'say_word': 'വാക്ക് പറയൂ!',
-           'premium': '1, 2 ലോകങ്ങൾ സൗജന്യം, ബാക്കി Premium-ൽ',
+           'all_free': 'എല്ലാം സൗജന്യം, പരസ്യങ്ങളില്ല',
            'first_sound': {'head': 'ഏതാണ് {d}-ൽ<br>തുടങ്ങുന്നത്?', 'ask': ['ഈ ശബ്ദത്തിൽ തുടങ്ങുന്ന ചിത്രം ഏതാണ്?']},
            'odd_one_out': {'head': 'ഏതാണ് {d}-ൽ<br>തുടങ്ങാത്തത്?',
                            'ask': ['മൂന്നെണ്ണം ഈ ശബ്ദത്തിൽ തുടങ്ങുന്നു.', 'ഒരെണ്ണം മാത്രം വേറെയാണ്. ഏതാണത്?']},
@@ -513,7 +513,7 @@ def countdown_html(at, label, n=3):
 
 def end_html(lang, at=0.0):
     """The end card, in three groups centred in the safe area: the app (icon and both names), the offer (free to
-    download, Premium for the rest, both stores' badges), the ask and the trademark lines. Held reviews 2026-12-06 to
+    download, everything free and no ads (from app 1.0.9, January 2027), both stores' badges), the ask and the trademark lines. Held reviews 2026-12-06 to
     12-08: it sat low with an empty top, eight separate pieces looked busy and the trademark lines were too small."""
     T = TXT[lang]
     apple = uri(ROOT / 'assets' / 'badges' / 'app-store.svg')
@@ -526,9 +526,9 @@ def end_html(lang, at=0.0):
         f'margin-top:40px">Kutty Phonics</h2>'
         f'<h2 class="blk" data-name="end: name ml" lang="ml" {A(at + .25, "pop")} style="font-size:66px;line-height:1.3;margin-top:34px;'
         f'-webkit-text-stroke-width:14px">കുട്ടി ഫോണിക്സ്</h2>')
-    # free to download and Premium for the rest are one offer, so they are one piece
+    # free to download and everything free are one offer, so they are one piece
     offer = (f'<div class="offer blk" data-name="end: offer" {A(at + .4)}><b>{T["free"]}</b>'
-             f'<span>{T["premium"]}</span></div>'
+             f'<span>{T["all_free"]}</span></div>'
              # Apple's badge never moves: the pair only fades in
              f'<div class="blk" data-name="end: store badges" style="white-space:nowrap;margin-top:34px" {A(at + .6, "fade")}>'
              f'<img src="{apple}" style="height:110px;vertical-align:middle;margin-right:22px">'

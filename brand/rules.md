@@ -13,7 +13,7 @@ These are checked by the critic (prompts/critic.md) and by code (pipeline/check.
 - **Only the app's own words and pictures** (data/words.json, assets/emoji): English pronunciation the app's way.
 - **Phonics is right:** the sound, not the letter name ("sss", not "ess"); digraphs as the app teaches them
   (data/sounds.json intro and tip lines are the source).
-- Present the app as live, free to download, with Premium for the rest. Both stores.
+- Present the app as live and completely free (no ads, nothing to buy). Both stores. Never mention Premium or prices.
 - **Picture and sound:** 1080x1920, 30 fps; everything readable inside the safe area (brand.json); -14 LUFS, true peak
   under -1 dB; AI label on (the voices and songs are AI).
 - No em dashes in any text.
