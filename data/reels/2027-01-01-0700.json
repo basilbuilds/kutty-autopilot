@@ -1,0 +1,85 @@
+{
+ "id": "2027-01-01-0700",
+ "kind": "game",
+ "started": "2027-01-01T01:37:31Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "blend",
+    "sounds": [
+     "l",
+     "d"
+    ],
+    "words": [
+     "lock",
+     "duck"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 9,
+     "phonics": 9,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 8
+    },
+    "pass": true,
+    "problems": [
+     "hook: the first frame is a still question-mark card with three letter beads. It is clear, but nothing moves in the first 2 seconds, and the first sound only starts at 0.8s. The '3 സെക്കൻഡ് ചലഞ്ച്!' pill is the only urgency.",
+     "visuals (reveal0, reveal1): the gold 'Lock!' and 'Duck!' headlines are tight. The 'k' and the '!' touch or slightly overlap. It is legible, but less polished than the rest of the frame.",
+     "visuals (reveal1): the white and lavender body of the duck emoji blends into the lavender card and looks a little washed out. This is emoji artwork, not an error.",
+     "pacing: there is about 3.5s of near silence after each 'fast' blend (9.7s to 13.2s and 21.6s to 25.1s). The countdown and the 'വാക്ക് പറയൂ!' chip cover it, but it is slow for a short video."
+    ],
+    "fixes": [
+     "Open on a quick motion in the first second: pop the three beads in with a sound-by-sound bounce, or start the first 'l' at 0.3s. That would lift the hook to 8 or more.",
+     "Add about 6px of letter spacing, or scale the '!' down slightly, in the reveal headline so 'k' and '!' do not touch.",
+     "Give the reveal card a white or slightly darker inner panel behind the duck so its pale body stands out.",
+     "Shorten the silent answer gap to about 2.5s (a 2-1 countdown) to keep the pace up."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nസൗണ്ട് ഓരോന്നായി കേട്ട് ചേർത്തു പറയാൻ പഠിക്കുന്നതാണ് phonics blending. ഇന്ന് l... o... ck... എന്ന sounds ചേർത്താൽ ഏത് വാക്ക്? പിന്നെ d... u... ck... ഏത് വാക്ക്? കുട്ടിയോടൊപ്പം പറഞ്ഞു നോക്കൂ. ഉത്തരം video-യിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nസൗണ്ട് ഓരോന്നായി കേട്ട് ചേർത്തു പറയാൻ പഠിക്കുന്നതാണ് phonics blending. ഇന്ന് l... o... ck... എന്ന sounds ചേർത്താൽ ഏത് വാക്ക്? പിന്നെ d... u... ck... ഏത് വാക്ക്? കുട്ടിയോടൊപ്പം പറഞ്ഞു നോക്കൂ. ഉത്തരം video-യിൽ ഉണ്ട്.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nഓരോ sound-ഉം കേട്ട് ചേർത്തു പറയുന്നതാണ് phonics blending. l... o... ck... ഏത് വാക്ക്? d... u... ck... ഏത് വാക്ക്? കുട്ടിയോടൊപ്പം പറഞ്ഞു നോക്കൂ.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Blend the Sounds: Guess the Word Phonics Game for Kids | Kutty Phonics",
+  "youtube_description": "Your child hears a word sound by sound, first slowly, then faster, and blends the sounds to say the word.\nListen to each set of sounds, say the word together, then watch the mystery card turn over to check.\nമലയാളത്തിൽ Naina Teacher ഓരോ sound-ഉം പറഞ്ഞുതരും, വാക്ക് കുട്ടി പറയട്ടെ. English-ൽ Arun Sir പഠിപ്പിക്കും.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "blend",
+  "sounds": [
+   "l",
+   "d"
+  ],
+  "words": [
+   "lock",
+   "duck"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says l... o... ck... sound by sound (beads), then faster; the child says the word; the answer is lock (the mystery card turns over); the teacher says d... u... ck... sound by sound (beads), then faster; the child says the word; the answer is duck (the mystery card turns over)",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 34341,
+   "out": 1970,
+   "cost_equiv_usd": 0.1443181,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1094,
+   "cost_equiv_usd": 0.078912,
+   "turns": 1
+  }
+ ],
+ "finished": "2027-01-01T01:39:32Z"
+}

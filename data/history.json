@@ -2097,5 +2097,23 @@
    "youtube": "https://youtube.com/shorts/Tmf3_GXDBJw",
    "threads": "https://www.threads.com/@kuttyphonics/post/DhnZRqRM_jT"
   }
+ },
+ {
+  "id": "2027-01-01-0700",
+  "kind": "game",
+  "topic": {
+   "format": "blend",
+   "sounds": [
+    "l",
+    "d"
+   ],
+   "words": [
+    "lock",
+    "duck"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), blend it: the teacher says l... o... ck... sound by sound (beads), then faster; the child says the word; the answer is lock (the mystery card turns over); the teacher says d... u... ck... sound by sound (beads), then faster; the child says the word; the answer is duck (the mystery card turns over)"
  }
 ]
