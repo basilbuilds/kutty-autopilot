@@ -2125,5 +2125,16 @@
    "youtube": "https://youtube.com/shorts/DtV86oxEWco",
    "threads": "https://www.threads.com/@kuttyphonics/post/DhopeU3BQ-H"
   }
+ },
+ {
+  "id": "2027-01-01-1600",
+  "kind": "song",
+  "topic": {
+   "sound": "ch",
+   "gag": "train",
+   "format": "count"
+  },
+  "status": "held",
+  "summary": "Sound song for ch (Counting song, gag train): two letters sing their sound, then chair, cheese, cherry, chick."
  }
 ]

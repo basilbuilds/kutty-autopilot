@@ -1,0 +1,28 @@
+{
+ "id": "2027-01-01-1600",
+ "kind": "song",
+ "started": "2027-01-01T08:54:35Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "render": "no credits"
+  }
+ ],
+ "topic": {
+  "sound": "ch",
+  "gag": "train",
+  "format": "count"
+ },
+ "summary": "Sound song for ch (Counting song, gag train): two letters sing their sound, then chair, cheese, cherry, chick.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1202,
+   "cost_equiv_usd": 0.100572,
+   "turns": 1
+  }
+ ],
+ "finished": "2027-01-01T08:54:46Z"
+}
