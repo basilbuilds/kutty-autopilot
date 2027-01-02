@@ -2153,6 +2153,10 @@
    "lang": "ml"
   },
   "status": "made",
-  "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of clock and the letter tiles c, sh, d: clock starts with c; a picture of skate and the letter tiles l, s, p: skate starts with s"
+  "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of clock and the letter tiles c, sh, d: clock starts with c; a picture of skate and the letter tiles l, s, p: skate starts with s",
+  "claim": {
+   "run": "53241346505",
+   "at": "2027-01-02T05:30:00Z"
+  }
  }
 ]
