@@ -1,0 +1,84 @@
+{
+ "id": "2027-01-02-1100",
+ "kind": "game",
+ "started": "2027-01-02T03:22:02Z",
+ "attempts": [
+  {
+   "kind": "game",
+   "topic": {
+    "format": "which_letter",
+    "sounds": [
+     "c",
+     "s"
+    ],
+    "words": [
+     "clock",
+     "skate"
+    ],
+    "lang": "ml"
+   },
+   "review": {
+    "scores": {
+     "hook": 7,
+     "clarity": 9,
+     "phonics": 8,
+     "kid_safe": 10,
+     "brand": 9,
+     "visuals": 9
+    },
+    "pass": true,
+    "problems": [
+     "Hook (ask0): the headline and the white caption box ask the same question twice, in nearly the same words, so the first frame feels slightly repetitive. The first spoken word is only 'Clock!', and the question itself doesn't start until 1.0s.",
+     "Phonics (minor): the question asks for the first 'അക്ഷരം' (letter). The answer is voiced as the sound, '(c, the sound)' and '(sss, the sound)', which is right. The wording could say sound instead of letter, but the game teaches it this way.",
+     "Reveal: the Malayalam meaning for skate, 'സ്കേറ്റ്', is only a transliteration. It isn't a real meaning line like 'ഘടികാരം' for clock, but it is acceptable.",
+     "ask0 and ask1: the lowercase 'l' tile looks like a capital I in this font. It is clear enough beside the picture."
+    ],
+    "fixes": [
+     "Keep the headline 'ആദ്യത്തെ അക്ഷരം ഏതാണ്?' and change the caption box in the ask stills to just the picture word ('Clock!'), so the question is not shown twice.",
+     "Optionally start the question line at about 0.6s, right after 'Clock!', so the challenge begins sooner.",
+     "Optionally use 'ശബ്ദം' (sound) in the headline, for example 'ആദ്യത്തെ ശബ്ദം ഏതാണ്?', so the question matches the sound-first way the app teaches."
+    ],
+    "pass_final": true
+   }
+  }
+ ],
+ "post": {
+  "instagram": "APP എന്ന് കമന്റ് ചെയ്യൂ, Kutty Phonics ഡൗൺലോഡ് ലിങ്ക് DM ആയി അയച്ചുതരാം.\n\nഇന്നത്തെ sound game: clock-ന്റെ picture കാണിച്ച് c, sh, d ഇവയിൽ ഏത് sound-ലാണ് തുടങ്ങുന്നത് എന്ന് ചോദിക്കും. പിന്നെ skate: l, s, p.\nകുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ, ഉത്തരം വീഡിയോയിലുണ്ട്. Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും പഠിപ്പിക്കുന്നു.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "facebook": "ഡൗൺലോഡ് ചെയ്യാൻ: https://kuttyphonics.com/get?s=facebook\n\nഇന്നത്തെ sound game: clock-ന്റെ picture കാണിച്ച് c, sh, d ഇവയിൽ ഏത് sound-ലാണ് തുടങ്ങുന്നത് എന്ന് ചോദിക്കും. പിന്നെ skate: l, s, p.\nകുട്ടിയോടൊപ്പം കളിച്ചുനോക്കൂ, ഉത്തരം വീഡിയോയിലുണ്ട്. Naina Teacher മലയാളത്തിലും Arun Sir ഇംഗ്ലീഷിലും പഠിപ്പിക്കുന്നു.\n\n#phonics #malayaliparents #keralaparents #englishforkids",
+  "threads": "ഡൗൺലോഡ് ചെയ്യാൻ (Android, iPhone): https://kuttyphonics.com/get?s=threads\n\nSound game: clock-ന് c, sh, d; skate-ന് l, s, p. ഏത് sound-ലാണ് തുടങ്ങുന്നത്? കുട്ടിയോടൊപ്പം കളിക്കൂ, ഉത്തരം വീഡിയോയിലുണ്ട്.\n\n#phonics #malayaliparents #keralaparents",
+  "youtube_title": "Phonics Sound Game: First Sounds of Clock and Skate | Kutty Phonics",
+  "youtube_description": "A phonics sound game for kids: see a picture and choose the letter sound it starts with. Clock has c, sh, d and skate has l, s, p.\nPause the video, ask your child which sound it is, then listen to the teacher and check the answer together.\nകുട്ടിയോടൊപ്പം കളിച്ച് ഓരോ വാക്കിന്റെയും ആദ്യത്തെ sound കണ്ടുപിടിക്കൂ.\nApp Store: https://apps.apple.com/app/id6826593608?pt=128735707&ct=youtube&mt=8\nGoogle Play: https://play.google.com/store/apps/details?id=com.pizazoo.kuttyphonics",
+  "made_for_kids": true
+ },
+ "topic": {
+  "format": "which_letter",
+  "sounds": [
+   "c",
+   "s"
+  ],
+  "words": [
+   "clock",
+   "skate"
+  ],
+  "lang": "ml"
+ },
+ "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of clock and the letter tiles c, sh, d: clock starts with c; a picture of skate and the letter tiles l, s, p: skate starts with s",
+ "held": false,
+ "claude_usage": [
+  {
+   "in": 4,
+   "cache_read": 34113,
+   "out": 2415,
+   "cost_equiv_usd": 0.1477733,
+   "turns": 8
+  },
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1733,
+   "cost_equiv_usd": 0.085206,
+   "turns": 1
+  }
+ ],
+ "finished": "2027-01-02T03:23:57Z"
+}

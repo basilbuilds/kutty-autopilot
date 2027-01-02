@@ -2136,5 +2136,23 @@
   },
   "status": "held",
   "summary": "Sound song for ch (Counting song, gag train): two letters sing their sound, then chair, cheese, cherry, chick."
+ },
+ {
+  "id": "2027-01-02-1100",
+  "kind": "game",
+  "topic": {
+   "format": "which_letter",
+   "sounds": [
+    "c",
+    "s"
+   ],
+   "words": [
+    "clock",
+    "skate"
+   ],
+   "lang": "ml"
+  },
+  "status": "made",
+  "summary": "Sound game (Naina Teacher's Malayalam voice), which letter: a picture of clock and the letter tiles c, sh, d: clock starts with c; a picture of skate and the letter tiles l, s, p: skate starts with s"
  }
 ]
