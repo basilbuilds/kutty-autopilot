@@ -1,0 +1,28 @@
+{
+ "id": "2027-01-02-1900",
+ "kind": "song",
+ "started": "2027-01-02T10:46:34Z",
+ "attempts": [
+  {
+   "kind": "song",
+   "render": "no credits"
+  }
+ ],
+ "topic": {
+  "sound": "ng",
+  "gag": "bell",
+  "format": "boat"
+ },
+ "summary": "Sound song for ng (Vallam kali boat song, gag bell): two letters sing their sound, then ring, wing, mango, kangaroo.",
+ "held": true,
+ "claude_usage": [
+  {
+   "in": 2,
+   "cache_read": 0,
+   "out": 1352,
+   "cost_equiv_usd": 0.10192799999999999,
+   "turns": 1
+  }
+ ],
+ "finished": "2027-01-02T10:46:45Z"
+}
